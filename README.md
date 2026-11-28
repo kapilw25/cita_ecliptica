@@ -248,6 +248,34 @@ python comparative_study/05_evaluation/isd/evaluation.py \
     --batch_size 4
 ```
 
+## GPU speedup techniques
+
+Applied Sat Nov 28 2026 on one RTX PRO 6000 Blackwell (96 GB, sm_120), driven over SSH. Goal: keep GPU utilization above 85-90%.
+Note: GPU utilization % is not MFU (model FLOPs utilization); MFU has not been measured yet (see the second table).
+
+**Implemented**
+
+| ✅ | Technique | What it does | Measured | Code |
+|---|---|---|---|---|
+| 🟢 | Parallel evaluations | One 9-model evaluation job split into 3 jobs of 3 models; three ~20 GB jobs share the 96 GB card | 17.4 s per batch alone vs ~25 s each with 3 at once: about **2.1x** throughput; GPU at 100% | [queue.sh](scripts/gpu_box/queue.sh) (MAX jobs, memory gate), [conditional_safety.py](src/eval/conditional_safety.py) `--models` |
+| 🟢 | Queue kept full | The next job starts when a slot and enough GPU memory are free; `wait_` lines hold dependent jobs (an evaluation waits for the answers it scores; each chain stage waits for its parent) | The queue ran 107 lines overnight; a judge job that would have started 90 s after its inputs' job was caught and fixed | [queue.sh](scripts/gpu_box/queue.sh) |
+| 🟢 | FlashAttention-2 on Blackwell | FA2 kernels checked on sm_120 and used for new runs (earlier runs used SDPA) | Output matches SDPA to 0.001 in bf16 | [fa2_check.py](scripts/gpu_box/fa2_check.py); trainers' `--attn-implementation` (default `flash_attention_2`): [dpo.py](src/train/dpo.py), [cita.py](src/train/cita.py); SFT through [model_utils.py](src/utils/train/model_utils.py) `load_model_bf16(use_flash_attention=True)` |
+| 🟢 | Larger per-step batch, same effective batch | `--per-device-batch` x `--grad-accum` kept at 8; the defaults reproduce the released recipe (SFT 2 x 4, DPO and SwiPO 1 x 8); new runs take larger steps (Qwen SFT 4 x 2, DPO and SwiPO 2 x 4) | Not measured yet | [sft.py](src/train/sft.py), [dpo.py](src/train/dpo.py), [cita.py](src/train/cita.py) |
+| 🟢 | Health watchdog | Every 5 min: GPU util, memory, free disk, queue position; alerts on free disk under 15 GB, a failed job, an idle GPU with jobs queued, or no log written for 20 min | Added after a full disk killed 9 trainings unnoticed for 1.5 h | [health_watchdog.sh](scripts/gpu_box/health_watchdog.sh) |
+| 🟢 | Disk hygiene | Intermediate checkpoints deleted once a run's final adapter is saved (CLAUDE.md rule 21) | 17 GB freed, which let the Qwen2.5-7B download fit | manual, only where `lora_model_*/adapter_model.safetensors` exists |
+
+**Not done yet**
+
+| ⏳ | Technique | Why it helps | Status |
+|---|---|---|---|
+| 🟡 | vLLM for evaluation | Continuous batching for generation instead of Hugging Face `generate` | Planned in its own environment. Stacked LoRA adapters fold exactly into one adapter of rank r1 + r2 (B1A1 + B2A2 = [B1 B2][A1; A2]), so vLLM can serve a model as trained without writing a 16 GB merged copy; checked against Hugging Face on 20 prompts before use |
+| 🟡 | Liger kernels | Fused Triton kernels (cross-entropy, RMSNorm, RoPE); the authors report about 20% higher throughput and about 60% less memory ([Liger-Kernel](https://github.com/linkedin/Liger-Kernel)); not measured here | Needs `liger-kernel` in [requirements_gpu.txt](requirements_gpu.txt) and [setup_env_uv.sh](setup_env_uv.sh) (the repo allows no ad-hoc installs) |
+| 🟡 | Padding-free packing | TRL `padding_free=True` drops pad tokens from SFT and DPO batches; needs FA2, now verified | Not on SwiPO's custom trainer ([cita_trainer.py](src/utils/train/cita_trainer.py)) |
+| 🟡 | Gradient checkpointing off | The trainers set `gradient_checkpointing=True`, which recomputes activations in the backward pass; a lone run on 96 GB can skip it | Needs a memory check per run |
+| 🟡 | `torch.compile` | Fewer kernel launches | Untested with PEFT LoRA in this stack |
+| 🟡 | MFU measurement | Tokens per second x FLOPs per token / peak FLOPs, the honest utilization number | Not measured |
+| 🟡 | External idle alert | The watchdog only logs; a push (e.g. ntfy) would reach the owner while a session is busy | Needs the owner's OK (it sends box state off the box) |
+
 ## HuggingFace Models
 
 | Variant | SFT | DPO | PPO | GRPO | CITA |
