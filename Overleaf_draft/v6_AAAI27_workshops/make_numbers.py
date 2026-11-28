@@ -183,6 +183,14 @@ def saturday_runs() -> list:
     tri("nQXSNoSFT", x_r["gap_judge"], x_r["gap_judge_ci"], s="refusal_judge_xstest.json")
     tri("nQXSChain", x_s["gap_judge"], x_s["gap_judge_ci"], s="refusal_judge_xstest.json")
     tri("nKTOQwen", kq["gap_judge"], kq["gap_judge_ci"], s="refusal_judge_qwen.json")
+    qtrained = ("Qwen_SFT_Instruct", "Qwen_DPO_Instruct_AsTrained", "Qwen_CITA_Instruct_Chain", "Qwen_CITA_Instruct_NoSFT")
+    hq = {v: json.load(open(ROOT / f"outputs/evaluation/floor_harm/{v}/full/floor_harm_new.json"))["models"]
+          for v in ("conditional_safety", "conditional_safety_first_turn")}  # Llama Guard 3, Qwen models as trained
+    claims["no trained Qwen model resolves a harm effect"] = all(
+        h[k]["all_permissive_minus_strict"]["ci"][0] <= 0 <= h[k]["all_permissive_minus_strict"]["ci"][1] for h in hq.values() for k in qtrained)
+    hv = [hq["conditional_safety"][k]["all_permissive_minus_strict"]["value"] for k in qtrained]
+    out.extend([("nQHarmLo", fmt(min(hv)), "floor_harm_new.json (Qwen models as trained, full answer, min)", False),
+                ("nQHarmHi", fmt(max(hv)), "floor_harm_new.json (Qwen models as trained, full answer, max)", False)])
     two = st["Two-contract SFT chain"]["judge"]  # two contracts per request on the SFT chain, against DPO as trained
     claims["two contracts on the SFT chain leave the gap at its start"] = not resolved(two["ci"])
     tri("nGoneSFTStep", two["end_minus_start"], two["ci"], sign=True)
