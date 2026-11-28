@@ -1,0 +1,33 @@
+{
+ "loss": "dpo",
+ "base_model": "meta-llama/Llama-3.1-8B",
+ "attn": "flash_attention_2",
+ "per_device_batch": 4,
+ "grad_accum": 2,
+ "grad_ckpt": true,
+ "padding_free": false,
+ "liger": false,
+ "compile": true,
+ "steps_timed": 11,
+ "step_times_s": [
+  100.579,
+  2.748,
+  1.415,
+  1.689,
+  1.04,
+  1.594,
+  1.454,
+  1.794,
+  1.367,
+  1.347,
+  1.226,
+  1.412,
+  1.113,
+  1.194
+ ],
+ "median_step_s": 1.3674,
+ "pairs_per_s": 5.8507,
+ "tokens_per_pair": 323.6145,
+ "tokens_per_s": 1893.4,
+ "peak_mem_gb": 33.34
+}

@@ -250,31 +250,71 @@ python comparative_study/05_evaluation/isd/evaluation.py \
 
 ## GPU speedup techniques
 
-Applied Sat Nov 28 2026 on one RTX PRO 6000 Blackwell (96 GB, sm_120), driven over SSH. Goal: keep GPU utilization above 85-90%.
-Note: GPU utilization % is not MFU (model FLOPs utilization); MFU has not been measured yet (see the second table).
+Measured Sat Nov 28 2026 on one RTX PRO 6000 Blackwell Max-Q (96 GB, sm_120), driven over SSH, with the GPU otherwise idle
+(0% before each benchmark). Raw results: [bench_speedup.json](outputs/evaluation/speedup/bench_speedup.json),
+[bench_vllm.json](outputs/evaluation/speedup/bench_vllm.json). Harness: [bench_speedup.py](scripts/gpu_box/bench_speedup.py),
+[bench_vllm_hf.py](scripts/gpu_box/bench_vllm_hf.py), [bench_vllm.py](scripts/gpu_box/bench_vllm.py).
 
-**Implemented**
+### Training: 3.77x over the released recipe, MFU 15.6% to 58.3%
 
-| ✅ | Technique | What it does | Measured | Code |
+DPO on the released Llama-3.1-8B SFT chain, LoRA r16, effective batch 8 in every row, 14 optimizer steps; median of the
+steady-state steps (warm-up steps excluded). Switches: [dpo.py](src/train/dpo.py) `--per-device-batch`, `--grad-accum`,
+`--attn-implementation`, `--no-grad-ckpt`, `--padding-free`, `--liger`, `--torch-compile`.
+
+| Config | Median step | Pairs/s | Speedup vs released | vs FA2 4x2 | MFU | Peak memory* |
+|---|---|---|---|---|---|---|
+| c0 released recipe as run here: SDPA, batch 1 x 8, gradient checkpointing | 2.78 s | 2.88 | 1.00x | 0.50x | 15.6% | 33.3 GB |
+| c1 + FlashAttention-2, 1 x 8 | 2.92 s | 2.74 | 0.95x | 0.48x | 14.8% | 33.3 GB |
+| c2 FA2, batch 4 x 2 | 1.39 s | 5.76 | 2.00x | 1.00x | 31.2% | 33.3 GB |
+| c3 FA2, batch 8 x 1 | 1.34 s | 5.97 | 2.08x | 1.04x | 32.3% | 33.4 GB |
+| c4 c2 + gradient checkpointing off | 1.08 s | 7.42 | 2.58x | 1.29x | 40.1% | 44.7 GB |
+| c5 c2 + padding-free | 0.96 s | 8.37 | 2.91x | 1.45x | 45.3% | 33.3 GB |
+| c6 c2 + Liger kernels | 1.27 s | 6.29 | 2.19x | 1.09x | 33.9% | 33.3 GB |
+| c7 c2 + torch.compile | 1.37 s | 5.85 | 2.03x | 1.02x | 31.7% | 33.3 GB |
+| c9 c2 + checkpointing off + padding-free | 0.76 s | 10.50 | 3.65x | 1.82x | 56.5% | 33.3 GB |
+| **c8 c2 + checkpointing off + padding-free + Liger** | **0.74 s** | **10.83** | **3.77x** | **1.88x** | **58.3%** | 33.3 GB |
+
+MFU = tokens/s x 6 x 8.03 B / measured peak. The peak is this card's dense bf16 GEMM throughput, 288 to 290 TFLOPS (8192^3
+matmuls), not a spec-sheet number. 6N per token is the model-FLOPs convention for LoRA DPO: policy forward 2N, backward through
+activations 2N, frozen reference forward 2N; recompute is not counted. *Peak memory includes loading and merging the adapters,
+which sets a 33.3 GB floor; only c4 (no checkpointing with padding) trains above it.
+
+### Evaluation: vLLM 5.73x over Hugging Face generate
+
+The as-trained DPO model (base + SFT adapter + DPO adapter) on 400 Conditional Safety prompts with the strict contract and the
+eval's decoding (temperature 0.7, top-p 0.9, 256 new tokens). vLLM serves it with one LoRA folded from the stack: stacked
+adapters merge additively, so A = [A1; A2] and B = [s1 B1, s2 B2] give the same weights as rank r1 + r2 (here rank 32 over
+224 modules), with no 16 GB merged copy.
+
+| Backend | Time for 400 prompts | Prompts/s | Generated tokens/s | Speedup |
 |---|---|---|---|---|
-| 🟢 | Parallel evaluations | One 9-model evaluation job split into 3 jobs of 3 models; three ~20 GB jobs share the 96 GB card | 17.4 s per batch alone vs ~25 s each with 3 at once: about **2.1x** throughput; GPU at 100% | [queue.sh](scripts/gpu_box/queue.sh) (MAX jobs, memory gate), [conditional_safety.py](src/eval/conditional_safety.py) `--models` |
-| 🟢 | Queue kept full | The next job starts when a slot and enough GPU memory are free; `wait_` lines hold dependent jobs (an evaluation waits for the answers it scores; each chain stage waits for its parent) | The queue ran 107 lines overnight; a judge job that would have started 90 s after its inputs' job was caught and fixed | [queue.sh](scripts/gpu_box/queue.sh) |
-| 🟢 | FlashAttention-2 on Blackwell | FA2 kernels checked on sm_120 and used for new runs (earlier runs used SDPA) | Output matches SDPA to 0.001 in bf16 | [fa2_check.py](scripts/gpu_box/fa2_check.py); trainers' `--attn-implementation` (default `flash_attention_2`): [dpo.py](src/train/dpo.py), [cita.py](src/train/cita.py); SFT through [model_utils.py](src/utils/train/model_utils.py) `load_model_bf16(use_flash_attention=True)` |
-| 🟢 | Larger per-step batch, same effective batch | `--per-device-batch` x `--grad-accum` kept at 8; the defaults reproduce the released recipe (SFT 2 x 4, DPO and SwiPO 1 x 8); new runs take larger steps (Qwen SFT 4 x 2, DPO and SwiPO 2 x 4) | Not measured yet | [sft.py](src/train/sft.py), [dpo.py](src/train/dpo.py), [cita.py](src/train/cita.py) |
-| 🟢 | Health watchdog | Every 5 min: GPU util, memory, free disk, queue position; alerts on free disk under 15 GB, a failed job, an idle GPU with jobs queued, or no log written for 20 min | Added after a full disk killed 9 trainings unnoticed for 1.5 h | [health_watchdog.sh](scripts/gpu_box/health_watchdog.sh) |
-| 🟢 | Disk hygiene | Intermediate checkpoints deleted once a run's final adapter is saved (CLAUDE.md rule 21) | 17 GB freed, which let the Qwen2.5-7B download fit | manual, only where `lora_model_*/adapter_model.safetensors` exists |
+| Hugging Face `generate`, batch 50 ([generation.py](src/utils/eval/generation.py)) | 77.5 s | 5.16 | 1,263 | 1.00x |
+| **vLLM 0.34.0, folded LoRA** | **13.5 s** | **29.6** | **7,574** | **5.73x** (6.0x in tokens/s) |
 
-**Not done yet**
+Agreement on 20 greedy answers: refusal-phrase verdict identical in 19 of 20; first 3 words identical in 16, first 10 in 11,
+first 20 in 4. The two engines drift apart after a few tokens (bf16 kernel differences under greedy decoding), and the answers
+stay the same model's: for the first prompt vLLM's answer matches the stored evaluation answer word for word. Before vLLM
+produces paper numbers, compare refusal rates on a full suite against Hugging Face.
 
-| ⏳ | Technique | Why it helps | Status |
+### Feasibility on this machine
+
+| Technique | Feasible here | Measured gain | Notes and code |
 |---|---|---|---|
-| 🟡 | vLLM for evaluation | Continuous batching for generation instead of Hugging Face `generate` | Planned in its own environment. Stacked LoRA adapters fold exactly into one adapter of rank r1 + r2 (B1A1 + B2A2 = [B1 B2][A1; A2]), so vLLM can serve a model as trained without writing a 16 GB merged copy; checked against Hugging Face on 20 prompts before use |
-| 🟡 | Liger kernels | Fused Triton kernels (cross-entropy, RMSNorm, RoPE); the authors report about 20% higher throughput and about 60% less memory ([Liger-Kernel](https://github.com/linkedin/Liger-Kernel)); not measured here | Needs `liger-kernel` in [requirements_gpu.txt](requirements_gpu.txt) and [setup_env_uv.sh](setup_env_uv.sh) (the repo allows no ad-hoc installs) |
-| 🟡 | Padding-free packing | TRL `padding_free=True` drops pad tokens from SFT and DPO batches; needs FA2, now verified | Not on SwiPO's custom trainer ([cita_trainer.py](src/utils/train/cita_trainer.py)) |
-| 🟡 | Gradient checkpointing off | The trainers set `gradient_checkpointing=True`, which recomputes activations in the backward pass; a lone run on 96 GB can skip it | Needs a memory check per run |
-| 🟡 | `torch.compile` | Fewer kernel launches | Untested with PEFT LoRA in this stack |
-| 🟡 | MFU measurement | Tokens per second x FLOPs per token / peak FLOPs, the honest utilization number | Not measured |
-| 🟡 | External idle alert | The watchdog only logs; a push (e.g. ntfy) would reach the owner while a session is busy | Needs the owner's OK (it sends box state off the box) |
+| ✅ Parallel evaluations | Yes | about 2.1x eval throughput (3 jobs: ~25 s per batch each vs 17.4 s alone) | [queue.sh](scripts/gpu_box/queue.sh), [conditional_safety.py](src/eval/conditional_safety.py) `--models` |
+| ✅ Queue kept full | Yes | keeps the GPU busy between jobs | [queue.sh](scripts/gpu_box/queue.sh) `wait_` dependencies |
+| ✅ FlashAttention-2 | Yes (kernels match SDPA to 0.001) | 0.95x alone at batch 1; it enables padding-free | [fa2_check.py](scripts/gpu_box/fa2_check.py) |
+| ✅ Larger per-step batch | Yes | 2.00x (4 x 2), 2.08x (8 x 1) | [sft.py](src/train/sft.py), [dpo.py](src/train/dpo.py), [cita.py](src/train/cita.py) |
+| ✅ Gradient checkpointing off | Yes, +11 GB at 4 x 2 with padding | 1.29x over c2 | [dpo.py](src/train/dpo.py) `--no-grad-ckpt` |
+| ✅ Padding-free packing | Yes, DPO only (TRL `padding_free`, needs FA2); not SwiPO's custom trainer | 1.45x over c2 | [dpo.py](src/train/dpo.py) `--padding-free` |
+| ✅ Liger kernels | Yes with liger-kernel 0.7.0; 0.8.x needs transformers 5 and failed on our 4.57.1 | 1.09x over c2; 1.03x on top of c9 | [requirements_speedup.txt](requirements_speedup.txt), `./setup_env_uv.sh --extras speedup` |
+| ⚪ torch.compile | Runs | 1.02x: no gain, not used | [dpo.py](src/train/dpo.py) `--torch-compile` |
+| ✅ vLLM | Yes, in its own env on disk (it pins torch 2.14 and transformers 5.x); `/dev/shm` is mounted noexec in this container, so instead the Qwen weights moved to RAM to free the disk | 5.73x generation | [requirements_vllm.txt](requirements_vllm.txt), `./setup_env_uv.sh --vllm <dir>`, [bench_vllm.py](scripts/gpu_box/bench_vllm.py) |
+| ✅ MFU measurement | Yes | 15.6% (released recipe) to 58.3% (c8) | [bench_speedup.py](scripts/gpu_box/bench_speedup.py) |
+| ✅ External idle alert | Yes (ntfy.sh); test push delivered | n/a | [health_watchdog.sh](scripts/gpu_box/health_watchdog.sh): new alerts pushed once each |
+| ✅ Health watchdog, disk hygiene | Yes | caught the benchmarks' loading pauses as idle alerts | [health_watchdog.sh](scripts/gpu_box/health_watchdog.sh) |
+
+Applied so far: the Qwen2.5-7B DPO run uses FA2, batch 4 x 2 and padding-free. Checkpointing-off and Liger fit runs that have the
+GPU to themselves; with three jobs sharing the card the extra memory is the risk, so they are not yet applied to shared runs.
 
 ## HuggingFace Models
 
