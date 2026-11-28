@@ -38,6 +38,11 @@ while true; do
     if [ "$idle" -ge 2 ] && { [ -n "$jobs" ] || [ "$pos" -lt "$total" ]; }; then
         alerts+="GPU IDLE for ${idle} checks with jobs running or queued; "
     fi
+    # Owner Sat Nov 28 2026 ~3:45 PM PST ("GPU utils seems zero"): an empty queue was silent, so the GPU sat idle 15 min between
+    # status lines. Idle for 2 checks with nothing running or queued is now an alert too, so the session is woken to queue work.
+    if [ "$idle" -ge 2 ] && [ -z "$jobs" ] && [ "$pos" -ge "$total" ]; then
+        alerts+="QUEUE EMPTY: GPU idle 10+ min, nothing running or queued; "  # fixed text: pushed once per idle spell, not every check
+    fi
     if [ -n "$jobs" ] && [ -z "$(find $LOG_DIRS -name '*.log' -mmin -"$STALL_MIN" | head -1)" ]; then
         alerts+="STALL no log written in ${STALL_MIN} min; "
     fi
