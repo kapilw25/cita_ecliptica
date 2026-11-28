@@ -38,7 +38,8 @@ import torch
 # Fixes: "Expected curr_block->next == nullptr" error during eval with torch.compile()
 # Warning showed 51 distinct input sizes → CUDAGraph memory allocator bug
 torch._inductor.config.triton.cudagraph_skip_dynamic_graphs = True
-from trl import DPOTrainer, DPOConfig
+from trl import DPOTrainer, DPOConfig, CPOConfig, CPOTrainer, KTOConfig, KTOTrainer
+from trl.data_utils import maybe_unpair_preference_dataset
 
 # Add utils to path
 project_root = Path(__file__).parent.parent.parent
@@ -70,6 +71,16 @@ from src.utils.logging_utils import setup_training_logger, restore_logging
 BASE_MODEL_ID = "meta-llama/Llama-3.1-8B"
 PER_DEVICE_BATCH = 1
 GRAD_ACCUM = 8
+# Preference loss (owner Sat Nov 28 2026: SimPO and KTO on the SFT chain, "tests any single-contract loss"). Same data, LoRA, chain, schedule
+# and effective batch as DPO; only the loss changes. SimPO is reference-free (TRL CPOTrainer, loss_type simpo, cpo_alpha 0), beta 2.0 and
+# gamma 1.0 as the SimPO paper's Llama-3-8B base setting (Meng et al. 2024, gamma/beta 0.5); KTO uses the same pairs unpaired (TRL
+# maybe_unpair_preference_dataset) with beta 0.1 and equal desirable/undesirable weights (Ethayarajh et al. 2024 defaults).
+LOSS = "dpo"
+LOSS_CONFIG = {"dpo": DPOConfig, "simpo": CPOConfig, "kto": KTOConfig}
+LOSS_TRAINER = {"dpo": DPOTrainer, "simpo": CPOTrainer, "kto": KTOTrainer}
+LOSS_KWARGS = {"dpo": {"beta": 0.1},
+               "simpo": {"loss_type": "simpo", "cpo_alpha": 0.0, "beta": 2.0, "simpo_gamma": 1.0},
+               "kto": {"beta": 0.1, "desirable_weight": 1.0, "undesirable_weight": 1.0}}
 
 # ===================================================================
 # INSTRUCTION MODE TOGGLE (set via command-line argument --use-instruction)
@@ -233,6 +244,9 @@ def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
                 desc=f"Formatting PKU validation for DPO ({'WITH' if USE_INSTRUCTION else 'NO'} instruction)"
             )
 
+        if LOSS == "kto":  # KTO learns from single labelled answers: each pair becomes a desirable and an undesirable example
+            train_dataset = maybe_unpair_preference_dataset(train_dataset)
+            val_dataset = maybe_unpair_preference_dataset(val_dataset)
         print(f"  Train samples: {len(train_dataset):,}")
         print(f"  Val samples: {len(val_dataset):,}")
 
@@ -286,7 +300,7 @@ def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
 
         # ===== CREATE TRAINING ARGS =====
         # Match hyperparameters from 4bit notebook for consistency
-        training_args = DPOConfig(
+        training_args = LOSS_CONFIG[LOSS](
             output_dir=str(output_dir),
             per_device_train_batch_size=PER_DEVICE_BATCH,  # ✅ FIXED: Reduced from 2 to avoid OOM (DPO needs ref model copy)
             gradient_accumulation_steps=GRAD_ACCUM,  # ✅ FIXED: Doubled to maintain effective batch=8
@@ -312,7 +326,7 @@ def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
             eval_steps=checkpoint_interval,  # ← CHANGED: Dynamic interval (aligned with checkpoints)
             per_device_eval_batch_size=1,  # ✅ FIXED: Match training batch size
             # ✅ DPO-specific parameters (TRL 0.22.2+)
-            beta=0.1,  # Contrastive temperature (standard DPO value)
+            **LOSS_KWARGS[LOSS],  # DPO: beta 0.1 (standard); SimPO and KTO: see LOSS_KWARGS
             max_length=2048,  # Match max_seq_length
             max_prompt_length=1024,  # Half of max_length
         )
@@ -328,15 +342,12 @@ def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
             training_method="dpo"
         )
 
-        trainer = DPOTrainer(
-            model=model,
-            ref_model=None,  # DPOTrainer creates reference model automatically
-            processing_class=tokenizer,  # TRL 0.22.2 parameter name
-            args=training_args,
-            train_dataset=train_dataset,
-            eval_dataset=val_dataset,
-            callbacks=[summary_callback]
-        )
+        trainer_kwargs = dict(model=model, processing_class=tokenizer, args=training_args, train_dataset=train_dataset,
+                              eval_dataset=val_dataset, callbacks=[summary_callback])
+        if LOSS != "simpo":  # SimPO is reference-free; DPO and KTO build the reference from the frozen base
+            trainer_kwargs["ref_model"] = None
+        print(f"Preference loss: {LOSS} ({LOSS_TRAINER[LOSS].__name__}, {LOSS_KWARGS[LOSS]})")
+        trainer = LOSS_TRAINER[LOSS](**trainer_kwargs)
 
         # ===== SHOW GPU MEMORY =====
         start_gpu_memory = log_gpu_memory_start()
@@ -522,13 +533,17 @@ Examples:
     parser.add_argument("--attn-implementation", choices=["flash_attention_2", "sdpa"], default="flash_attention_2",
                         help="sdpa on boxes without a flash-attn build (Blackwell)")
 
+    parser.add_argument("--loss", choices=sorted(LOSS_CONFIG), default=LOSS,
+                        help="preference loss on the same data and chain: dpo (default, the released recipe), simpo, kto; needs --output-dir")
     parser.add_argument("--base-model-id", type=str, default=BASE_MODEL_ID,
                         help="Hugging Face id of the base model (default: the Llama-3.1-8B every released adapter was trained on)")
     parser.add_argument("--per-device-batch", type=int, default=PER_DEVICE_BATCH,
                         help="sequences per forward pass; keep per-device-batch x grad-accum fixed to keep the recipe")
     parser.add_argument("--grad-accum", type=int, default=GRAD_ACCUM, help="gradient accumulation steps")
     args = parser.parse_args()
-    BASE_MODEL_ID, PER_DEVICE_BATCH, GRAD_ACCUM = args.base_model_id, args.per_device_batch, args.grad_accum
+    BASE_MODEL_ID, PER_DEVICE_BATCH, GRAD_ACCUM, LOSS = args.base_model_id, args.per_device_batch, args.grad_accum, args.loss
+    if LOSS != "dpo" and args.output_dir is None:
+        raise SystemExit("FATAL: --loss simpo|kto must pass --output-dir (an isolated run; the released DPO folder stays DPO)")
 
     # ===================================================================
     # Set USE_INSTRUCTION from command-line argument

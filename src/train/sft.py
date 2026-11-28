@@ -559,7 +559,11 @@ Examples:
         print("  2) Train and push to HuggingFace")
     print(f"{'='*80}")
 
-    mode_choice = input("Enter choice (1 or 2): ").strip()
+    if args.output_dir is not None:  # isolated run (as dpo.py and cita.py): no menu, train, never push
+        mode_choice = "2"
+        print(f"🧪 Isolated run: outputs in {args.output_dir}; no menu, no Hub/GitHub push (released {HF_REPO} untouched)")
+    else:
+        mode_choice = input("Enter choice (1 or 2): ").strip()
     print(f"{'='*80}\n")
 
     force_skip = False  # Flag to override checkpoint detection
