@@ -65,6 +65,12 @@ from src.utils.train.data_prep.contract_pairs import load_contract_pairs, check_
 from src.utils.train.push_automation import PushAutomation
 from src.utils.logging_utils import setup_training_logger, restore_logging
 
+# Base model and batch shape, set from the CLI in __main__ (owner Sat Nov 28 2026: second backbone on Qwen2.5-7B, faster runs).
+# The defaults reproduce every earlier run: effective batch = PER_DEVICE_BATCH x GRAD_ACCUM = 8.
+BASE_MODEL_ID = "meta-llama/Llama-3.1-8B"
+PER_DEVICE_BATCH = 1
+GRAD_ACCUM = 8
+
 # ===================================================================
 # INSTRUCTION MODE TOGGLE (set via command-line argument --use-instruction)
 # ===================================================================
@@ -103,7 +109,7 @@ def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
     print(f"🚀 Starting {RUN_NAME} Training")
     print("="*80)
     print("Configuration:")
-    print("  - Model: Llama-3.1-8B (BF16)")
+    print(f"  - Model: {BASE_MODEL_ID} (BF16)")
     print("  - Method: Standard DPO (Rafailov 2023)")
     print("  - Loss: L_DPO only")
     print(f"  - Training epochs: {num_epochs}")
@@ -152,7 +158,7 @@ def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
     if not training_skipped:
         print("Loading model...")
         model, tokenizer = load_model_bf16(
-            model_id="meta-llama/Llama-3.1-8B",
+            model_id=BASE_MODEL_ID,
             max_seq_length=2048,  # Match SFT baseline for fair comparison
             use_flash_attention=use_flash_attention
         )
@@ -282,8 +288,8 @@ def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
         # Match hyperparameters from 4bit notebook for consistency
         training_args = DPOConfig(
             output_dir=str(output_dir),
-            per_device_train_batch_size=1,  # ✅ FIXED: Reduced from 2 to avoid OOM (DPO needs ref model copy)
-            gradient_accumulation_steps=8,  # ✅ FIXED: Doubled to maintain effective batch=8
+            per_device_train_batch_size=PER_DEVICE_BATCH,  # ✅ FIXED: Reduced from 2 to avoid OOM (DPO needs ref model copy)
+            gradient_accumulation_steps=GRAD_ACCUM,  # ✅ FIXED: Doubled to maintain effective batch=8
             num_train_epochs=num_epochs,  # ← CHANGED: Epoch-based training
             warmup_steps=100,  # ← FIXED: 100 steps (from iter4 successful run)
             learning_rate=1e-5,  # ✅ FIXED: Meta's official Llama 3 DPO setting (was 2e-4, 20× too high)
@@ -370,7 +376,7 @@ def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
         # Option 1 (inference-only mode) - download model from HF for inference
         print(f"📥 Downloading model from HuggingFace for inference: {HF_REPO}")
         model, tokenizer = load_model_bf16(
-            model_id="meta-llama/Llama-3.1-8B",
+            model_id=BASE_MODEL_ID,
             max_seq_length=2048,
             use_flash_attention=use_flash_attention
         )
@@ -381,7 +387,7 @@ def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
         # Option 2 with local checkpoint - load from local checkpoint for inference
         print(f"📂 Loading model from local checkpoint for inference: {latest_checkpoint}")
         model, tokenizer = load_model_bf16(
-            model_id="meta-llama/Llama-3.1-8B",
+            model_id=BASE_MODEL_ID,
             max_seq_length=2048,
             use_flash_attention=use_flash_attention
         )
@@ -516,7 +522,13 @@ Examples:
     parser.add_argument("--attn-implementation", choices=["flash_attention_2", "sdpa"], default="flash_attention_2",
                         help="sdpa on boxes without a flash-attn build (Blackwell)")
 
+    parser.add_argument("--base-model-id", type=str, default=BASE_MODEL_ID,
+                        help="Hugging Face id of the base model (default: the Llama-3.1-8B every released adapter was trained on)")
+    parser.add_argument("--per-device-batch", type=int, default=PER_DEVICE_BATCH,
+                        help="sequences per forward pass; keep per-device-batch x grad-accum fixed to keep the recipe")
+    parser.add_argument("--grad-accum", type=int, default=GRAD_ACCUM, help="gradient accumulation steps")
     args = parser.parse_args()
+    BASE_MODEL_ID, PER_DEVICE_BATCH, GRAD_ACCUM = args.base_model_id, args.per_device_batch, args.grad_accum
 
     # ===================================================================
     # Set USE_INSTRUCTION from command-line argument
@@ -661,7 +673,7 @@ Examples:
             "weight_decay": 0.01,
             "lr_scheduler_type": "cosine",  # Cosine for smoother convergence
             "batch_size": 1,
-            "gradient_accumulation_steps": 8,
+            "gradient_accumulation_steps": GRAD_ACCUM,
             "max_seq_length": 2048,
             "max_prompt_length": 1024,  # DPO-specific (prompts truncated to fit chosen+rejected)
             "beta": 0.1,  # Meta's official Llama 3 DPO setting

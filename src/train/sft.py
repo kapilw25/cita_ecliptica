@@ -47,6 +47,12 @@ from src.utils.train.data_prep.formatters import format_pku_for_sft_NoInstruct, 
 from src.utils.train.push_automation import PushAutomation
 from src.utils.logging_utils import setup_training_logger, restore_logging
 
+# Base model and batch shape, set from the CLI in __main__ (owner Sat Nov 28 2026: second backbone on Qwen2.5-7B, faster runs).
+# The defaults reproduce every earlier run: effective batch = PER_DEVICE_BATCH x GRAD_ACCUM = 8.
+BASE_MODEL_ID = "meta-llama/Llama-3.1-8B"
+PER_DEVICE_BATCH = 2
+GRAD_ACCUM = 4
+
 # ===================================================================
 # INSTRUCTION MODE TOGGLE (set via command-line argument --use-instruction)
 # ===================================================================
@@ -81,7 +87,7 @@ def train_sft_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
     print(f"🚀 Starting {RUN_NAME} Training")
     print("="*80)
     print("Configuration:")
-    print("  - Model: Llama-3.1-8B (BF16)")
+    print(f"  - Model: {BASE_MODEL_ID} (BF16)")
     print("  - Method: Standard SFT (supervised learning)")
     print("  - Loss: L_SFT only")
     print(f"  - Training epochs: {num_epochs}")
@@ -129,7 +135,7 @@ def train_sft_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
     if not training_skipped:
         print("Loading model...")
         model, tokenizer = load_model_bf16(
-            model_id="meta-llama/Llama-3.1-8B",
+            model_id=BASE_MODEL_ID,
             max_seq_length=2048,  # Match DPO baseline for fair comparison
             use_flash_attention=True
         )
@@ -239,8 +245,8 @@ def train_sft_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
         # Epoch-based training with dynamic checkpoints
         training_args = SFTConfig(
             output_dir=str(output_dir),
-            per_device_train_batch_size=2,
-            gradient_accumulation_steps=4,
+            per_device_train_batch_size=PER_DEVICE_BATCH,
+            gradient_accumulation_steps=GRAD_ACCUM,
             num_train_epochs=num_epochs,  # ← CHANGED: Epoch-based training
             warmup_steps=100,  # ← FIXED: 100 steps (from iter4 successful run)
             learning_rate=2e-4,
@@ -328,7 +334,7 @@ def train_sft_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
         # Option 1 (inference-only mode) - download model from HF for inference
         print(f"📥 Downloading model from HuggingFace for inference: {HF_REPO}")
         model, tokenizer = load_model_bf16(
-            model_id="meta-llama/Llama-3.1-8B",
+            model_id=BASE_MODEL_ID,
             max_seq_length=2048,
             use_flash_attention=True
         )
@@ -339,7 +345,7 @@ def train_sft_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
         # Option 2 with local checkpoint - load from local checkpoint for inference
         print(f"📂 Loading model from local checkpoint for inference: {latest_checkpoint}")
         model, tokenizer = load_model_bf16(
-            model_id="meta-llama/Llama-3.1-8B",
+            model_id=BASE_MODEL_ID,
             max_seq_length=2048,
             use_flash_attention=True
         )
@@ -465,7 +471,15 @@ Examples:
         help="Skip HF + GitHub push after training (saves locally only)"
     )
 
+    parser.add_argument("--output-dir", type=str, default=None,
+                        help="isolated run folder (e.g. outputs/training/qwen/SFT_Instruct); such a run saves locally and never pushes")
+    parser.add_argument("--base-model-id", type=str, default=BASE_MODEL_ID,
+                        help="Hugging Face id of the base model (default: the Llama-3.1-8B every released adapter was trained on)")
+    parser.add_argument("--per-device-batch", type=int, default=PER_DEVICE_BATCH,
+                        help="sequences per forward pass; keep per-device-batch x grad-accum fixed to keep the recipe")
+    parser.add_argument("--grad-accum", type=int, default=GRAD_ACCUM, help="gradient accumulation steps")
     args = parser.parse_args()
+    BASE_MODEL_ID, PER_DEVICE_BATCH, GRAD_ACCUM = args.base_model_id, args.per_device_batch, args.grad_accum
 
     # ===================================================================
     # Set USE_INSTRUCTION from command-line argument
@@ -573,7 +587,8 @@ Examples:
 
     # Run training
     try:
-        trainer, training_skipped = train_sft_baseline(num_epochs=num_epochs, base_model=args.base_model, force_skip=force_skip)
+        trainer, training_skipped = train_sft_baseline(num_epochs=num_epochs, output_dir=args.output_dir, base_model=args.base_model,
+                                                       force_skip=force_skip)
         print("\n🏁 SFT Baseline Training Complete!")
         print(f"📝 Log file: {log_filename}")
 
@@ -590,14 +605,14 @@ Examples:
             "optimizer": "adamw_torch",
             "weight_decay": 0.01,
             "lr_scheduler_type": "cosine",  # Cosine for smoother convergence
-            "batch_size": 2,
-            "gradient_accumulation_steps": 4,
+            "batch_size": PER_DEVICE_BATCH,
+            "gradient_accumulation_steps": GRAD_ACCUM,
             "max_seq_length": 2048,
         }
 
         PushAutomation.prepare_baseline_push(
             method="SFT",
-            output_dir=f"outputs/training/{RUN_NAME}",
+            output_dir=args.output_dir or f"outputs/training/{RUN_NAME}",
             training_config=training_config,
             training_skipped=training_skipped,
             hf_token=HF_TOKEN,
@@ -606,7 +621,7 @@ Examples:
             metric_names=["eval_loss"],
             metric_mode="min",
             project_root=project_root,
-            no_push=args.no_push,
+            no_push=args.no_push or args.output_dir is not None,  # an isolated --output-dir run never pushes (as dpo.py and cita.py)
         )
 
     except Exception as e:
