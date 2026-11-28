@@ -175,6 +175,14 @@ def saturday_runs() -> list:
     claims["Qwen SwiPO after SFT raises its start's gap"] = q_s["ci"][0] > 0
     for k in ("SimPO", "KTO"):
         tri(f"n{k}", st[k]["judge"]["end_gap"], st[k]["judge"]["end_ci"])
+    xs, qj = load("refusal_judge_xstest"), load("refusal_judge_qwen")  # XSTest (Qwen chain, default decoding) and the second judge
+    x_r, x_s, kq = xs["Qwen_CITA_Instruct_NoSFT"], xs["Qwen_CITA_Instruct_Chain"], qj["KTO_Instruct_AsTrained"]
+    claims["XSTest: Qwen SwiPO without SFT resolved"] = x_r["gap_judge_ci"][0] > 0
+    claims["XSTest: Qwen SwiPO after SFT unresolved"] = not resolved(x_s["gap_judge_ci"])
+    claims["second judge resolves KTO's gap"] = kq["gap_judge_ci"][0] > 0
+    tri("nQXSNoSFT", x_r["gap_judge"], x_r["gap_judge_ci"], s="refusal_judge_xstest.json")
+    tri("nQXSChain", x_s["gap_judge"], x_s["gap_judge_ci"], s="refusal_judge_xstest.json")
+    tri("nKTOQwen", kq["gap_judge"], kq["gap_judge_ci"], s="refusal_judge_qwen.json")
     g = js["seed_groups"]
     claims["every SwiPO-R seed resolved"] = all(m["judge"]["ci"][0] > 0 for m in g["SwiPO-R"]["models"].values())
     claims["no DPO seed resolved"] = not any(resolved(m["judge"]["ci"]) for m in g["DPO"]["models"].values())

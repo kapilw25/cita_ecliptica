@@ -97,7 +97,7 @@ Attribute and preference-direction conditioning \cite{dong2023steerlm,wang-etal-
 
 \section{Conclusion}
 
-Under independently parameterized conditionals, a contract-conditioned preference loss separates by contract, so it directly supervises only the contrasts its data contains. On both backbones, among trained models the switch survives only in the chain that skips SFT, whose start already has it, and none of the one-contract losses we trained after SFT ends with a resolved switch. Two contracts per request also left the gap at its start, so what a switchable checkpoint needs beyond contrast supervision remains open.
+Under independently parameterized conditionals, a contract-conditioned preference loss separates by contract, so it directly supervises only the contrasts its data contains. On both backbones, among trained models the switch survives only in the chain that skips SFT, whose start already has it, and under the Llama judge none of the one-contract losses we trained after SFT ends with a resolved switch. Two contracts per request also left the gap at its start, so what a switchable checkpoint needs beyond contrast supervision remains open.
 
 {\small
 \bibliography{../common/cita}
