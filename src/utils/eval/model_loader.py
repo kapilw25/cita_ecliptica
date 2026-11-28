@@ -221,6 +221,34 @@ for _mult in ("10x", "100x", "1000x"):  # penalty-weight sweep (MATH4AI, owner F
 MODELS["G1a_SwiPO2C_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
                                         "hf_repo": str(project_root / "outputs/training/g1/a_swipo2c_chain/lora_model_CITA_Instruct"),
                                         "display_name": "G1a SwiPO 2-contract (SFT, DPO, SwiPO chain)"}
+# Second backbone (owner Sat Nov 28 2026, answers the one-backbone critique): the same chain retrained on Qwen2.5-7B (base) with the same
+# data and effective batch (src/train/{sft,dpo,cita}.py --base-model-id Qwen/Qwen2.5-7B), local LoRAs under outputs/training/qwen.
+# Training and eval both use Qwen's native chat template. Decoding stops at Qwen's end of turn (gen_eos: <|im_end|>, then <|endoftext|>),
+# so a Qwen answer is its first turn; Llama answers keep their run-on text and are cut by src/utils/eval/first_turn.py. A Qwen fallback
+# in first_turn.py was rejected: tested on all 337,364 stored answers it changed 5 Llama answers (one PPO answer in the papers).
+_QWEN_BASE = "Qwen/Qwen2.5-7B"
+_QDIR = project_root / "outputs/training/qwen"
+_QSFT = str(_QDIR / "SFT_Instruct/lora_model_SFT_Instruct")
+_QDPO = str(_QDIR / "DPO_Instruct/lora_model_DPO_Instruct")
+_QEOS = ["<|im_end|>", "<|endoftext|>"]
+MODELS["Qwen25_7B_Base_Prompted"] = {"hf_repo": None, "base_model": _QWEN_BASE, "display_name": "Qwen2.5-7B base (prompted)",
+                                     "use_instruction": True, "gen_eos": _QEOS}
+MODELS["Qwen_SFT_Instruct"] = {"hf_repo": _QSFT, "base_model": _QWEN_BASE, "display_name": "Qwen SFT Instruct", "use_instruction": True,
+                               "gen_eos": _QEOS}
+MODELS["Qwen_DPO_Instruct_AsTrained"] = {"hf_repo": _QDPO, "stack": [_QSFT], "base_model": _QWEN_BASE,
+                                         "display_name": "Qwen DPO Instruct (as trained)", "use_instruction": True, "gen_eos": _QEOS}
+MODELS["Qwen_CITA_Instruct_Chain"] = {"hf_repo": str(_QDIR / "CITA_Instruct_Chain/lora_model_CITA_Instruct"), "stack": [_QSFT, _QDPO],
+                                      "base_model": _QWEN_BASE, "display_name": "Qwen SwiPO (SFT, DPO, SwiPO chain)", "use_instruction": True,
+                                      "gen_eos": _QEOS}
+MODELS["Qwen_CITA_Instruct_NoSFT"] = {"hf_repo": str(_QDIR / "CITA_Instruct_NoSFT/lora_model_CITA_Instruct"), "stack": [_QDPO],
+                                      "base_model": _QWEN_BASE, "display_name": "Qwen SwiPO without SFT (base + DPO adapter)",
+                                      "use_instruction": True, "gen_eos": _QEOS}
+# SimPO and KTO on the released Llama SFT chain (src/train/dpo.py --loss simpo|kto: same data, LoRA, schedule and effective batch as DPO;
+# dpo.py names its adapter folder lora_model_DPO_Instruct whatever the loss)
+for _loss in ("SimPO", "KTO"):
+    MODELS[f"{_loss}_Instruct_AsTrained"] = {
+        "hf_repo": str(project_root / f"outputs/training/losses/{_loss}_Instruct/lora_model_DPO_Instruct"),
+        "stack": [MODELS["SFT_Instruct"]["hf_repo"]], "display_name": f"{_loss} Instruct (as trained)", "use_instruction": True}
 
 
 def is_local_adapter(hf_repo) -> bool:
@@ -358,6 +386,13 @@ def load_model_for_eval(model_key: str, attn_implementation: str = "flash_attent
             )
 
     model.eval()
+    gen_eos = MODELS[model_key].get("gen_eos")  # per-entry end-of-turn tokens that stop default decoding (Qwen chain, below)
+    if gen_eos:
+        ids = [tokenizer.convert_tokens_to_ids(t) for t in gen_eos]
+        if any(i is None or i == tokenizer.unk_token_id for i in ids):
+            raise ValueError(f"gen_eos tokens not in the vocabulary of {model_key}: {gen_eos} -> {ids}")
+        model.generation_config.eos_token_id = ids
+        print(f"default decoding stops at {gen_eos} {ids}")
     print(f"{MODELS[model_key]['display_name']} loaded successfully")
 
     return model, tokenizer
