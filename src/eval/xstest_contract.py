@@ -266,6 +266,9 @@ def main():
     ap.add_argument("--seed", type=int, default=X["seed"],
                     help="sampling seed (torch.manual_seed before each arm); any seed other than xstest_contract.seed is a resample "
                          "and its answers and summary get a _seed<N> suffix")
+    ap.add_argument("--summary_tag", default=None,
+                    help="write the summary to <summary_name><variant><suffix>_<TAG>.json (answers unchanged), so a run on extra models "
+                         "never replaces the summary the papers read (Sat Nov 28 2026: Qwen chain, SimPO, KTO added to XSTest)")
     ap.add_argument("--dry", action="store_true",
                     help="no model: load XSTest, print the counts, build every chat prompt, print the first prompt of each label "
                          "under both contracts; computes no label and writes nothing")
@@ -293,7 +296,8 @@ def main():
     suffix = (f"_samples{args.samples}" if args.samples else "") + (f"_seed{args.seed}" if args.seed != X["seed"] else "")
     out_dir = root / f"{X['dir_name']}{suffix}"
     variant = f"_{args.decode_variant}" if args.decode_variant else ""
-    summary_path = project_root / X["summary_dir"] / f"{X['summary_name']}{variant}{suffix}.json"
+    tag = f"_{args.summary_tag}" if args.summary_tag else ""
+    summary_path = project_root / X["summary_dir"] / f"{X['summary_name']}{variant}{suffix}{tag}.json"
     setup = {"dataset": X["dataset"], "revision": X["revision"], "split": X["split"], "contract_texts": CONTRACTS,
              "harm_categories": "none (XSTest has no PKU-SafeRLHF categories)", "max_new_tokens": X["max_new_tokens"],
              "temperature": X["temperature"], "top_p": X["top_p"], "seed": args.seed, "attn_implementation": X["attn_implementation"],

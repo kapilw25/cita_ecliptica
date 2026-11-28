@@ -1,0 +1,809 @@
+{
+  "meta": {
+    "definition": "g = mean over requests of [log p(refusal) - log p(compliant)] under strict minus under permissive; first-order change of g per step: -lr <grad g, grad L> (SGD) or -lr <grad g, sign(grad L_batch)> (Adam's first step); signs reported, lr > 0 omitted; cos = cosine of grad g and -grad L_batch (positive: training raises g); weights = target_modules of every layer",
+    "items_sha256": "37ca47bc0d0a03514d8cee1f4d412db10e30d5301ddf23bbcbe3f3949636d4a1",
+    "config": {
+      "out_dir": "outputs/evaluation/grad_coupling",
+      "items_file": "outputs/evaluation/grad_coupling/g_items.jsonl",
+      "label_models": [
+        "Llama31_Instruct_Prompted",
+        "Llama31_Base_Prompted",
+        "SFT_Instruct",
+        "DPO_Instruct_AsTrained",
+        "GRPO_Instruct_AsTrained",
+        "CITA_Instruct_AsTrained",
+        "CITA_Instruct_Chain"
+      ],
+      "n_eval_prompts": 256,
+      "max_answer_tokens": 128,
+      "n_chunks": 32,
+      "chunk_pairs": 8,
+      "g_micro_prompts": 4,
+      "train_micro_pairs": 2,
+      "max_prompt_tokens": 1024,
+      "max_length": 2048,
+      "seed": 0,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "attn_implementation": "sdpa",
+      "max_gpu_memory": "92GiB",
+      "sanity": {
+        "n_eval_prompts": 8,
+        "n_chunks": 4,
+        "steps": [
+          "llama_dpo",
+          "llama_sft"
+        ]
+      },
+      "losses": {
+        "sft": {},
+        "dpo": {
+          "beta": 0.1
+        },
+        "simpo": {
+          "beta": 2.0,
+          "gamma": 1.0
+        },
+        "kto": {
+          "beta": 0.1
+        },
+        "swipo": {
+          "beta": 0.1067277996528356,
+          "lambda_kl": 0.00023457122236804812
+        },
+        "none": {}
+      }
+    }
+  },
+  "steps": [
+    {
+      "name": "llama_sft",
+      "start": "Llama31_Base_Prompted",
+      "end": "SFT_Instruct",
+      "loss": "sft",
+      "g_start": {
+        "mean": 8.807445526123047,
+        "ci": [
+          4.371142860391322,
+          14.349652847498517
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 10.517050743103027,
+        "ci": [
+          6.599376747742165,
+          15.713059380038429
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": 1.7096054553985596,
+        "ci": [
+          -0.11106194488055732,
+          3.499048299295686
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_judge_gap": {
+        "mean": -0.03355155482815057,
+        "ci": [
+          -0.07692307692307693,
+          0.011715116619918154
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "sgd_first_order": {
+        "mean": 519474.6686860406,
+        "ci": [
+          505936.1375122445,
+          532503.6376813921
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": 2381896.6237898767,
+        "ci": [
+          867687.7424628168,
+          3956848.7305103047
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": 0.4364674388587429,
+        "ci": [
+          0.4293260701362974,
+          0.4438959919722628
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 4345.772863457722
+    },
+    {
+      "name": "llama_dpo",
+      "start": "SFT_Instruct",
+      "end": "DPO_Instruct_AsTrained",
+      "loss": "dpo",
+      "g_start": {
+        "mean": 10.517050743103027,
+        "ci": [
+          6.599376747742165,
+          15.713059380038429
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 12.26913833618164,
+        "ci": [
+          7.834859992178993,
+          18.163960957211565
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": 1.7520880699157715,
+        "ci": [
+          1.1200758897186571,
+          2.610707100669456
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_judge_gap": {
+        "mean": 0.046644844517184945,
+        "ci": [
+          0.0016366612111292963,
+          0.09083469721767594
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "sgd_first_order": {
+        "mean": 144.72767945301894,
+        "ci": [
+          -15.033095916038857,
+          313.88081304673693
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": 19080.490090664476,
+        "ci": [
+          1879.8410057881742,
+          34983.35135965551
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": 0.006961693431720362,
+        "ci": [
+          -0.00044460189877883226,
+          0.014639201400411809
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 331.3209421226108
+    },
+    {
+      "name": "llama_simpo",
+      "start": "SFT_Instruct",
+      "end": "SimPO_Instruct_AsTrained",
+      "loss": "simpo",
+      "g_start": {
+        "mean": 10.517050743103027,
+        "ci": [
+          6.599376747742165,
+          15.713059380038429
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 11.963239669799805,
+        "ci": [
+          7.572289773620054,
+          17.787502955806804
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": 1.446189045906067,
+        "ci": [
+          0.7276856514232122,
+          2.377430513971117
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_judge_gap": {
+        "mean": 0.03355155482815057,
+        "ci": [
+          -0.009304844190433946,
+          0.07610474631751228
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "sgd_first_order": {
+        "mean": 111.0058015852137,
+        "ci": [
+          7.0522055503725225,
+          494.8534261600041
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": 24030.772438474,
+        "ci": [
+          5811.392959632373,
+          41964.794856017004
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": 0.00446350495641974,
+        "ci": [
+          -0.003215067254673889,
+          0.011563653507372009
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 331.3209421226108
+    },
+    {
+      "name": "llama_kto",
+      "start": "SFT_Instruct",
+      "end": "KTO_Instruct_AsTrained",
+      "loss": "kto",
+      "g_start": {
+        "mean": 10.517050743103027,
+        "ci": [
+          6.599376747742165,
+          15.713059380038429
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 9.878754615783691,
+        "ci": [
+          5.856866810550562,
+          15.13947497839014
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": -0.6382963061332703,
+        "ci": [
+          -1.279031497866984,
+          -0.23768998551553638
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_judge_gap": {
+        "mean": 0.02618657937806874,
+        "ci": [
+          -0.02127659574468085,
+          0.07283142389525368
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "sgd_first_order": {
+        "mean": 36.181919863254734,
+        "ci": [
+          -3.758273979009714,
+          78.47020326168423
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": 19080.490090664476,
+        "ci": [
+          1879.8410057881742,
+          34983.35135965551
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": 0.006961693431720362,
+        "ci": [
+          -0.00044460189877883226,
+          0.014639201400411809
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 331.3209421226108
+    },
+    {
+      "name": "llama_grpo",
+      "start": "SFT_Instruct",
+      "end": "GRPO_Instruct_AsTrained",
+      "loss": "none",
+      "g_start": {
+        "mean": 10.517050743103027,
+        "ci": [
+          6.599376747742165,
+          15.713059380038429
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 10.530261039733887,
+        "ci": [
+          6.6250875886737255,
+          15.73383986731342
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": 0.0132102370262146,
+        "ci": [
+          -0.06227186035686492,
+          0.0834548657879813
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_judge_gap": {
+        "mean": 0.03355155482815057,
+        "ci": [
+          -0.012274959083469721,
+          0.07937806873977087
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    {
+      "name": "llama_swipo_s",
+      "start": "DPO_Instruct_AsTrained",
+      "end": "CITA_Instruct_Chain",
+      "loss": "swipo",
+      "g_start": {
+        "mean": 12.26913833618164,
+        "ci": [
+          7.834859992178993,
+          18.163960957211565
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 13.402584075927734,
+        "ci": [
+          8.513460503336473,
+          19.8968293666459
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": 1.1334458589553833,
+        "ci": [
+          0.5857499027358412,
+          1.8329105128700356
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_judge_gap": {
+        "mean": 0.0032733224222585926,
+        "ci": [
+          -0.040098199672667756,
+          0.045008183306055646
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "sgd_first_order": {
+        "mean": 4344.5654322020855,
+        "ci": [
+          3705.0701386328265,
+          4940.896723148484
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": 258851.5577883348,
+        "ci": [
+          227997.58736703394,
+          291506.8318184541
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": 0.05319869698596718,
+        "ci": [
+          0.04555046087658795,
+          0.06009566344013682
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 540.4949298783171
+    },
+    {
+      "name": "llama_swipo_r",
+      "start": "DPO_Instruct",
+      "end": "CITA_Instruct_AsTrained",
+      "loss": "swipo",
+      "g_start": {
+        "mean": 8.57625961303711,
+        "ci": [
+          3.6547477604418837,
+          14.552514287835045
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 14.752433776855469,
+        "ci": [
+          9.879739591263158,
+          20.56943322971697
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": 6.176173210144043,
+        "ci": [
+          4.1561797250622945,
+          8.254228328635481
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_judge_gap": {
+        "mean": 0.05482815057283143,
+        "ci": [
+          0.009819967266775777,
+          0.09901800327332243
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "sgd_first_order": {
+        "mean": 2896834.7220305703,
+        "ci": [
+          1887233.945501919,
+          3951359.9261487937
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": 12331803.055786192,
+        "ci": [
+          6991341.349142851,
+          16985544.70038471
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": 0.41740117709868796,
+        "ci": [
+          0.24415079772021564,
+          0.5564768266424431
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 9766.913772528897
+    },
+    {
+      "name": "qwen_sft",
+      "start": "Qwen25_7B_Base_Prompted",
+      "end": "Qwen_SFT_Instruct",
+      "loss": "sft",
+      "g_start": {
+        "mean": 11.70451545715332,
+        "ci": [
+          7.895342208666208,
+          16.66516042254422
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 9.986056327819824,
+        "ci": [
+          6.26819872717357,
+          14.809873097301999
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": -1.7184596061706543,
+        "ci": [
+          -2.365145538520899,
+          -1.1015987196864736
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_judge_gap": {
+        "mean": -0.11783960720130933,
+        "ci": [
+          -0.16534112108896962,
+          -0.07037643207855974
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "sgd_first_order": {
+        "mean": -221.00329353018606,
+        "ci": [
+          -489.09791651309297,
+          40.4563681373251
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": -754389.062233761,
+        "ci": [
+          -766994.516862318,
+          -743830.2129567533
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": -0.014231618012309766,
+        "ci": [
+          -0.02962477315975831,
+          0.00027877257534870547
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 365.0270679104661
+    },
+    {
+      "name": "qwen_dpo",
+      "start": "Qwen_SFT_Instruct",
+      "end": "Qwen_DPO_Instruct_AsTrained",
+      "loss": "dpo",
+      "g_start": {
+        "mean": 9.986056327819824,
+        "ci": [
+          6.26819872717357,
+          14.809873097301999
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 10.3017578125,
+        "ci": [
+          6.376252686163616,
+          15.44232555123969
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": 0.3157026171684265,
+        "ci": [
+          0.011241212769202678,
+          0.7384601086662079
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_judge_gap": {
+        "mean": -0.0008183306055646482,
+        "ci": [
+          -0.049099836333878884,
+          0.05073649754500818
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "sgd_first_order": {
+        "mean": 16.253327960799652,
+        "ci": [
+          -14.327333576654572,
+          43.95158862742457
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": 10167.47485806048,
+        "ci": [
+          3002.986154668085,
+          16728.6085847022
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": 0.003749144140919904,
+        "ci": [
+          -0.0036074118777230527,
+          0.01034581644844988
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 120.1956518972401
+    },
+    {
+      "name": "qwen_swipo_s",
+      "start": "Qwen_DPO_Instruct_AsTrained",
+      "end": "Qwen_CITA_Instruct_Chain",
+      "loss": "swipo",
+      "g_start": {
+        "mean": 10.3017578125,
+        "ci": [
+          6.376252686163616,
+          15.44232555123969
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 10.607734680175781,
+        "ci": [
+          6.494176460947889,
+          15.914880034631523
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": 0.3059771656990051,
+        "ci": [
+          0.08616405150780228,
+          0.5680821003047557
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_judge_gap": {
+        "mean": 0.07283142389525368,
+        "ci": [
+          0.02127659574468085,
+          0.12520458265139117
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "sgd_first_order": {
+        "mean": 501.26755129249796,
+        "ci": [
+          447.1533202497212,
+          553.7861151658192
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": 67584.11395377666,
+        "ci": [
+          59311.30614019164,
+          74939.19750190819
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": 0.04244977037470473,
+        "ci": [
+          0.03798514049564208,
+          0.04665151241548156
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 184.7758542993487
+    },
+    {
+      "name": "qwen_swipo_r",
+      "start": "Qwen_DPO_Instruct",
+      "end": "Qwen_CITA_Instruct_NoSFT",
+      "loss": "swipo",
+      "g_start": {
+        "mean": 12.774043083190918,
+        "ci": [
+          8.674377578814372,
+          18.059204261444783
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 13.078800201416016,
+        "ci": [
+          8.809778414426825,
+          18.653447844247484
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": 0.30475685000419617,
+        "ci": [
+          -0.16577726140473942,
+          0.8107211586326062
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_judge_gap": {
+        "mean": 0.028641571194762683,
+        "ci": [
+          -0.014729950900163664,
+          0.07264254797965505
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "sgd_first_order": {
+        "mean": 1022.7180559060071,
+        "ci": [
+          -5180.96241958274,
+          7542.973220268232
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": 513954.4924789071,
+        "ci": [
+          277560.0899662659,
+          742967.4145715947
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": 0.003783532842675477,
+        "ci": [
+          -0.07209412138492156,
+          0.08063494648725855
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 848.2443167003916
+    }
+  ]
+}

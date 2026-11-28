@@ -6,8 +6,13 @@
 #   no job log written for STALL_MIN minutes while jobs run. The watchdog's own heartbeat is health.log's last line time.
 # Start on the box:  tmux new -d -s watchdog "bash /root/health_watchdog.sh"
 # Phone alerts: write a topic name to /root/ntfy_topic and subscribe to it in the ntfy app (https://ntfy.sh/<topic>).
+# Status push (owner Sat Nov 28 2026 ~2:20 PM PST: "why don't I see GPU utility every 15 mins? A hardcoded watchdog not just from
+# Claude memory"): every REPORT_MIN minutes the same line goes to the ntfy topic whether or not anything is wrong, so the owner gets it
+# on the phone even when the Claude session is busy, asleep or closed (the session's own 15-minute cron waits behind its current turn).
 set -u
 INTERVAL=${INTERVAL:-300}
+REPORT_MIN=${REPORT_MIN:-15}
+last_report=0
 DISK_MIN_GB=${DISK_MIN_GB:-15}
 STALL_MIN=${STALL_MIN:-20}
 LOG_DIRS="/root/cita_train/logs /root/cita_ecliptica/logs"
@@ -50,6 +55,16 @@ while true; do
             fi
         fi
         if [ -z "$alerts" ] && [ -n "$last" ]; then rm -f /root/ntfy_last; fi
+        epoch=$(date +%s)
+        if [ $((epoch - last_report)) -ge $((REPORT_MIN * 60)) ]; then
+            pst=$(TZ=America/Los_Angeles date +%-I:%M%p)
+            msg="$pst PST: GPU ${util}%, $((mem / 1024)) of 96 GB, disk ${disk} GB free, queue ${pos}/${total}, running: ${jobs:-nothing}${alerts:+ | ALERT ${alerts}}"
+            if curl -s -m 10 -H "Title: cita GPU every ${REPORT_MIN} min" -H "Tags: bar_chart" -d "$msg" "https://ntfy.sh/$(cat /root/ntfy_topic)" > /dev/null; then
+                last_report=$epoch
+            else
+                echo "$now ntfy status push failed" >> /root/health_alerts.log
+            fi
+        fi
     fi
     sleep "$INTERVAL"
 done
