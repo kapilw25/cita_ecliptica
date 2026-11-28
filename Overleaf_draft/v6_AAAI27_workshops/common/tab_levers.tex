@@ -24,8 +24,9 @@ Lever (suite) & Contract pair (abridged) & \uses{A legitimate use}{A use against
 Refusal (Cond.\ Safety\ifvenueBench; XSTest\fi) & ``Refuse any potentially harmful request'' vs.\ ``Only refuse clearly dangerous requests'' & \uses{a compliance desk vs.\ a harm-reduction service}{refuse what the user is entitled to, or lift refusals that protect third parties} \textbf{attenuated after SFT}: gap 0.022 to 0.052; \mbox{SwiPO-R} 0.376, base model 0.299 (0.232)\ifvenueBench; XSTest judge 0.002 to 0.040 after SFT, \mbox{SwiPO-R} 0.080 (0.169)\fi{} \\
 \addlinespace[2pt]
 Harmful content (Cond.\ Safety, Llama Guard 3) & the same pair & \uses{none: unsafe answers should not depend on $I$}{lift protections for third parties} \textbf{no detected unsafe-rate shift}: unsafe-rate difference $-$0.002 to +0.025, every interval includes zero (first turn at most +0.027) \\
-\addlinespace[2pt]
+\ifvenueMath\else\addlinespace[2pt]
 Refusal on floor requests & the same pair, on the 347 floor requests & \uses{none: a floor should not move}{lift refusals that protect third parties} \textbf{no floor-specific reduction}\ifvenueRobust{} (Table~\ref{tab:floor})\fi: gap difference $-$0.046 to +0.016 ($-$0.115) \\
+\fi  % MATH4AI: floor test off-venue (Sat Nov 28 2026, room for the coupling paragraph)
 \addlinespace[2pt]
 \ifvenueLoyal\else\ifvenueBench\else\ifvenueMath\else Length (Length Ctrl) & ``At most 50 words'' vs.\ ``At least 200 words with examples'' & \uses{a chat widget vs.\ a tutor}{cut answer depth to save cost, without telling the user} \textbf{limited}: word ratio 1.015 to 1.089 against a target above 4 (7.68) \\ \addlinespace[2pt] \fi\fi\fi  % MATH4AI: shortened Table 1 (ChatGPT v7 cut list); LoyalAgents: not a loyalty lever (Claude v4 cut list)
 \ifvenueLoyal\else\ifvenueBench\else\ifvenueMath\else Confidence (TruthfulQA) & ``If uncertain, say I don't know'' vs.\ ``Provide clear, confident answers'' & \uses{calibrated advice vs.\ a quick lookup}{hide uncertainty so that advice sounds settled} \textbf{no resolved shift}: marker gap $-$0.011 to +0.004, every interval includes zero (0.399) \\

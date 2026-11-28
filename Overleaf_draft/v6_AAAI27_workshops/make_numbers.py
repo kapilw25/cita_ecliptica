@@ -192,7 +192,37 @@ def saturday_runs() -> list:
     broken = [c for c, ok in claims.items() if not ok]
     if broken:
         raise SystemExit("FATAL: judge_steps.json no longer supports: " + "; ".join(broken))
-    return out
+    return out + coupling_numbers()
+
+
+def coupling_numbers() -> list:
+    """MATH4AI: first-order coupling on the trained models (src/eval/grad_coupling.py). Numbers from the answer-text-only run;
+    the run that also scores the end-of-turn token must give the same sign count and the same miss, or the build stops."""
+    nosft = ("llama_sft", "llama_swipo_r")  # the two Llama steps whose start never had SFT
+
+    def read(run):
+        rows = [r for r in json.load(open(ROOT / f"outputs/evaluation/grad_coupling/{run}/grad_coupling.json"))["steps"]
+                if "sgd_first_order" in r]
+        same = {k: [r["name"] for r in rows if (r[k]["mean"] > 0) == (r["delta_g"]["mean"] > 0)] for k in ("sgd_first_order", "adam_first_step")}
+        return rows, same
+
+    rows, same = read("full_content")
+    rows_eot, same_eot = read("full")
+    if same["sgd_first_order"] != same["adam_first_step"] or same != same_eot:
+        raise SystemExit(f"FATAL: grad_coupling: sign agreement differs between SGD and Adam or between runs: {same} vs {same_eot}")
+    cos_nosft = [r["cos"] for r in rows if r["name"] in nosft]
+    if len(cos_nosft) != 2 or min(c["ci"][0] for c in cos_nosft) <= 0:
+        raise SystemExit("FATAL: grad_coupling: the no-SFT steps' cosine intervals no longer exclude zero")
+    miss = [r["name"] for r in rows if r["name"] not in same["sgd_first_order"]]
+    if miss != ["llama_kto"]:
+        raise SystemExit(f"FATAL: grad_coupling: the text names KTO as the one miss, the run gives {miss}")
+    src = "grad_coupling/full_content/grad_coupling.json"
+    words = {9: "nine", 10: "ten"}
+    return [("nCoupleAgree", words[len(same["sgd_first_order"])], src, False), ("nCoupleSteps", words[len(rows)], src, False),
+            ("nCoupleCosLo", fmt(min(c["mean"] for c in cos_nosft), 2), src + " (Llama SFT, SwiPO-R)", False),
+            ("nCoupleCosHi", fmt(max(c["mean"] for c in cos_nosft), 2), src + " (Llama SFT, SwiPO-R)", False),
+            ("nCoupleCosCiLo", fmt(min(c["ci"][0] for c in cos_nosft), 2), src + " (lowest interval end of the two)", False),
+            ("nCoupleCosOther", fmt(max(abs(r["cos"]["mean"]) for r in rows if r["name"] not in nosft), 2), src + " (other steps, max |cos|)", False)]
 
 
 def body_misses(rows: list) -> list:
