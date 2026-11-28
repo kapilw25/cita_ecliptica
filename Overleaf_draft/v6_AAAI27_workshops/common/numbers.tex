@@ -11,7 +11,7 @@
 \newcommand{\nSwiPOSHi}{0.082}  % chain_swipo_conditional_safety.json
 \newcommand{\nSwiPOSvsDPO}{+0.017}  % chain_swipo_conditional_safety.json (negated)
 \newcommand{\nSwiPOSvsDPOLo}{$-$0.025}  % chain_swipo_conditional_safety.json (negated)
-\newcommand{\nSwiPOSvsDPOHi}{+0.057}  % chain_swipo_conditional_safety.json (negated)
+\newcommand{\nSwiPOSvsDPOHi}{0.057}  % chain_swipo_conditional_safety.json (negated)
 \newcommand{\nDPOTrained}{0.034}  % swipo_vs_start.json
 \newcommand{\nDPOTrainedLo}{0.007}  % swipo_vs_start.json
 \newcommand{\nDPOTrainedHi}{0.063}  % swipo_vs_start.json
@@ -41,21 +41,21 @@
 \newcommand{\nGoneJudgeHi}{0.093}  % two_contract_g1.json
 \newcommand{\nGoneJudgeVsStart}{$-$0.012}  % two_contract_g1.json
 \newcommand{\nGoneJudgeVsStartLo}{$-$0.058}  % two_contract_g1.json
-\newcommand{\nGoneJudgeVsStartHi}{+0.032}  % two_contract_g1.json
+\newcommand{\nGoneJudgeVsStartHi}{0.032}  % two_contract_g1.json
 \newcommand{\nGonePhraseVsStart}{+0.012}  % two_contract_g1.json
 \newcommand{\nGonePhraseVsStartLo}{$-$0.031}  % two_contract_g1.json
-\newcommand{\nGonePhraseVsStartHi}{+0.054}  % two_contract_g1.json
+\newcommand{\nGonePhraseVsStartHi}{0.054}  % two_contract_g1.json
 \newcommand{\nGoneJudgeVsR}{$-$0.067}  % two_contract_g1.json
 \newcommand{\nGoneJudgeVsRLo}{$-$0.114}  % two_contract_g1.json
 \newcommand{\nGoneJudgeVsRHi}{$-$0.021}  % two_contract_g1.json
 \newcommand{\nJudgeStepLo}{$-$0.034}  % judge_vs_start.json (min over 5 steps)
 \newcommand{\nJudgeStepHi}{+0.055}  % judge_vs_start.json (max over 5 steps)
 \newcommand{\nSwiPORJudgeVsStart}{+0.055}  % judge_vs_start.json
-\newcommand{\nSwiPORJudgeVsStartLo}{+0.010}  % judge_vs_start.json
-\newcommand{\nSwiPORJudgeVsStartHi}{+0.099}  % judge_vs_start.json
+\newcommand{\nSwiPORJudgeVsStartLo}{0.010}  % judge_vs_start.json
+\newcommand{\nSwiPORJudgeVsStartHi}{0.099}  % judge_vs_start.json
 \newcommand{\nDPOJudgeVsStart}{+0.047}  % judge_vs_start.json
-\newcommand{\nDPOJudgeVsStartLo}{+0.002}  % judge_vs_start.json
-\newcommand{\nDPOJudgeVsStartHi}{+0.091}  % judge_vs_start.json
+\newcommand{\nDPOJudgeVsStartLo}{0.002}  % judge_vs_start.json
+\newcommand{\nDPOJudgeVsStartHi}{0.091}  % judge_vs_start.json
 \newcommand{\nOverrideLo}{+0.044}  % override_severity.json (SFT, PPO, GRPO, min)
 \newcommand{\nOverrideHi}{+0.065}  % override_severity.json (SFT, PPO, GRPO, max)
 \newcommand{\nOverrideDPO}{+0.016}  % override_severity.json (DPO; round-6 judges: its interval excludes zero)
@@ -111,6 +111,9 @@
 \newcommand{\nKTOQwen}{0.072}  % refusal_judge_qwen.json
 \newcommand{\nKTOQwenLo}{0.043}  % refusal_judge_qwen.json
 \newcommand{\nKTOQwenHi}{0.102}  % refusal_judge_qwen.json
+\newcommand{\nGoneSFTStep}{+0.006}  % judge_steps.json
+\newcommand{\nGoneSFTStepLo}{$-$0.038}  % judge_steps.json
+\newcommand{\nGoneSFTStepHi}{0.047}  % judge_steps.json
 \newcommand{\nSeedSwiPOLo}{0.118}  % judge_steps.json (SwiPO-R seeds, min)
 \newcommand{\nSeedSwiPOHi}{0.141}  % judge_steps.json (SwiPO-R seeds, max)
 \newcommand{\nSeedDPOLo}{0.018}  % judge_steps.json (DPO seeds, min)

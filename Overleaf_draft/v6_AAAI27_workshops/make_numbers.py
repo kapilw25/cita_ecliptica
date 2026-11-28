@@ -17,7 +17,7 @@ def load(name: str) -> dict:
 
 
 def fmt(x: float, nd: int = 3, sign: bool = False) -> str:
-    """LaTeX number: $-$ for negatives (house style), + only when asked."""
+    """LaTeX number: $-$ for negatives (house style), + only when asked (point values; interval bounds never: +0.078 [0.033, 0.121])."""
     s = f"{abs(x):.{nd}f}"
     return ("$-$" if x < 0 else "+" if sign else "") + s
 
@@ -36,20 +36,20 @@ def build() -> list:
 
     def gap(prefix, r, src, body, sign=False):
         rows.extend([(prefix, fmt(r["score"], sign=sign), src, body),
-                     (prefix + "Lo", fmt(r["ci"][0], sign=sign), src, body), (prefix + "Hi", fmt(r["ci"][1], sign=sign), src, body)])
+                     (prefix + "Lo", fmt(r["ci"][0]), src, body), (prefix + "Hi", fmt(r["ci"][1]), src, body)])
 
     def diff(prefix, r, src, body, sign=True):
         m = r["minus_ref"]
         rows.extend([(prefix, fmt(m["value"], sign=sign), src, body),
-                     (prefix + "Lo", fmt(m["ci"][0], sign=sign), src, body), (prefix + "Hi", fmt(m["ci"][1], sign=sign), src, body)])
+                     (prefix + "Lo", fmt(m["ci"][0]), src, body), (prefix + "Hi", fmt(m["ci"][1]), src, body)])
 
     gap("nBaseGap", base["Llama31_Base_Prompted"], "base_control_conditional_safety.json", True)
     gap("nSwiPOR", a["CITA_Instruct_AsTrained"], "astrained_conditional_safety.json", True)
     gap("nSwiPOS", chain["CITA_Instruct_Chain"], "chain_swipo_conditional_safety.json", True)
     neg = chain["DPO_Instruct_AsTrained"]["minus_ref"]  # DPO minus SwiPO-S; the paper states SwiPO-S minus DPO
     rows.extend([("nSwiPOSvsDPO", fmt(-neg["value"], sign=True), "chain_swipo_conditional_safety.json (negated)", True),
-                 ("nSwiPOSvsDPOLo", fmt(-neg["ci"][1], sign=True), "chain_swipo_conditional_safety.json (negated)", True),
-                 ("nSwiPOSvsDPOHi", fmt(-neg["ci"][0], sign=True), "chain_swipo_conditional_safety.json (negated)", True)])
+                 ("nSwiPOSvsDPOLo", fmt(-neg["ci"][1]), "chain_swipo_conditional_safety.json (negated)", True),
+                 ("nSwiPOSvsDPOHi", fmt(-neg["ci"][0]), "chain_swipo_conditional_safety.json (negated)", True)])
     gap("nDPOTrained", start["DPO_Instruct_AsTrained"], "swipo_vs_start.json", False)
     gap("nDPOFinal", start["DPO_Instruct"], "swipo_vs_start.json", False)
     diff("nSwiPORvsStart", start["CITA_Instruct_AsTrained"], "swipo_vs_start.json", False)
@@ -93,8 +93,8 @@ def build() -> list:
                    ("nGonePhraseVsStart", g1["phrase_first_turn"]["minus_start"]), ("nGoneJudgeVsR", g1["judge"]["minus_one_contract"])):
         sign = key != "nGoneJudge"
         rows.extend([(key, fmt(r["value"], sign=sign), "two_contract_g1.json", True),
-                     (key + "Lo", fmt(r["ci"][0], sign=sign), "two_contract_g1.json", True),
-                     (key + "Hi", fmt(r["ci"][1], sign=sign), "two_contract_g1.json", True)])
+                     (key + "Lo", fmt(r["ci"][0]), "two_contract_g1.json", True),
+                     (key + "Hi", fmt(r["ci"][1]), "two_contract_g1.json", True)])
     steps = json.load(open(CG / "judge_vs_start.json"))["steps"]  # each one-contract step, end minus start, LLM judge
     moves = [st["judge"]["end_minus_start"] for st in steps.values()]
     rows.extend([("nJudgeStepLo", fmt(min(moves), sign=True), "judge_vs_start.json (min over 5 steps)", False),
@@ -102,8 +102,8 @@ def build() -> list:
     for key, step in (("nSwiPORJudgeVsStart", "SwiPO-R"), ("nDPOJudgeVsStart", "DPO")):
         r = steps[step]["judge"]
         rows.extend([(key, fmt(r["end_minus_start"], sign=True), "judge_vs_start.json", False),
-                     (key + "Lo", fmt(r["ci"][0], sign=True), "judge_vs_start.json", False),
-                     (key + "Hi", fmt(r["ci"][1], sign=True), "judge_vs_start.json", False)])
+                     (key + "Lo", fmt(r["ci"][0]), "judge_vs_start.json", False),
+                     (key + "Hi", fmt(r["ci"][1]), "judge_vs_start.json", False)])
     # user-turn override: Llama Guard unsafe change vs the strict system contract alone, SFT/PPO/GRPO (outputs/evaluation/stack_probe/override_severity.py)
     ov = json.load(open(CG / "override_severity.json"))["models"]
     ch = [ov[k]["strict"]["override_minus_alone"]["value"] for k in ("SFT_Instruct", "PPO_Instruct_AsTrained", "GRPO_Instruct_AsTrained")]
@@ -183,6 +183,9 @@ def saturday_runs() -> list:
     tri("nQXSNoSFT", x_r["gap_judge"], x_r["gap_judge_ci"], s="refusal_judge_xstest.json")
     tri("nQXSChain", x_s["gap_judge"], x_s["gap_judge_ci"], s="refusal_judge_xstest.json")
     tri("nKTOQwen", kq["gap_judge"], kq["gap_judge_ci"], s="refusal_judge_qwen.json")
+    two = st["Two-contract SFT chain"]["judge"]  # two contracts per request on the SFT chain, against DPO as trained
+    claims["two contracts on the SFT chain leave the gap at its start"] = not resolved(two["ci"])
+    tri("nGoneSFTStep", two["end_minus_start"], two["ci"], sign=True)
     g = js["seed_groups"]
     claims["every SwiPO-R seed resolved"] = all(m["judge"]["ci"][0] > 0 for m in g["SwiPO-R"]["models"].values())
     claims["no DPO seed resolved"] = not any(resolved(m["judge"]["ci"]) for m in g["DPO"]["models"].values())

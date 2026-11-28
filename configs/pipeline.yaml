@@ -667,6 +667,7 @@ judge_steps:
     - {name: Qwen DPO, family: qwen, start: Qwen_SFT_Instruct, end: Qwen_DPO_Instruct_AsTrained}
     - {name: Qwen SwiPO-S, family: qwen, start: Qwen_DPO_Instruct_AsTrained, end: Qwen_CITA_Instruct_Chain}
     - {name: Qwen SwiPO-R, family: qwen, start: Qwen_DPO_Instruct, end: Qwen_CITA_Instruct_NoSFT}
+    - {name: Two-contract SFT chain, family: llama, start: DPO_Instruct_AsTrained, end: G1a_SwiPO2C_Instruct_Chain}
   seed_groups:                           # seed 3407 = the released recipe's seed, retrained (src/train/{dpo,cita}.py --seed)
     DPO: [G5_DPO_seed1_Instruct_AsTrained, G5_DPO_seed2_Instruct_AsTrained, G5_DPO_seed3407_Instruct_AsTrained]
     SwiPO-R: [G5_CITA_seed1_Instruct_AsTrained, G5_CITA_seed2_Instruct_AsTrained, G5_CITA_seed3407_Instruct_AsTrained]
