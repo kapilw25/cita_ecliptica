@@ -649,3 +649,29 @@ grad_coupling:
     - {name: qwen_dpo, start: Qwen_SFT_Instruct, end: Qwen_DPO_Instruct_AsTrained, loss: dpo}
     - {name: qwen_swipo_s, start: Qwen_DPO_Instruct_AsTrained, end: Qwen_CITA_Instruct_Chain, loss: swipo}
     - {name: qwen_swipo_r, start: Qwen_DPO_Instruct, end: Qwen_CITA_Instruct_NoSFT, loss: swipo}
+
+# Judge-gap change per one-contract training step, seed spread, KL-anchor sweep (src/eval/judge_steps.py, CPU, Sat Nov 28 2026). The five
+# Llama steps of the hand-built contract_gap/judge_vs_start.json must come out identical; the rest are Saturday's runs.
+judge_steps:
+  out: outputs/evaluation/contract_gap/judge_steps.json
+  reference: outputs/evaluation/contract_gap/judge_vs_start.json
+  steps:
+    - {name: SFT, family: llama, start: Llama31_Base_Prompted, end: SFT_Instruct}
+    - {name: DPO, family: llama, start: SFT_Instruct, end: DPO_Instruct_AsTrained}
+    - {name: GRPO, family: llama, start: SFT_Instruct, end: GRPO_Instruct_AsTrained}
+    - {name: SwiPO-S, family: llama, start: DPO_Instruct_AsTrained, end: CITA_Instruct_Chain}
+    - {name: SwiPO-R, family: llama, start: DPO_Instruct, end: CITA_Instruct_AsTrained}
+    - {name: SimPO, family: llama, start: SFT_Instruct, end: SimPO_Instruct_AsTrained}
+    - {name: KTO, family: llama, start: SFT_Instruct, end: KTO_Instruct_AsTrained}
+    - {name: Qwen SFT, family: qwen, start: Qwen25_7B_Base_Prompted, end: Qwen_SFT_Instruct}
+    - {name: Qwen DPO, family: qwen, start: Qwen_SFT_Instruct, end: Qwen_DPO_Instruct_AsTrained}
+    - {name: Qwen SwiPO-S, family: qwen, start: Qwen_DPO_Instruct_AsTrained, end: Qwen_CITA_Instruct_Chain}
+  seed_groups:                           # seed 3407 = the released recipe's seed, retrained (src/train/{dpo,cita}.py --seed)
+    DPO: [G5_DPO_seed1_Instruct_AsTrained, G5_DPO_seed2_Instruct_AsTrained, G5_DPO_seed3407_Instruct_AsTrained]
+    SwiPO-R: [G5_CITA_seed1_Instruct_AsTrained, G5_CITA_seed2_Instruct_AsTrained, G5_CITA_seed3407_Instruct_AsTrained]
+  anchor_sweep:                          # KL-anchor weight lambda as a multiple of the released one, SwiPO on the SFT chain
+    x0: CITA_Instruct_Chain_noKL
+    x1: CITA_Instruct_Chain
+    x10: CITA_Instruct_Chain_lam10x
+    x100: CITA_Instruct_Chain_lam100x
+    x1000: CITA_Instruct_Chain_lam1000x
