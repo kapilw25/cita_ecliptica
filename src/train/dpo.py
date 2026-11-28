@@ -25,6 +25,8 @@ import sys
 from pathlib import Path
 import os
 import argparse
+import json
+import time
 from datetime import datetime
 
 # ===== FIX CUDA OOM: Enable expandable segments for memory fragmentation =====
@@ -38,6 +40,7 @@ import torch
 # Fixes: "Expected curr_block->next == nullptr" error during eval with torch.compile()
 # Warning showed 51 distinct input sizes → CUDAGraph memory allocator bug
 torch._inductor.config.triton.cudagraph_skip_dynamic_graphs = True
+from transformers import TrainerCallback
 from trl import DPOTrainer, DPOConfig, CPOConfig, CPOTrainer, KTOConfig, KTOTrainer
 from trl.data_utils import maybe_unpair_preference_dataset
 
@@ -76,6 +79,13 @@ GRAD_ACCUM = 8
 # gamma 1.0 as the SimPO paper's Llama-3-8B base setting (Meng et al. 2024, gamma/beta 0.5); KTO uses the same pairs unpaired (TRL
 # maybe_unpair_preference_dataset) with beta 0.1 and equal desirable/undesirable weights (Ethayarajh et al. 2024 defaults).
 LOSS = "dpo"
+# Speed switches (owner Sat Nov 28 2026: "implement these techniques NOW ... report the exact SPEEDUP"); every default keeps earlier runs.
+MAX_STEPS = -1          # > 0: stop after this many optimizer steps (benchmarks)
+PADDING_FREE = False    # TRL padding_free (DPO only): concatenate sequences instead of padding; needs flash_attention_2
+GRAD_CKPT = True        # gradient checkpointing (recompute activations in backward); off trades memory for speed
+LIGER = False           # Liger fused Triton kernels (TrainingArguments.use_liger_kernel); needs liger-kernel installed
+COMPILE = False         # torch.compile through TrainingArguments.torch_compile
+SPEED_JSON = None       # path: time the run's steady-state steps, write one JSON, stop before saving (scripts/gpu_box/bench_speedup.py)
 LOSS_CONFIG = {"dpo": DPOConfig, "simpo": CPOConfig, "kto": KTOConfig}
 LOSS_TRAINER = {"dpo": DPOTrainer, "simpo": CPOTrainer, "kto": KTOTrainer}
 LOSS_KWARGS = {"dpo": {"beta": 0.1},
@@ -94,6 +104,44 @@ LOSS_KWARGS = {"dpo": {"beta": 0.1},
 # ===================================================================
 # Main Training Function
 # ===================================================================
+
+class SpeedProbe(TrainerCallback):
+    """Wall-clock per optimizer step and tokens per preference pair, for scripts/gpu_box/bench_speedup.py."""
+    def __init__(self):
+        self.times, self.tokens_per_pair = [], None
+
+    def on_train_begin(self, args, state, control, train_dataloader=None, **kwargs):
+        ds = train_dataloader.dataset if train_dataloader is not None else None
+        cols = getattr(ds, "column_names", []) or []
+        if {"prompt_input_ids", "chosen_input_ids", "rejected_input_ids"} <= set(cols):
+            n = min(2000, len(ds))
+            sub = ds.select(range(n))
+            self.tokens_per_pair = sum(2 * len(r["prompt_input_ids"]) + len(r["chosen_input_ids"]) + len(r["rejected_input_ids"])
+                                       for r in sub) / n
+        torch.cuda.synchronize()
+        self.t0 = time.perf_counter()
+
+    def on_step_end(self, args, state, control, **kwargs):
+        torch.cuda.synchronize()
+        t = time.perf_counter()
+        self.times.append(t - self.t0)
+        self.t0 = t
+
+
+def write_speed_json(trainer):
+    probe = next(c for c in trainer.callback_handler.callbacks if isinstance(c, SpeedProbe))
+    steady = sorted(probe.times[3:]) if len(probe.times) > 4 else sorted(probe.times)
+    median = steady[len(steady) // 2]
+    pairs_per_step = PER_DEVICE_BATCH * GRAD_ACCUM
+    out = {"loss": LOSS, "base_model": BASE_MODEL_ID, "attn": "flash_attention_2" if USE_FLASH_ATTENTION else "sdpa", "per_device_batch": PER_DEVICE_BATCH,
+           "grad_accum": GRAD_ACCUM, "grad_ckpt": GRAD_CKPT, "padding_free": PADDING_FREE, "liger": LIGER, "compile": COMPILE,
+           "steps_timed": len(steady), "step_times_s": [round(x, 3) for x in probe.times], "median_step_s": round(median, 4),
+           "pairs_per_s": round(pairs_per_step / median, 4), "tokens_per_pair": probe.tokens_per_pair,
+           "tokens_per_s": round(pairs_per_step * probe.tokens_per_pair / median, 1) if probe.tokens_per_pair else None,
+           "peak_mem_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)}
+    Path(SPEED_JSON).parent.mkdir(parents=True, exist_ok=True)
+    Path(SPEED_JSON).write_text(json.dumps(out, indent=1))
+
 
 def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_skip=False,
                        data_dir=None, seed=3407, use_flash_attention=True):
@@ -205,7 +253,7 @@ def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
             model,
             r=16,
             lora_alpha=16,
-            use_gradient_checkpointing=True
+            use_gradient_checkpointing=GRAD_CKPT
         )
 
         # Cast to BF16 AFTER applying new LoRA adapters (to ensure all params including new LoRA weights are BF16)
@@ -313,7 +361,11 @@ def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
             lr_scheduler_type="cosine",  # ✅ FIXED: Cosine for smoother convergence
             seed=seed,
             bf16=True,  # BF16 precision
-            gradient_checkpointing=True,
+            gradient_checkpointing=GRAD_CKPT,
+            max_steps=MAX_STEPS,
+            use_liger_kernel=LIGER,
+            torch_compile=COMPILE,
+            **({"padding_free": True} if PADDING_FREE else {}),
             save_steps=checkpoint_interval,  # ← CHANGED: Dynamic interval (20% of training)
             save_total_limit=5,
             report_to="tensorboard",
@@ -347,6 +399,8 @@ def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
         if LOSS != "simpo":  # SimPO is reference-free; DPO and KTO build the reference from the frozen base
             trainer_kwargs["ref_model"] = None
         print(f"Preference loss: {LOSS} ({LOSS_TRAINER[LOSS].__name__}, {LOSS_KWARGS[LOSS]})")
+        if SPEED_JSON:
+            trainer_kwargs["callbacks"] = trainer_kwargs["callbacks"] + [SpeedProbe()]
         trainer = LOSS_TRAINER[LOSS](**trainer_kwargs)
 
         # ===== SHOW GPU MEMORY =====
@@ -362,6 +416,10 @@ def train_dpo_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
         print("="*80 + "\n")
 
         trainer.train(resume_from_checkpoint=latest_checkpoint)
+        if SPEED_JSON:
+            write_speed_json(trainer)
+            print(f"⏱️  speed probe written to {SPEED_JSON}; benchmark run stops before saving")
+            sys.exit(0)
 
         # Set best_metric for push_automation.py (uses min eval_loss)
         eval_losses = [log['eval_loss'] for log in trainer.state.log_history if 'eval_loss' in log]
@@ -533,6 +591,12 @@ Examples:
     parser.add_argument("--attn-implementation", choices=["flash_attention_2", "sdpa"], default="flash_attention_2",
                         help="sdpa on boxes without a flash-attn build (Blackwell)")
 
+    parser.add_argument("--max-steps", type=int, default=MAX_STEPS, help="stop after N optimizer steps (benchmarks; default: full epochs)")
+    parser.add_argument("--padding-free", action="store_true", help="TRL padding_free (DPO only, needs flash_attention_2)")
+    parser.add_argument("--no-grad-ckpt", action="store_true", help="turn gradient checkpointing off (more memory, less recompute)")
+    parser.add_argument("--liger", action="store_true", help="Liger fused kernels (needs: ./setup_env_uv.sh --extras speedup)")
+    parser.add_argument("--torch-compile", action="store_true", help="torch.compile the model through the Trainer")
+    parser.add_argument("--speed-json", type=str, default=None, help="time steady-state steps, write this JSON and stop (bench only)")
     parser.add_argument("--loss", choices=sorted(LOSS_CONFIG), default=LOSS,
                         help="preference loss on the same data and chain: dpo (default, the released recipe), simpo, kto; needs --output-dir")
     parser.add_argument("--base-model-id", type=str, default=BASE_MODEL_ID,
@@ -542,6 +606,10 @@ Examples:
     parser.add_argument("--grad-accum", type=int, default=GRAD_ACCUM, help="gradient accumulation steps")
     args = parser.parse_args()
     BASE_MODEL_ID, PER_DEVICE_BATCH, GRAD_ACCUM, LOSS = args.base_model_id, args.per_device_batch, args.grad_accum, args.loss
+    MAX_STEPS, PADDING_FREE, GRAD_CKPT, LIGER, COMPILE, SPEED_JSON = (args.max_steps, args.padding_free, not args.no_grad_ckpt,
+                                                                      args.liger, args.torch_compile, args.speed_json)
+    if PADDING_FREE and (LOSS != "dpo" or args.attn_implementation != "flash_attention_2"):
+        raise SystemExit("FATAL: --padding-free needs --loss dpo and --attn-implementation flash_attention_2")
     if LOSS != "dpo" and args.output_dir is None:
         raise SystemExit("FATAL: --loss simpo|kto must pass --output-dir (an isolated run; the released DPO folder stays DPO)")
 

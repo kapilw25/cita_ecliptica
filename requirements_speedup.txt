@@ -1,0 +1,3 @@
+# Speed-up extras for venv_CITA (owner Sat Nov 28 2026: GPU speedup techniques, README "GPU speedup techniques").
+# Install: ./setup_env_uv.sh --extras speedup   (adds only these to an existing venv_CITA; nothing else changes)
+liger-kernel==0.8.5   # fused Triton kernels (cross-entropy, RMSNorm, RoPE, SwiGLU); needs torch>=2.1.2, triton>=2.3.1

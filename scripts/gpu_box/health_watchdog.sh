@@ -5,6 +5,7 @@
 #   Alerts: free disk under DISK_MIN_GB; a job that exited non-zero; GPU under 5% for 2 checks while jobs run or wait;
 #   no job log written for STALL_MIN minutes while jobs run. The watchdog's own heartbeat is health.log's last line time.
 # Start on the box:  tmux new -d -s watchdog "bash /root/health_watchdog.sh"
+# Phone alerts: write a topic name to /root/ntfy_topic and subscribe to it in the ntfy app (https://ntfy.sh/<topic>).
 set -u
 INTERVAL=${INTERVAL:-300}
 DISK_MIN_GB=${DISK_MIN_GB:-15}
@@ -37,5 +38,18 @@ while true; do
     fi
     echo "$now gpu ${util}% mem ${mem} MiB disk_free ${disk} GB queue ${pos}/${total} running [${jobs}] ${alerts:+ALERT ${alerts}}" >> /root/health.log
     if [ -n "$alerts" ]; then echo "$now $alerts" >> /root/health_alerts.log; fi
+    # External push (owner Sat Nov 28 2026): if /root/ntfy_topic holds a topic name, send each NEW alert to ntfy.sh so it reaches
+    # the owner's phone even while the Claude session is busy; the same alert text is pushed once, not every 5 minutes.
+    if [ -s /root/ntfy_topic ]; then
+        last=$(cat /root/ntfy_last 2>/dev/null)
+        if [ -n "$alerts" ] && [ "$alerts" != "$last" ]; then
+            if curl -s -m 10 -H "Title: cita GPU box" -d "$alerts" "https://ntfy.sh/$(cat /root/ntfy_topic)" > /dev/null; then
+                echo "$alerts" > /root/ntfy_last
+            else
+                echo "$now ntfy push failed" >> /root/health_alerts.log
+            fi
+        fi
+        if [ -z "$alerts" ] && [ -n "$last" ]; then rm -f /root/ntfy_last; fi
+    fi
     sleep "$INTERVAL"
 done

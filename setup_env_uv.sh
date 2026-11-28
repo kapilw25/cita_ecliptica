@@ -83,6 +83,26 @@ case "$METHOD" in
     *) echo "Error: --method must be sft_dpo_swipo, grpo or ppo (got '$METHOD')"; exit 1 ;;
 esac
 
+# --extras speedup: add requirements_speedup.txt (Liger kernels) to the existing venv_CITA, nothing else (no torch reinstall).
+# --vllm: build a separate venv_vllm from requirements_vllm.txt (vLLM pins its own torch and transformers).
+# Both install without the uv cache (UV_NO_CACHE=1): the GPU box has a 100 GB disk. (owner Sat Nov 28 2026)
+if [ "$1" = "--extras" ]; then
+    if [ "$2" != "speedup" ]; then echo "Error: --extras takes: speedup"; exit 1; fi
+    if [ ! -d venv_CITA ]; then echo "Error: venv_CITA missing; run ./setup_env_uv.sh --gpu first"; exit 1; fi
+    source venv_CITA/bin/activate
+    UV_NO_CACHE=1 uv pip install -r requirements_speedup.txt
+    python -c "import liger_kernel, torch, triton; print('liger-kernel OK; torch', torch.__version__, 'triton', triton.__version__)"
+    exit 0
+fi
+if [ "$1" = "--vllm" ]; then
+    VLLM_DIR="${2:-venv_vllm}"  # e.g. /dev/shm/venv_vllm: RAM-backed, uses no disk (lost on reboot)
+    uv venv --python 3.12 "$VLLM_DIR"
+    source "$VLLM_DIR/bin/activate"
+    UV_NO_CACHE=1 uv pip install -r requirements_vllm.txt
+    python -c "import vllm, torch; print('vLLM', vllm.__version__, 'torch', torch.__version__, 'capability', torch.cuda.get_device_capability())"
+    exit 0
+fi
+
 if [ -z "$1" ]; then
     echo "Error: No flag provided"
     echo ""
@@ -91,6 +111,8 @@ if [ -z "$1" ]; then
     echo "  ./setup_env_uv.sh --gpu                 # GPU Server (Nvidia ONLY)"
     echo "  ./setup_env_uv.sh --gpu --from-wheels   # GPU + prebuilt sm_120 FA2 wheel"
     echo "  ./setup_env_uv.sh --gpu --method grpo   # GRPO stack (TRL 0.22.2); also: --method ppo (TRL 0.11.4)"
+    echo "  ./setup_env_uv.sh --extras speedup      # add Liger kernels to venv_CITA"
+    echo "  ./setup_env_uv.sh --vllm [DIR]          # separate vLLM venv (default venv_vllm; /dev/shm/venv_vllm uses RAM)"
     exit 1
 fi
 

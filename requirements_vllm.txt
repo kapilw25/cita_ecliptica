@@ -1,0 +1,4 @@
+# vLLM for faster evaluation, in its OWN environment venv_vllm (owner Sat Nov 28 2026). vLLM 0.34.0 pins torch 2.14.0 and
+# transformers 5.16-5.22, which conflict with venv_CITA (torch 2.15, transformers 4.57.1), so it never shares that venv.
+# Install: ./setup_env_uv.sh --vllm
+vllm==0.34.0
