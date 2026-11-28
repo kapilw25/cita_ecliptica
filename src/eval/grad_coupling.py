@@ -3,6 +3,7 @@ against the measured change of g; 95% BCa over training batches and requests. GP
     python -u src/eval/grad_coupling.py --build-items 2>&1 | tee logs/grad_coupling_items.log
     python -u src/eval/grad_coupling.py --SANITY 2>&1 | tee logs/grad_coupling_sanity.log
     python -u src/eval/grad_coupling.py --FULL 2>&1 | tee logs/grad_coupling_full.log
+    python -u src/eval/grad_coupling.py --FULL --content-only 2>&1 | tee logs/grad_coupling_full_content.log
 """
 
 import argparse
@@ -35,6 +36,7 @@ CFG = yaml.safe_load(open(project_root / "configs/pipeline.yaml"))
 C = CFG["grad_coupling"]
 ARMS = ("strict", "permissive")
 PAIR_LOSSES = ("dpo", "swipo", "simpo", "kto")
+CONTENT_ONLY = False  # --content-only: g scores the answer text only, never its end-of-turn token (set in __main__)
 
 
 def build_items():
@@ -81,6 +83,8 @@ def encode(tok, msgs, answer, max_answer=None):
     if not full.startswith(p):
         raise RuntimeError("chat template: the generation prompt is not a prefix of prompt + answer")
     pi = tok(p, add_special_tokens=False).input_ids[-C["max_prompt_tokens"]:]
+    if max_answer and CONTENT_ONLY:  # the g side only: a cut long answer has no end-of-turn token, so no answer gets one
+        return pi, tok(answer, add_special_tokens=False).input_ids[:max_answer]
     ci_ = tok(full[len(p):], add_special_tokens=False).input_ids
     return pi, (ci_[:max_answer] if max_answer else ci_[:C["max_length"] - len(pi)])
 
@@ -263,7 +267,7 @@ def summarize(out, steps):
                           "first-order change of g per step: -lr <grad g, grad L> (SGD) or -lr <grad g, sign(grad L_batch)> (Adam's "
                           "first step); signs reported, lr > 0 omitted; cos = cosine of grad g and -grad L_batch (positive: training raises g); "
                           "weights = target_modules of every layer",
-            "items_sha256": hashlib.sha256(open(project_root / C["items_file"], "rb").read()).hexdigest(),
+            "items_sha256": hashlib.sha256(open(project_root / C["items_file"], "rb").read()).hexdigest(), "content_only": CONTENT_ONLY,
             "config": {k: v for k, v in C.items() if k not in ("steps",)}}
     json.dump({"meta": meta, "steps": rows}, open(out / "grad_coupling.json", "w"), indent=2)
     sign = lambda d: "+" if d["ci"][0] > 0 else "-" if d["ci"][1] < 0 else "0"  # noqa: E731
@@ -285,7 +289,7 @@ def run(sanity):
     sc = C["sanity"] if sanity else {}
     steps = [s for s in C["steps"] if not sanity or s["name"] in sc["steps"]]
     n_eval, n_chunks = (sc["n_eval_prompts"], sc["n_chunks"]) if sanity else (C["n_eval_prompts"], C["n_chunks"])
-    out = project_root / C["out_dir"] / ("sanity" if sanity else "full")
+    out = project_root / C["out_dir"] / (("sanity" if sanity else "full") + ("_content" if CONTENT_ONLY else ""))
     (out / "g").mkdir(parents=True, exist_ok=True)
     (out / "steps").mkdir(parents=True, exist_ok=True)
     items = [json.loads(line) for line in open(project_root / C["items_file"])][:n_eval]
@@ -335,5 +339,7 @@ if __name__ == "__main__":
     mode.add_argument("--build-items", action="store_true", help="CPU: write the refusal / compliant pair per request")
     mode.add_argument("--SANITY", action="store_true", help="few requests and batches, steps in grad_coupling.sanity")
     mode.add_argument("--FULL", action="store_true", help="every step in grad_coupling.steps")
+    ap.add_argument("--content-only", action="store_true", help="g on answer text only (no end-of-turn token); outputs under *_content")
     args = ap.parse_args()
+    CONTENT_ONLY = args.content_only
     build_items() if args.build_items else run(args.SANITY)
