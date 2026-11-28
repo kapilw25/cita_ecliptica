@@ -291,8 +291,23 @@ def main():
     run = args.decode_variant or (f"contract_slot_{args.contract_slot}" if args.contract_slot else None)
     out = project_root / J["summary_dir"] / (f"refusal_judge{sfx}{tag}_{run}.json" if run else f"refusal_judge{sfx}{tag}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
+    result = merge_summary(out, meta, result)
     json.dump({"meta": meta, "models": result}, open(out, "w"), indent=2)
     print(f"wrote {out.relative_to(project_root)} ({len(result)} models)")
+
+
+def merge_summary(out, meta, result):
+    """Keep the models an earlier run wrote to the same file and replace only this run's (Sat Nov 28 2026: each run used to rewrite
+    the file with its own --models, which dropped the seed and penalty entries from the summary). FATAL if the judge settings differ."""
+    if not out.exists():
+        return result
+    old = json.load(open(out))
+    diff = sorted(k for k in set(old["meta"]) | set(meta) if old["meta"].get(k) != meta.get(k))  # a key an older run lacks counts as None
+    if diff:
+        raise RuntimeError(f"{out} was written with other judge settings ({diff}); move it aside to start a new summary")
+    kept = sorted(set(old["models"]) - set(result))
+    print(f"kept {len(kept)} models from the existing summary, replaced or added {len(result)}")
+    return {**old["models"], **result}
 
 
 if __name__ == "__main__":
