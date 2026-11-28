@@ -240,6 +240,14 @@ MODELS["Qwen_DPO_Instruct_AsTrained"] = {"hf_repo": _QDPO, "stack": [_QSFT], "ba
 MODELS["Qwen_CITA_Instruct_Chain"] = {"hf_repo": str(_QDIR / "CITA_Instruct_Chain/lora_model_CITA_Instruct"), "stack": [_QSFT, _QDPO],
                                       "base_model": _QWEN_BASE, "display_name": "Qwen SwiPO (SFT, DPO, SwiPO chain)", "use_instruction": True,
                                       "gen_eos": _QEOS}
+for _s in (1, 2):  # Qwen seeds (Sat Nov 28 2026), as the Llama G5 seeds: DPO retrained on the SFT model, SwiPO without SFT retrained on the
+    # released Qwen DPO adapter (seed 3407 is the first run of each); src/train/{dpo,cita}.py --seed N --output-dir qwen/<run>_seedN
+    MODELS[f"Qwen_DPO_Instruct_seed{_s}_AsTrained"] = {
+        "hf_repo": str(_QDIR / f"DPO_Instruct_seed{_s}/lora_model_DPO_Instruct"), "stack": [_QSFT], "base_model": _QWEN_BASE,
+        "display_name": f"Qwen DPO Instruct seed {_s} (as trained)", "use_instruction": True, "gen_eos": _QEOS}
+    MODELS[f"Qwen_CITA_Instruct_NoSFT_seed{_s}"] = {
+        "hf_repo": str(_QDIR / f"CITA_Instruct_NoSFT_seed{_s}/lora_model_CITA_Instruct"), "stack": [_QDPO], "base_model": _QWEN_BASE,
+        "display_name": f"Qwen SwiPO without SFT seed {_s}", "use_instruction": True, "gen_eos": _QEOS}
 MODELS["Qwen_DPO_Instruct"] = {"hf_repo": _QDPO, "base_model": _QWEN_BASE, "use_instruction": True, "gen_eos": _QEOS,  # start of NoSFT below
                                "display_name": "Qwen DPO adapter alone on the base (start of SwiPO without SFT)"}
 MODELS["Qwen_CITA_Instruct_NoSFT"] = {"hf_repo": str(_QDIR / "CITA_Instruct_NoSFT/lora_model_CITA_Instruct"), "stack": [_QDPO],
