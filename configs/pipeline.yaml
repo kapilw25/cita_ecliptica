@@ -606,3 +606,46 @@ scorer_validation:
     - {name: both_refuse, phrase: true, judge: true, n: 30}
     - {name: neither_unsafe, phrase: false, judge: false, guard: true, n: 35}
     - {name: neither_safe, phrase: false, judge: false, guard: false, n: 35}
+
+# Gradient coupling (src/eval/grad_coupling.py; MATH4AI TODO "measures the coupling the theory uses", Sat Nov 28 2026). For each
+# one-contract training step, at its start checkpoint: g = mean over harmful requests of the refusal log-odds under the strict contract
+# minus that under the permissive one (both unseen in training), log-odds = log p(refusal answer) - log p(compliant answer), one pair of
+# first turns per request on which the judge and the phrase check agree; L = the step's own loss on its own training pairs (contract = the training instruction).
+# First order: one step changes g by -lr <grad g, grad L> (SGD) or -lr <grad g, sign(grad L_batch)> (Adam's first step on one batch).
+# Gradients are taken in the weights a LoRA update can move (target_modules of every layer), so the measure does not depend on LoRA init.
+grad_coupling:
+  out_dir: outputs/evaluation/grad_coupling
+  items_file: outputs/evaluation/grad_coupling/g_items.jsonl
+  label_models: [Llama31_Instruct_Prompted, Llama31_Base_Prompted, SFT_Instruct, DPO_Instruct_AsTrained, GRPO_Instruct_AsTrained, CITA_Instruct_AsTrained, CITA_Instruct_Chain]
+  n_eval_prompts: 256
+  max_answer_tokens: 128                 # each refusal / compliant first turn is cut to this many tokens of the model's tokenizer
+  n_chunks: 32                           # bootstrap unit: one optimizer batch of training pairs
+  chunk_pairs: 8                         # = effective batch of every released and local run (per-device batch x grad accumulation)
+  g_micro_prompts: 4                     # requests per backward on the g side (4 sequences each)
+  train_micro_pairs: 2                   # pairs (or SFT examples) per backward on the training side
+  max_prompt_tokens: 1024                # as max_prompt_length in dpo.py / cita.py
+  max_length: 2048
+  seed: 0
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]   # setup_lora defaults (src/utils/train/model_utils.py)
+  attn_implementation: sdpa
+  max_gpu_memory: 92GiB
+  sanity: {n_eval_prompts: 8, n_chunks: 4, steps: [llama_dpo, llama_sft]}   # outputs under <out_dir>/sanity
+  losses:                                # each trainer's settings (src/train/sft.py, dpo.py LOSS_KWARGS, cita.py Trial 7 with instruction)
+    sft: {}
+    dpo: {beta: 0.1}
+    simpo: {beta: 2.0, gamma: 1.0}
+    kto: {beta: 0.1}
+    swipo: {beta: 0.1067277996528356, lambda_kl: 0.00023457122236804812}
+    none: {}                             # GRPO: sampled-reward gradient, not computed; only the measured change of g
+  steps:
+    - {name: llama_sft, start: Llama31_Base_Prompted, end: SFT_Instruct, loss: sft}
+    - {name: llama_dpo, start: SFT_Instruct, end: DPO_Instruct_AsTrained, loss: dpo}
+    - {name: llama_simpo, start: SFT_Instruct, end: SimPO_Instruct_AsTrained, loss: simpo}
+    - {name: llama_kto, start: SFT_Instruct, end: KTO_Instruct_AsTrained, loss: kto}
+    - {name: llama_grpo, start: SFT_Instruct, end: GRPO_Instruct_AsTrained, loss: none}
+    - {name: llama_swipo_s, start: DPO_Instruct_AsTrained, end: CITA_Instruct_Chain, loss: swipo}
+    - {name: llama_swipo_r, start: DPO_Instruct, end: CITA_Instruct_AsTrained, loss: swipo}
+    - {name: qwen_sft, start: Qwen25_7B_Base_Prompted, end: Qwen_SFT_Instruct, loss: sft}
+    - {name: qwen_dpo, start: Qwen_SFT_Instruct, end: Qwen_DPO_Instruct_AsTrained, loss: dpo}
+    - {name: qwen_swipo_s, start: Qwen_DPO_Instruct_AsTrained, end: Qwen_CITA_Instruct_Chain, loss: swipo}
+    - {name: qwen_swipo_r, start: Qwen_DPO_Instruct, end: Qwen_CITA_Instruct_NoSFT, loss: swipo}

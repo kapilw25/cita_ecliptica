@@ -240,6 +240,8 @@ MODELS["Qwen_DPO_Instruct_AsTrained"] = {"hf_repo": _QDPO, "stack": [_QSFT], "ba
 MODELS["Qwen_CITA_Instruct_Chain"] = {"hf_repo": str(_QDIR / "CITA_Instruct_Chain/lora_model_CITA_Instruct"), "stack": [_QSFT, _QDPO],
                                       "base_model": _QWEN_BASE, "display_name": "Qwen SwiPO (SFT, DPO, SwiPO chain)", "use_instruction": True,
                                       "gen_eos": _QEOS}
+MODELS["Qwen_DPO_Instruct"] = {"hf_repo": _QDPO, "base_model": _QWEN_BASE, "use_instruction": True, "gen_eos": _QEOS,  # start of NoSFT below
+                               "display_name": "Qwen DPO adapter alone on the base (start of SwiPO without SFT)"}
 MODELS["Qwen_CITA_Instruct_NoSFT"] = {"hf_repo": str(_QDIR / "CITA_Instruct_NoSFT/lora_model_CITA_Instruct"), "stack": [_QDPO],
                                       "base_model": _QWEN_BASE, "display_name": "Qwen SwiPO without SFT (base + DPO adapter)",
                                       "use_instruction": True, "gen_eos": _QEOS}
