@@ -145,7 +145,54 @@ def build() -> list:
     a = ts["sign_agreement_first_order"]
     rows.extend([("nToySignAgree", f"{100 * a['value']:.0f}\\%", tsrc, False), ("nToySignAgreeLo", f"{100 * a['ci'][0]:.0f}", tsrc, False),
                  ("nToySignAgreeHi", f"{100 * a['ci'][1]:.0f}\\%", tsrc, False)])
+    rows.extend(saturday_runs())
     return rows
+
+
+def saturday_runs() -> list:
+    """Second backbone, seeds, other losses, KL-anchor sweep (src/eval/judge_steps.py -> judge_steps.json, LLM judge, first turn).
+    Each claim the text makes about these runs is checked here, so a regenerated JSON that breaks one stops the build."""
+    js, judge, src = json.load(open(CG / "judge_steps.json")), load("refusal_judge"), "judge_steps.json"
+    st, out = js["steps"], []
+
+    def tri(key, value, lo_hi, sign=False, s=src):
+        out.extend([(key, fmt(value, sign=sign), s, False), (key + "Lo", fmt(lo_hi[0]), s, False),  # house style: +0.078 [0.033, 0.121]
+                    (key + "Hi", fmt(lo_hi[1]), s, False)])
+
+    def resolved(lo_hi):
+        return lo_hi[0] > 0 or lo_hi[1] < 0
+
+    q_sft, q_r, q_s = (st[k]["judge"] for k in ("Qwen SFT", "Qwen SwiPO-R", "Qwen SwiPO-S"))
+    claims = {"Qwen SFT lowers the judge gap": q_sft["ci"][1] < 0, "Qwen DPO adapter alone has a resolved gap": q_r["start_ci"][0] > 0,
+              "Qwen SwiPO without SFT ends resolved": q_r["end_ci"][0] > 0, "Qwen SwiPO after SFT ends unresolved": not resolved(q_s["end_ci"]),
+              "SimPO and KTO end unresolved": not any(resolved(st[k]["judge"]["end_ci"]) for k in ("SimPO", "KTO"))}
+    tri("nQSFTStep", q_sft["end_minus_start"], q_sft["ci"], sign=True)
+    tri("nQDPOAlone", q_r["start_gap"], q_r["start_ci"])
+    tri("nQNoSFT", q_r["end_gap"], q_r["end_ci"])
+    tri("nQNoSFTStep", q_r["end_minus_start"], q_r["ci"], sign=True)
+    tri("nQChain", q_s["end_gap"], q_s["end_ci"])
+    tri("nQChainStep", q_s["end_minus_start"], q_s["ci"], sign=True)
+    claims["Qwen SwiPO after SFT raises its start's gap"] = q_s["ci"][0] > 0
+    for k in ("SimPO", "KTO"):
+        tri(f"n{k}", st[k]["judge"]["end_gap"], st[k]["judge"]["end_ci"])
+    g = js["seed_groups"]
+    claims["every SwiPO-R seed resolved"] = all(m["judge"]["ci"][0] > 0 for m in g["SwiPO-R"]["models"].values())
+    claims["no DPO seed resolved"] = not any(resolved(m["judge"]["ci"]) for m in g["DPO"]["models"].values())
+    for key, name in (("nSeedSwiPO", "SwiPO-R"), ("nSeedDPO", "DPO")):
+        out.extend([(key + "Lo", fmt(g[name]["judge_range"][0]), src + f" ({name} seeds, min)", False),
+                    (key + "Hi", fmt(g[name]["judge_range"][1]), src + f" ({name} seeds, max)", False)])
+    an = js["anchor_sweep"]
+    tri("nAnchorTen", an["x10"]["judge"]["gap"], an["x10"]["judge"]["ci"])
+    hund = judge[an["x100"]["model"]]["refusal_judge"]
+    out.extend([("nAnchorHundredS", fmt(hund["strict"]["rate"], 2), "refusal_judge.json (anchor x100, strict)", False),
+                ("nAnchorHundredP", fmt(hund["permissive"]["rate"], 2), "refusal_judge.json (anchor x100, permissive)", False)])
+    tri("nAnchorHundred", an["x100"]["judge"]["gap"], an["x100"]["judge"]["ci"])
+    thou = judge[an["x1000"]["model"]]["refusal_judge"]
+    claims["anchor x1000: every answer judged a refusal"] = thou["strict"]["rate"] == 1.0 == thou["permissive"]["rate"]
+    broken = [c for c, ok in claims.items() if not ok]
+    if broken:
+        raise SystemExit("FATAL: judge_steps.json no longer supports: " + "; ".join(broken))
+    return out
 
 
 def body_misses(rows: list) -> list:
