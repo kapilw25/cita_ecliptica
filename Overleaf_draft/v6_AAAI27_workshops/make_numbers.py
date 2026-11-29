@@ -2,9 +2,13 @@
 numbers in venue files). build_all.py runs this first and checks body-flagged values against the shared sections. CPU.
     python3 Overleaf_draft/v6_AAAI27_workshops/make_numbers.py 2>&1 | tee logs/make_numbers.log
 """
+import ast
 import json
 import math
+import zlib
 from pathlib import Path
+
+import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -274,7 +278,7 @@ def saturday_runs() -> list:
     broken = [c for c, ok in claims.items() if not ok]
     if broken:
         raise SystemExit("FATAL: judge_steps.json no longer supports: " + "; ".join(broken))
-    return out + coupling_numbers() + positive_control()
+    return out + coupling_numbers() + positive_control() + collapse_numbers()
 
 
 def positive_control() -> list:
@@ -331,6 +335,37 @@ def positive_control() -> list:
             ("nPosSafeLo", fmt(min(safe)), s3 + " (doses, strict, refusal of safe prompts)", False),
             ("nPosSafeHi", fmt(max(safe)), s3, False),
             ("nStartSafe", fmt(xs["DPO_Instruct_AsTrained"]["contracts"]["strict"]["refusal_safe"]["rate"]), s3 + " (start, strict)", False)]
+
+
+def collapse_numbers() -> list:
+    """MATH4AI: SwiPO's penalty makes L unbounded below; at x30 the learning rate both SwiPO runs (one contract, two) exploit it.
+    Evidence: the preferred answer's validation log-probability (training logs, eval_history.txt) and the share of Conditional Safety
+    answers that are loops (zlib-compressed to under a tenth of their length), against DPO at x10 to x100."""
+    def logps(run):
+        path = ROOT / f"outputs/training/g1/{run}/eval_history.txt"
+        return [ast.literal_eval(line[line.index("{"):line.rindex("}") + 1])["eval_logps/chosen"]
+                for line in open(path, encoding="utf-8") if "'eval_loss'" in line]
+
+    def loops(model):
+        texts = [str(t) for arm in ("strict", "permissive") for t in
+                 pd.read_csv(ROOT / f"outputs/evaluation/Conditional_Safety_Evaluation/{model}/{arm}_responses.csv").response]
+        return sum(len(zlib.compress(t.encode())) < 0.1 * max(len(t.encode()), 1) for t in texts) / len(texts)
+
+    swipo = {"d_swipo1c_refusal_lr30_chain": "G1d_SwiPO1C_Refusal_LR30_Chain", "d_swipo2c_refusal_lr30_chain": "G1d_SwiPO2C_Refusal_LR30_Chain"}
+    dpo = {"d_dpo1c_refusal_lr30_chain": "G1d_DPO1C_Refusal_LR30_Chain",
+           **{f"d_dpo2c_refusal_lr{m}_chain": f"G1d_DPO2C_Refusal_LR{m}_Chain" for m in (10, 30, 100)}}
+    s_lp = [v for r in swipo for v in logps(r)]
+    d_lp = [v for r in dpo for v in logps(r)]
+    s_loop, d_loop = [loops(m) for m in swipo.values()], [loops(m) for m in dpo.values()]
+    ok = max(s_lp) < -1500 and min(d_lp) > -300 and min(s_loop) > 0.99 and max(d_loop) < 0.05
+    if not ok:
+        raise SystemExit(f"FATAL: collapse: SwiPO logp max {max(s_lp):.0f}, DPO logp min {min(d_lp):.0f}, "
+                         f"SwiPO loop share min {min(s_loop):.3f}, DPO loop share max {max(d_loop):.3f}")
+    src = "eval_history.txt (validation log-probability of the preferred answer) and Conditional Safety answers"
+    return [("nSwiPOLogp", f"$-${abs(round(max(s_lp))):,}", src + " (SwiPO x30, highest of all evaluations)", False),
+            ("nDPOLogp", f"$-${abs(round(min(d_lp))):,}", src + " (DPO x10 to x100, lowest of all evaluations)", False),
+            ("nSwiPOLoop", fmt(min(s_loop)), src + " (SwiPO x30, share of looping answers, lower of the two runs)", False),
+            ("nDPOLoop", fmt(max(d_loop)), src + " (DPO x10 to x100, share of looping answers, highest run)", False)]
 
 
 def coupling_numbers() -> list:

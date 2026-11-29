@@ -1,0 +1,22 @@
+{
+  "method": "CITA",
+  "num_epochs": 1.0,
+  "lambda_kl": 0.00023457122236804812,
+  "learning_rate": 0.0001622345911142531,
+  "beta": 0.1067277996528356,
+  "weight_decay": 0.010936370520834316,
+  "warmup_ratio": 0.09962587581553221,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 8,
+  "optimizer": "adamw_torch",
+  "lr_scheduler_type": "cosine",
+  "max_seq_length": 2048,
+  "max_prompt_length": 1024,
+  "final_margin": 2707.216796875,
+  "run_name": "CITA_Instruct",
+  "seed": 3407,
+  "base_model": "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct,kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct",
+  "data_dir": "outputs/training_data/g1_contracts/d_refusal1c",
+  "attn_implementation": "sdpa",
+  "training_skipped": false
+}
