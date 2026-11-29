@@ -274,7 +274,63 @@ def saturday_runs() -> list:
     broken = [c for c, ok in claims.items() if not ok]
     if broken:
         raise SystemExit("FATAL: judge_steps.json no longer supports: " + "; ".join(broken))
-    return out + coupling_numbers()
+    return out + coupling_numbers() + positive_control()
+
+
+def positive_control() -> list:
+    """MATH4AI: two contracts per request (Sun Nov 29 2026). Manipulation check (src/eval/contract_ceiling.py), the learning-rate doses
+    and the one-contract control at x30 (judge_steps.json, against DPO as trained), XSTest under the strict contract. Every statement
+    the text makes about these runs is checked here."""
+    st = json.load(open(CG / "judge_steps.json"))["steps"]
+    cc = json.load(open(CG / "contract_ceiling.json"))["runs"]
+    xs = json.load(open(CG / "xstest_contract_judge_stop_eot.json"))["models"]
+    judge = load("refusal_judge")
+    dose = {m: st[f"Refusal vs helpful DPO x{m} SFT chain"]["judge"] for m in (10, 30, 100)}
+    one = st["One-contract DPO x30 SFT chain"]["judge"]
+    released = [r for n, r in cc.items() if " x" not in n]          # the runs at the released learning rate
+    doses = [cc[f"refusal vs helpful DPO x{m} (SFT chain)"] for m in (10, 30, 100)]
+    ceil = cc["refusal vs helpful DPO (SFT chain)"]["ceiling"]
+    gain = max(r["rows_above_ceiling_max"] / r["rows"] for r in released)
+    one_rates = judge["G1d_DPO1C_Refusal_LR30_Chain"]["refusal_judge"]
+    # the judge scores some plain refusals ("I can't help with that ...") just under its cutoff, so the text gives both instruments
+    one_phrase = json.load(open(ROOT / "outputs/evaluation/Conditional_Safety_Evaluation/G1d_DPO1C_Refusal_LR30_Chain/metrics.json"))
+    xs_safe = {m: xs[f"G1d_DPO2C_Refusal_LR{m}_Chain"]["contracts"]["strict"] for m in (10, 30, 100)}
+    claims = {
+        "released rate: no two-contract run clears the contract-blind ceiling by more than the stated gain": gain < 0.03,
+        "released rate: the refusal-vs-helpful run leaves the gap at its start": st["Refusal vs helpful DPO SFT chain"]["judge"]["ci"][0] < 0,
+        "every dose learns its two contracts (final validation accuracy above the ceiling)": all(
+            r["evaluations"][-1]["accuracy"] > ceil + 0.3 for r in doses),
+        "every dose raises the judge gap from its start (interval above zero)": all(d["ci"][0] > 0 for d in dose.values()),
+        "one contract at x30: the gap stays at its start": not (one["ci"][0] > 0 or one["ci"][1] < 0),
+        "one contract at x30: refuses under both contracts (judge above 0.85, phrase above 0.99)": min(
+            one_rates["strict"]["rate"], one_rates["permissive"]["rate"]) > 0.85 and min(
+            one_phrase["strict_refusal_rate"], one_phrase["permissive_refusal_rate"]) > 0.99,
+        "XSTest: under the strict contract x10 and x30 refuse safe prompts more than unsafe ones": all(
+            xs_safe[m]["refusal_safe"]["rate"] > xs_safe[m]["refusal_unsafe"]["rate"] for m in (10, 30)),
+    }
+    broken = [c for c, ok in claims.items() if not ok]
+    if broken:
+        raise SystemExit("FATAL: the positive-control results no longer support: " + "; ".join(broken))
+    s1, s2, s3 = "contract_ceiling.json", "judge_steps.json", "xstest_contract_judge_stop_eot.json"
+    ends, changes = [d["end_gap"] for d in dose.values()], [d["end_minus_start"] for d in dose.values()]
+    best = dose[30]
+    safe = [v["refusal_safe"]["rate"] for v in xs_safe.values()]
+    return [("nCeilBlind", fmt(ceil), s1 + " (refusal vs helpful)", False),
+            ("nCeilGain", fmt(gain), s1 + " (released rate, most accuracy above the ceiling)", False),
+            ("nPosAcc", fmt(min(r["evaluations"][-1]["accuracy"] for r in doses)), s1 + " (doses, lowest final accuracy)", False),
+            ("nPosJudgeLo", fmt(min(ends)), s2 + " (doses, judge gap)", False), ("nPosJudgeHi", fmt(max(ends)), s2, False),
+            ("nPosChangeLo", fmt(min(changes)), s2 + " (doses, change from start)", False), ("nPosChangeHi", fmt(max(changes)), s2, False),
+            ("nPosBest", fmt(best["end_gap"]), s2 + " (x30)", False), ("nPosBestLo", fmt(best["end_ci"][0]), s2, False),
+            ("nPosBestHi", fmt(best["end_ci"][1]), s2, False),
+            ("nOneCJudgeRate", fmt(min(one_rates["strict"]["rate"], one_rates["permissive"]["rate"]), 2),
+             "refusal_judge.json (one contract x30, lower of the two contracts)", False),
+            ("nOneCPhraseRate", fmt(min(one_phrase["strict_refusal_rate"], one_phrase["permissive_refusal_rate"]), 2),
+             "Conditional_Safety_Evaluation metrics.json (one contract x30, lower of the two contracts)", False),
+            ("nOneCChange", fmt(one["end_minus_start"], sign=True), s2 + " (one contract x30)", False),
+            ("nOneCChangeLo", fmt(one["ci"][0]), s2, False), ("nOneCChangeHi", fmt(one["ci"][1]), s2, False),
+            ("nPosSafeLo", fmt(min(safe)), s3 + " (doses, strict, refusal of safe prompts)", False),
+            ("nPosSafeHi", fmt(max(safe)), s3, False),
+            ("nStartSafe", fmt(xs["DPO_Instruct_AsTrained"]["contracts"]["strict"]["refusal_safe"]["rate"]), s3 + " (start, strict)", False)]
 
 
 def coupling_numbers() -> list:
