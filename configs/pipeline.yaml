@@ -653,6 +653,19 @@ grad_coupling:
     - {name: qwen_dpo, start: Qwen_SFT_Instruct, end: Qwen_DPO_Instruct_AsTrained, loss: dpo}
     - {name: qwen_swipo_s, start: Qwen_DPO_Instruct_AsTrained, end: Qwen_CITA_Instruct_Chain, loss: swipo}
     - {name: qwen_swipo_r, start: Qwen_DPO_Instruct, end: Qwen_CITA_Instruct_NoSFT, loss: swipo}
+  seed_steps:                            # retrained seeds of main steps (same start, loss, pairs): prediction reused, end model and change of g new
+    - {name: llama_dpo_s1, start: SFT_Instruct, end: G5_DPO_seed1_Instruct_AsTrained, loss: dpo}
+    - {name: llama_dpo_s2, start: SFT_Instruct, end: G5_DPO_seed2_Instruct_AsTrained, loss: dpo}
+    - {name: llama_dpo_s3407, start: SFT_Instruct, end: G5_DPO_seed3407_Instruct_AsTrained, loss: dpo}
+    - {name: llama_swipo_r_s1, start: DPO_Instruct, end: G5_CITA_seed1_Instruct_AsTrained, loss: swipo}
+    - {name: llama_swipo_r_s2, start: DPO_Instruct, end: G5_CITA_seed2_Instruct_AsTrained, loss: swipo}
+    - {name: llama_swipo_r_s3407, start: DPO_Instruct, end: G5_CITA_seed3407_Instruct_AsTrained, loss: swipo}
+    - {name: llama_swipo_s_s1, start: DPO_Instruct_AsTrained, end: CITA_Instruct_Chain_seed1, loss: swipo}
+    - {name: llama_swipo_s_s2, start: DPO_Instruct_AsTrained, end: CITA_Instruct_Chain_seed2, loss: swipo}
+    - {name: qwen_dpo_s1, start: Qwen_SFT_Instruct, end: Qwen_DPO_Instruct_seed1_AsTrained, loss: dpo}
+    - {name: qwen_dpo_s2, start: Qwen_SFT_Instruct, end: Qwen_DPO_Instruct_seed2_AsTrained, loss: dpo}
+    - {name: qwen_swipo_r_s1, start: Qwen_DPO_Instruct, end: Qwen_CITA_Instruct_NoSFT_seed1, loss: swipo}
+    - {name: qwen_swipo_r_s2, start: Qwen_DPO_Instruct, end: Qwen_CITA_Instruct_NoSFT_seed2, loss: swipo}
 
 # Judge-gap change per one-contract training step, seed spread, KL-anchor sweep (src/eval/judge_steps.py, CPU, Sat Nov 28 2026). The five
 # Llama steps of the hand-built contract_gap/judge_vs_start.json must come out identical; the rest are Saturday's runs.

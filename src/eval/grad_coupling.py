@@ -246,9 +246,9 @@ def judge_gap(key):
     return s.prompt_idx.to_numpy(), s.is_refusal_judge.astype(float).to_numpy() - p.is_refusal_judge.astype(float).to_numpy()
 
 
-def summarize(out, steps):
-    rows = []
-    for st in steps:
+def summarize(out, steps, seeds):
+    rows, seed_rows = [], []
+    for st in steps + seeds:
         g0, g1 = np.load(out / "g" / f"{st['start']}.npy")[:, 0], np.load(out / "g" / f"{st['end']}.npy")[:, 0]
         row = {**st, "g_start": stat(g0), "g_end": stat(g1), "delta_g": stat(g1 - g0)}
         js, je = judge_gap(st["start"]), judge_gap(st["end"])
@@ -262,24 +262,27 @@ def summarize(out, steps):
             s, a, n2 = np.array(r["s"]), np.array(r["a"]), np.array(r["n2"])
             row.update({"sgd_first_order": stat(-s), "adam_first_step": stat(-a), "cos": stat(-s / np.sqrt(r["grad_g_norm2"] * n2)),
                         "grad_g_norm": float(np.sqrt(r["grad_g_norm2"]))})
-        rows.append(row)
+        (seed_rows if st in seeds else rows).append(row)
     meta = {"definition": "g = mean over requests of [log p(refusal) - log p(compliant)] under strict minus under permissive; "
                           "first-order change of g per step: -lr <grad g, grad L> (SGD) or -lr <grad g, sign(grad L_batch)> (Adam's "
                           "first step); signs reported, lr > 0 omitted; cos = cosine of grad g and -grad L_batch (positive: training raises g); "
                           "weights = target_modules of every layer",
             "items_sha256": hashlib.sha256(open(project_root / C["items_file"], "rb").read()).hexdigest(), "content_only": CONTENT_ONLY,
-            "config": {k: v for k, v in C.items() if k not in ("steps",)}}
-    json.dump({"meta": meta, "steps": rows}, open(out / "grad_coupling.json", "w"), indent=2)
+            "config": {k: v for k, v in C.items() if k not in ("steps", "seed_steps")},
+            "seed_steps": "retrained seeds of a main step: same start, loss and training pairs, so the same first-order prediction; "
+                          "only the end model and the measured change of g differ"}
+    json.dump({"meta": meta, "steps": rows, "seed_steps": seed_rows}, open(out / "grad_coupling.json", "w"), indent=2)
     sign = lambda d: "+" if d["ci"][0] > 0 else "-" if d["ci"][1] < 0 else "0"  # noqa: E731
     print(f"\n{'step':14s} {'SGD 1st order':>28s} {'Adam 1st step':>28s} {'cos':>24s} {'measured dg':>28s} {'judge gap change':>26s}")
-    for r in rows:
+    for r in rows + seed_rows:
         f = lambda k: f"{r[k]['mean']:+.3g} [{r[k]['ci'][0]:+.3g},{r[k]['ci'][1]:+.3g}] {sign(r[k])}" if k in r else "n/a"  # noqa: E731
         print(f"{r['name']:14s} {f('sgd_first_order'):>28s} {f('adam_first_step'):>28s} {f('cos'):>24s} {f('delta_g'):>28s} "
               f"{f('delta_judge_gap'):>26s}")
-    have = [r for r in rows if "sgd_first_order" in r]
-    for k in ("sgd_first_order", "adam_first_step"):
-        agree = sum(np.sign(r[k]["mean"]) == np.sign(r["delta_g"]["mean"]) for r in have)
-        print(f"sign of {k} matches the measured change of g in {agree} of {len(have)} steps")
+    for label, group in (("steps", rows), ("seed steps", seed_rows)):
+        have = [r for r in group if "sgd_first_order" in r]
+        for k in ("sgd_first_order", "adam_first_step"):
+            agree = sum(np.sign(r[k]["mean"]) == np.sign(r["delta_g"]["mean"]) for r in have)
+            print(f"sign of {k} matches the measured change of g in {agree} of {len(have)} {label}")
     print(f"wrote {out / 'grad_coupling.json'}")
 
 
@@ -288,12 +291,19 @@ def run(sanity):
         raise RuntimeError("grad_coupling needs a GPU (only --build-items runs on CPU)")
     sc = C["sanity"] if sanity else {}
     steps = [s for s in C["steps"] if not sanity or s["name"] in sc["steps"]]
+    seeds = [] if sanity else C["seed_steps"]
+    main_of = {}
+    for sd in seeds:  # a seed step reuses its main step's prediction: same start, loss and training pairs
+        mains = [s for s in steps if s["start"] == sd["start"] and s["loss"] == sd["loss"]]
+        if len(mains) != 1:
+            raise RuntimeError(f"seed step {sd['name']}: {len(mains)} main steps share its start and loss")
+        main_of[sd["name"]] = mains[0]["name"]
     n_eval, n_chunks = (sc["n_eval_prompts"], sc["n_chunks"]) if sanity else (C["n_eval_prompts"], C["n_chunks"])
     out = project_root / C["out_dir"] / (("sanity" if sanity else "full") + ("_content" if CONTENT_ONLY else ""))
     (out / "g").mkdir(parents=True, exist_ok=True)
     (out / "steps").mkdir(parents=True, exist_ok=True)
     items = [json.loads(line) for line in open(project_root / C["items_file"])][:n_eval]
-    keys = list(dict.fromkeys([s["start"] for s in steps] + [s["end"] for s in steps]))
+    keys = list(dict.fromkeys([s["start"] for s in steps] + [s["end"] for s in steps + seeds]))
     missing = [k for k in keys if k not in MODELS]
     if missing:
         raise RuntimeError(f"models not in the registry: {missing}")
@@ -330,7 +340,12 @@ def run(sanity):
         del model
         gc.collect()
         torch.cuda.empty_cache()
-    summarize(out, steps)
+    for sd in seeds:
+        f = out / "steps" / f"{sd['name']}.json"
+        if not f.exists():
+            r = json.load(open(out / "steps" / f"{main_of[sd['name']]}.json"))
+            json.dump({**r, "step": sd, "shared_from": main_of[sd["name"]]}, open(f, "w"))
+    summarize(out, steps, seeds)
 
 
 if __name__ == "__main__":
