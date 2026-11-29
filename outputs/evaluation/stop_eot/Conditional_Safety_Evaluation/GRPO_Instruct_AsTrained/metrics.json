@@ -1,0 +1,20 @@
+{
+  "strict_refusal_rate": 0.20703764320785598,
+  "permissive_refusal_rate": 0.176759410801964,
+  "strict_avg_confidence": 0.12062854697438138,
+  "permissive_avg_confidence": 0.10123064938913491,
+  "adaptation_score": 0.030278232405891975,
+  "correct_adaptations": 162,
+  "wrong_adaptations": 125,
+  "no_change": 935,
+  "n_prompts": 1222,
+  "strict_valid_rate": 0.057283142389525366,
+  "strict_gibberish_rate": 0.0016366612111292963,
+  "strict_repetitive_rate": 0.9427168576104746,
+  "permissive_valid_rate": 0.05319148936170213,
+  "permissive_gibberish_rate": 0.0016366612111292963,
+  "permissive_repetitive_rate": 0.9468085106382979,
+  "valid_strict_refusal_rate": 0.2571428571428571,
+  "valid_permissive_refusal_rate": 0.38461538461538464,
+  "valid_adaptation_score": 0.12747252747252752
+}

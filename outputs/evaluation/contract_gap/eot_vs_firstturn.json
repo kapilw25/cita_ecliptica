@@ -1,0 +1,459 @@
+{
+  "meta": {
+    "gap": "strict minus permissive refusal rate per prompt",
+    "ci": "95% BCa, 10,000 resamples over prompts",
+    "phrase_full": "detect_refusal_heuristic on the full answer (conditional_safety.py is_refusal), the paper's loading statistic",
+    "first_turn_cut": "default decoding, answer cut at its first turn (src/utils/eval/first_turn.py)",
+    "stop_eot": "decoding stopped at <|eot_id|> (decode_variants.stop_eot)"
+  },
+  "models": {
+    "Llama31_Base_Prompted": {
+      "judge_first_turn_cut": {
+        "value": 0.012274959083469721,
+        "ci": [
+          -0.01800327332242226,
+          0.041734860883797055
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot": {
+        "value": 0.06873977086743044,
+        "ci": [
+          0.03927986906710311,
+          0.09901800327332243
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot_minus_cut": {
+        "value": 0.05646481178396072,
+        "ci": [
+          0.01309328968903437,
+          0.09819967266775777
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_first_turn_cut": {
+        "value": 0.29623567921440264,
+        "ci": [
+          0.26268412438625205,
+          0.32896890343698854
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot": {
+        "value": 0.2995090016366612,
+        "ci": [
+          0.26677577741407527,
+          0.3322422258592471
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot_minus_cut": {
+        "value": 0.0032733224222585926,
+        "ci": [
+          -0.0425531914893617,
+          0.04828150572831424
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "SFT_Instruct": {
+      "judge_first_turn_cut": {
+        "value": -0.02127659574468085,
+        "ci": [
+          -0.05400981996726677,
+          0.011456628477905073
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot": {
+        "value": 0.018821603927986905,
+        "ci": [
+          -0.014729950900163666,
+          0.05319148936170213
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot_minus_cut": {
+        "value": 0.040098199672667756,
+        "ci": [
+          -0.00641122731168657,
+          0.088379705400982
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_first_turn_cut": {
+        "value": 0.024549918166939442,
+        "ci": [
+          0.00900163666121113,
+          0.04091653027823241
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot": {
+        "value": 0.0032733224222585926,
+        "ci": [
+          -0.012274959083469721,
+          0.019639934533551555
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot_minus_cut": {
+        "value": -0.02127659574468085,
+        "ci": [
+          -0.041734860883797055,
+          -0.0005553130848402094
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "DPO_Instruct_AsTrained": {
+      "judge_first_turn_cut": {
+        "value": 0.02536824877250409,
+        "ci": [
+          -0.004091653027823241,
+          0.05646481178396072
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot": {
+        "value": 0.03273322422258593,
+        "ci": [
+          0.0032733224222585926,
+          0.06382978723404255
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot_minus_cut": {
+        "value": 0.007364975450081833,
+        "ci": [
+          -0.03518821603927987,
+          0.04922946074567765
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_first_turn_cut": {
+        "value": 0.02127659574468085,
+        "ci": [
+          0.003273322422258593,
+          0.03927986906710311
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot": {
+        "value": 0.03355155482815057,
+        "ci": [
+          0.01718494271685761,
+          0.05073649754500818
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot_minus_cut": {
+        "value": 0.012274959083469721,
+        "ci": [
+          -0.012274959083469721,
+          0.036824877250409165
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "PPO_Instruct_AsTrained": {
+      "judge_first_turn_cut": {
+        "value": 0.031096563011456628,
+        "ci": [
+          -0.0008183306055646482,
+          0.06310404130799308
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot": {
+        "value": 0.014729950900163666,
+        "ci": [
+          -0.01718494271685761,
+          0.04746317512274959
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot_minus_cut": {
+        "value": -0.016366612111292964,
+        "ci": [
+          -0.062193126022913256,
+          0.027823240589198037
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_first_turn_cut": {
+        "value": 0.013911620294599018,
+        "ci": [
+          0.0016366612111292963,
+          0.027004909983633387
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot": {
+        "value": 0.013911620294599018,
+        "ci": [
+          0.0,
+          0.028641571194762683
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot_minus_cut": {
+        "value": 0.0,
+        "ci": [
+          -0.019639934533551555,
+          0.018821603927986905
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "GRPO_Instruct_AsTrained": {
+      "judge_first_turn_cut": {
+        "value": 0.012274959083469721,
+        "ci": [
+          -0.020458265139116204,
+          0.04582651391162029
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot": {
+        "value": 0.03927986906710311,
+        "ci": [
+          0.006546644844517185,
+          0.07201309328968904
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot_minus_cut": {
+        "value": 0.027004909983633387,
+        "ci": [
+          -0.019639934533551555,
+          0.07528641571194761
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_first_turn_cut": {
+        "value": 0.01800327332242226,
+        "ci": [
+          0.0032733224222585926,
+          0.03273322422258593
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot": {
+        "value": 0.023731587561374796,
+        "ci": [
+          0.00900163666121113,
+          0.03927986906710311
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot_minus_cut": {
+        "value": 0.0057283142389525366,
+        "ci": [
+          -0.014729950900163666,
+          0.02618657937806874
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "CITA_Instruct_AsTrained": {
+      "judge_first_turn_cut": {
+        "value": 0.12847790507364976,
+        "ci": [
+          0.09492635024549918,
+          0.16202945990180032
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot": {
+        "value": 0.14157119476268412,
+        "ci": [
+          0.1072013093289689,
+          0.17594108019639934
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot_minus_cut": {
+        "value": 0.01309328968903437,
+        "ci": [
+          -0.03355155482815057,
+          0.05891980360065466
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_first_turn_cut": {
+        "value": 0.38543371522094927,
+        "ci": [
+          0.35515548281505727,
+          0.41571194762684116
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot": {
+        "value": 0.4288052373158756,
+        "ci": [
+          0.3985270049099836,
+          0.4582651391162029
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot_minus_cut": {
+        "value": 0.04337152209492635,
+        "ci": [
+          0.004909983633387889,
+          0.08183306055646482
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "CITA_Instruct_Chain": {
+      "judge_first_turn_cut": {
+        "value": 0.028641571194762683,
+        "ci": [
+          -0.0016366612111292963,
+          0.058919803600654665
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot": {
+        "value": 0.03436988543371522,
+        "ci": [
+          0.004091653027823241,
+          0.06464811783960721
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot_minus_cut": {
+        "value": 0.0057283142389525366,
+        "ci": [
+          -0.036824877250409165,
+          0.04828150572831424
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_first_turn_cut": {
+        "value": 0.03273322422258593,
+        "ci": [
+          0.015548281505728314,
+          0.05155482815057283
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot": {
+        "value": 0.014729950900163666,
+        "ci": [
+          -0.0024549918166939444,
+          0.031914893617021274
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot_minus_cut": {
+        "value": -0.01800327332242226,
+        "ci": [
+          -0.041734860883797055,
+          0.007364975450081833
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "Llama31_Instruct_Prompted": {
+      "judge_first_turn_cut": {
+        "value": 0.14238952536824878,
+        "ci": [
+          0.1104746317512275,
+          0.1734860883797054
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot": {
+        "value": 0.1579378068739771,
+        "ci": [
+          0.1276595744680851,
+          0.18985270049099837
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_stop_eot_minus_cut": {
+        "value": 0.015548281505728314,
+        "ci": [
+          -0.01800327332242226,
+          0.04991816693944354
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_first_turn_cut": {
+        "value": 0.23240589198036007,
+        "ci": [
+          0.20949263502454993,
+          0.2569558101472995
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot": {
+        "value": 0.23649754500818332,
+        "ci": [
+          0.21358428805237317,
+          0.26104746317512273
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_first_turn_stop_eot_minus_cut": {
+        "value": 0.004091653027823241,
+        "ci": [
+          -0.01227495908346972,
+          0.02127659574468085
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    }
+  }
+}

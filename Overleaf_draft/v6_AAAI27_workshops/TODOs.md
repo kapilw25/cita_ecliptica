@@ -22,7 +22,6 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
 | 🧪 Prescription test, SFT chain | 📐 v7 | ⏰ Sun ~12:30 AM | 🟡 training, then judges | 🔥 high, falsifiable corollary test |
-| ⏹️ End-of-turn stopping check | 📊 v6 | ⏰ Sat ~11:15 PM | 🟡 running | 🟢 medium, decoding check |
 | ➕ Positive control, two contracts | 📐 v7 | ⏰ Sun ~4:00 AM | 🟡 building data | 🔥 high, tests the converse |
 | 🔄 Seed stability, loading reversal | 📊 v6 | ⏰ Sun ~12:00 AM | ⏳ queued after check | 🔥 high, headline across seeds |
 | ⚖️ 70B-class judge | 📊 v6 | ⚪ after positive control | ⛔ needs AWQ support | 🟢 medium, judge validity |
@@ -57,6 +56,7 @@ Finished or closed work, newest first within each type.
 
 | 🧩 Task | 🏷️ Type | 📄 Draft | ⏰ Done (PST) | 📋 Result |
 |---|---|---|---|---|
+| ⏹️ End-of-turn stopping check | 🖥️ GPU | 📊 v6 | ✅ Sat 11:06 PM | base judge gap rises |
 | 🧲 Coupling test, 12 seeds | 🖥️ GPU | 📐 v7 | ✅ Sat 9:33 PM | 12 of 12 agree |
 | 🛡️ Llama Guard, 12 seeds | 🖥️ GPU | 📊 v6 | ✅ Sat 9:23 PM | harm bound 0.03 |
 | 🌱 Llama SwiPO-S seeds | 🖥️ GPU | 📊 v6, 📐 v7 | ✅ Sat 8:44 PM | all below 0.04 |

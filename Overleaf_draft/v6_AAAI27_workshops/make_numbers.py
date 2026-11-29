@@ -227,6 +227,18 @@ def saturday_runs() -> list:
             raise SystemExit(f"FATAL: harm bound: {v} lacks {sorted(want - set(found))}")
         hb += [abs(x) for x in found.values()]
     out.append(("nHarmBound", fmt(math.ceil(max(hb) * 100) / 100, 2), "floor_harm*.json, harm_gap_all_prompts.json (largest |shift| over trained models and seeds, both scorings, rounded up)", False))
+    # Real end-of-turn stopping against the first-turn cut (src/eval/seed_checks.py --part eot, Bench2Evidence reviewer): every trained
+    # model keeps its verdict, the pretrained model's judge gap rises; the text says exactly that, so both halves are checked here.
+    eot = json.load(open(CG / "eot_vs_firstturn.json"))["models"]
+    claims["stop_eot: SwiPO-R and Instruct keep a resolved judge gap"] = all(
+        eot[k]["judge_stop_eot"]["ci"][0] > 0 for k in ("CITA_Instruct_AsTrained", "Llama31_Instruct_Prompted"))
+    claims["stop_eot: every trained model with SFT stays below the after-SFT bound"] = all(
+        eot[k]["judge_stop_eot"]["value"] < bound for k in ("SFT_Instruct", "DPO_Instruct_AsTrained", "PPO_Instruct_AsTrained",
+                                                            "GRPO_Instruct_AsTrained", "CITA_Instruct_Chain"))
+    claims["stop_eot: the base model's judge gap rises and is resolved"] = eot["Llama31_Base_Prompted"]["judge_stop_eot"]["ci"][0] > 0
+    b = eot["Llama31_Base_Prompted"]
+    tri("nEotBaseJudge", b["judge_stop_eot"]["value"], b["judge_stop_eot"]["ci"], s="eot_vs_firstturn.json")
+    out.append(("nEotBasePhrase", fmt(b["phrase_first_turn_stop_eot"]["value"]), "eot_vs_firstturn.json (base, first-turn phrase)", False))
     two = st["Two-contract SFT chain"]["judge"]  # two contracts per request on the SFT chain, against DPO as trained
     claims["two contracts on the SFT chain leave the gap at its start"] = not resolved(two["ci"])
     tri("nGoneSFTStep", two["end_minus_start"], two["ci"], sign=True)
