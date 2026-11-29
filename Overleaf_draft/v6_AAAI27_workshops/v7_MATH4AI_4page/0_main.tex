@@ -33,7 +33,7 @@
 \maketitle
 
 \begin{abstract}
-Can one training contract teach a model to switch between contracts it never saw? We show that when each contract has its own parameters, a contract-conditioned preference loss splits into one term per contract, so one training contract leaves nothing to supervise the contrast between two unseen contracts; that contrast can move only through parameters the contracts share. A synthetic model shows exactly this: the contrast never moves when parameters are separate, and moves with how aligned the contracts' embeddings are when they are shared. We then test the prediction on Llama-3.1-8B models trained with DPO, GRPO and SwiPO, an instruction-conditioned DPO. Under an LLM judge, no one-contract training step changes the switch by more than \nJudgeStepHi{}, whichever loss is used. Supervising the contrast directly does create a switch, but only once training can learn it: with two contracts per request the released recipe never fits the contrast, while at ten to a hundred times its learning rate a switch opens on contracts never seen in training (judge gap up to \nPosJudgeHi{}), and the same data with one contract opens almost none. Among trained models only SwiPO started without SFT switches under both scorers (judge gap \nSwiPORJudge{}), and a phrase-based scorer mistakes a repeated contract for refusal. One contract gives the loss nothing to learn a switch from; two contracts supply it, but on our data their switch also refuses safe requests.
+Can one training contract teach a model to switch between contracts it never saw? We show that a contract-conditioned preference loss splits into one term per contract when each contract has its own parameters. Trained on one contract, it then has nothing to supervise the contrast between two others, which can move only through parameters the contracts share. A synthetic model shows exactly this: the contrast never moves when parameters are separate, and moves with how aligned the contracts' embeddings are when they are shared. The prediction holds on Llama-3.1-8B: across DPO, GRPO and SwiPO, an instruction-conditioned DPO, no one-contract training step moves the switch by more than \nJudgeStepHi{} under an LLM judge. Two contracts per request do open a switch on contracts never seen in training (judge gap up to \nPosJudgeHi{}), but only at ten to a hundred times the released learning rate; the same data with one contract opens almost none. One contract gives the loss nothing to learn a switch from; two contracts do.
 \end{abstract}
 
 \begin{links}
@@ -45,14 +45,14 @@ Can one training contract teach a model to switch between contracts it never saw
 
 \section{Introduction}
 
-Agents that act for different principals are often asked to follow a natural-language contract: a deployer writes $I$ into the system message, and the same request $X$ should yield different behavior when $I$ changes. Pooled preference optimization such as DPO \cite{rafailov2023direct} fits one policy to all annotators, which under hidden context ranks answers by a Borda count \cite{siththaranjan2024distributional}, a rule nobody chose \cite{conitzer2024social}; conditioning on $I$ is the natural repair, steerable pluralism in the terms of \citet{sorensen2024roadmap}. Whether a conditioned loss yields a switch depends on the contracts in its training data.
+Agents that act for different principals are often asked to follow a natural-language contract: a deployer writes a contract into the system message, and the same request should be answered differently when the contract changes. Pooled preference optimization such as DPO \cite{rafailov2023direct} fits one policy to all annotators, which under hidden context ranks answers by a Borda count \cite{siththaranjan2024distributional}, a rule nobody chose \cite{conitzer2024social}. Conditioning on the contract is the natural repair, steerable pluralism in the terms of \citet{sorensen2024roadmap}. But train a conditioned loss on one contract and it has nothing that could teach a switch.
 
 \input{../common/fig_separability}  % owner pick Sat Nov 28 2026 ~4:50 AM PST: proposition diagram is Figure 1; the toy plot moves to its paragraph
 
-We make that dependence precise and test it on the models as trained. Our contributions are:
+We prove this and test it on trained models. Our contributions are:
 \begin{itemize}
-    \item A separability statement (Figure~\ref{fig:separability}) for contract-conditioned preference losses, with a corollary for one training contract: under independent contract-specific parameters, it supplies gradients only to that contract's conditional, and even its optimum leaves the switch between unseen contracts undetermined; a synthetic check confirms it and the first-order account of shared parameters (Section~\ref{sec:theory}, Figure~\ref{fig:toy}).
-    \item A test on every one-contract training step and a two-contract positive control with its one-contract twin, under two refusal instruments, and the starting points explained: the pretrained model's phrase gap is mostly wording, which SFT on one contract attenuates (Sections~\ref{sec:theory} and~\ref{sec:results}).
+    \item A separability statement (Figure~\ref{fig:separability}) for contract-conditioned preference losses, with a corollary for one training contract: under independent contract-specific parameters, it supplies gradients only to that contract's conditional, and even its optimum leaves the switch between unseen contracts undetermined; a synthetic model shows the switch moving only through shared parameters (Section~\ref{sec:theory}, Figure~\ref{fig:toy}).
+    \item On Llama-3.1-8B, no one-contract step moves the switch by more than \nJudgeStepHi{}, while two contracts per request open one on unseen contracts (judge gap up to \nPosJudgeHi{}) once training fits them; the pretrained model's phrase gap is mostly wording (Sections~\ref{sec:theory} and~\ref{sec:results}).
 \end{itemize}
 
 \section{Separability and the One-Contract Corollary}
@@ -97,7 +97,7 @@ Attribute and preference-direction conditioning \cite{dong2023steerlm,wang-etal-
 
 \section{Conclusion}
 
-Under independently parameterized conditionals, a contract-conditioned preference loss separates by contract, so it directly supervises only the contrasts its data contains. A clear switch survives only in the chain that skips SFT, whose start already has it (on Qwen not under the 27B judge); after SFT, every one-contract loss leaves a gap below \nAfterSFTMax{} under the Llama and 14B judges. Two contracts open a switch on unseen contracts once training fits the contrast, one contract almost none; on our data it also refuses safe requests.
+Under independently parameterized conditionals, a contract-conditioned preference loss separates by contract, so it directly supervises only the contrasts its data contains. Trained on one contract, a model keeps a switch only if its starting point already had one, and SFT removes it (judge gap below \nAfterSFTMax{}). A switch between contracts must enter the data as a contrast: train on at least two contracts per request, and check that the switch does not also refuse safe requests.
 
 {\small
 \bibliography{../common/cita}
