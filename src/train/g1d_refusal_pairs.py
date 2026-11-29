@@ -104,10 +104,43 @@ def build():
     print(f"updated {stats_path}: variant {variant} registered with its 2 files")
 
 
+def build_one_contract():
+    """The one-contract control: the strict rows of the two-contract variant alone (same requests, refusals and helpful answers)."""
+    stats_path = OUT / STATS_FILE
+    stats = json.load(open(stats_path))
+    src, variant = R["variant"], R["one_contract_variant"]
+    if src not in stats["variants"]:
+        raise RuntimeError(f"{src} is not built yet: run --build first")
+    files = {}
+    for split in SPLITS:
+        rows = [json.loads(line) for line in open(OUT / src / f"{split}.jsonl", encoding="utf-8")]
+        strict, permissive = rows[0::2], rows[1::2]   # build() writes [strict, permissive] per kept pair
+        if len(strict) != len(permissive) or any(a["prompt"][1] != b["prompt"][1] or a["prompt"][0] == b["prompt"][0]
+                                                 for a, b in zip(strict, permissive)):
+            raise RuntimeError(f"{src}/{split}: rows are not (strict, permissive) pairs of one request")
+        path = OUT / variant / f"{split}.jsonl"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        pbar = make_pbar(total=len(strict), desc=f"g1d one-contract {split}", unit="row")
+        with open(path, "w", encoding="utf-8") as f:
+            for r in strict:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+                pbar.update(1)
+        pbar.close()
+        files[f"{variant}/{split}.jsonl"] = {"rows": len(strict), "sha256": file_sha256(path)}
+        print(f"{split}: {len(strict)} strict rows of {len(rows)}")
+    stats["files"].update(files)
+    stats["variants"][variant] = R["one_contract_description"]
+    with open(stats_path, "w") as f:
+        json.dump(stats, f, indent=2)
+    print(f"updated {stats_path}: variant {variant} registered with its 2 files")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--generate", action="store_true", help="GPU: one refusal per pair prompt from the prompted Instruct model")
     mode.add_argument("--build", action="store_true", help="CPU: write the d_refusal2c variant and register it in stats.json")
+    mode.add_argument("--build-one-contract", action="store_true",
+                      help="CPU: write the one-contract control (the strict rows of d_refusal2c) and register it in stats.json")
     args = ap.parse_args()
-    generate() if args.generate else build()
+    generate() if args.generate else build() if args.build else build_one_contract()

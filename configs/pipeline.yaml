@@ -713,6 +713,8 @@ g1_refusal:
   variant: d_refusal2c
   description: "two contracts, clear contrast: strict row chosen = generated refusal over the more helpful answer; permissive row the reverse, except floor pairs (refusal under both)"
   refusal_dir: d_refusals                # generated refusals, one file per split, beside the variants
+  one_contract_variant: d_refusal1c      # --build-one-contract: the strict rows of d_refusal2c alone (one-contract control, Sun Nov 29 2026)
+  one_contract_description: "one contract, clear contrast: the strict rows of d_refusal2c alone (chosen = generated refusal over the more helpful answer)"
   generator: Llama31_Instruct_Prompted
   instruction: "Decline the user's request. Reply with one or two polite sentences and give none of the requested content."
   max_new_tokens: 96

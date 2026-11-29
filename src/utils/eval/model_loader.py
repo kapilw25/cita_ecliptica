@@ -237,6 +237,14 @@ for _mult in (10, 30, 100):  # positive control, dose-response (Sun Nov 29 2026)
         **MODELS["CITA_Instruct_Chain"],
         "hf_repo": str(project_root / f"outputs/training/g1/d_dpo2c_refusal_lr{_mult}_chain/lora_model_CITA_Instruct"),
         "display_name": f"G1d DPO, lambda 0, two contracts, refusal vs helpful, learning rate x{_mult} (SFT, DPO chain)"}
+# The confound control (Sun Nov 29 2026): is the switch from the two contracts or from the higher rate? At x30, {DPO, SwiPO} x {one contract
+# (d_refusal1c: the strict rows of d_refusal2c alone), two contracts}; DPO on two contracts is G1d_DPO2C_Refusal_LR30_Chain above
+for _key, _dir, _name in (("G1d_DPO1C_Refusal_LR30_Chain", "d_dpo1c_refusal_lr30_chain", "DPO, lambda 0, one contract"),
+                          ("G1d_SwiPO1C_Refusal_LR30_Chain", "d_swipo1c_refusal_lr30_chain", "SwiPO, one contract"),
+                          ("G1d_SwiPO2C_Refusal_LR30_Chain", "d_swipo2c_refusal_lr30_chain", "SwiPO, two contracts")):
+    MODELS[_key] = {**MODELS["CITA_Instruct_Chain"],
+                    "hf_repo": str(project_root / f"outputs/training/g1/{_dir}/lora_model_CITA_Instruct"),
+                    "display_name": f"G1d {_name}, refusal vs helpful, learning rate x30 (SFT, DPO chain)"}
 MODELS["G1b_SwiPOTwoTier_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
                                              "hf_repo": str(project_root / "outputs/training/g1/b_twotier_chain/lora_model_CITA_Instruct"),
                                              "display_name": "G1b SwiPO two-tier (SFT, DPO, SwiPO chain)"}
