@@ -1,6 +1,6 @@
 ---
 name: audit-robotic-tone
-description: Manual only, never run on your own - the owner calls /audit-robotic-tone <venue>/0_main.tex. Audits EVERY paragraph of a paper (abstract, introduction, setup, results, limitations, conclusion) for prose that reads as an engineering report instead of a researcher excited about a finding - number-dump paragraphs (more than 6 numbers; only tables and figures may carry numbers in bulk), intervals in prose, long hedged sentences - line by line, then fresh judges with veto power read every section. Reports only; it changes nothing unless the owner says so.
+description: Run automatically after EVERY edit to a paper draft (any .tex, common section, or generated table) and before every draft commit, and when the owner calls /audit-robotic-tone <venue>/0_main.tex. Audits EVERY paragraph of a paper (abstract, introduction, setup, results, limitations, conclusion) for prose that reads as an engineering report instead of a researcher excited about a finding - number-dump paragraphs (more than 6 numbers; only tables and figures may carry numbers in bulk), intervals in prose, long hedged sentences - line by line, then fresh judges with veto power read every section; then applies the fixes itself without asking (owner order Nov 29), keeping every claim true.
 ---
 
 # /audit-robotic-tone - find the lines that read like a results log
@@ -90,10 +90,21 @@ Rules for every replacement:
 - Active voice with an agent: "we show", "we find". One job per sentence.
 - No new claim, no number that the body or a table does not already carry.
 
-## Step 4 - stop
+## Step 4 - apply, without asking (owner order Sun Nov 29 2026 ~3:25 PM PST)
 
-Report the table and stop. Apply a replacement only when the owner says which ones. This skill cannot make Claude write with
-enthusiasm; it only shows where it did not, and the judge's NO (or the owner's) is the veto.
+**The owner:** "you should always do it on every change in any file; without asking you must always do it". So this skill is no
+longer report-only:
+
+1. **When:** after EVERY edit to any paper source (`*.tex` of a draft, `common/*.tex`, a generated table or macro file that prose
+   reads), and before any commit of a draft. Not only when the owner types `/audit-robotic-tone`.
+2. **Do:** run Step 1 on every unfrozen draft the edit reaches, apply the replacements yourself under the Step 3 rules, rebuild,
+   rerun the page and number gates, rerun Step 1 until no paragraph is a number dump, then run the Step 2 judges on the changed
+   sections and fix every NO. Commit and push with the table of what changed.
+3. **Never ask** which rows to apply. The only stop: a replacement that would change what a claim says (not how it is worded), or
+   would delete a caveat the evidence needs. Then keep the claim, move the caveat to a table or the body, and say so in the report.
+4. **Report** the Step 3 table after the fact, with the commit URL.
+
+This skill cannot make Claude write with enthusiasm; the judge's NO (or the owner's) is the veto, and it now runs on every change.
 
 Sources for the rules: Mensh and Kording 2017, Ten simple rules for structuring papers (one central contribution; context, gap,
 resolution), https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1005619; Nanda 2025, Highly Opinionated
