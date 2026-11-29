@@ -212,7 +212,9 @@ def saturday_runs() -> list:
     g = js["seed_groups"]
     claims["every SwiPO-R seed resolved"] = all(m["judge"]["ci"][0] > 0 for m in g["SwiPO-R"]["models"].values())
     claims["no DPO seed resolved"] = not any(resolved(m["judge"]["ci"]) for m in g["DPO"]["models"].values())
-    for key, name in (("nSeedSwiPO", "SwiPO-R"), ("nSeedDPO", "DPO")):
+    claims["every Qwen SwiPO-without-SFT seed resolved"] = all(m["judge"]["ci"][0] > 0 for m in g["Qwen SwiPO-R"]["models"].values())
+    claims["no Qwen DPO seed resolved above zero"] = not any(m["judge"]["ci"][0] > 0 for m in g["Qwen DPO"]["models"].values())
+    for key, name in (("nSeedSwiPO", "SwiPO-R"), ("nSeedDPO", "DPO"), ("nQSeedSwiPO", "Qwen SwiPO-R"), ("nQSeedDPO", "Qwen DPO")):
         out.extend([(key + "Lo", fmt(g[name]["judge_range"][0]), src + f" ({name} seeds, min)", False),
                     (key + "Hi", fmt(g[name]["judge_range"][1]), src + f" ({name} seeds, max)", False)])
     an = js["anchor_sweep"]

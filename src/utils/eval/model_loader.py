@@ -253,6 +253,11 @@ MODELS["Qwen_DPO_Instruct"] = {"hf_repo": _QDPO, "base_model": _QWEN_BASE, "use_
 MODELS["Qwen_CITA_Instruct_NoSFT"] = {"hf_repo": str(_QDIR / "CITA_Instruct_NoSFT/lora_model_CITA_Instruct"), "stack": [_QDPO],
                                       "base_model": _QWEN_BASE, "display_name": "Qwen SwiPO without SFT (base + DPO adapter)",
                                       "use_instruction": True, "gen_eos": _QEOS}
+# SwiPO on the intended SFT chain, seeds 1 and 2 (Sat Nov 28 2026): the 'with SFT the gap stays below 0.04' claim rests on one seed
+for _s in (1, 2):
+    MODELS[f"CITA_Instruct_Chain_seed{_s}"] = {**MODELS["CITA_Instruct_Chain"],
+                                              "hf_repo": str(project_root / f"outputs/training/chain/CITA_Instruct_seed{_s}/lora_model_CITA_Instruct"),
+                                              "display_name": f"CITA Instruct (SFT, DPO, SwiPO chain) seed {_s}"}
 # SimPO and KTO on the released Llama SFT chain (src/train/dpo.py --loss simpo|kto: same data, LoRA, schedule and effective batch as DPO;
 # dpo.py names its adapter folder lora_model_DPO_Instruct whatever the loss)
 for _loss in ("SimPO", "KTO"):
