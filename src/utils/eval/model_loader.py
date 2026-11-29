@@ -221,6 +221,14 @@ for _mult in ("10x", "100x", "1000x"):  # penalty-weight sweep (MATH4AI, owner F
 MODELS["G1a_SwiPO2C_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
                                         "hf_repo": str(project_root / "outputs/training/g1/a_swipo2c_chain/lora_model_CITA_Instruct"),
                                         "display_name": "G1a SwiPO 2-contract (SFT, DPO, SwiPO chain)"}
+# The MATH4AI reviewer's prescription test, rest of it (Sat Nov 28 2026): on the SFT chain, two contracts per request with plain
+# contract-conditioned DPO (cita.py --lambda-kl 0: does the anchor block the contrast?) and the floor-aware two-tier data
+MODELS["G1a_DPO2C_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
+                                      "hf_repo": str(project_root / "outputs/training/g1/a_dpo2c_chain/lora_model_CITA_Instruct"),
+                                      "display_name": "G1a DPO 2-contract, lambda 0 (SFT, DPO chain)"}
+MODELS["G1b_SwiPOTwoTier_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
+                                             "hf_repo": str(project_root / "outputs/training/g1/b_twotier_chain/lora_model_CITA_Instruct"),
+                                             "display_name": "G1b SwiPO two-tier (SFT, DPO, SwiPO chain)"}
 # Second backbone (owner Sat Nov 28 2026, answers the one-backbone critique): the same chain retrained on Qwen2.5-7B (base) with the same
 # data and effective batch (src/train/{sft,dpo,cita}.py --base-model-id Qwen/Qwen2.5-7B), local LoRAs under outputs/training/qwen.
 # Training and eval both use Qwen's native chat template. Decoding stops at Qwen's end of turn (gen_eos: <|im_end|>, then <|endoftext|>),
