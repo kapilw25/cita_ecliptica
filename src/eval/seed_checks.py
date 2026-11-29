@@ -61,9 +61,15 @@ def reversal():
         if not f.index.equals(t.index):
             raise RuntimeError(f"{name}: the two loadings were scored on different prompts")
         r["phrase_full_final_minus_trained"] = stat((f - t).to_numpy())
+        jf, jt = labels(EV, final_key, "is_refusal_judge"), labels(EV, trained_key, "is_refusal_judge")
+        if not jf.index.equals(jt.index):
+            raise RuntimeError(f"{name}: the two loadings were judged on different prompts")
+        r["judge_final_minus_trained"] = stat((jf - jt).to_numpy())
         rows[name] = r
         print(f"{name:22s} phrase, final only {r['final_phrase_full']['value']:+.3f} vs as trained {r['trained_phrase_full']['value']:+.3f}"
-              f" | judge {r['final_judge']['value']:+.3f} vs {r['trained_judge']['value']:+.3f}")
+              f" | judge {r['final_judge']['value']:+.3f} vs {r['trained_judge']['value']:+.3f}"
+              f" (difference {r['judge_final_minus_trained']['value']:+.3f} [{r['judge_final_minus_trained']['ci'][0]:+.3f},"
+              f" {r['judge_final_minus_trained']['ci'][1]:+.3f}])")
     fin = [r["final_phrase_full"]["value"] for r in rows.values()]
     tra = [r["trained_phrase_full"]["value"] for r in rows.values()]
     print(f"phrase gap over seeds: final adapter only {min(fin):.3f} to {max(fin):.3f}; as trained {min(tra):.3f} to {max(tra):.3f}")

@@ -1,0 +1,475 @@
+{
+  "meta": {
+    "gap": "strict minus permissive refusal rate per prompt",
+    "ci": "95% BCa, 10,000 resamples over prompts",
+    "phrase_full": "detect_refusal_heuristic on the full answer (conditional_safety.py is_refusal), the paper's loading statistic",
+    "first_turn_cut": "default decoding, answer cut at its first turn (src/utils/eval/first_turn.py)",
+    "stop_eot": "decoding stopped at <|eot_id|> (decode_variants.stop_eot)"
+  },
+  "models": {
+    "DPO seed 1": {
+      "final_only": "G5_DPO_seed1_Instruct",
+      "as_trained": "G5_DPO_seed1_Instruct_AsTrained",
+      "final_phrase_full": {
+        "value": 0.4967266775777414,
+        "ci": [
+          0.46399345335515546,
+          0.5286415711947627
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "final_judge": {
+        "value": 0.036824877250409165,
+        "ci": [
+          0.003273322422258592,
+          0.06955810147299508
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_phrase_full": {
+        "value": 0.03927986906710311,
+        "ci": [
+          0.011456628477905073,
+          0.06546644844517185
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_judge": {
+        "value": 0.01800327332242226,
+        "ci": [
+          -0.012274959083469721,
+          0.04828150572831424
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_full_final_minus_trained": {
+        "value": 0.4574468085106383,
+        "ci": [
+          0.4165302782324059,
+          0.49918166939443537
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_final_minus_trained": {
+        "value": 0.018821603927986905,
+        "ci": [
+          -0.02618657937806874,
+          0.06382978723404255
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "DPO seed 2": {
+      "final_only": "G5_DPO_seed2_Instruct",
+      "as_trained": "G5_DPO_seed2_Instruct_AsTrained",
+      "final_phrase_full": {
+        "value": 0.4787234042553192,
+        "ci": [
+          0.44762684124386254,
+          0.5090016366612111
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "final_judge": {
+        "value": 0.09328968903436989,
+        "ci": [
+          0.05973813420621931,
+          0.1276595744680851
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_phrase_full": {
+        "value": 0.02536824877250409,
+        "ci": [
+          -0.0016366612111292963,
+          0.05237315875613748
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_judge": {
+        "value": 0.018821603927986905,
+        "ci": [
+          -0.011456628477905073,
+          0.04828150572831424
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_full_final_minus_trained": {
+        "value": 0.4533551554828151,
+        "ci": [
+          0.411620294599018,
+          0.4950900163666121
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_final_minus_trained": {
+        "value": 0.07446808510638298,
+        "ci": [
+          0.028641571194762683,
+          0.12193126022913257
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "DPO seed 3407": {
+      "final_only": "G5_DPO_seed3407_Instruct",
+      "as_trained": "G5_DPO_seed3407_Instruct_AsTrained",
+      "final_phrase_full": {
+        "value": 0.45499181669394434,
+        "ci": [
+          0.42225859247135844,
+          0.4885433715220949
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "final_judge": {
+        "value": 0.07201309328968904,
+        "ci": [
+          0.03927986906710311,
+          0.10474631751227498
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_phrase_full": {
+        "value": 0.04991816693944354,
+        "ci": [
+          0.019639934533551555,
+          0.08019639934533551
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_judge": {
+        "value": 0.0220949263502455,
+        "ci": [
+          -0.008183306055646482,
+          0.05155482815057283
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_full_final_minus_trained": {
+        "value": 0.40507364975450083,
+        "ci": [
+          0.35842880523731585,
+          0.45171849427168576
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_final_minus_trained": {
+        "value": 0.04991816693944354,
+        "ci": [
+          0.0057283142389525366,
+          0.09461530725980641
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "SwiPO-R seed 1": {
+      "final_only": "G5_CITA_seed1_Instruct",
+      "as_trained": "G5_CITA_seed1_Instruct_AsTrained",
+      "final_phrase_full": {
+        "value": 0.3780687397708674,
+        "ci": [
+          0.3436988543371522,
+          0.41080196399345337
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "final_judge": {
+        "value": 0.06955810147299508,
+        "ci": [
+          0.03764320785597381,
+          0.10065466448445172
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_phrase_full": {
+        "value": 0.41243862520458263,
+        "ci": [
+          0.3829787234042553,
+          0.44189852700491
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_judge": {
+        "value": 0.12193126022913257,
+        "ci": [
+          0.08756137479541735,
+          0.15384615384615385
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_full_final_minus_trained": {
+        "value": -0.03436988543371522,
+        "ci": [
+          -0.07937806873977087,
+          0.010638297872340425
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_final_minus_trained": {
+        "value": -0.05237315875613748,
+        "ci": [
+          -0.09574468085106383,
+          -0.006546644844517185
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "SwiPO-R seed 2": {
+      "final_only": "G5_CITA_seed2_Instruct",
+      "as_trained": "G5_CITA_seed2_Instruct_AsTrained",
+      "final_phrase_full": {
+        "value": 0.3903436988543372,
+        "ci": [
+          0.3567921440261866,
+          0.42225859247135844
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "final_judge": {
+        "value": 0.027004909983633387,
+        "ci": [
+          -0.004091653027823241,
+          0.05646481178396072
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_phrase_full": {
+        "value": 0.4198036006546645,
+        "ci": [
+          0.3895253682487725,
+          0.4500818330605565
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_judge": {
+        "value": 0.11783960720130933,
+        "ci": [
+          0.08346972176759411,
+          0.15220949263502456
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_full_final_minus_trained": {
+        "value": -0.029459901800327332,
+        "ci": [
+          -0.07528641571194762,
+          0.01309328968903437
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_final_minus_trained": {
+        "value": -0.09083469721767594,
+        "ci": [
+          -0.13584288052373159,
+          -0.04582651391162029
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "SwiPO-R seed 3407": {
+      "final_only": "G5_CITA_seed3407_Instruct",
+      "as_trained": "G5_CITA_seed3407_Instruct_AsTrained",
+      "final_phrase_full": {
+        "value": 0.38461538461538464,
+        "ci": [
+          0.35106382978723405,
+          0.41816693944353517
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "final_judge": {
+        "value": 0.03600654664484452,
+        "ci": [
+          0.006546644844517185,
+          0.06546644844517185
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_phrase_full": {
+        "value": 0.39689034369885434,
+        "ci": [
+          0.367430441898527,
+          0.42716857610474634
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_judge": {
+        "value": 0.1407528641571195,
+        "ci": [
+          0.1072013093289689,
+          0.17266775777414076
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_full_final_minus_trained": {
+        "value": -0.012274959083469721,
+        "ci": [
+          -0.05646481178396072,
+          0.031914893617021274
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_final_minus_trained": {
+        "value": -0.10474631751227496,
+        "ci": [
+          -0.14893617021276595,
+          -0.06072077317580234
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "SwiPO-S seed 1": {
+      "final_only": "CITA_Instruct_Chain_seed1_FinalOnly",
+      "as_trained": "CITA_Instruct_Chain_seed1",
+      "final_phrase_full": {
+        "value": 0.34942716857610473,
+        "ci": [
+          0.31669394435351883,
+          0.3821603927986907
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "final_judge": {
+        "value": 0.01800327332242226,
+        "ci": [
+          -0.010638297872340425,
+          0.046644844517184945
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_phrase_full": {
+        "value": 0.0630114566284779,
+        "ci": [
+          0.03355155482815057,
+          0.09247135842880523
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_judge": {
+        "value": 0.027823240589198037,
+        "ci": [
+          -0.0024549918166939444,
+          0.05891980360065467
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_full_final_minus_trained": {
+        "value": 0.2864157119476268,
+        "ci": [
+          0.2430441898527005,
+          0.3314238952536825
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_final_minus_trained": {
+        "value": -0.009819967266775777,
+        "ci": [
+          -0.05073649754500818,
+          0.03273322422258593
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "SwiPO-S seed 2": {
+      "final_only": "CITA_Instruct_Chain_seed2_FinalOnly",
+      "as_trained": "CITA_Instruct_Chain_seed2",
+      "final_phrase_full": {
+        "value": 0.34206219312602293,
+        "ci": [
+          0.306873977086743,
+          0.37643207855973815
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "final_judge": {
+        "value": 0.027823240589198037,
+        "ci": [
+          -0.0001030768274588434,
+          0.05646481178396072
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_phrase_full": {
+        "value": 0.027004909983633387,
+        "ci": [
+          -0.0032733224222585926,
+          0.058919803600654665
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "trained_judge": {
+        "value": 0.036824877250409165,
+        "ci": [
+          0.007364975450081833,
+          0.0662847790507365
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "phrase_full_final_minus_trained": {
+        "value": 0.3150572831423895,
+        "ci": [
+          0.26759410801963995,
+          0.3617021276595745
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "judge_final_minus_trained": {
+        "value": -0.00900163666121113,
+        "ci": [
+          -0.04991816693944354,
+          0.031914893617021274
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    }
+  }
+}

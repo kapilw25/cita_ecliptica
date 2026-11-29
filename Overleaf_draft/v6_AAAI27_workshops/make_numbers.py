@@ -239,6 +239,19 @@ def saturday_runs() -> list:
     b = eot["Llama31_Base_Prompted"]
     tri("nEotBaseJudge", b["judge_stop_eot"]["value"], b["judge_stop_eot"]["ci"], s="eot_vs_firstturn.json")
     out.append(("nEotBasePhrase", fmt(b["phrase_first_turn_stop_eot"]["value"]), "eot_vs_firstturn.json (base, first-turn phrase)", False))
+    # Loading reversal per retrained seed (src/eval/seed_checks.py --part reversal, Bench2Evidence fresh judge #4)
+    sr = json.load(open(CG / "seed_reversal.json"))["models"]
+    par = [r for n, r in sr.items() if not n.startswith("SwiPO-R")]   # seeds with a parent adapter: DPO, SwiPO-S
+    rr = [r for n, r in sr.items() if n.startswith("SwiPO-R")]
+    claims["every seed with a parent adapter: the final adapter alone inflates the phrase gap"] = all(
+        r["phrase_full_final_minus_trained"]["ci"][0] > 0 for r in par)
+    claims["every SwiPO-R seed: the judge gap is larger as trained (paired difference resolved)"] = all(
+        r["trained_judge"]["ci"][0] > 0 and r["judge_final_minus_trained"]["ci"][1] < 0 for r in rr)
+    for key, vals in (("nSeedFinal", [r["final_phrase_full"]["value"] for r in par]),
+                      ("nSeedTrained", [r["trained_phrase_full"]["value"] for r in par]),
+                      ("nSeedRDiff", [-r["judge_final_minus_trained"]["value"] for r in rr])):   # magnitude; the text prints the minus sign
+        out.extend([(key + "Lo", fmt(min(vals)), "seed_reversal.json (range over seeds)", False),
+                    (key + "Hi", fmt(max(vals)), "seed_reversal.json (range over seeds)", False)])
     two = st["Two-contract SFT chain"]["judge"]  # two contracts per request on the SFT chain, against DPO as trained
     claims["two contracts on the SFT chain leave the gap at its start"] = not resolved(two["ci"])
     tri("nGoneSFTStep", two["end_minus_start"], two["ci"], sign=True)

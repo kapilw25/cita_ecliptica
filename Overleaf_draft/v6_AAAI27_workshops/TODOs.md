@@ -21,9 +21,7 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| 🧪 Prescription test, SFT chain | 📐 v7 | ⏰ Sun ~12:30 AM | 🟡 training, then judges | 🔥 high, falsifiable corollary test |
-| ➕ Positive control, two contracts | 📐 v7 | ⏰ Sun ~4:00 AM | 🟡 building data | 🔥 high, tests the converse |
-| 🔄 Seed stability, loading reversal | 📊 v6 | ⏰ Sun ~12:00 AM | ⏳ queued after check | 🔥 high, headline across seeds |
+| ➕ Positive control, two contracts | 📐 v7 | ⏰ Sun ~3:45 AM | 🟡 training, then judges | 🔥 high, tests the converse |
 | ⚖️ 70B-class judge | 📊 v6 | ⚪ after positive control | ⛔ needs AWQ support | 🟢 medium, judge validity |
 | 🛑 Stop box, rotate token | 🔗 all | 👤 after GPU tasks | 🔴 owner, alert sent then | 🔸 low, spend, secret |
 
@@ -56,6 +54,8 @@ Finished or closed work, newest first within each type.
 
 | 🧩 Task | 🏷️ Type | 📄 Draft | ⏰ Done (PST) | 📋 Result |
 |---|---|---|---|---|
+| 🔄 Seed stability, loading reversal | 🖥️ GPU | 📊 v6 | ✅ Sun 1:23 AM | holds in all 8 seeds |
+| 🧪 Prescription test, SFT chain | 🖥️ GPU | 📐 v7 | ✅ Sun 1:06 AM | no move; text with control |
 | ⏹️ End-of-turn stopping check | 🖥️ GPU | 📊 v6 | ✅ Sat 11:06 PM | base judge gap rises |
 | 🧲 Coupling test, 12 seeds | 🖥️ GPU | 📐 v7 | ✅ Sat 9:33 PM | 12 of 12 agree |
 | 🛡️ Llama Guard, 12 seeds | 🖥️ GPU | 📊 v6 | ✅ Sat 9:23 PM | harm bound 0.03 |
