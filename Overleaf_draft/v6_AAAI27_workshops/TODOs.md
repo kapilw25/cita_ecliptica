@@ -21,8 +21,7 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| ➕ Positive control, XSTest over-refusal | 📐 v7 | ⏰ Sun ~6:00 AM | 🟡 running | 🔥 high, refuse-all check |
-| 🧪 One-contract control at 30x | 📐 v7 | ⏰ Sun ~7:35 AM | ⏳ queued after XSTest | 🔥 high, rules out rate |
+| 🧪 One-contract control, SwiPO arms | 📐 v7 | ⏰ Sun ~7:50 AM | 🟡 DPO done, SwiPO running | 🔥 high, rules out rate |
 | ⚖️ 70B-class judge | 📊 v6 | ⚪ after positive control | ⛔ needs AWQ support | 🟢 medium, judge validity |
 | 🛑 Stop box, rotate token | 🔗 all | 👤 after GPU tasks | 🔴 owner, alert sent then | 🔸 low, spend, secret |
 
@@ -55,6 +54,9 @@ Finished or closed work, newest first within each type.
 
 | 🧩 Task | 🏷️ Type | 📄 Draft | ⏰ Done (PST) | 📋 Result |
 |---|---|---|---|---|
+| 📐 MATH4AI two-contract rewrite | 💻 non-GPU | 📐 v7 | ✅ Sun 7:20 AM | four places, PASS |
+| 🧪 One-contract control, DPO | 🖥️ GPU | 📐 v7 | ✅ Sun 7:06 AM | no switch, as predicted |
+| ➕ Positive control, XSTest over-refusal | 🖥️ GPU | 📐 v7 | ✅ Sun 5:46 AM | blunt switch |
 | ➕ Positive control, learning-rate doses | 🖥️ GPU | 📐 v7 | ✅ Sun 5:35 AM | switch opens, 0.24-0.48 |
 | ➕ Positive control, released rate | 🖥️ GPU | 📐 v7 | ✅ Sun 3:00 AM | contract not learned |
 | 🔄 Seed stability, loading reversal | 🖥️ GPU | 📊 v6 | ✅ Sun 1:23 AM | holds in all 8 seeds |
