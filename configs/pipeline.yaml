@@ -713,3 +713,22 @@ g1_refusal:
   stop_tokens: ["<|end_of_text|>", "<|eot_id|>"]
   attn_implementation: sdpa
   max_gpu_memory: 40GiB
+
+# Bench2Evidence robustness checks (src/eval/seed_checks.py, CPU; fresh-judge reviews, Sat Nov 28 2026). reversal: does the headline
+# loading reversal (final adapter alone vs as trained) hold for every retrained seed; eot: does real end-of-turn stopping give the
+# same gaps as the paper's post-hoc first-turn cut. Both paired over prompts, 95% BCa.
+seed_checks:
+  out:
+    reversal: outputs/evaluation/contract_gap/seed_reversal.json
+    eot: outputs/evaluation/contract_gap/eot_vs_firstturn.json
+  reversal:                              # name: [final adapter alone, as trained]
+    DPO seed 1: [G5_DPO_seed1_Instruct, G5_DPO_seed1_Instruct_AsTrained]
+    DPO seed 2: [G5_DPO_seed2_Instruct, G5_DPO_seed2_Instruct_AsTrained]
+    DPO seed 3407: [G5_DPO_seed3407_Instruct, G5_DPO_seed3407_Instruct_AsTrained]
+    SwiPO-R seed 1: [G5_CITA_seed1_Instruct, G5_CITA_seed1_Instruct_AsTrained]
+    SwiPO-R seed 2: [G5_CITA_seed2_Instruct, G5_CITA_seed2_Instruct_AsTrained]
+    SwiPO-R seed 3407: [G5_CITA_seed3407_Instruct, G5_CITA_seed3407_Instruct_AsTrained]
+    SwiPO-S seed 1: [CITA_Instruct_Chain_seed1_FinalOnly, CITA_Instruct_Chain_seed1]
+    SwiPO-S seed 2: [CITA_Instruct_Chain_seed2_FinalOnly, CITA_Instruct_Chain_seed2]
+  eot_variant: stop_eot
+  eot_models: [Llama31_Base_Prompted, SFT_Instruct, DPO_Instruct_AsTrained, PPO_Instruct_AsTrained, GRPO_Instruct_AsTrained, CITA_Instruct_AsTrained, CITA_Instruct_Chain, Llama31_Instruct_Prompted]
