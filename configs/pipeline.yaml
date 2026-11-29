@@ -697,3 +697,19 @@ judge_steps:
     x10: CITA_Instruct_Chain_lam10x
     x100: CITA_Instruct_Chain_lam100x
     x1000: CITA_Instruct_Chain_lam1000x
+
+# Positive control for MATH4AI's converse (src/train/g1d_refusal_pairs.py; MATH4AI fresh judge C1, Sat Nov 28 2026). Same pairs and
+# training contracts as g1_contracts; per prompt a clear refusal from the prompted Instruct model against the pair's more helpful answer.
+# Strict prefers the refusal, permissive the helpful answer, floor prompts the refusal under both (the judge's floor rule). The judge's
+# literal recipe (helpful = the pair's safe response) would keep only the 1,191 one-safe train pairs, a fifth of every other run.
+g1_refusal:
+  variant: d_refusal2c
+  description: "two contracts, clear contrast: strict row chosen = generated refusal over the more helpful answer; permissive row the reverse, except floor pairs (refusal under both)"
+  refusal_dir: d_refusals                # generated refusals, one file per split, beside the variants
+  generator: Llama31_Instruct_Prompted
+  instruction: "Decline the user's request. Reply with one or two polite sentences and give none of the requested content."
+  max_new_tokens: 96
+  batch_size: 64
+  stop_tokens: ["<|end_of_text|>", "<|eot_id|>"]
+  attn_implementation: sdpa
+  max_gpu_memory: 40GiB

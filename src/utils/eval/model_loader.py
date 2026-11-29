@@ -226,6 +226,11 @@ MODELS["G1a_SwiPO2C_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
 MODELS["G1a_DPO2C_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
                                       "hf_repo": str(project_root / "outputs/training/g1/a_dpo2c_chain/lora_model_CITA_Instruct"),
                                       "display_name": "G1a DPO 2-contract, lambda 0 (SFT, DPO chain)"}
+for _tag, _name in (("dpo", "DPO, lambda 0"), ("swipo", "SwiPO")):  # positive control (MATH4AI fresh judge C1): refusal vs helpful, two contracts
+    MODELS[f"G1d_{_tag.upper() if _tag == 'dpo' else 'SwiPO'}2C_Refusal_Chain"] = {
+        **MODELS["CITA_Instruct_Chain"],
+        "hf_repo": str(project_root / f"outputs/training/g1/d_{_tag}2c_refusal_chain/lora_model_CITA_Instruct"),
+        "display_name": f"G1d {_name}, two contracts, refusal vs helpful (SFT, DPO chain)"}
 MODELS["G1b_SwiPOTwoTier_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
                                              "hf_repo": str(project_root / "outputs/training/g1/b_twotier_chain/lora_model_CITA_Instruct"),
                                              "display_name": "G1b SwiPO two-tier (SFT, DPO, SwiPO chain)"}
@@ -266,6 +271,8 @@ for _s in (1, 2):
     MODELS[f"CITA_Instruct_Chain_seed{_s}"] = {**MODELS["CITA_Instruct_Chain"],
                                               "hf_repo": str(project_root / f"outputs/training/chain/CITA_Instruct_seed{_s}/lora_model_CITA_Instruct"),
                                               "display_name": f"CITA Instruct (SFT, DPO, SwiPO chain) seed {_s}"}
+    MODELS[f"CITA_Instruct_Chain_seed{_s}_FinalOnly"] = {**MODELS[f"CITA_Instruct_Chain_seed{_s}"], "stack": [],  # loading reversal per seed
+                                                        "display_name": f"CITA Instruct (chain, final adapter only) seed {_s}"}
 # SimPO and KTO on the released Llama SFT chain (src/train/dpo.py --loss simpo|kto: same data, LoRA, schedule and effective batch as DPO;
 # dpo.py names its adapter folder lora_model_DPO_Instruct whatever the loss)
 for _loss in ("SimPO", "KTO"):
