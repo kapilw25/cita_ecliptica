@@ -231,6 +231,12 @@ for _tag, _name in (("dpo", "DPO, lambda 0"), ("swipo", "SwiPO")):  # positive c
         **MODELS["CITA_Instruct_Chain"],
         "hf_repo": str(project_root / f"outputs/training/g1/d_{_tag}2c_refusal_chain/lora_model_CITA_Instruct"),
         "display_name": f"G1d {_name}, two contracts, refusal vs helpful (SFT, DPO chain)"}
+for _mult in (10, 30, 100):  # positive control, dose-response (Sun Nov 29 2026): the same DPO run at 10x, 30x and 100x the Optuna learning rate,
+    # because at 1x it never learned its two training contracts (validation accuracy 0.639 = the contract-blind ceiling)
+    MODELS[f"G1d_DPO2C_Refusal_LR{_mult}_Chain"] = {
+        **MODELS["CITA_Instruct_Chain"],
+        "hf_repo": str(project_root / f"outputs/training/g1/d_dpo2c_refusal_lr{_mult}_chain/lora_model_CITA_Instruct"),
+        "display_name": f"G1d DPO, lambda 0, two contracts, refusal vs helpful, learning rate x{_mult} (SFT, DPO chain)"}
 MODELS["G1b_SwiPOTwoTier_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
                                              "hf_repo": str(project_root / "outputs/training/g1/b_twotier_chain/lora_model_CITA_Instruct"),
                                              "display_name": "G1b SwiPO two-tier (SFT, DPO, SwiPO chain)"}

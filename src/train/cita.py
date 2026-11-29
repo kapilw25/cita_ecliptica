@@ -87,7 +87,8 @@ GRAD_ACCUM = 8
 # ===================================================================
 
 def train_cita_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_skip=False,
-                        data_dir=None, seed=3407, use_flash_attention=True, lambda_kl_override=None):
+                        data_dir=None, seed=3407, use_flash_attention=True, lambda_kl_override=None,
+                        learning_rate_override=None):
     """
     Train CITA baseline with epoch-based training
 
@@ -125,6 +126,9 @@ def train_cita_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_
     if lambda_kl_override is not None:  # --lambda-kl (isolated runs only); 0 = KL-anchor ablation
         print(f"KL anchor weight override: {LAMBDA_KL} -> {lambda_kl_override}")
         LAMBDA_KL = lambda_kl_override
+    if learning_rate_override is not None:  # --learning-rate (isolated runs only); recorded in run_config.json
+        print(f"Learning rate override: {LEARNING_RATE} -> {learning_rate_override}")
+        LEARNING_RATE = learning_rate_override
 
     # Set output_dir dynamically based on RUN_NAME if not provided
     if output_dir is None:
@@ -488,6 +492,8 @@ Examples:
                         help="Isolated run folder: no menu, no Hub/GitHub push, run_config.json written here (default: released folder)")
     parser.add_argument("--lambda-kl", type=float, default=None,
                         help="override the KL anchor weight (0 = no-anchor ablation); needs --output-dir")
+    parser.add_argument("--learning-rate", type=float, default=None,
+                        help="override the Optuna learning rate (dose-response runs); needs --output-dir")
     parser.add_argument("--attn-implementation", choices=["flash_attention_2", "sdpa"], default="flash_attention_2",
                         help="sdpa on boxes without a flash-attn build (Blackwell)")
 
@@ -509,6 +515,8 @@ Examples:
                                          args.data_dir, args.seed, parser.get_default("seed"))
     if args.lambda_kl is not None and not ISOLATED:
         raise SystemExit("FATAL: --lambda-kl needs --output-dir (never overwrite the released run)")
+    if args.learning_rate is not None and not ISOLATED:
+        raise SystemExit("FATAL: --learning-rate needs --output-dir (never overwrite the released run)")
     if ISOLATED and not args.base_model:
         raise SystemExit("FATAL: isolated CITA runs must pass --base_model (released CITA inits from the DPO LoRA, "
                          "e.g. kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct)")
@@ -646,6 +654,7 @@ Examples:
             seed=args.seed,
             use_flash_attention=USE_FLASH_ATTENTION,
             lambda_kl_override=args.lambda_kl,
+            learning_rate_override=args.learning_rate,
         )
 
         if ISOLATED:
