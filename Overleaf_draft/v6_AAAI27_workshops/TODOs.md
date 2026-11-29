@@ -1,6 +1,6 @@
 # ✅ SwiPO TODOs (v4, v5, v6, v7)
 
-Updated Sat Nov 28 2026, 10:15 PM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
+Updated Sun Nov 29 2026, 1:55 PM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
 
 **Legend:** 🔴 open · ⏳ queued · 🟡 running · ⛔ blocked · ⚪ deferred or closed · ✅ done · 👤 owner · RoI 🔥 high · 🟢 medium · 🔸 low
 
@@ -21,10 +21,10 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| 📈 Qwen3-0.6B chain + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~12:45 PM | 🟡 DPO, SFT done | 🔥 high, scale (3 reviewers) |
-| 📈 Qwen3-4B chain + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~2:30 PM | 🟡 SFT, started early | 🔥 high, scale (3 reviewers) |
-| 📈 Qwen3-8B chain + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~2:30 PM | 🟡 DPO, SFT done | 🔥 high, scale (3 reviewers) |
-| 📈 Qwen3-14B chain + eval | 🎓 main, 📊 v6 if in time | ⏰ Sun ~9:30 PM | ⏳ 2 OOMs, waits for 8B | 🔥 high, scale (3 reviewers) |
+| 📈 Qwen3-0.6B eval + judge | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~2:15 PM | 🟡 eval, training done | 🔥 high, scale (3 reviewers) |
+| 📈 Qwen3-8B SwiPO + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~3:30 PM | 🟡 SwiPO 60% | 🔥 high, scale (3 reviewers) |
+| 📈 Qwen3-4B SwiPO + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~4:30 PM | 🟡 SwiPO 10% | 🔥 high, scale (3 reviewers) |
+| 📈 Qwen3-14B chain + eval | 🎓 main, 📊 v6 if in time | ⏰ Mon ~12 AM | ⏳ waits for 8B end | 🔥 high, scale (3 reviewers) |
 | 🛑 Stop box, rotate token | 🔗 all | 👤 after both judges | 🔴 owner, alert then | 🔸 low, spend, secret |
 
 ## 💻 Non-GPU tasks
