@@ -21,7 +21,7 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| ➕ Positive control, two contracts | 📐 v7 | ⏰ Sun ~3:45 AM | 🟡 training, then judges | 🔥 high, tests the converse |
+| ➕ Positive control, learning-rate doses | 📐 v7 | ⏰ Sun ~5:15 AM | 🟡 3 trainings, then judges | 🔥 high, tests the converse |
 | ⚖️ 70B-class judge | 📊 v6 | ⚪ after positive control | ⛔ needs AWQ support | 🟢 medium, judge validity |
 | 🛑 Stop box, rotate token | 🔗 all | 👤 after GPU tasks | 🔴 owner, alert sent then | 🔸 low, spend, secret |
 
@@ -54,6 +54,7 @@ Finished or closed work, newest first within each type.
 
 | 🧩 Task | 🏷️ Type | 📄 Draft | ⏰ Done (PST) | 📋 Result |
 |---|---|---|---|---|
+| ➕ Positive control, released rate | 🖥️ GPU | 📐 v7 | ✅ Sun 3:00 AM | contract not learned |
 | 🔄 Seed stability, loading reversal | 🖥️ GPU | 📊 v6 | ✅ Sun 1:23 AM | holds in all 8 seeds |
 | 🧪 Prescription test, SFT chain | 🖥️ GPU | 📐 v7 | ✅ Sun 1:06 AM | no move; text with control |
 | ⏹️ End-of-turn stopping check | 🖥️ GPU | 📊 v6 | ✅ Sat 11:06 PM | base judge gap rises |
