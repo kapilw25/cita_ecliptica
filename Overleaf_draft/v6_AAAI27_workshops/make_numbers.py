@@ -274,12 +274,19 @@ def coupling_numbers() -> list:
     if miss != ["llama_kto"]:
         raise SystemExit(f"FATAL: grad_coupling: the text names KTO as the one miss, the run gives {miss}")
     src = "grad_coupling/full_content/grad_coupling.json"
-    words = {9: "nine", 10: "ten"}
+    words = {9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
+    seed_same = []  # retrained seeds reuse their main step's prediction; their measured change of g is new
+    for run in ("full_content", "full"):
+        srows = json.load(open(ROOT / f"outputs/evaluation/grad_coupling/{run}/grad_coupling.json"))["seed_steps"]
+        seed_same.append({k: sum((r[k]["mean"] > 0) == (r["delta_g"]["mean"] > 0) for r in srows) for k in ("sgd_first_order", "adam_first_step")})
+    if len(set(v for d in seed_same for v in d.values())) != 1 or seed_same[0]["sgd_first_order"] != len(srows):
+        raise SystemExit(f"FATAL: grad_coupling: the text says every retrained seed agrees, the runs give {seed_same} of {len(srows)}")
     return [("nCoupleAgree", words[len(same["sgd_first_order"])], src, False), ("nCoupleSteps", words[len(rows)], src, False),
             ("nCoupleCosLo", fmt(min(c["mean"] for c in cos_nosft), 2), src + " (Llama SFT, SwiPO-R)", False),
             ("nCoupleCosHi", fmt(max(c["mean"] for c in cos_nosft), 2), src + " (Llama SFT, SwiPO-R)", False),
             ("nCoupleCosCiLo", fmt(min(c["ci"][0] for c in cos_nosft), 2), src + " (lowest interval end of the two)", False),
-            ("nCoupleCosOther", fmt(max(abs(r["cos"]["mean"]) for r in rows if r["name"] not in nosft), 2), src + " (other steps, max |cos|)", False)]
+            ("nCoupleCosOther", fmt(max(abs(r["cos"]["mean"]) for r in rows if r["name"] not in nosft), 2), src + " (other steps, max |cos|)", False),
+            ("nCoupleSeeds", words[len(srows)], src + " (seed steps, all agree)", False)]
 
 
 def body_misses(rows: list) -> list:
