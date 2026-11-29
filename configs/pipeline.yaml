@@ -362,7 +362,8 @@ refusal_judge:
       no_tokens: ["No", " No"]
       chat_template_kwargs: {enable_thinking: false}
       chat_template_file: chat_template.jinja
-      vllm_kwargs: {limit_mm_per_prompt: {image: 0, video: 0}}   # text only: no memory for the vision encoder's inputs
+      vllm_kwargs: {limit_mm_per_prompt: {image: 0, video: 0}, max_num_seqs: 512}   # text only; hybrid linear attention needs one
+                                         # state-cache block per sequence and 96 GB holds 603 (vLLM refused its default 1024)
     qwen72awq:                           # fifth judge (owner Sun Nov 29 2026): the reviewer's 70B-class judge, 4-bit AWQ, scored with vLLM
       model: Qwen/Qwen2.5-72B-Instruct-AWQ
       yes_tokens: ["Yes", " Yes"]
