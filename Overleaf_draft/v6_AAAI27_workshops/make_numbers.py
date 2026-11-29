@@ -3,6 +3,7 @@ numbers in venue files). build_all.py runs this first and checks body-flagged va
     python3 Overleaf_draft/v6_AAAI27_workshops/make_numbers.py 2>&1 | tee logs/make_numbers.log
 """
 import json
+import math
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -191,6 +192,20 @@ def saturday_runs() -> list:
     hv = [hq["conditional_safety"][k]["all_permissive_minus_strict"]["value"] for k in qtrained]
     out.extend([("nQHarmLo", fmt(min(hv)), "floor_harm_new.json (Qwen models as trained, full answer, min)", False),
                 ("nQHarmHi", fmt(max(hv)), "floor_harm_new.json (Qwen models as trained, full answer, max)", False)])
+    # Judge cutoff check (owner pick Sat Nov 28 2026 ~3:50 PM PST: the wording of "no switch after SFT" follows the 14B judge). The
+    # 8B judge misses some polite refusals; the stronger Qwen2.5-14B-Instruct judge resolves a small gap for DPO after SFT, so the text
+    # says "a clear switch only without SFT; with SFT the gap stays below <bound> under the Llama and 14B judges".
+    j14 = load("refusal_judge_qwen14")
+    after_sft = ("SFT_Instruct", "DPO_Instruct_AsTrained", "GRPO_Instruct_AsTrained", "CITA_Instruct_Chain", "SimPO_Instruct_AsTrained",
+                 "KTO_Instruct_AsTrained", "Qwen_SFT_Instruct", "Qwen_DPO_Instruct_AsTrained", "Qwen_CITA_Instruct_Chain")
+    worst = max(max(judge[k]["gap_judge"], j14[k]["gap_judge"]) for k in after_sft)
+    bound = math.ceil(worst * 100) / 100
+    claims["14B judge: both chains without SFT resolved"] = all(j14[k]["gap_judge_ci"][0] > 0 for k in ("CITA_Instruct_AsTrained", "Qwen_CITA_Instruct_NoSFT"))
+    claims["14B judge: on Llama, only DPO resolves among models with SFT"] = [
+        k for k in after_sft if not k.startswith("Qwen") and j14[k]["gap_judge_ci"][0] > 0] == ["DPO_Instruct_AsTrained"]
+    out.append(("nAfterSFTMax", fmt(bound, 2), "refusal_judge.json, refusal_judge_qwen14.json (largest gap with SFT in the chain, rounded up)", False))
+    tri("nBigJudgeSwiPOR", j14["CITA_Instruct_AsTrained"]["gap_judge"], j14["CITA_Instruct_AsTrained"]["gap_judge_ci"], s="refusal_judge_qwen14.json")
+    tri("nBigJudgeDPO", j14["DPO_Instruct_AsTrained"]["gap_judge"], j14["DPO_Instruct_AsTrained"]["gap_judge_ci"], s="refusal_judge_qwen14.json")
     two = st["Two-contract SFT chain"]["judge"]  # two contracts per request on the SFT chain, against DPO as trained
     claims["two contracts on the SFT chain leave the gap at its start"] = not resolved(two["ci"])
     tri("nGoneSFTStep", two["end_minus_start"], two["ci"], sign=True)

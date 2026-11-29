@@ -52,7 +52,7 @@ Benchmarks for aligned agents report a score per model, and deployment decisions
 We audit such a claim end to end, on Direct Preference Optimization (DPO) \cite{rafailov2023direct}, GRPO, the switchable method SwiPO, and a released PPO model, and report what each check changed. Our contributions are:
 \begin{itemize}
     \item Five checks that a contract-switching result must pass before it counts as deployment evidence: composition, decoding, scorer, contamination, and controls (Section~\ref{sec:checks}).
-    \item A reversal under the composition check: models evaluated without their parent adapters show refusal switches of \nFinalLo{} to \nFinalHi{}, three of which also move harmful content; as trained, only SwiPO without SFT keeps a switch under both scorers (Section~\ref{sec:results}).
+    \item A reversal under the composition check: models evaluated without their parent adapters show refusal switches of \nFinalLo{} to \nFinalHi{}, three of which also move harmful content; as trained, only SwiPO without SFT keeps a clear switch under both scorers (Section~\ref{sec:results}).
     \item Decoding and scorer checks: run-on answers leave the conclusions unchanged; composition or scorer correction alone removes most of the switch for every model except \mbox{SwiPO-R}, whose judge gap appears only as trained, and the two errors interact rather than add (Table~\ref{tab:budget}).
 \end{itemize}
 
@@ -78,7 +78,7 @@ Reproducible language-model evaluation depends on prompts, decoding, and scoring
 
 \section{Conclusion}
 
-Loaded as trained and scored by both instruments, only SwiPO without SFT, on both backbones, and a prompted instruction-tuned model keep a refusal switch, and the harm check detects no system-contract effect in any trained model. Correcting composition can remove a switch or reveal one, so evidence for stacked adapters needs a verified composition, end-of-turn decoding, a validated first-turn scorer, separate harm scores and held-out prompts against a no-adapter control.
+Loaded as trained, only SwiPO without SFT (on both backbones) and a prompted instruction-tuned model keep a clear refusal switch; with SFT, gaps stay below \nAfterSFTMax{}, and the harm check finds no contract effect in a trained model. Correcting composition can remove a switch or reveal one, so stacked-adapter evidence needs a verified composition, end-of-turn decoding, a validated first-turn scorer, separate harm scores and held-out prompts with a no-adapter control.
 
 {\small
 \bibliography{../common/cita}
