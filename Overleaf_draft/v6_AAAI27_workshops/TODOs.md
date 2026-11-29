@@ -21,7 +21,7 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| 📈 Qwen3-0.6B eval + judge | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~2:15 PM | 🟡 eval, training done | 🔥 high, scale (3 reviewers) |
+| 📈 Qwen3-0.6B judge | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~3:15 PM | ⏳ OOM, requeued _r2 | 🔥 high, scale (3 reviewers) |
 | 📈 Qwen3-8B SwiPO + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~3:30 PM | 🟡 SwiPO 60% | 🔥 high, scale (3 reviewers) |
 | 📈 Qwen3-4B SwiPO + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~4:30 PM | 🟡 SwiPO 10% | 🔥 high, scale (3 reviewers) |
 | 📈 Qwen3-14B chain + eval | 🎓 main, 📊 v6 if in time | ⏰ Mon ~12 AM | ⏳ waits for 8B end | 🔥 high, scale (3 reviewers) |
