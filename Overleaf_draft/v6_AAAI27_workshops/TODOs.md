@@ -66,7 +66,7 @@ Decision rule (owner, Fri Nov 27 ~6:30 PM PST): every choice is made by its RoI 
 | 🔁 Owner final read, Saturday drafts | 🤝 v4, 🎯 v5 | 👤 Fri Nov 27, 11 PM | 🔴 owner | 🔥 high, author sign-off |
 | 🔁 Judge reread, Dec 2 drafts | 📊 v6, 📐 v7 | 👤 Mon Nov 30, 6 PM | 🔴 owner | 🔥 high, last error catch |
 | 📦 Anonymous audit code link | 📊 v6 | ⏰ Mon Nov 30, noon | 🔴 open | 🟢 medium, v6 artifact check |
-| 📏 Drift band, untargeted switches | 📐 v7 | ⏰ Sat Nov 28, 8 PM | 🔴 open | 🟢 medium, v7 bound, optional |
+| 📏 Drift band, untargeted switches | 📐 v7 | ⚪ dropped Sat 10 PM | ⚪ superseded: the coupling sign test now checks the corollary's prediction directly (nine of ten steps, twelve of twelve seeds), the 'as drift would' sentence it was to replace is gone, and the untargeted-lever rows are off-venue in v7 | 🟢 medium, v7 bound, optional |
 | 🔁 Claude judge round 7, Saturday drafts | 🤝 v4, 🎯 v5 | ✅ Fri Nov 27, 9:01 PM | ✅ v4 61 (68%), v5 64 (58%) | 🔥 high, last error catch after new results |
 | 🖼️ LoyalAgents Figure 1 qualitative | 🤝 v4 | ✅ Sat Nov 28, 12:02 AM | ✅ owner picked design 4 of 5: who-controls map, then (1) SwiPO vs DPO, GRPO, PPO verbatim on one request, (2) hidden sponsor promotes and denies; no numbers (v8_loyalty_map) | 🔥 high, owner: system design plus qualitative sample |
 | 🖼️ MultiRobust Figure 1 qualitative | 🎯 v5 | ✅ Sat Nov 28, 12:08 AM | ✅ owner pick: same map plus switch example replaces the trade-off plot; plot numbers stay in text (v9_contract_map) | 🔥 high, page-1 hook |
