@@ -33,7 +33,7 @@ Decided by RoI and open deadlines, never asked (owner, Fri).
 | 🧾 Rebuild, gates, page checks | 📊 v6, 📐 v7 | ⏰ every change | 🟡 both PASS | 🔥 high, avoids format reject |
 | 🔁 Judge reread, Dec 2 | 📊 v6, 📐 v7 | 👤 Mon Nov 30, 6 PM | 🔴 owner | 🔥 high, last error catch |
 | 📝 OpenReview overlap disclosure | 📊 v6 | 👤 Tue Dec 1 | 🔴 owner | 🔥 high, avoids policy reject |
-| 📦 Anonymous audit code link | 📊 v6 | ⏰ Mon Nov 30, noon | 🔴 open | 🟢 medium, artifact check |
+| 📦 Anonymous audit code link | 📊 v6 | 👤 Mon Nov 30, noon | 🟡 kit ready, owner uploads | 🟢 medium, artifact check |
 | 🧾 arXiv, SC4AI corrections | 🔗 arXiv, SC4AI | 👤 after Dec 2 | ⚪ deferred, owner posts | 🟢 medium, public record |
 | 🧾 MultiRobust camera-ready fix | 🔗 v5 | 👤 if accepted | ⚪ deferred, frozen draft | 🔥 high, wrong claim |
 | 🗡️ Jailbreak attack test | 🔗 all | ⚪ after Dec 2 | ⚪ deferred, no venue asks | 🟢 medium, robustness |
