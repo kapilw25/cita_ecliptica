@@ -23,6 +23,9 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 |---|---|---|---|---|
 | 🧪 Prescription test, SFT chain | 📐 v7 | ⏰ Sun ~12:30 AM | 🟡 training, then judges | 🔥 high, falsifiable corollary test |
 | ⏹️ End-of-turn stopping check | 📊 v6 | ⏰ Sat ~11:15 PM | 🟡 running | 🟢 medium, decoding check |
+| ➕ Positive control, two contracts | 📐 v7 | ⏰ Sun ~4:00 AM | 🟡 building data | 🔥 high, tests the converse |
+| 🔄 Seed stability, loading reversal | 📊 v6 | ⏰ Sun ~12:00 AM | ⏳ queued after check | 🔥 high, headline across seeds |
+| ⚖️ 70B-class judge | 📊 v6 | ⚪ after positive control | ⛔ needs AWQ support | 🟢 medium, judge validity |
 | 🛑 Stop box, rotate token | 🔗 all | 👤 after GPU tasks | 🔴 owner, alert sent then | 🔸 low, spend, secret |
 
 ## 💻 Non-GPU tasks
