@@ -22,7 +22,7 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
 | ⚖️ 70B-class judge | 📊 v6 | ⚪ after positive control | ⛔ needs AWQ support | 🟢 medium, judge validity |
-| 🛑 Stop box, rotate token | 🔗 all | 👤 after adapter copy | 🔴 owner, alert at copy | 🔸 low, spend, secret |
+| 🛑 Stop box, rotate token | 🔗 all | 👤 now | 🔴 owner, alert sent 8:30 AM | 🔸 low, spend, secret |
 
 ## 💻 Non-GPU tasks
 
@@ -54,6 +54,7 @@ Finished or closed work, newest first within each type.
 
 | 🧩 Task | 🏷️ Type | 📄 Draft | ⏰ Done (PST) | 📋 Result |
 |---|---|---|---|---|
+| 📦 Box adapters copied home | 💻 non-GPU | 🔗 all | ✅ Sun 8:30 AM | 39 adapters, sha256 match |
 | 🧪 One-contract control, SwiPO arms | 🖥️ GPU | 📐 v7 | ✅ Sun 7:58 AM | SwiPO collapses, clause added |
 | ⚖️ 14B judge, all two-contract runs | 🖥️ GPU | 📐 v7 | ✅ Sun 7:58 AM | doses resolved, 1C small |
 | 📐 MATH4AI two-contract rewrite | 💻 non-GPU | 📐 v7 | ✅ Sun 7:20 AM | four places, PASS |
