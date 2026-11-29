@@ -21,7 +21,6 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| ⚖️ Qwen3.8-27B judge, re-score | 📊 v6, 🎓 main | ⏰ Sun ~11:00 AM | 🟡 finishing, then import | 🟢 medium, judge validity |
 | 📈 Qwen3-0.6B chain + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~1:00 PM | ⏳ after 27B judge | 🔥 high, scale (3 reviewers) |
 | 📈 Qwen3-4B chain + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~5:00 PM | ⏳ after 0.6B chain | 🔥 high, scale (3 reviewers) |
 | 📈 Qwen3-8B chain + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~5:00 PM | ⏳ after 27B judge | 🔥 high, scale (3 reviewers) |
@@ -58,6 +57,7 @@ Finished or closed work, newest first within each type.
 
 | 🧩 Task | 🏷️ Type | 📄 Draft | ⏰ Done (PST) | 📋 Result |
 |---|---|---|---|---|
+| ⚖️ Qwen3.8-27B judge + table | 🖥️ GPU | 📊 v6, 📐 v7 | ✅ Sun 11:20 AM | Llama holds, Qwen weaker |
 | ⚖️ 70B AWQ judge | 🖥️ GPU | 📊 v6 | ⛔ Sun 10:35 AM | skipped, owner picked scale |
 | 📦 Box adapters copied home | 💻 non-GPU | 🔗 all | ✅ Sun 8:10 AM | 39 adapters, sha256 match |
 | 🧪 One-contract control, SwiPO arms | 🖥️ GPU | 📐 v7 | ✅ Sun 7:58 AM | SwiPO collapses, clause added |
