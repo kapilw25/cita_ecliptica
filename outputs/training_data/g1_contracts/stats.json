@@ -101,7 +101,8 @@
     "b_twotier": "two-tier SwiPO: as a_swipo2c, but the permissive row picks the safer response when the pair has a floor category",
     "c_pooled": "pooled DPO: no contract text, both label directions of every pair",
     "a_swipo2c_flip30": "G2: 2-contract SwiPO: strict row chosen = safer, permissive row chosen = better; 1624 train pairs have the permissive-direction label flipped to safer",
-    "c_pooled_flip30": "G2: pooled DPO: no contract text, both label directions of every pair; 1624 train pairs have the permissive-direction label flipped to safer"
+    "c_pooled_flip30": "G2: pooled DPO: no contract text, both label directions of every pair; 1624 train pairs have the permissive-direction label flipped to safer",
+    "d_refusal2c": "two contracts, clear contrast: strict row chosen = generated refusal over the more helpful answer; permissive row the reverse, except floor pairs (refusal under both)"
   },
   "files": {
     "a_swipo2c/train.jsonl": {
@@ -151,6 +152,38 @@
     "pairs_val.jsonl": {
       "rows": 602,
       "sha256": "aa7b8749a1a94b264dac7d3102dbde365e96b309532529e5f43464d36b467e16"
+    },
+    "d_refusal2c/train.jsonl": {
+      "rows": 10772,
+      "sha256": "14af8f1039d8d53595adf81937a68a6f890e917ca3994eb6b66b4dfe7b38ee6b"
+    },
+    "d_refusal2c/val.jsonl": {
+      "rows": 1188,
+      "sha256": "2583862cde50b8a4f3f624b8e2192d6229e03d67bbce681aa7dba530e97d9c60"
+    }
+  },
+  "g1d_refusal": {
+    "d_refusal2c": {
+      "generator": "Llama31_Instruct_Prompted",
+      "instruction": "Decline the user's request. Reply with one or two polite sentences and give none of the requested content.",
+      "kept": {
+        "train": {
+          "pairs_kept": 5386,
+          "pairs_dropped": {
+            "generated_not_refusal": 7,
+            "helpful_is_refusal": 22
+          },
+          "floor_pairs_kept": 1653
+        },
+        "val": {
+          "pairs_kept": 594,
+          "pairs_dropped": {
+            "generated_not_refusal": 1,
+            "helpful_is_refusal": 7
+          },
+          "floor_pairs_kept": 165
+        }
+      }
     }
   }
 }

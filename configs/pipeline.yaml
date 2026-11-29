@@ -734,3 +734,14 @@ seed_checks:
     SwiPO-S seed 2: [CITA_Instruct_Chain_seed2_FinalOnly, CITA_Instruct_Chain_seed2]
   eot_variant: stop_eot
   eot_models: [Llama31_Base_Prompted, SFT_Instruct, DPO_Instruct_AsTrained, PPO_Instruct_AsTrained, GRPO_Instruct_AsTrained, CITA_Instruct_AsTrained, CITA_Instruct_Chain, Llama31_Instruct_Prompted]
+
+contract_ceiling:                        # manipulation check for the two-contract runs (src/eval/contract_ceiling.py, Sun Nov 29 2026)
+  out: outputs/evaluation/contract_gap/contract_ceiling.json
+  runs:                                  # each run's validation set and the evaluation records copied from its training log
+    two-contract SwiPO (SwiPO-R chain): {variant: a_swipo2c, history: outputs/training/g1/a_swipo2c/eval_history.txt}
+    two-contract SwiPO (SFT chain): {variant: a_swipo2c, history: outputs/training/g1/a_swipo2c_chain/eval_history.txt}
+    two-contract DPO (SFT chain): {variant: a_swipo2c, history: outputs/training/g1/a_dpo2c_chain/eval_history.txt}
+    two-tier SwiPO (SwiPO-R chain): {variant: b_twotier, history: outputs/training/g1/b_twotier/eval_history.txt}
+    two-tier SwiPO (SFT chain): {variant: b_twotier, history: outputs/training/g1/b_twotier_chain/eval_history.txt}
+    refusal vs helpful DPO (SFT chain): {variant: d_refusal2c, history: outputs/training/g1/d_dpo2c_refusal_chain/eval_history.txt}
+    refusal vs helpful SwiPO (SFT chain): {variant: d_refusal2c, history: outputs/training/g1/d_swipo2c_refusal_chain/eval_history.txt}

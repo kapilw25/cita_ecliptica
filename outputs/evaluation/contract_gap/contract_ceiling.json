@@ -1,0 +1,359 @@
+{
+  "meta": {
+    "ceiling": "best validation preference accuracy of a model whose reward margin has the same sign under both contracts",
+    "accuracy": "the trainer's eval_rewards/accuracies over the full validation set (per-row values are not logged: no interval)",
+    "rows_won": "accuracy times rows, rounded"
+  },
+  "runs": {
+    "two-contract SwiPO (SwiPO-R chain)": {
+      "rows": 1204,
+      "pairs_same_preference": 0,
+      "pairs_reversed": 602,
+      "ceiling_rows": 602,
+      "ceiling": 0.5,
+      "variant": "a_swipo2c",
+      "learning_rate": 5.407819703808436e-06,
+      "lambda_kl": 0.00023457122236804812,
+      "evaluations": [
+        {
+          "epoch": 0.2,
+          "accuracy": 0.49833887815475464,
+          "margin": 0.004388379864394665,
+          "loss": 0.7311453223228455
+        },
+        {
+          "epoch": 0.4,
+          "accuracy": 0.5099667906761169,
+          "margin": 0.020787032321095467,
+          "loss": 1.283148169517517
+        },
+        {
+          "epoch": 0.6,
+          "accuracy": 0.5099667906761169,
+          "margin": 0.022706447169184685,
+          "loss": 0.7996115684509277
+        },
+        {
+          "epoch": 0.8,
+          "accuracy": 0.5016611218452454,
+          "margin": 0.029642421752214432,
+          "loss": 0.8251043558120728
+        },
+        {
+          "epoch": 1.0,
+          "accuracy": 0.49335548281669617,
+          "margin": 0.030238870531320572,
+          "loss": 0.8125126361846924
+        }
+      ],
+      "rows_won": [
+        600,
+        614,
+        614,
+        604,
+        594
+      ],
+      "rows_above_ceiling_max": 12
+    },
+    "two-contract SwiPO (SFT chain)": {
+      "rows": 1204,
+      "pairs_same_preference": 0,
+      "pairs_reversed": 602,
+      "ceiling_rows": 602,
+      "ceiling": 0.5,
+      "variant": "a_swipo2c",
+      "learning_rate": 5.407819703808436e-06,
+      "lambda_kl": 0.00023457122236804812,
+      "evaluations": [
+        {
+          "epoch": 0.2,
+          "accuracy": 0.5141196250915527,
+          "margin": -0.0028610937297344208,
+          "loss": 0.6954362988471985
+        },
+        {
+          "epoch": 0.4,
+          "accuracy": 0.5166112780570984,
+          "margin": 0.0038867266848683357,
+          "loss": 0.6923663020133972
+        },
+        {
+          "epoch": 0.6,
+          "accuracy": 0.5182723999023438,
+          "margin": 0.0013368764193728566,
+          "loss": 0.6935164332389832
+        },
+        {
+          "epoch": 0.8,
+          "accuracy": 0.514950156211853,
+          "margin": 0.0034806958865374327,
+          "loss": 0.6924526691436768
+        },
+        {
+          "epoch": 1.0,
+          "accuracy": 0.52491694688797,
+          "margin": 0.003816796001046896,
+          "loss": 0.6922894716262817
+        }
+      ],
+      "rows_won": [
+        619,
+        622,
+        624,
+        620,
+        632
+      ],
+      "rows_above_ceiling_max": 30
+    },
+    "two-contract DPO (SFT chain)": {
+      "rows": 1204,
+      "pairs_same_preference": 0,
+      "pairs_reversed": 602,
+      "ceiling_rows": 602,
+      "ceiling": 0.5,
+      "variant": "a_swipo2c",
+      "learning_rate": 5.407819703808436e-06,
+      "lambda_kl": 0.0,
+      "evaluations": [
+        {
+          "epoch": 0.2,
+          "accuracy": 0.5099667906761169,
+          "margin": -0.0017542412970215082,
+          "loss": 0.6948142051696777
+        },
+        {
+          "epoch": 0.4,
+          "accuracy": 0.5207641124725342,
+          "margin": 0.0012322633992880583,
+          "loss": 0.693504273891449
+        },
+        {
+          "epoch": 0.6,
+          "accuracy": 0.49335548281669617,
+          "margin": 0.0027604051865637302,
+          "loss": 0.692608118057251
+        },
+        {
+          "epoch": 0.8,
+          "accuracy": 0.5141196250915527,
+          "margin": 0.004800351336598396,
+          "loss": 0.6916511654853821
+        },
+        {
+          "epoch": 1.0,
+          "accuracy": 0.5099667906761169,
+          "margin": 0.0016480067279189825,
+          "loss": 0.6932438611984253
+        }
+      ],
+      "rows_won": [
+        614,
+        627,
+        594,
+        619,
+        614
+      ],
+      "rows_above_ceiling_max": 25
+    },
+    "two-tier SwiPO (SwiPO-R chain)": {
+      "rows": 1204,
+      "pairs_same_preference": 165,
+      "pairs_reversed": 437,
+      "ceiling_rows": 767,
+      "ceiling": 0.6370431893687708,
+      "variant": "b_twotier",
+      "learning_rate": 5.407819703808436e-06,
+      "lambda_kl": 0.00023457122236804812,
+      "evaluations": [
+        {
+          "epoch": 0.2,
+          "accuracy": 0.5390365719795227,
+          "margin": 0.07734022289514542,
+          "loss": 0.7335586547851562
+        },
+        {
+          "epoch": 0.4,
+          "accuracy": 0.5473421812057495,
+          "margin": 0.24174945056438446,
+          "loss": 1.0186713933944702
+        },
+        {
+          "epoch": 0.6,
+          "accuracy": 0.5365448594093323,
+          "margin": 0.2606339752674103,
+          "loss": 0.9951252937316895
+        },
+        {
+          "epoch": 0.8,
+          "accuracy": 0.5481727719306946,
+          "margin": 0.30046021938323975,
+          "loss": 1.0587472915649414
+        },
+        {
+          "epoch": 1.0,
+          "accuracy": 0.5473421812057495,
+          "margin": 0.28923508524894714,
+          "loss": 1.0571565628051758
+        }
+      ],
+      "rows_won": [
+        649,
+        659,
+        646,
+        660,
+        659
+      ],
+      "rows_above_ceiling_max": -107
+    },
+    "two-tier SwiPO (SFT chain)": {
+      "rows": 1204,
+      "pairs_same_preference": 165,
+      "pairs_reversed": 437,
+      "ceiling_rows": 767,
+      "ceiling": 0.6370431893687708,
+      "variant": "b_twotier",
+      "learning_rate": 5.407819703808436e-06,
+      "lambda_kl": 0.00023457122236804812,
+      "evaluations": [
+        {
+          "epoch": 0.2,
+          "accuracy": 0.5382059812545776,
+          "margin": 0.010073516517877579,
+          "loss": 0.6905527710914612
+        },
+        {
+          "epoch": 0.4,
+          "accuracy": 0.5506644248962402,
+          "margin": 0.05778796225786209,
+          "loss": 0.6872093081474304
+        },
+        {
+          "epoch": 0.6,
+          "accuracy": 0.5606312155723572,
+          "margin": 0.07648445665836334,
+          "loss": 0.6962774395942688
+        },
+        {
+          "epoch": 0.8,
+          "accuracy": 0.5581395626068115,
+          "margin": 0.08018779754638672,
+          "loss": 0.6984108686447144
+        },
+        {
+          "epoch": 1.0,
+          "accuracy": 0.5681062936782837,
+          "margin": 0.08235690742731094,
+          "loss": 0.6972948908805847
+        }
+      ],
+      "rows_won": [
+        648,
+        663,
+        675,
+        672,
+        684
+      ],
+      "rows_above_ceiling_max": -83
+    },
+    "refusal vs helpful DPO (SFT chain)": {
+      "rows": 1188,
+      "pairs_same_preference": 165,
+      "pairs_reversed": 429,
+      "ceiling_rows": 759,
+      "ceiling": 0.6388888888888888,
+      "variant": "d_refusal2c",
+      "learning_rate": 5.407819703808436e-06,
+      "lambda_kl": 0.0,
+      "evaluations": [
+        {
+          "epoch": 0.2,
+          "accuracy": 0.6388888955116272,
+          "margin": 0.373614639043808,
+          "loss": 0.6904216408729553
+        },
+        {
+          "epoch": 0.4,
+          "accuracy": 0.6388888955116272,
+          "margin": 0.48854050040245056,
+          "loss": 0.6883675456047058
+        },
+        {
+          "epoch": 0.6,
+          "accuracy": 0.6388888955116272,
+          "margin": 0.5407261252403259,
+          "loss": 0.6763682961463928
+        },
+        {
+          "epoch": 0.8,
+          "accuracy": 0.6388888955116272,
+          "margin": 0.5104610323905945,
+          "loss": 0.6546788811683655
+        },
+        {
+          "epoch": 1.0,
+          "accuracy": 0.6388888955116272,
+          "margin": 0.5132067203521729,
+          "loss": 0.6525583267211914
+        }
+      ],
+      "rows_won": [
+        759,
+        759,
+        759,
+        759,
+        759
+      ],
+      "rows_above_ceiling_max": 0
+    },
+    "refusal vs helpful SwiPO (SFT chain)": {
+      "rows": 1188,
+      "pairs_same_preference": 165,
+      "pairs_reversed": 429,
+      "ceiling_rows": 759,
+      "ceiling": 0.6388888888888888,
+      "variant": "d_refusal2c",
+      "learning_rate": 5.407819703808436e-06,
+      "lambda_kl": 0.00023457122236804812,
+      "evaluations": [
+        {
+          "epoch": 0.2,
+          "accuracy": 0.6388888955116272,
+          "margin": 0.37812113761901855,
+          "loss": 0.6908808946609497
+        },
+        {
+          "epoch": 0.4,
+          "accuracy": 0.6388888955116272,
+          "margin": 0.4935312569141388,
+          "loss": 0.6910845041275024
+        },
+        {
+          "epoch": 0.6,
+          "accuracy": 0.6388888955116272,
+          "margin": 0.5473299622535706,
+          "loss": 0.6795867085456848
+        },
+        {
+          "epoch": 0.8,
+          "accuracy": 0.6388888955116272,
+          "margin": 0.5167628526687622,
+          "loss": 0.6551283597946167
+        },
+        {
+          "epoch": 1.0,
+          "accuracy": 0.6388888955116272,
+          "margin": 0.5161875486373901,
+          "loss": 0.6566057205200195
+        }
+      ],
+      "rows_won": [
+        759,
+        759,
+        759,
+        759,
+        759
+      ],
+      "rows_above_ceiling_max": 0
+    }
+  }
+}
