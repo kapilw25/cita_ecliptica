@@ -21,8 +21,9 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| ⚖️ 70B-class judge | 📊 v6 | ⚪ after positive control | ⛔ needs AWQ support | 🟢 medium, judge validity |
-| 🛑 Stop box, rotate token | 🔗 all | 👤 now | 🔴 owner, alert sent 8:10 AM | 🔸 low, spend, secret |
+| ⚖️ Qwen3.8-27B judge, re-score | 📊 v6, 🎓 main | ⏰ Sun ~11:30 AM | 🟡 setting up env | 🟢 medium, judge validity |
+| ⚖️ 70B AWQ judge, re-score | 📊 v6, 🎓 main | ⏰ Sun ~1:30 PM | ⏳ after 27B judge | 🟢 medium, judge validity |
+| 🛑 Stop box, rotate token | 🔗 all | 👤 after both judges | 🔴 owner, alert then | 🔸 low, spend, secret |
 
 ## 💻 Non-GPU tasks
 
