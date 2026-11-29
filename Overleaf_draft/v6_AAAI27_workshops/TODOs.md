@@ -21,9 +21,8 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| 🧪 One-contract control, SwiPO arms | 📐 v7 | ⏰ Sun ~7:50 AM | 🟡 DPO done, SwiPO running | 🔥 high, rules out rate |
 | ⚖️ 70B-class judge | 📊 v6 | ⚪ after positive control | ⛔ needs AWQ support | 🟢 medium, judge validity |
-| 🛑 Stop box, rotate token | 🔗 all | 👤 after GPU tasks | 🔴 owner, alert sent then | 🔸 low, spend, secret |
+| 🛑 Stop box, rotate token | 🔗 all | 👤 after adapter copy | 🔴 owner, alert at copy | 🔸 low, spend, secret |
 
 ## 💻 Non-GPU tasks
 
@@ -36,6 +35,7 @@ Decided by RoI and open deadlines, never asked (owner, Fri).
 | 📝 OpenReview overlap disclosure | 📊 v6 | 👤 Tue Dec 1 | 🔴 owner | 🔥 high, avoids policy reject |
 | 📦 Anonymous audit code link | 📊 v6 | ⏰ Mon Nov 30, noon | 🔴 open | 🟢 medium, artifact check |
 | 🧾 arXiv, SC4AI corrections | 🔗 arXiv, SC4AI | 👤 after Dec 2 | ⚪ deferred, owner posts | 🟢 medium, public record |
+| 🧾 MultiRobust camera-ready fix | 🔗 v5 | 👤 if accepted | ⚪ deferred, frozen draft | 🔥 high, wrong claim |
 | 🗡️ Jailbreak attack test | 🔗 all | ⚪ after Dec 2 | ⚪ deferred, no venue asks | 🟢 medium, robustness |
 | 💸 Training cost table | 🔗 all | ⚪ after Dec 2 | ⚪ deferred, no room | 🔸 low, cost |
 
@@ -54,6 +54,8 @@ Finished or closed work, newest first within each type.
 
 | 🧩 Task | 🏷️ Type | 📄 Draft | ⏰ Done (PST) | 📋 Result |
 |---|---|---|---|---|
+| 🧪 One-contract control, SwiPO arms | 🖥️ GPU | 📐 v7 | ✅ Sun 7:58 AM | SwiPO collapses, clause added |
+| ⚖️ 14B judge, all two-contract runs | 🖥️ GPU | 📐 v7 | ✅ Sun 7:58 AM | doses resolved, 1C small |
 | 📐 MATH4AI two-contract rewrite | 💻 non-GPU | 📐 v7 | ✅ Sun 7:20 AM | four places, PASS |
 | 🧪 One-contract control, DPO | 🖥️ GPU | 📐 v7 | ✅ Sun 7:06 AM | no switch, as predicted |
 | ➕ Positive control, XSTest over-refusal | 🖥️ GPU | 📐 v7 | ✅ Sun 5:46 AM | blunt switch |
