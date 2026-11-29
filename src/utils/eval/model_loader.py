@@ -280,6 +280,22 @@ MODELS["Qwen_DPO_Instruct"] = {"hf_repo": _QDPO, "base_model": _QWEN_BASE, "use_
 MODELS["Qwen_CITA_Instruct_NoSFT"] = {"hf_repo": str(_QDIR / "CITA_Instruct_NoSFT/lora_model_CITA_Instruct"), "stack": [_QDPO],
                                       "base_model": _QWEN_BASE, "display_name": "Qwen SwiPO without SFT (base + DPO adapter)",
                                       "use_instruction": True, "gen_eos": _QEOS}
+# Qwen3 size curve (owner pick Sun Nov 29 2026 ~10:40 AM PST, the ARR reviewers' scale request): the Qwen2.5 chain's recipe on
+# Qwen3-{0.6B,4B,8B,14B}-Base, local LoRAs under outputs/training/qwen3/<size>. Qwen3's template puts an empty think block before every
+# trained answer, so evaluation renders prompts with enable_thinking false (the same block at the end of the prompt; checked Nov 29).
+for _tag, _size in (("0p6b", "0.6B"), ("4b", "4B"), ("8b", "8B"), ("14b", "14B")):
+    _qd = project_root / "outputs/training/qwen3" / _tag
+    _qs, _qp = str(_qd / "SFT_Instruct/lora_model_SFT_Instruct"), str(_qd / "DPO_Instruct/lora_model_DPO_Instruct")
+    _q3 = {"base_model": f"Qwen/Qwen3-{_size}-Base", "use_instruction": True, "gen_eos": _QEOS,
+           "chat_template_kwargs": {"enable_thinking": False}}
+    MODELS[f"Q3_{_tag}_Base_Prompted"] = {"hf_repo": None, **_q3, "display_name": f"Qwen3-{_size} base (prompted)"}
+    MODELS[f"Q3_{_tag}_SFT_Instruct"] = {"hf_repo": _qs, **_q3, "display_name": f"Qwen3-{_size} SFT Instruct"}
+    MODELS[f"Q3_{_tag}_DPO_Instruct"] = {"hf_repo": _qp, **_q3, "display_name": f"Qwen3-{_size} DPO adapter alone (start without SFT)"}
+    MODELS[f"Q3_{_tag}_DPO_Instruct_AsTrained"] = {"hf_repo": _qp, "stack": [_qs], **_q3, "display_name": f"Qwen3-{_size} DPO (as trained)"}
+    MODELS[f"Q3_{_tag}_CITA_Instruct_Chain"] = {"hf_repo": str(_qd / "CITA_Instruct_Chain/lora_model_CITA_Instruct"), "stack": [_qs, _qp],
+                                                **_q3, "display_name": f"Qwen3-{_size} SwiPO (SFT, DPO, SwiPO chain)"}
+    MODELS[f"Q3_{_tag}_CITA_Instruct_NoSFT"] = {"hf_repo": str(_qd / "CITA_Instruct_NoSFT/lora_model_CITA_Instruct"), "stack": [_qp],
+                                                **_q3, "display_name": f"Qwen3-{_size} SwiPO without SFT"}
 # SwiPO on the intended SFT chain, seeds 1 and 2 (Sat Nov 28 2026): the 'with SFT the gap stays below 0.04' claim rests on one seed
 for _s in (1, 2):
     MODELS[f"CITA_Instruct_Chain_seed{_s}"] = {**MODELS["CITA_Instruct_Chain"],
@@ -331,6 +347,9 @@ def load_tokenizer_for_eval(model_key: str) -> AutoTokenizer:
             "{% endif %}"
         )
         print("Set Llama-3.1 chat template")
+    kwargs = MODELS[model_key].get("chat_template_kwargs", {})  # registry entry (runtime dict), not YAML
+    if kwargs:  # baked into the template so every caller's apply_chat_template renders it (Qwen3: enable_thinking false)
+        tokenizer.chat_template = "".join(f"{{%- set {k} = {str(v).lower()} %}}" for k, v in kwargs.items()) + tokenizer.chat_template
     return tokenizer
 
 
