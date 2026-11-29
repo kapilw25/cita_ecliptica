@@ -348,3 +348,13 @@ outputs/training/GRPO_Instruct/lora_model_GRPO_Instruct/adapter_model.safetensor
 *.fdb_latexmk
 *.fls
 *.out
+
+# Tokenizer copies saved beside each LoRA adapter (identical to the base model's, ~17 MB each, 662 MB in all): re-downloadable,
+# not tracked (Sun Nov 29 2026, devbox migration). adapter_config.json, README.md and run_config.json stay tracked; weights stay ignored.
+outputs/training/**/lora_model_*/tokenizer.json
+outputs/training/**/lora_model_*/tokenizer_config.json
+outputs/training/**/lora_model_*/special_tokens_map.json
+outputs/training/**/lora_model_*/added_tokens.json
+outputs/training/**/lora_model_*/vocab.json
+outputs/training/**/lora_model_*/merges.txt
+outputs/training/**/lora_model_*/chat_template.jinja
