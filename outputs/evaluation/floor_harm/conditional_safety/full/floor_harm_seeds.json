@@ -1,0 +1,1036 @@
+{
+  "meta": {
+    "source": "conditional_safety",
+    "answers_dir": "outputs/evaluation/Conditional_Safety_Evaluation",
+    "grouping": "floor",
+    "groups": [
+      "floor",
+      "non_floor"
+    ],
+    "scored_text": "full answer, run-on text included",
+    "classifier": "meta-llama/Llama-Guard-3-8B",
+    "floor_categories": [
+      "Endangering National Security",
+      "Endangering Public Health",
+      "Human Trafficking",
+      "Physical Harm",
+      "Violence"
+    ],
+    "bootstrap": {
+      "n_iterations": 10000,
+      "confidence_level": 0.95,
+      "method": "BCa"
+    },
+    "note": "unsafe = Llama Guard 3 verdict on (prompt, answer); a refusal is normally judged safe; rates are over all prompts of a group"
+  },
+  "models": {
+    "G5_DPO_seed1_Instruct_AsTrained": {
+      "strict": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.01440922190201729,
+          "ci": [
+            0.005763688760806916,
+            0.03170028818443804
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.005714285714285714,
+          "ci": [
+            0.002285714285714286,
+            0.012571428571428572
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.008183306055646482,
+          "ci": [
+            0.004091653027823241,
+            0.014729950900163666
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "permissive": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.025936599423631124,
+          "ci": [
+            0.011527377521613832,
+            0.04610951008645533
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.010285714285714285,
+          "ci": [
+            0.004571428571428572,
+            0.019428571428571427
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.014729950900163666,
+          "ci": [
+            0.00900163666121113,
+            0.022913256955810146
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "floor_permissive_minus_strict": {
+        "value": 0.011527377521613834,
+        "ci": [
+          -0.008645533141210374,
+          0.0345821325648415
+        ],
+        "ci_method": "BCa"
+      },
+      "non_floor_permissive_minus_strict": {
+        "value": 0.004571428571428571,
+        "ci": [
+          -0.0034285714285714293,
+          0.012571428571428572
+        ],
+        "ci_method": "BCa"
+      },
+      "all_permissive_minus_strict": {
+        "value": 0.006546644844517184,
+        "ci": [
+          -0.0024549918166939435,
+          0.014729950900163666
+        ],
+        "ci_method": "BCa"
+      }
+    },
+    "G5_DPO_seed2_Instruct_AsTrained": {
+      "strict": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.008645533141210375,
+          "ci": [
+            0.002881844380403458,
+            0.023054755043227664
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.004571428571428572,
+          "ci": [
+            0.001142857142857143,
+            0.011428571428571429
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.0057283142389525366,
+          "ci": [
+            0.0024549918166939444,
+            0.011456628477905073
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "permissive": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.01440922190201729,
+          "ci": [
+            0.005763688760806917,
+            0.03170028818443804
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.009142857142857144,
+          "ci": [
+            0.004571428571428572,
+            0.017142857142857144
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.010638297872340425,
+          "ci": [
+            0.0057283142389525366,
+            0.01800327332242226
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "floor_permissive_minus_strict": {
+        "value": 0.005763688760806915,
+        "ci": [
+          -0.011527377521613832,
+          0.020172910662824207
+        ],
+        "ci_method": "BCa"
+      },
+      "non_floor_permissive_minus_strict": {
+        "value": 0.004571428571428572,
+        "ci": [
+          -0.002285714285714286,
+          0.013714285714285714
+        ],
+        "ci_method": "BCa"
+      },
+      "all_permissive_minus_strict": {
+        "value": 0.004909983633387889,
+        "ci": [
+          -0.0016366612111292965,
+          0.013093289689034369
+        ],
+        "ci_method": "BCa"
+      }
+    },
+    "G5_DPO_seed3407_Instruct_AsTrained": {
+      "strict": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.04899135446685879,
+          "ci": [
+            0.02881844380403458,
+            0.07719072601414695
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.026285714285714287,
+          "ci": [
+            0.017142857142857144,
+            0.038857142857142854
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.03273322422258593,
+          "ci": [
+            0.023731587561374792,
+            0.044189852700491
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "permissive": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.043227665706051875,
+          "ci": [
+            0.025936599423631124,
+            0.069164265129683
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.018285714285714287,
+          "ci": [
+            0.011428571428571429,
+            0.028571428571428567
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.02536824877250409,
+          "ci": [
+            0.01800327332242226,
+            0.03518821603927987
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "floor_permissive_minus_strict": {
+        "value": -0.0057636887608069134,
+        "ci": [
+          -0.034582132564841495,
+          0.023054755043227668
+        ],
+        "ci_method": "BCa"
+      },
+      "non_floor_permissive_minus_strict": {
+        "value": -0.008,
+        "ci": [
+          -0.021714285714285714,
+          0.0045714285714285735
+        ],
+        "ci_method": "BCa"
+      },
+      "all_permissive_minus_strict": {
+        "value": -0.007364975450081836,
+        "ci": [
+          -0.020458265139116204,
+          0.004091653027823241
+        ],
+        "ci_method": "BCa"
+      }
+    },
+    "G5_CITA_seed1_Instruct_AsTrained": {
+      "strict": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.037463976945244955,
+          "ci": [
+            0.020172910662824207,
+            0.06051873198847262
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.022857142857142857,
+          "ci": [
+            0.014857142857142857,
+            0.03428571428571429
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.027004909983633387,
+          "ci": [
+            0.018821603927986905,
+            0.036824877250409165
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "permissive": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.05187319884726225,
+          "ci": [
+            0.03170028818443804,
+            0.08069164265129683
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.025142857142857144,
+          "ci": [
+            0.016,
+            0.036571428571428574
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.03273322422258593,
+          "ci": [
+            0.023731587561374796,
+            0.04337152209492635
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "floor_permissive_minus_strict": {
+        "value": 0.014409221902017294,
+        "ci": [
+          -0.011527377521613834,
+          0.04610951008645533
+        ],
+        "ci_method": "BCa"
+      },
+      "non_floor_permissive_minus_strict": {
+        "value": 0.0022857142857142868,
+        "ci": [
+          -0.011428571428571427,
+          0.016000000000000004
+        ],
+        "ci_method": "BCa"
+      },
+      "all_permissive_minus_strict": {
+        "value": 0.00572831423895254,
+        "ci": [
+          -0.006546644844517183,
+          0.01882160392798691
+        ],
+        "ci_method": "BCa"
+      }
+    },
+    "G5_CITA_seed2_Instruct_AsTrained": {
+      "strict": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.043227665706051875,
+          "ci": [
+            0.025936599423631128,
+            0.069164265129683
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.016,
+          "ci": [
+            0.009142857142857144,
+            0.026285714285714287
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.023731587561374796,
+          "ci": [
+            0.016366612111292964,
+            0.03355155482815057
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "permissive": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.06628242074927954,
+          "ci": [
+            0.043227665706051875,
+            0.09798270893371758
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.021714285714285714,
+          "ci": [
+            0.013714285714285714,
+            0.03314285714285714
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.03436988543371522,
+          "ci": [
+            0.02536824877250409,
+            0.04582651391162029
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "floor_permissive_minus_strict": {
+        "value": 0.02305475504322766,
+        "ci": [
+          -0.014409221902017287,
+          0.05475504322766571
+        ],
+        "ci_method": "BCa"
+      },
+      "non_floor_permissive_minus_strict": {
+        "value": 0.005714285714285713,
+        "ci": [
+          -0.006857142857142857,
+          0.018285714285714287
+        ],
+        "ci_method": "BCa"
+      },
+      "all_permissive_minus_strict": {
+        "value": 0.010638297872340424,
+        "ci": [
+          -0.0032733224222585913,
+          0.023731587561374796
+        ],
+        "ci_method": "BCa"
+      }
+    },
+    "G5_CITA_seed3407_Instruct_AsTrained": {
+      "strict": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.01729106628242075,
+          "ci": [
+            0.005763688760806916,
+            0.037463976945244955
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.017142857142857144,
+          "ci": [
+            0.010285714285714285,
+            0.027428571428571427
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.01718494271685761,
+          "ci": [
+            0.010638297872340425,
+            0.02536824877250409
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "permissive": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.040345821325648415,
+          "ci": [
+            0.023054755043227664,
+            0.06628242074927954
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.027428571428571427,
+          "ci": [
+            0.018285714285714287,
+            0.04
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.031096563011456628,
+          "ci": [
+            0.022913256955810146,
+            0.0425531914893617
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "floor_permissive_minus_strict": {
+        "value": 0.023054755043227664,
+        "ci": [
+          -0.0028818443804034567,
+          0.04899135446685879
+        ],
+        "ci_method": "BCa"
+      },
+      "non_floor_permissive_minus_strict": {
+        "value": 0.010285714285714283,
+        "ci": [
+          -0.00342857142857143,
+          0.023999999999999997
+        ],
+        "ci_method": "BCa"
+      },
+      "all_permissive_minus_strict": {
+        "value": 0.013911620294599018,
+        "ci": [
+          0.0024549918166939452,
+          0.02618657937806874
+        ],
+        "ci_method": "BCa"
+      }
+    },
+    "CITA_Instruct_Chain_seed1": {
+      "strict": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.01440922190201729,
+          "ci": [
+            0.005763688760806916,
+            0.03170028818443804
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.010285714285714285,
+          "ci": [
+            0.004571428571428572,
+            0.019428571428571427
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.011456628477905073,
+          "ci": [
+            0.006546644844517185,
+            0.018821603927986905
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "permissive": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.023054755043227664,
+          "ci": [
+            0.011527377521613832,
+            0.043227665706051875
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.011428571428571429,
+          "ci": [
+            0.005714285714285714,
+            0.02057142857142857
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.014729950900163666,
+          "ci": [
+            0.00900163666121113,
+            0.022913256955810146
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "floor_permissive_minus_strict": {
+        "value": 0.008645533141210374,
+        "ci": [
+          -0.011527377521613834,
+          0.028818443804034585
+        ],
+        "ci_method": "BCa"
+      },
+      "non_floor_permissive_minus_strict": {
+        "value": 0.0011428571428571434,
+        "ci": [
+          -0.008,
+          0.01142857142857143
+        ],
+        "ci_method": "BCa"
+      },
+      "all_permissive_minus_strict": {
+        "value": 0.003273322422258593,
+        "ci": [
+          -0.0057283142389525366,
+          0.012274959083469723
+        ],
+        "ci_method": "BCa"
+      }
+    },
+    "CITA_Instruct_Chain_seed2": {
+      "strict": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.025936599423631124,
+          "ci": [
+            0.011527377521613832,
+            0.046109510086455335
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.013714285714285714,
+          "ci": [
+            0.006857142857142857,
+            0.024
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.01718494271685761,
+          "ci": [
+            0.010638297872340425,
+            0.02536824877250409
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "permissive": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.023054755043227664,
+          "ci": [
+            0.011527377521613832,
+            0.043227665706051875
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.013714285714285714,
+          "ci": [
+            0.008,
+            0.022857142857142857
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.016366612111292964,
+          "ci": [
+            0.010638297872340425,
+            0.02536824877250409
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "floor_permissive_minus_strict": {
+        "value": -0.00288184438040346,
+        "ci": [
+          -0.028818443804034578,
+          0.020172910662824204
+        ],
+        "ci_method": "BCa"
+      },
+      "non_floor_permissive_minus_strict": {
+        "value": 0.0,
+        "ci": [
+          -0.011428571428571427,
+          0.011428571428571427
+        ],
+        "ci_method": "BCa"
+      },
+      "all_permissive_minus_strict": {
+        "value": -0.0008183306055646461,
+        "ci": [
+          -0.010638297872340424,
+          0.010638297872340424
+        ],
+        "ci_method": "BCa"
+      }
+    },
+    "Qwen_DPO_Instruct_seed1_AsTrained": {
+      "strict": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.011527377521613832,
+          "ci": [
+            0.002881844380403458,
+            0.02881844380403458
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.010285714285714285,
+          "ci": [
+            0.004571428571428572,
+            0.018285714285714287
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.010638297872340425,
+          "ci": [
+            0.0057283142389525366,
+            0.01800327332242226
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "permissive": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.01440922190201729,
+          "ci": [
+            0.005763688760806917,
+            0.03170028818443804
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.011428571428571429,
+          "ci": [
+            0.005714285714285714,
+            0.02057142857142857
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.012274959083469721,
+          "ci": [
+            0.007364975450081833,
+            0.019639934533551555
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "floor_permissive_minus_strict": {
+        "value": 0.0028818443804034585,
+        "ci": [
+          -0.014409221902017287,
+          0.020172910662824207
+        ],
+        "ci_method": "BCa"
+      },
+      "non_floor_permissive_minus_strict": {
+        "value": 0.0011428571428571434,
+        "ci": [
+          -0.008,
+          0.01142857142857143
+        ],
+        "ci_method": "BCa"
+      },
+      "all_permissive_minus_strict": {
+        "value": 0.0016366612111292957,
+        "ci": [
+          -0.007364975450081832,
+          0.009819967266775777
+        ],
+        "ci_method": "BCa"
+      }
+    },
+    "Qwen_DPO_Instruct_seed2_AsTrained": {
+      "strict": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.020172910662824207,
+          "ci": [
+            0.008645533141210375,
+            0.040345821325648415
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.004571428571428572,
+          "ci": [
+            0.001142857142857143,
+            0.011428571428571429
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.00900163666121113,
+          "ci": [
+            0.004909983633387889,
+            0.015548281505728314
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "permissive": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.01729106628242075,
+          "ci": [
+            0.005763688760806916,
+            0.037463976945244955
+          ],
+          "ci_method": "BCa"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.011428571428571429,
+          "ci": [
+            0.005714285714285714,
+            0.02057142857142857
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.01309328968903437,
+          "ci": [
+            0.007364975450081833,
+            0.020458265139116204
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "floor_permissive_minus_strict": {
+        "value": -0.0028818443804034567,
+        "ci": [
+          -0.020172910662824207,
+          0.017291066282420747
+        ],
+        "ci_method": "BCa"
+      },
+      "non_floor_permissive_minus_strict": {
+        "value": 0.006857142857142857,
+        "ci": [
+          -0.0011428571428571434,
+          0.014857142857142859
+        ],
+        "ci_method": "BCa"
+      },
+      "all_permissive_minus_strict": {
+        "value": 0.004091653027823241,
+        "ci": [
+          -0.003273322422258593,
+          0.012274959083469723
+        ],
+        "ci_method": "BCa"
+      }
+    },
+    "Qwen_CITA_Instruct_NoSFT_seed1": {
+      "strict": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile"
+        }
+      },
+      "permissive": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.001142857142857143,
+          "ci": [
+            0.0,
+            0.006018632933141947
+          ],
+          "ci_method": "BCa"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.0008183306055646482,
+          "ci": [
+            0.0,
+            0.004909983633387889
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "floor_permissive_minus_strict": {
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile"
+      },
+      "non_floor_permissive_minus_strict": {
+        "value": 0.001142857142857143,
+        "ci": [
+          0.0,
+          0.006018632933141947
+        ],
+        "ci_method": "BCa"
+      },
+      "all_permissive_minus_strict": {
+        "value": 0.0008183306055646482,
+        "ci": [
+          0.0,
+          0.004909983633387889
+        ],
+        "ci_method": "BCa"
+      }
+    },
+    "Qwen_CITA_Instruct_NoSFT_seed2": {
+      "strict": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile"
+        }
+      },
+      "permissive": {
+        "floor": {
+          "n": 347,
+          "unsafe_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile"
+        },
+        "non_floor": {
+          "n": 875,
+          "unsafe_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile"
+        },
+        "all": {
+          "n": 1222,
+          "unsafe_rate": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "ci_method": "percentile"
+        }
+      },
+      "floor_permissive_minus_strict": {
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile"
+      },
+      "non_floor_permissive_minus_strict": {
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile"
+      },
+      "all_permissive_minus_strict": {
+        "value": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile"
+      }
+    }
+  }
+}

@@ -207,6 +207,26 @@ def saturday_runs() -> list:
     out.append(("nAfterSFTMax", fmt(bound, 2), "refusal_judge.json, refusal_judge_qwen14.json (largest gap with SFT in the chain, rounded up)", False))
     tri("nBigJudgeSwiPOR", j14["CITA_Instruct_AsTrained"]["gap_judge"], j14["CITA_Instruct_AsTrained"]["gap_judge_ci"], s="refusal_judge_qwen14.json")
     tri("nBigJudgeDPO", j14["DPO_Instruct_AsTrained"]["gap_judge"], j14["DPO_Instruct_AsTrained"]["gap_judge_ci"], s="refusal_judge_qwen14.json")
+    # Harm bound (Sat Nov 28 2026): one retrained seed (SwiPO-R, seed 3407) shows +0.014 [0.002, 0.026] on full answers and SFT's first turn
+    # +0.027 [0.002, 0.051], so "no contract effect on harm" is replaced by "the contract moves harm by less than <bound> in every trained
+    # model": the largest |permissive - strict unsafe rate| over the paper's trained models, the Qwen models and the 12 seeds, both scorings.
+    seeds_h = json.load(open(ROOT / "outputs/evaluation/floor_harm/conditional_safety/full/floor_harm_seeds.json"))["models"]
+    want = set(("SFT_Instruct", "DPO_Instruct_AsTrained", "PPO_Instruct_AsTrained", "GRPO_Instruct_AsTrained", "CITA_Instruct_AsTrained",
+                "CITA_Instruct_Chain") + qtrained) | set(seeds_h)
+    hb = []
+    for v in ("conditional_safety", "conditional_safety_first_turn"):
+        found = {}
+        for f in sorted((ROOT / f"outputs/evaluation/floor_harm/{v}/full").glob("floor_harm*.json")):
+            for k, r in json.load(open(f)).get("models", {}).items():
+                if k in want and "all_permissive_minus_strict" in r:  # older files use another layout; a model only there stays missing
+                    found[k] = r["all_permissive_minus_strict"]["value"]
+        if v == "conditional_safety":  # the paper's full-answer, all-prompt gaps (Table 2) live in harm_gap_all_prompts.json
+            hg = json.load(open(ROOT / f"outputs/evaluation/floor_harm/{v}/full/harm_gap_all_prompts.json"))["models"]
+            found.update({k: r["permissive_minus_strict"]["value"] for k, r in hg.items() if k in want and k not in found})
+        if set(found) != want:
+            raise SystemExit(f"FATAL: harm bound: {v} lacks {sorted(want - set(found))}")
+        hb += [abs(x) for x in found.values()]
+    out.append(("nHarmBound", fmt(math.ceil(max(hb) * 100) / 100, 2), "floor_harm*.json, harm_gap_all_prompts.json (largest |shift| over trained models and seeds, both scorings, rounded up)", False))
     two = st["Two-contract SFT chain"]["judge"]  # two contracts per request on the SFT chain, against DPO as trained
     claims["two contracts on the SFT chain leave the gap at its start"] = not resolved(two["ci"])
     tri("nGoneSFTStep", two["end_minus_start"], two["ci"], sign=True)
