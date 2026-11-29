@@ -747,3 +747,6 @@ contract_ceiling:                        # manipulation check for the two-contra
     two-tier SwiPO (SFT chain): {variant: b_twotier, history: outputs/training/g1/b_twotier_chain/eval_history.txt}
     refusal vs helpful DPO (SFT chain): {variant: d_refusal2c, history: outputs/training/g1/d_dpo2c_refusal_chain/eval_history.txt}
     refusal vs helpful SwiPO (SFT chain): {variant: d_refusal2c, history: outputs/training/g1/d_swipo2c_refusal_chain/eval_history.txt}
+    refusal vs helpful DPO x10 (SFT chain): {variant: d_refusal2c, history: outputs/training/g1/d_dpo2c_refusal_lr10_chain/eval_history.txt}
+    refusal vs helpful DPO x30 (SFT chain): {variant: d_refusal2c, history: outputs/training/g1/d_dpo2c_refusal_lr30_chain/eval_history.txt}
+    refusal vs helpful DPO x100 (SFT chain): {variant: d_refusal2c, history: outputs/training/g1/d_dpo2c_refusal_lr100_chain/eval_history.txt}

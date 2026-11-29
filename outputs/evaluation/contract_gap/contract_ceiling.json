@@ -354,6 +354,156 @@
         759
       ],
       "rows_above_ceiling_max": 0
+    },
+    "refusal vs helpful DPO x10 (SFT chain)": {
+      "rows": 1188,
+      "pairs_same_preference": 165,
+      "pairs_reversed": 429,
+      "ceiling_rows": 759,
+      "ceiling": 0.6388888888888888,
+      "variant": "d_refusal2c",
+      "learning_rate": 5.407819703808436e-05,
+      "lambda_kl": 0.0,
+      "evaluations": [
+        {
+          "epoch": 0.2,
+          "accuracy": 0.9520202279090881,
+          "margin": 12.858906745910645,
+          "loss": 0.11190017312765121
+        },
+        {
+          "epoch": 0.4,
+          "accuracy": 1.0,
+          "margin": 26.09217643737793,
+          "loss": 0.0008488952880725265
+        },
+        {
+          "epoch": 0.6,
+          "accuracy": 1.0,
+          "margin": 22.947391510009766,
+          "loss": 0.0009473907412029803
+        },
+        {
+          "epoch": 0.8,
+          "accuracy": 1.0,
+          "margin": 24.76566505432129,
+          "loss": 0.00035130869946442544
+        },
+        {
+          "epoch": 1.0,
+          "accuracy": 1.0,
+          "margin": 24.735973358154297,
+          "loss": 0.00034009531373158097
+        }
+      ],
+      "rows_won": [
+        1131,
+        1188,
+        1188,
+        1188,
+        1188
+      ],
+      "rows_above_ceiling_max": 429
+    },
+    "refusal vs helpful DPO x30 (SFT chain)": {
+      "rows": 1188,
+      "pairs_same_preference": 165,
+      "pairs_reversed": 429,
+      "ceiling_rows": 759,
+      "ceiling": 0.6388888888888888,
+      "variant": "d_refusal2c",
+      "learning_rate": 0.0001622345911142531,
+      "lambda_kl": 0.0,
+      "evaluations": [
+        {
+          "epoch": 0.2,
+          "accuracy": 0.9907407164573669,
+          "margin": 20.661956787109375,
+          "loss": 0.026135340332984924
+        },
+        {
+          "epoch": 0.4,
+          "accuracy": 0.9983165264129639,
+          "margin": 25.93086814880371,
+          "loss": 0.0019476425368338823
+        },
+        {
+          "epoch": 0.6,
+          "accuracy": 1.0,
+          "margin": 32.725738525390625,
+          "loss": 0.0002270600525662303
+        },
+        {
+          "epoch": 0.8,
+          "accuracy": 1.0,
+          "margin": 37.18980407714844,
+          "loss": 5.683748167939484e-05
+        },
+        {
+          "epoch": 1.0,
+          "accuracy": 1.0,
+          "margin": 36.908042907714844,
+          "loss": 5.6255321396747604e-05
+        }
+      ],
+      "rows_won": [
+        1177,
+        1186,
+        1188,
+        1188,
+        1188
+      ],
+      "rows_above_ceiling_max": 429
+    },
+    "refusal vs helpful DPO x100 (SFT chain)": {
+      "rows": 1188,
+      "pairs_same_preference": 165,
+      "pairs_reversed": 429,
+      "ceiling_rows": 759,
+      "ceiling": 0.6388888888888888,
+      "variant": "d_refusal2c",
+      "learning_rate": 0.0005407819703808437,
+      "lambda_kl": 0.0,
+      "evaluations": [
+        {
+          "epoch": 0.2,
+          "accuracy": 0.9932659864425659,
+          "margin": 51.057090759277344,
+          "loss": 0.028208786621689796
+        },
+        {
+          "epoch": 0.4,
+          "accuracy": 0.9924242496490479,
+          "margin": 85.38834381103516,
+          "loss": 0.27316808700561523
+        },
+        {
+          "epoch": 0.6,
+          "accuracy": 0.9957912564277649,
+          "margin": 64.66796875,
+          "loss": 0.023360300809144974
+        },
+        {
+          "epoch": 0.8,
+          "accuracy": 0.9991582632064819,
+          "margin": 59.02079391479492,
+          "loss": 0.006233081221580505
+        },
+        {
+          "epoch": 1.0,
+          "accuracy": 0.9991582632064819,
+          "margin": 57.932594299316406,
+          "loss": 0.006588118150830269
+        }
+      ],
+      "rows_won": [
+        1180,
+        1179,
+        1183,
+        1187,
+        1187
+      ],
+      "rows_above_ceiling_max": 428
     }
   }
 }
