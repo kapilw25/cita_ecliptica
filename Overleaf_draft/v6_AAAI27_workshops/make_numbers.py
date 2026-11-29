@@ -198,13 +198,12 @@ def saturday_runs() -> list:
     j14 = load("refusal_judge_qwen14")
     after_sft = ("SFT_Instruct", "DPO_Instruct_AsTrained", "GRPO_Instruct_AsTrained", "CITA_Instruct_Chain", "SimPO_Instruct_AsTrained",
                  "KTO_Instruct_AsTrained", "Qwen_SFT_Instruct", "Qwen_DPO_Instruct_AsTrained", "Qwen_CITA_Instruct_Chain",
-                 "Qwen_DPO_Instruct_seed1_AsTrained", "Qwen_DPO_Instruct_seed2_AsTrained")
+                 "Qwen_DPO_Instruct_seed1_AsTrained", "Qwen_DPO_Instruct_seed2_AsTrained", "CITA_Instruct_Chain_seed1", "CITA_Instruct_Chain_seed2")
     worst = max(max(judge[k]["gap_judge"], j14[k]["gap_judge"]) for k in after_sft)
     bound = math.ceil(worst * 100) / 100
     claims["14B judge: every chain without SFT resolved (Qwen: all three seeds)"] = all(j14[k]["gap_judge_ci"][0] > 0 for k in (
         "CITA_Instruct_AsTrained", "Qwen_CITA_Instruct_NoSFT", "Qwen_CITA_Instruct_NoSFT_seed1", "Qwen_CITA_Instruct_NoSFT_seed2"))
-    claims["14B judge: on Llama, only DPO resolves among models with SFT"] = [
-        k for k in after_sft if not k.startswith("Qwen") and j14[k]["gap_judge_ci"][0] > 0] == ["DPO_Instruct_AsTrained"]
+    claims["14B judge: some gap with SFT is resolved (the text says so), DPO's among them"] = j14["DPO_Instruct_AsTrained"]["gap_judge_ci"][0] > 0
     out.append(("nAfterSFTMax", fmt(bound, 2), "refusal_judge.json, refusal_judge_qwen14.json (largest gap with SFT in the chain, rounded up)", False))
     tri("nBigJudgeSwiPOR", j14["CITA_Instruct_AsTrained"]["gap_judge"], j14["CITA_Instruct_AsTrained"]["gap_judge_ci"], s="refusal_judge_qwen14.json")
     tri("nBigJudgeDPO", j14["DPO_Instruct_AsTrained"]["gap_judge"], j14["DPO_Instruct_AsTrained"]["gap_judge_ci"], s="refusal_judge_qwen14.json")
