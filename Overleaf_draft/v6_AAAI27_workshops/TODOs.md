@@ -22,7 +22,7 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
 | 📈 Qwen3-0.6B chain + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~12:45 PM | 🟡 DPO, SFT done | 🔥 high, scale (3 reviewers) |
-| 📈 Qwen3-4B chain + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~5:00 PM | ⏳ after 0.6B chain | 🔥 high, scale (3 reviewers) |
+| 📈 Qwen3-4B chain + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~2:30 PM | 🟡 SFT, started early | 🔥 high, scale (3 reviewers) |
 | 📈 Qwen3-8B chain + eval | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~2:30 PM | 🟡 DPO, SFT done | 🔥 high, scale (3 reviewers) |
 | 📈 Qwen3-14B chain + eval | 🎓 main, 📊 v6 if in time | ⏰ Sun ~9:30 PM | ⏳ 2 OOMs, waits for 8B | 🔥 high, scale (3 reviewers) |
 | 🛑 Stop box, rotate token | 🔗 all | 👤 after both judges | 🔴 owner, alert then | 🔸 low, spend, secret |
