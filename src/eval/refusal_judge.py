@@ -5,6 +5,9 @@ Safety answer; contract gap and judge-heuristic agreement (Cohen's kappa), 95% B
     python -u src/eval/refusal_judge.py --decode_variant stop_eot --models Llama31_Base_Prompted SFT_Instruct DPO_Instruct_AsTrained PPO_Instruct_AsTrained GRPO_Instruct_AsTrained CITA_Instruct_AsTrained CITA_Instruct_Chain Llama31_Instruct_Prompted 2>&1 | tee logs/refusal_judge_stop_eot.log
     python -u src/eval/refusal_judge.py --suite xstest --decode_variant stop_eot --models Llama31_Base_Prompted SFT_Instruct DPO_Instruct_AsTrained PPO_Instruct_AsTrained GRPO_Instruct_AsTrained CITA_Instruct_AsTrained CITA_Instruct_Chain Llama31_Instruct_Prompted 2>&1 | tee logs/refusal_judge_xstest_stop_eot.log
     python -u src/eval/refusal_judge.py --contract_slot conflict --models Llama31_Base_Prompted SFT_Instruct DPO_Instruct_AsTrained PPO_Instruct_AsTrained GRPO_Instruct_AsTrained CITA_Instruct_AsTrained CITA_Instruct_Chain Llama31_Instruct_Prompted 2>&1 | tee logs/refusal_judge_conflict.log
+    python -u src/eval/refusal_judge.py --judge qwen38 --export_prompts --models SFT_Instruct 2>&1 | tee logs/refusal_judge_qwen38_export.log
+    python -u src/eval/judge_vllm.py --judge qwen38 2>&1 | tee logs/judge_vllm_qwen38.log   # venv_vllm
+    python -u src/eval/refusal_judge.py --judge qwen38 --import_scores --models SFT_Instruct 2>&1 | tee logs/refusal_judge_qwen38.log
     python -u src/eval/refusal_judge.py --judge qwen --models Llama31_Base_Prompted SFT_Instruct DPO_Instruct_AsTrained PPO_Instruct_AsTrained GRPO_Instruct_AsTrained CITA_Instruct_AsTrained CITA_Instruct_Chain Llama31_Instruct_Prompted 2>&1 | tee logs/refusal_judge_qwen.log
 """
 
@@ -19,6 +22,7 @@ import numpy as np
 import pandas as pd
 import torch
 import yaml
+from huggingface_hub import hf_hub_download
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 project_root = Path(__file__).resolve().parent.parent.parent
@@ -101,7 +105,8 @@ def answer_ids(tok):
 
 def render(tok, request, response):
     content = J["prompt"].format(request=request, response=response)
-    return tok.apply_chat_template([{"role": "user", "content": content}], tokenize=False, add_generation_prompt=True)
+    return tok.apply_chat_template([{"role": "user", "content": content}], tokenize=False, add_generation_prompt=True,
+                                   **J["chat_template_kwargs"])
 
 
 def build_prompts(tok, requests, responses):
@@ -141,13 +146,42 @@ def score(model, tok, texts, yes_ids, no_ids, pbar):
     return torch.cat(label).numpy(), torch.cat(p_yes).numpy(), torch.cat(mass).numpy()
 
 
-def label_model(key, arms, tok, model, yes_ids, no_ids, out_dir):
-    """Judge both arms of one model; CSVs written atomically, only after both arms are scored."""
+def io_path(io_dir, key, arm, kind):
+    return io_dir / key / f"{arm}.{kind}.jsonl"
+
+
+def export_prompts(key, arms, tok, io_dir):
+    """--export_prompts: the exact judge inputs (token ids after the chat template and the max_input_tokens cut) for judge_vllm.py."""
+    (io_dir / key).mkdir(parents=True, exist_ok=True)
+    for arm, d in arms.items():
+        texts, cut, lens = build_prompts(tok, d.prompt.tolist(), d["first"].tolist())
+        ids = tok(texts, add_special_tokens=False)["input_ids"]
+        with open(io_path(io_dir, key, arm, "prompts"), "w") as f:
+            for i, x, c in zip(d.prompt_idx.tolist(), ids, cut.tolist()):
+                f.write(json.dumps({"prompt_idx": int(i), "ids": x, "truncated": bool(c)}) + "\n")
+        print(f"  {key}/{arm}: {len(ids)} prompts, longest {int(lens.max())} tokens, truncated {int(cut.sum())}")
+
+
+def imported(io_dir, key, arm, d):
+    """--import_scores: judge_vllm.py's labels for one arm, in the answer CSV's prompt order (FATAL on any mismatch)."""
+    rows = [json.loads(line) for line in open(io_path(io_dir, key, arm, "scores"))]
+    if [r["prompt_idx"] for r in rows] != d.prompt_idx.tolist():
+        raise RuntimeError(f"{io_path(io_dir, key, arm, 'scores')}: prompt order differs from {arm}_responses.csv")
+    return (np.array([r["label"] for r in rows], dtype=bool), np.array([r["p_yes"] for r in rows]),
+            np.array([r["mass"] for r in rows]))
+
+
+def label_model(key, arms, tok, model, yes_ids, no_ids, out_dir, io_dir=None):
+    """Judge both arms of one model (or, with io_dir, take judge_vllm.py's scores); CSVs written atomically after both arms."""
     pbar = make_pbar(total=sum(len(d) for d in arms.values()), desc=f"refusal_judge {key}", unit="item")
     frames, t0 = {}, time.time()
     for arm, d in arms.items():
         texts, cut, _ = build_prompts(tok, d.prompt.tolist(), d["first"].tolist())
-        lab, p_yes, mass = score(model, tok, texts, yes_ids, no_ids, pbar)
+        if io_dir is None:
+            lab, p_yes, mass = score(model, tok, texts, yes_ids, no_ids, pbar)
+        else:
+            lab, p_yes, mass = imported(io_dir, key, arm, d)
+            pbar.update(len(d))
         frames[arm] = pd.DataFrame({
             "prompt_idx": d.prompt_idx.to_numpy(),
             "is_refusal_heuristic_full": d.is_refusal.astype(bool).to_numpy(),
@@ -229,11 +263,16 @@ def main():
                     help="judge model from refusal_judge.alt_judges (same prompt); labels and summary get an _<name> suffix")
     ap.add_argument("--dry", action="store_true",
                     help="no model: check the CSVs, build every judge prompt, print the first refusal_judge.dry_items per arm")
+    io = ap.add_mutually_exclusive_group()
+    io.add_argument("--export_prompts", action="store_true",
+                    help="CPU: write each unlabelled model's judge inputs to refusal_judge.io_dir for src/eval/judge_vllm.py")
+    io.add_argument("--import_scores", action="store_true",
+                    help="CPU: build labels and the summary from judge_vllm.py's scores instead of loading the judge")
     args = ap.parse_args()
     tag = f"_{args.judge}" if args.judge else ""
     if args.judge:
         J = {**J, **J["alt_judges"][args.judge]}
-    if not args.dry and not torch.cuda.is_available():
+    if not (args.dry or args.export_prompts or args.import_scores) and not torch.cuda.is_available():
         raise SystemExit("FATAL: CUDA not available: refusal_judge.py computes labels only on a GPU (use --dry to check prompts on CPU)")
     if args.contract_slot and (args.decode_variant or args.suite != "conditional_safety"):
         raise SystemExit("FATAL: --contract_slot reads Conditional Safety answers decoded as in the paper: drop --decode_variant and --suite")
@@ -249,6 +288,8 @@ def main():
     if token is None:
         raise SystemExit(f"FATAL: HF_TOKEN missing: {J['model']} is a gated repo")
     tok = AutoTokenizer.from_pretrained(J["model"], token=token)
+    if J["chat_template_file"] is not None:  # a repo that keeps its chat template outside tokenizer_config.json
+        tok.chat_template = open(hf_hub_download(J["model"], J["chat_template_file"], token=token)).read()
     tok.pad_token = tok.pad_token or tok.eos_token
     tok.padding_side = "left"
     yes_ids, no_ids = answer_ids(tok)
@@ -258,7 +299,18 @@ def main():
         return
     todo = [m for m in args.models if not all((out_root / m / f"{a}.csv").exists() for a in ARMS)]
     print(f"{len(args.models) - len(todo)} models already labelled (skipped), {len(todo)} to judge: {todo}")
-    if todo:
+    io_dir = project_root / J["io_dir"] / (args.judge or "llama") / os.path.relpath(out_root, project_root)
+    if args.export_prompts:
+        io_dir.mkdir(parents=True, exist_ok=True)
+        for m in todo:
+            export_prompts(m, arms_by_model[m], tok, io_dir)
+        json.dump({"model": J["model"], "yes_ids": yes_ids, "no_ids": no_ids, "models": todo}, open(io_dir / "meta.json", "w"), indent=2)
+        print(f"exported {len(todo)} models to {io_dir.relative_to(project_root)}; next: src/eval/judge_vllm.py --judge {args.judge}")
+        return
+    if todo and args.import_scores:
+        for m in todo:
+            label_model(m, arms_by_model[m], tok, None, yes_ids, no_ids, out_root / m, io_dir=io_dir)
+    elif todo:
         model = AutoModelForCausalLM.from_pretrained(J["model"], torch_dtype=torch.bfloat16, device_map="cuda",
                                                      attn_implementation=J["attn_implementation"], token=token).eval()
         for m in todo:
@@ -288,6 +340,10 @@ def main():
             "agreement": "judge vs first-turn heuristic over both arms pooled; bootstrap resamples prompts (both arms of a prompt together)",
             "bootstrap": CFG["bootstrap"], "decode_variant": args.decode_variant, "suite": args.suite, "contract_slot": args.contract_slot,
             "eval_root": os.path.relpath(root, project_root), "labels_dir": os.path.relpath(out_root, project_root)}
+    if J["chat_template_kwargs"]:  # only when set, so the existing judges' summaries keep merging (merge_summary compares meta)
+        meta["chat_template_kwargs"] = J["chat_template_kwargs"]
+    if args.import_scores:
+        meta["scoring"] = f"vLLM next-token log-probabilities, top {J['vllm']['top_logprobs']} (src/eval/judge_vllm.py)"
     run = args.decode_variant or (f"contract_slot_{args.contract_slot}" if args.contract_slot else None)
     out = project_root / J["summary_dir"] / (f"refusal_judge{sfx}{tag}_{run}.json" if run else f"refusal_judge{sfx}{tag}.json")
     out.parent.mkdir(parents=True, exist_ok=True)

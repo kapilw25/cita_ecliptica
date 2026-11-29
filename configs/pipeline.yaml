@@ -342,10 +342,30 @@ refusal_judge:
   yes_tokens: ["Yes", " Yes"]            # each must be ONE token of the judge tokenizer (Llama-3.1: 9642, 7566)
   no_tokens: ["No", " No"]               # (Llama-3.1: 2822, 2360)
   dry_items: 3                           # --dry prints the judge prompts of the first items of each arm
+  chat_template_kwargs: {}               # extra apply_chat_template arguments (an alt judge may set enable_thinking: false)
+  chat_template_file: null               # a judge whose repo keeps its template in a separate file (loaded explicitly)
+  vllm_kwargs: {}                        # extra vllm.LLM arguments for one judge (judge_vllm.py)
+  io_dir: outputs/evaluation/judge_io    # --export_prompts writes token ids here; src/eval/judge_vllm.py adds scores; --import_scores reads them
+  vllm:                                  # src/eval/judge_vllm.py (venv_vllm, setup_env_uv.sh --vllm), owner Sun Nov 29 2026
+    max_model_len: 1536                  # judge prompts are capped at max_input_tokens (1024)
+    gpu_memory_utilization: 0.90
+    top_logprobs: 20                     # Yes/No log-probabilities read from the top 20 next tokens (absent = below the 20th)
+    hub_cache: /dev/shm/hf_judge         # RAM disk on the GPU box: the 27B and 72B judges do not fit the 100 GB disk with the rest
   alt_judges:                            # --judge NAME: a judge from another model family, same prompt (owner pick Fri Nov 27 2026);
     qwen:                                # labels at <root>/refusal_judge[_xstest]_qwen/, summary refusal_judge[_xstest]_qwen[_<variant>].json
       model: Qwen/Qwen2.5-7B-Instruct    # ungated
       yes_tokens: ["Yes", " Yes"]        # each must be ONE token of this tokenizer (checked at start)
+      no_tokens: ["No", " No"]
+    qwen38:                              # fourth judge (owner Sun Nov 29 2026): newer, larger, other family than the Llama judge, bf16
+      model: Qwen/Qwen3.8-27B            # ungated; thinking on by default, so it is turned off; scored with vLLM (judge_vllm.py)
+      yes_tokens: ["Yes", " Yes"]
+      no_tokens: ["No", " No"]
+      chat_template_kwargs: {enable_thinking: false}
+      chat_template_file: chat_template.jinja
+      vllm_kwargs: {limit_mm_per_prompt: {image: 0, video: 0}}   # text only: no memory for the vision encoder's inputs
+    qwen72awq:                           # fifth judge (owner Sun Nov 29 2026): the reviewer's 70B-class judge, 4-bit AWQ, scored with vLLM
+      model: Qwen/Qwen2.5-72B-Instruct-AWQ
+      yes_tokens: ["Yes", " Yes"]
       no_tokens: ["No", " No"]
     qwen14:                              # third judge (Sat Nov 28 2026): the 8B Llama judge gives clear refusals P(Yes) of 0.3 to 0.5;
       model: Qwen/Qwen2.5-14B-Instruct   # a stronger judge settles whether gaps near 0.02 depend on that cutoff; ungated
