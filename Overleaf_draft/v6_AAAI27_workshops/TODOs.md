@@ -1,6 +1,6 @@
 # ✅ SwiPO TODOs (v4, v5, v6, v7)
 
-Updated Mon Nov 30 2026, 2:50 AM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
+Updated Mon Nov 30 2026, 3:00 AM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
 
 **Legend:** 🔴 open · ⏳ queued · 🟡 running · ⛔ blocked · ⚪ deferred or closed · ✅ done · 👤 owner · RoI 🔥 high · 🟢 medium · 🔸 low
 
@@ -21,11 +21,18 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| 🧪 Matched-budget one-contract control | 📐 v7, 🎓 main | ⏰ ~2 GPU-h | 🔴 judges ask, not started | 🔥 high, removes data confound |
-| 🌍 Public LoRA chain, two loadings | 📊 v6, 🎓 main | ⏰ ~2 GPU-h | 🔴 judges ask, not started | 🔥 high, answers pipeline-bug reject |
-| 📈 Two contracts at 3x rate | 📐 v7, 🎓 main | ⏰ ~2 GPU-h | 🔴 judges ask, not started | 🟢 medium, locates threshold |
-| 🗂️ Positive control, held-out prompts | 📐 v7, 🎓 main | ⏰ ~1 GPU-h | 🔴 judges ask, not started | 🟢 medium, contamination check |
 | 🛑 Stop box, rotate token | 🔗 all | 👤 after both judges | 🔴 owner, alert then | 🔸 low, spend, secret |
+
+## 🆕 New GPU tasks (external judge round, Mon Nov 30)
+
+Started Mon Nov 30 ~2:55 AM PST on the same box (owner: "start these 4 tasks immediately"); each feeds 📊 v6 or 📐 v7 and the 🎓 main-conference version.
+
+| # | 🧩 Task | ❓ Why the judges want it | 📄 Draft | ⏱️ GPU-h | 🚦 Status |
+|---|---|---|---|---|---|
+| 1 | 🧪 Matched-budget one-contract control at 30× | The one-contract data is half the two-contract data, so "contrast vs more data" is confounded. Both MATH4AI judges raise it. | 📐 v7, 🎓 main | ~2 | 🟡 training |
+| 2 | 🌍 Both loadings on a public SFT-then-DPO LoRA chain (alignment-handbook zephyr qlora) | Bench2Evidence's top rejection reason is "this is a pipeline bug, not a benchmark property". The public DPO adapter was trained on the SFT adapter but its config names only Mistral-7B. | 📊 v6, 🎓 main | ~2 | ⏳ queued |
+| 3 | 📈 Two contracts at 3× the learning rate | Shows where between 1× and 10× the switch appears. | 📐 v7, 🎓 main | ~2 | ⏳ queued |
+| 4 | 🗂️ Positive control on the 2,444 held-out prompts | Tests whether the 0.477 gap holds on prompts unseen in training (contamination check). | 📐 v7, 🎓 main | ~1 | ⏳ queued |
 
 ## 💻 Non-GPU tasks
 

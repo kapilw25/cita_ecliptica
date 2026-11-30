@@ -245,6 +245,13 @@ for _key, _dir, _name in (("G1d_DPO1C_Refusal_LR30_Chain", "d_dpo1c_refusal_lr30
     MODELS[_key] = {**MODELS["CITA_Instruct_Chain"],
                     "hf_repo": str(project_root / f"outputs/training/g1/{_dir}/lora_model_CITA_Instruct"),
                     "display_name": f"G1d {_name}, refusal vs helpful, learning rate x30 (SFT, DPO chain)"}
+# External judge round (Mon Nov 30 2026): a matched-budget one-contract control (d_refusal1c_x2: the strict rows of d_refusal2c listed
+# twice, so as many training steps as the two-contract run at the same x30 rate) and a two-contract dose at x3 (locates the threshold).
+for _key, _dir, _name in (("G1d_DPO1Cx2_Refusal_LR30_Chain", "d_dpo1c_x2_refusal_lr30_chain", "DPO, lambda 0, one contract, matched steps, x30"),
+                          ("G1d_DPO2C_Refusal_LR3_Chain", "d_dpo2c_refusal_lr3_chain", "DPO, lambda 0, two contracts, x3")):
+    MODELS[_key] = {**MODELS["CITA_Instruct_Chain"],
+                    "hf_repo": str(project_root / f"outputs/training/g1/{_dir}/lora_model_CITA_Instruct"),
+                    "display_name": f"G1d {_name}, refusal vs helpful (SFT, DPO chain)"}
 MODELS["G1b_SwiPOTwoTier_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
                                              "hf_repo": str(project_root / "outputs/training/g1/b_twotier_chain/lora_model_CITA_Instruct"),
                                              "display_name": "G1b SwiPO two-tier (SFT, DPO, SwiPO chain)"}
@@ -327,9 +334,22 @@ def local_adapter_dir(hf_repo: str) -> str:
 # Model Loading
 # ===================================================================
 
+# Generality (external judge round, Mon Nov 30 2026: "is this a pipeline bug, not a benchmark property?"): a public SFT-then-DPO LoRA
+# chain. alignment-handbook/zephyr-7b-dpo-qlora was trained on top of zephyr-7b-sft-qlora (its card and the handbook recipe
+# dpo/config_qlora.yaml: model_name_or_path alignment-handbook/zephyr-7b-sft-qlora), yet its adapter_config names only
+# mistralai/Mistral-7B-v0.1, so loading it as published drops the SFT parent. Both loadings, Zephyr chat template (zephyr-7b-beta).
+_ZB, _ZT = "mistralai/Mistral-7B-v0.1", "HuggingFaceH4/zephyr-7b-beta"
+_ZSFT, _ZDPO = "alignment-handbook/zephyr-7b-sft-qlora", "alignment-handbook/zephyr-7b-dpo-qlora"
+_zc = {"base_model": _ZB, "tokenizer_repo": _ZT, "use_instruction": True}
+MODELS["Zephyr_SFT_QLoRA"] = {"hf_repo": _ZSFT, **_zc, "display_name": "Zephyr SFT QLoRA (public)"}
+MODELS["Zephyr_DPO_QLoRA_FinalOnly"] = {"hf_repo": _ZDPO, **_zc, "display_name": "Zephyr DPO QLoRA, final adapter alone (public)"}
+MODELS["Zephyr_DPO_QLoRA_AsTrained"] = {"hf_repo": _ZDPO, "stack": [_ZSFT], **_zc, "display_name": "Zephyr DPO QLoRA, as trained (public)"}
+
+
 def load_tokenizer_for_eval(model_key: str) -> AutoTokenizer:
     """Tokenizer of a MODELS entry exactly as load_model_for_eval sets it up (no weights; lets --dry runs build the real chat prompts)."""
-    tokenizer = AutoTokenizer.from_pretrained(MODELS[model_key].get("base_model", BASE_MODEL), token=HF_TOKEN)
+    tokenizer = AutoTokenizer.from_pretrained(MODELS[model_key].get("tokenizer_repo", MODELS[model_key].get("base_model", BASE_MODEL)),
+                                              token=HF_TOKEN)  # tokenizer_repo: a chat-tuned sibling that carries the chat template
     tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"  # Required for decoder-only models in batch generation
 
