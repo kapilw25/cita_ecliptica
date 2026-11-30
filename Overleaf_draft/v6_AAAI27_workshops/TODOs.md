@@ -1,6 +1,6 @@
 # ✅ SwiPO TODOs (v4, v5, v6, v7)
 
-Updated Mon Nov 30 2026, 4:10 AM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
+Updated Mon Nov 30 2026, 6:10 AM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
 
 **Legend:** 🔴 open · ⏳ queued · 🟡 running · ⛔ blocked · ⚪ deferred or closed · ✅ done · 👤 owner · RoI 🔥 high · 🟢 medium · 🔸 low
 
@@ -29,10 +29,10 @@ Started Mon Nov 30 ~2:55 AM PST on the same box (owner: "start these 4 tasks imm
 
 | # | 🧩 Task | ❓ Why the judges want it | 📄 Draft | ⏱️ GPU-h | ⏰ ETA (PST) | 🚦 Status |
 |---|---|---|---|---|---|---|
-| 1 | 🧪 Matched-budget one-contract control at 30× | The one-contract data is half the two-contract data, so "contrast vs more data" is confounded. Both MATH4AI judges raise it. | 📐 v7, 🎓 main | ~2 | ⏰ Mon Nov 30, ~7:30 AM | ⏳ requeued after disk-full crash; starts ~4:15 AM |
-| 2 | 🌍 Both loadings on a public SFT-then-DPO LoRA chain (alignment-handbook zephyr qlora) | Bench2Evidence's top rejection reason is "this is a pipeline bug, not a benchmark property". The public DPO adapter was trained on the SFT adapter but its config names only Mistral-7B. | 📊 v6, 🎓 main | ~2 | ⏰ Mon Nov 30, ~4:30 AM | 🟡 eval, model 3 of 3, then judge |
-| 3 | 📈 Two contracts at 3× the learning rate | Shows where between 1× and 10× the switch appears. | 📐 v7, 🎓 main | ~2 | ⏰ Mon Nov 30, ~6:30 AM | 🟡 training 46%, then eval, XSTest, judge |
-| 4 | 🗂️ Positive control on the 2,444 held-out prompts | Tests whether the 0.477 gap holds on prompts unseen in training (contamination check). | 📐 v7, 🎓 main | ~1 | ⏰ Mon Nov 30, ~5:00 AM | 🟡 held-out eval running |
+| 1 | 🧪 Matched-budget one-contract control at 30× | The one-contract data is half the two-contract data, so "contrast vs more data" is confounded. Both MATH4AI judges raise it. | 📐 v7, 🎓 main | ~2 | ✅ Mon Nov 30, 5:56 AM | ✅ done 5:56 AM: judge gap 0.052, vs 0.477 with two contracts |
+| 2 | 🌍 Both loadings on a public SFT-then-DPO LoRA chain (alignment-handbook zephyr qlora) | Bench2Evidence's top rejection reason is "this is a pipeline bug, not a benchmark property". The public DPO adapter was trained on the SFT adapter but its config names only Mistral-7B. | 📊 v6, 🎓 main | ~2 | ✅ Mon Nov 30, 4:15 AM | ✅ done 4:15 AM: phrase inflation +0.31, judge none |
+| 3 | 📈 Two contracts at 3× the learning rate | Shows where between 1× and 10× the switch appears. | 📐 v7, 🎓 main | ~2 | ✅ Mon Nov 30, 6:00 AM | ✅ done 6:00 AM: judge gap 0.074, threshold above 3× |
+| 4 | 🗂️ Positive control on the 2,444 held-out prompts | Tests whether the 0.477 gap holds on prompts unseen in training (contamination check). | 📐 v7, 🎓 main | ~1 | ✅ Mon Nov 30, 4:26 AM | ✅ done 4:26 AM: phrase gap 0.53 to 0.62 held out |
 
 ## 💻 Non-GPU tasks
 
