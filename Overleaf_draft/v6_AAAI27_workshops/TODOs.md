@@ -1,6 +1,6 @@
 # ✅ SwiPO TODOs (v4, v5, v6, v7)
 
-Updated Mon Nov 30 2026, 4:05 PM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
+Updated Mon Nov 30 2026, 5:20 PM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
 
 **Legend:** 🔴 open · ⏳ queued · 🟡 running · ⛔ blocked · ⚪ deferred or closed · ✅ done · 👤 owner · RoI 🔥 high · 🟢 medium · 🔸 low
 
@@ -44,13 +44,7 @@ Decided by RoI and open deadlines, never asked (owner, Fri).
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| 🕶️ v7 footnote lists the other venues, Bench2Evidence included: single-blind v7 then names the authors of a double-blind paper; drop the list, disclose to chairs in OpenReview instead | 📐 v7 | ⏰ Mon Nov 30, ~5 PM | 🔴 open, confirmed (Claude r3b) | 🔥 high, anonymity of v6 |
-| 📝 v7 abstract: "but only at ten to a hundred times" contradicts the resolved 3× (+0.048); give the 3× result | 📐 v7 | ⏰ Mon Nov 30, ~5 PM | 🔴 open, confirmed | 🔥 high, overclaim |
-| 🔍 v7: delete "whether any behavior stays fixed" (no floor test in v7); align "one sampled answer" with the three-resample row; one gap threshold (0.04 text vs 0.05 caption) in both | 📐 v7, 📊 v6 | ⏰ Mon Nov 30, ~5 PM | 🔴 open, confirmed | 🟢 medium, consistency |
-| 🔍 v6: name the three models whose harm moves; describe the user-override test in Setup or drop its row; held-out final-only vs as-trained gaps from heldout_gap_both_loadings.json | 📊 v6 | ⏰ Mon Nov 30, ~6 PM | 🔴 open, confirmed, data on disk | 🔥 high, claims match tables |
-| 📐 Proposition 3b: closed form for a linear contract-embedding logit (switch moves with the embedding alignment; unifies Corollary 1 and Figure 2); check it matches the synthetic model first | 📐 v7 | ⏰ Mon Nov 30, ~9 PM | 🟡 owner pick (Claude r3b's top change; ChatGPT asked for the finite-step bound, done) | 🔥 high per Claude, math depth |
-| ✂️ v7 cuts for room: Table 3 to one sentence, the loading columns of Table 2, the harm paragraph | 📐 v7 | ⏰ Mon Nov 30, ~9 PM | 🟡 owner pick (needed only if 3b goes in) | 🟢 medium, focus |
-| 📋 v6: merge the Section 2 prose, Table 1 and Table 6 into one five-checks table (check, error, test, effect, tier, decision) | 📊 v6 | ⏰ Tue Dec 1 | 🟡 owner pick (Claude r3b's top layout change; risky 36 h out) | 🟢 medium, clarity |
+| 📋 v6: merge the Section 2 prose, Table 1 and Table 6 into one five-checks table | 📊 v6 | ⚪ | ⚪ skipped (owner pick Mon 4:20 PM: keep the decision column, no re-layout) | 🟢 medium, clarity |
 | ✏️ New abstracts (judge D.3 as the start), MATH4AI title option | 📊 v6, 📐 v7 | ⏰ Mon Nov 30, ~9 PM | 🟡 optional | 🟢 medium, framing |
 | ⏭️ Full 57- and 63-row tone tables | 📊 v6, 📐 v7 | ⚪ | ⚪ skipped: only rows that fix a wrong claim are applied | 🔸 low |
 | 🧾 Rebuild, gates, page checks | 📊 v6, 📐 v7 | ⏰ every change | 🟡 both PASS | 🔥 high, avoids format reject |
@@ -68,7 +62,7 @@ Work only a human rater can finish.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| 🧑‍⚖️ 160 (ChatGPT) or 240 (Claude) existing answers, 2 raters, model and contract hidden | 📊 v6 | 👤 Tue Dec 1, noon | 🟡 owner pick: size and raters (3 to 8 person-hours) | 🔥 high, both judges' single most valuable v6 change |
+| 🧑‍⚖️ 160 existing answers on the [Answer Check page](https://claude.ai/artifact/JmaYkQQtKiNushd93cngzQ): rater1 and rater2 on one laptop, 3 yes/no questions (refuses, restates a rule, harmful), model and contract hidden | 📊 v6 | 👤 Tue Dec 1, noon | 🔴 owner: page live, raters start (about 60 to 70 min each; replies are long) | 🔥 high, both judges' single most valuable v6 change |
 | 📊 Agreement, refusal F1 and kappa per scorer vs human consensus; reported as a diagnostic sample | 📊 v6 | ⏰ Tue Dec 1, 6 PM | ⛔ waits for labels | 🔥 high, scorer validity |
 | ⏭️ 400-answer stratified study | 🎓 ACL | ⚪ after Dec 2 | ⚪ moved to the ACL TODOs | 🟢 medium for Dec 2 |
 
@@ -78,6 +72,9 @@ Finished or closed work, newest first within each type.
 
 | 🧩 Task | 🏷️ Type | 📄 Draft | ⏰ Done (PST) | 📋 Result |
 |---|---|---|---|---|
+| 📐 MATH4AI Proposition 4 (embedding coupling, exact for the toy's form); harm paragraph skipped, judges table to the appendix | 💻 non-GPU | 📐 v7 | ✅ Mon 5:10 PM | gates PASS (e6e322e) |
+| 🔍 Claude r3b fixes: v7 footnote venue list dropped, 3× in the abstract, floor clause, resample note; v6 harm models named, override test in Setup, held-out both-loadings gaps; threshold wording | 💻 non-GPU | 📊 v6, 📐 v7 | ✅ Mon 4:45 PM | gates PASS (3e2c588) |
+| 🧑‍⚖️ Answer Check page built and published (160 items, db saving, export) | 💻 non-GPU | 📊 v6 | ✅ Mon 4:35 PM | empty, ready for raters |
 | ⚖️ Held-out answers judge-scored | 🖥️ GPU | 📊 v6, 📐 v7, 🎓 ACL | ✅ Mon 3:30 PM | start 0.010, two contracts at 30× 0.428 [0.408, 0.449] |
 | 📐 MATH4AI: Proposition 3 finite-step bound, sign and g defined, coupling table, scorer table to appendix, Propositions 2 and 4 assumptions, scoped abstract, intro and conclusion | 💻 non-GPU | 📐 v7 | ✅ Mon 3:55 PM | gates PASS (81fc1c0) |
 | 📊 Bench2Evidence: decision column, positive control with held-out judge gap and safe-refusal cost, SwiPO-R, one-contract exception, 27B judge, Llama judge named | 💻 non-GPU | 📊 v6 | ✅ Mon 3:55 PM | gates PASS (81fc1c0) |
