@@ -159,3 +159,10 @@ decisions.
 **Format:** full papers 6-8 pages or short papers 2-4 pages (lightning talks and posters); a 1-page statement of interest is required to join an audit team.
 
 Sources: [AAAI-27 workshop program](https://aaai.org/conference/aaai/aaai-27/workshop-program/), [workshop details](https://aaai.org/conference/aaai/aaai-27/workshop-program/list/), [bridge list](https://aaai.org/conference/aaai/aaai-27/bridge-program-list/), and each venue site linked above.
+
+## 🎓 Main conference targets (added Mon Nov 30 2026, after the external judge round)
+
+| 🏛️ Venue | ⏰ Deadline | 🎯 Fit | 🧭 Verdict | 📁 Folder |
+|---|---|---|---|---|
+| 🥇 [ACL 2027](https://2027.aclweb.org/) via ARR | Mon Jan 4, 2027 (ARR; confirm the time) | LLM alignment evaluation; the ARR reviewers already asked for scale, and Qwen3 now covers four sizes | recommended: 5 weeks, the most natural home | [v7_ACL_2027/](../v7_ACL_2027/) |
+| 🥈 [ICML 2027](https://icml.cc/Conferences/2027/ReciprocalReviewingAndSubmissionQuotas) | Fri Jan 22, 2027 (abstract Thu Jan 14), AoE | the separability theory plus the positive control; the theory is still thin | only if Proposition 3 and a shared-parameter bound land | [v8_ICML_2027/](../v8_ICML_2027/) |
