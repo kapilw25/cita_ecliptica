@@ -1,6 +1,6 @@
 # ✅ SwiPO TODOs (v4, v5, v6, v7)
 
-Updated Mon Nov 30 2026, 2:00 AM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
+Updated Mon Nov 30 2026, 2:50 AM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
 
 **Legend:** 🔴 open · ⏳ queued · 🟡 running · ⛔ blocked · ⚪ deferred or closed · ✅ done · 👤 owner · RoI 🔥 high · 🟢 medium · 🔸 low
 
@@ -21,6 +21,10 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
+| 🧪 Matched-budget one-contract control | 📐 v7, 🎓 main | ⏰ ~2 GPU-h | 🔴 judges ask, not started | 🔥 high, removes data confound |
+| 🌍 Public LoRA chain, two loadings | 📊 v6, 🎓 main | ⏰ ~2 GPU-h | 🔴 judges ask, not started | 🔥 high, answers pipeline-bug reject |
+| 📈 Two contracts at 3x rate | 📐 v7, 🎓 main | ⏰ ~2 GPU-h | 🔴 judges ask, not started | 🟢 medium, locates threshold |
+| 🗂️ Positive control, held-out prompts | 📐 v7, 🎓 main | ⏰ ~1 GPU-h | 🔴 judges ask, not started | 🟢 medium, contamination check |
 | 🛑 Stop box, rotate token | 🔗 all | 👤 after both judges | 🔴 owner, alert then | 🔸 low, spend, secret |
 
 ## 💻 Non-GPU tasks
@@ -29,6 +33,9 @@ Decided by RoI and open deadlines, never asked (owner, Fri).
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
+| 📐 Gradient-sign table from logs | 📐 v7 | ⏰ ~2 h, no GPU | 🔴 judges ask | 🔥 high, theory-to-LLM link |
+| 📐 Unboundedness as Proposition 3 | 📐 v7 | ⏰ ~1 h | 🔴 judges ask | 🔥 high, math depth |
+| 🔢 Held-out and seed numbers | 📊 v6, 📐 v7 | ⏰ ~3 h, no GPU | 🔴 judges ask | 🟢 medium, contamination topic |
 | 🧾 Rebuild, gates, page checks | 📊 v6, 📐 v7 | ⏰ every change | 🟡 both PASS | 🔥 high, avoids format reject |
 | 🔁 Judge reread, Dec 2 | 📊 v6, 📐 v7 | 👤 Mon Nov 30, 6 PM | 🔴 owner | 🔥 high, last error catch |
 | 📝 OpenReview overlap disclosure | 📊 v6 | 👤 Tue Dec 1 | 🔴 owner | 🔥 high, avoids policy reject |
