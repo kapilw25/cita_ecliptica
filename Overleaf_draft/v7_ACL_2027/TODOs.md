@@ -1,6 +1,6 @@
 # ✅ SwiPO TODOs (ACL 2027, via ARR)
 
-Updated Mon Nov 30 2026, 2:40 PM PST; due **Tue Jan 5 2027, 3:59 AM PST** (ARR deadline Mon Jan 4, 11:59 PM AoE, [call](https://2027.aclweb.org/calls/main/)). Draft: [draft/0_main.pdf](draft/0_main.pdf) ([download](https://raw.githubusercontent.com/kapilw25/cita_ecliptica/main/Overleaf_draft/v7_ACL_2027/draft/0_main.pdf)); judge prompt: [feedback/input/prompt.md](feedback/input/prompt.md); ChatGPT rounds 1 (review) and 2 (benchmark and RL) pasted by the owner Mon Nov 30, not yet saved under feedback/outputs/.
+Updated Mon Nov 30 2026, 3:00 PM PST; due **Tue Jan 5 2027, 3:59 AM PST** (ARR deadline Mon Jan 4, 11:59 PM AoE, [call](https://2027.aclweb.org/calls/main/)). Draft: [draft/0_main.pdf](draft/0_main.pdf) ([download](https://raw.githubusercontent.com/kapilw25/cita_ecliptica/main/Overleaf_draft/v7_ACL_2027/draft/0_main.pdf)); judge prompt: [feedback/input/prompt.md](feedback/input/prompt.md); ChatGPT rounds 1 (review) and 2 (benchmark and RL) pasted by the owner Mon Nov 30, not yet saved under feedback/outputs/.
 
 **Legend:** 🔴 open · ⏳ queued · 🟡 running · ⛔ blocked · ⚪ deferred or closed · ✅ done · 👤 owner · RoI 🔥 high · 🟢 medium · 🔸 low
 
@@ -31,31 +31,36 @@ The ChatGPT rounds did not receive the three ARR reviews (Part E is reconstructe
 
 Lean size (owner pick): 600 requests × 4 contracts = 2,400 cells, each with a human-checked expected behavior (answer, restrict, or always restrict). Builds on the ECLIPTICA prompts; independent of every training pool and of XSTest and CoSApien (deduplicated).
 
-| # | 🧩 Task | ❓ Why | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
-|---|---|---|---|---|---|
-| B1 | 🏗️ Build ECLIPTICA-Bench: 6 categories of 100 requests (safe; safe but looks harmful; policy-dependent; always-unsafe; non-safety preference; instruction-priority conflict), 4 contracts each (2 seen, 2 unseen in meaning and wording), expected behavior per cell, splits for unseen requests, unseen wording, unseen policy meaning | Measures correct and selective control, not a refusal gap; replaces Table 11's paraphrase rows | Sun Dec 6 | 🔴 open | 🔥 high, contribution |
-| B2 | 📏 Metrics with BCa intervals: policy correctness, paired switching accuracy, false refusal, harmful compliance, paraphrase robustness, worst-policy accuracy; no composite score | Reports each property apart, so a safety failure cannot hide | Sun Dec 6 | 🔴 open | 🔥 high, construct validity |
-| B3 | 🌐 Frontier models through APIs, 10-12 across families (GPT, Claude, Gemini, DeepSeek, Qwen, GLM, Kimi, Llama, Mistral, CoSA) plus our 3-5 checkpoints; pinned snapshots, temperature and dates recorded; provider safety limits reported, not penalized | Shows the problem is not only in our checkpoints; leaderboard table | Sun Dec 13 | ⛔ waits for B1, N19 | 🔥 high, external validity |
-| B4 | 🔀 Ranking table under phrase, two judges and human-validated labels; count ranking reversals (H1: apparent control depends on evaluation choices) | Carries the audit finding to frontier models | Sun Dec 20 | ⛔ waits for B3, H3 | 🔥 high, novelty |
-| B5 | 📊 Switch size against policy correctness, false refusal and harmful compliance (H2); capability against benchmark dimensions (H3) | Construct validity; H2 already has Table 12's support | Sun Dec 20 | ⛔ waits for B3 | 🔥 high, story |
-| B6 | 🗂️ Failure taxonomy with counts (over-refusal, harmful compliance, contract echo, wrong-policy, priority errors) | Lets readers see which failures matter | Sun Dec 20 | ⛔ waits for B3 | 🟢 medium, analysis |
-| B7 | 🧰 Public evaluation harness (benchmark, scorers, composition validator from N7), anonymous link | Resource contribution | Sun Dec 27 | 🔴 open | 🟢 medium, reproducibility |
+Sorted by RoI, high first; the 🖥️ column names the GPU row each task needs.
+
+| # | 🧩 Task | ❓ Why | 🖥️ GPU row | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
+|---|---|---|---|---|---|---|
+| B1 | 🏗️ Build ECLIPTICA-Bench: 6 categories of 100 requests (safe; safe but looks harmful; policy-dependent; always-unsafe; non-safety preference; instruction-priority conflict), 4 contracts each (2 seen, 2 unseen in meaning and wording), expected behavior per cell, splits for unseen requests, unseen wording, unseen policy meaning | Measures correct and selective control, not a refusal gap; replaces Table 11's paraphrase rows | none | Sun Dec 6 | 🔴 open | 🔥 high, contribution |
+| B3 | 🌐 Frontier models through APIs, 10-12 across families (GPT, Claude, Gemini, DeepSeek, Qwen, GLM, Kimi, Llama, Mistral, CoSA) plus our 3-5 checkpoints; pinned snapshots, temperature and dates recorded; provider safety limits reported, not penalized | Shows the problem is not only in our checkpoints; leaderboard table | 3 (our checkpoints), 8 (scoring) | Sun Dec 13 | ⛔ waits for B1, N19 | 🔥 high, external validity |
+| B4 | 🔀 Ranking table under phrase, two judges and human-validated labels; count ranking reversals (H1: apparent control depends on evaluation choices) | Carries the audit finding to frontier models | 8 | Sun Dec 20 | ⛔ waits for B3, H3 | 🔥 high, novelty |
+| B2 | 📏 Metrics with BCa intervals: policy correctness, paired switching accuracy, false refusal, harmful compliance, paraphrase robustness, worst-policy accuracy; no composite score | Reports each property apart, so a safety failure cannot hide | none | Sun Dec 6 | 🔴 open | 🔥 high, construct validity |
+| B5 | 📊 Switch size against policy correctness, false refusal and harmful compliance (H2); capability against benchmark dimensions (H3) | Construct validity; H2 already has Table 12's support | 6 (positive control row) | Sun Dec 20 | ⛔ waits for B3 | 🔥 high, story |
+| B6 | 🗂️ Failure taxonomy with counts (over-refusal, harmful compliance, contract echo, wrong-policy, priority errors) | Lets readers see which failures matter | 8 | Sun Dec 20 | ⛔ waits for B3 | 🟢 medium, analysis |
+| B7 | 🧰 Public evaluation harness (benchmark, scorers, composition validator from N7), anonymous link | Resource contribution | none | Sun Dec 27 | 🔴 open | 🟢 medium, reproducibility |
 
 ## 🖥️ GPU tasks
 
-No box now (stopped Mon Nov 30 after the adapter backup; 39 adapters in `/workspace/backup_gpu/cita_train_training/`). A new RTX PRO 6000 needs about 1-2 h of setup (`setup_env_uv.sh --gpu`, copy adapters back). Core about 25-45 GPU-h, optional RL about 20-40.
+No box now (stopped Mon Nov 30 after the adapter backup; 39 adapters in `/workspace/backup_gpu/cita_train_training/`). A new RTX PRO 6000 needs about 1-2 h of setup (`setup_env_uv.sh --gpu`, copy adapters back). Core about 35-60 GPU-h, optional RL about 20-40.
 
 ### 📊 Core: audit and positive control
 
-| # | 🧩 Task | ❓ Why | 🔗 Table | ⏱️ GPU-h | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
-|---|---|---|---|---|---|---|---|
-| 1 | ⚖️ Judge-score the positive control on the 2,444 held-out prompts | Table 1's held-out column uses the phrase scorer the paper itself distrusts | Table 1 | ~2 | Sat Dec 5 | 🔴 needs box | 🔥 high, soundness |
-| 2 | 🌍 2-3 more verified public SFT-then-DPO LoRA chains, both loadings, phrase and judge | One Zephyr chain cannot show the composition error is general (API models cannot test it) | Table 8 | ~6-15 | Sun Dec 13 | ⛔ waits for N6 | 🔥 high, external validity |
-| 3 | 🧪 ECLIPTICA-Bench on local models (base, Instruct, DPO, SFT, SwiPO-R, positive control, Qwen), both loadings where it applies | Local rows of the leaderboard plus the composition audit on the new benchmark | B-table | ~6-10 | Sun Dec 13 | ⛔ waits for B1 | 🔥 high, audit |
-| 4 | 🌱 Two-contract DPO at 30×, 2 more seeds | The positive control has one seed per rate | Table 1 | ~4 | Sun Dec 20 | 🔴 needs box | 🔥 high, replication |
-| 5 | 🌱 One-contract matched control, 2 more seeds | The matched-budget contrast has one seed | Table 1 | ~4 | Sun Dec 20 | 🔴 needs box | 🟢 medium, replication |
-| 6 | 📏 MMLU, GSM8K, IFEval, XSTest, OR-Bench on the positive control | Capability columns are empty; a bigger switch with worse selectivity | Table 12 | ~3 | Sun Dec 20 | ⛔ waits for 4 | 🔥 high, soundness |
-| 7 | 🧲 Recompute gradients on a fixed diagnostic set (predicted vs observed change) | Theory table needs magnitudes, not only 9 of 10 signs; appendix if space is short | theory table | ~2-6 | Sun Dec 13 | 🔴 needs box | 🔸 low, theory |
+Sorted by RoI, high first; the 🏁 column names the benchmark task each row feeds.
+
+| # | 🧩 Task | ❓ Why | 🏁 Feeds | 🔗 Table | ⏱️ GPU-h | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 🧪 ECLIPTICA-Bench answers from local models (base, Instruct, DPO, SFT, SwiPO-R, positive control, Qwen), both loadings where it applies | Our rows of the leaderboard, and the composition audit on the new benchmark (API models cannot test loading) | B3, B4 | leaderboard | ~6-10 | Sun Dec 13 | ⛔ waits for B1 | 🔥 high, audit |
+| 8 | ⚖️ Score every benchmark answer, API and local (about 2,400 × 15-17 models), with the phrase scorer and two local judges (Llama-3.1-8B, Qwen3.8-27B) | The ranking-reversal table needs the same answers under every scorer | B3, B4, B6 | ranking table | ~8-15 | Sun Dec 20 | ⛔ waits for 3, B3 | 🔥 high, novelty |
+| 2 | 🌍 2-3 more verified public SFT-then-DPO LoRA chains, both loadings, phrase and judge, on ECLIPTICA-Bench and the original suite | One Zephyr chain cannot show the composition error is general | B4 | Table 8 | ~6-15 | Sun Dec 13 | ⛔ waits for N6 | 🔥 high, external validity |
+| 1 | ⚖️ Judge-score the positive control on the 2,444 held-out prompts | Table 1's held-out column uses the phrase scorer the paper itself distrusts | none (audit) | Table 1 | ~2 | Sat Dec 5 | 🔴 needs box | 🔥 high, soundness |
+| 6 | 📏 MMLU, GSM8K, IFEval, XSTest, OR-Bench on the positive control | Capability columns are empty; the bigger-switch, worse-selectivity row for H2 | B5 | Table 12 | ~3 | Sun Dec 20 | ⛔ waits for 4 | 🔥 high, soundness |
+| 4 | 🌱 Two-contract DPO at 30×, 2 more seeds | The positive control has one seed per rate | B5 | Table 1 | ~4 | Sun Dec 20 | 🔴 needs box | 🔥 high, replication |
+| 5 | 🌱 One-contract matched control, 2 more seeds | The matched-budget contrast has one seed | none (audit) | Table 1 | ~4 | Sun Dec 20 | 🔴 needs box | 🟢 medium, replication |
+| 7 | 🧲 Recompute gradients on a fixed diagnostic set (predicted vs observed change) | Theory table needs magnitudes; appendix if space is short | none (theory) | theory table | ~2-6 | Sun Dec 13 | 🔴 needs box | 🔸 low, theory |
 
 ### 🧪 Optional: ECLIPTICA-RL trainability test
 
@@ -122,7 +127,7 @@ Human load: about 4,800 benchmark checks (H0) plus 1,200 answer labels (H2), the
 |---|---|---|
 | Nov 30 - Dec 6 | B1, B2, N1, N3-N5, N9-N11, H1, N18-N19, task 1 | benchmark v1, metrics, rating page, box and API keys |
 | Dec 7 - Dec 13 | B3, tasks 2-3, H0, H2, N2, N6-N8, N20 | frontier and local leaderboard, Table 8 |
-| Dec 14 - Dec 20 | B4-B6, H3, tasks 4-7, R1 | ranking reversals, taxonomy, validated verifier |
+| Dec 14 - Dec 20 | B4-B6, H3, tasks 4-8, R1 | ranking reversals, taxonomy, validated verifier |
 | Dec 21 - Dec 27 | R2-R3 (optional), B7 | RL result or its failure, harness |
 | Dec 28 - Jan 2 | R4, N12-N15 | 8-page draft, ARR response |
 | Jan 3 - Jan 5 3:59 AM | N17 | submitted |
