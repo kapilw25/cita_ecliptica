@@ -13,6 +13,7 @@
 \usepackage{inconsolata}
 \usepackage{graphicx}
 \usepackage{amsthm}
+\usepackage{placeins}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
 \input{../common/preamble}
@@ -78,7 +79,7 @@ Let each contract have its own conditional and let $\lambda=0$. Two policies tha
 \section{Positive Control: Two Contracts Open a Switch}
 \label{sec:posctrl}
 
-Supervising the contrast directly opens a switch, but only once training can fit it (Table~\ref{tab:posctrl_acl}). We prefer a generated refusal under the strict contract and the more helpful answer under the permissive one, on the same PKU-SafeRLHF requests, and train DPO ($\lambda=0$) from the model with SFT and DPO merged. At the released learning rate the gap stays at its start, and at three times that rate it barely moves; at ten to a hundred times, a switch opens on the unseen evaluation contracts, up to a judge gap of \nPosJudgeHi{}, and it holds on XSTest and on the 2,444 held-out prompts. One contract cannot do this, as the corollary predicts: the strict rows alone at thirty times refuse under both contracts, and listed twice, so that training takes as many steps as with two contracts, they still leave the gap near its start. The switch comes from the contrast, not from the training budget. It is blunt: under the strict contract these models refuse most or all of XSTest's safe requests, which a selective recipe must fix (Table~\ref{tab:skeleton}).
+Supervising the contrast directly opens a switch, but only once training can fit it (Table~\ref{tab:posctrl_acl}). We prefer a generated refusal under the strict contract and the more helpful answer under the permissive one, on the same PKU-SafeRLHF requests, and train DPO ($\lambda=0$) from the model with SFT and DPO merged. At the released learning rate the gap stays at its start, and at three times that rate it barely moves; at ten to a hundred times, a switch opens on the unseen evaluation contracts, up to a judge gap of \nPosJudgeHi{}, and it holds on XSTest and on the 2,444 held-out prompts. One contract cannot do this, as the corollary predicts: the strict rows alone at thirty times refuse under both contracts, and listed twice, so that training takes as many steps as with two contracts, they still leave the gap near its start. The switch comes from the contrast, not from the training budget. It is blunt: under the strict contract these models refuse most or all of XSTest's safe requests, which a selective recipe must fix (Table~\ref{tab:selectivity}).
 
 \input{tab_posctrl_acl}
 
@@ -104,9 +105,13 @@ A switching claim is a gap: the strict-minus-permissive difference in a behavior
 
 \input{tab_ablations}
 
-\paragraph{Coverage.} Table~\ref{tab:ablations} lists every ablation behind these results; Table~\ref{tab:skeleton} lists the experiments planned for the full version.
+\paragraph{Coverage and planned experiments.} Table~\ref{tab:ablations} lists every ablation behind these results. Three checks are planned and shown with their final layout, red n/a marking cells not yet run: human labels for every scorer (Table~\ref{tab:human}), contract paraphrases, a non-safety pair and surface-cue controls (Table~\ref{tab:generality}), and a selective recipe against baselines (Table~\ref{tab:selectivity}). A scan of public LoRA adapters will count how often the composition error occurs: of \textcolor{red}{n/a} adapters on the Hugging Face Hub whose configuration names a base model, \textcolor{red}{n/a} were trained on a parent adapter that the configuration omits.
 
-\input{tab_skeleton}
+\input{tab_human}
+
+\input{tab_generality}
+
+\input{tab_selectivity}
 
 \section{Related Work}
 
@@ -116,9 +121,10 @@ Attribute- and preference-conditioned training \cite{dong2023steerlm,wang-etal-2
 
 A contract-conditioned preference loss supervises only the contrasts its data contains: trained on one contract, a model keeps a switch only if its starting point already had one, while two contracts per request open one on unseen contracts. The switches reported for one-contract models came from loading adapters without their parents and from phrase scoring, two errors that interact and that recur in a public chain. Train the switch as a contrast, and score the checkpoint that ships.
 
+\FloatBarrier
 \section*{Limitations}
 
-Our prompts are English and single-turn, with no tools or counterparties, and one pair of safety contracts (plus paraphrases at evaluation). We use two backbones for the full chain (Llama-3.1-8B, Qwen2.5-7B), Qwen3 base models of four sizes, and three seeds for the main methods; the positive control uses one backbone and one seed per rate. The two-contract switch over-refuses safe requests, so it is evidence for the corollary, not yet a usable method. Refusal is triangulated by a phrase scorer and LLM judges whose per-answer agreement is low; no scorer is yet checked against human labels (Table~\ref{tab:skeleton}). SwiPO received 13 tuning trials and DPO and GRPO fixed settings. The released PPO adapters carry no update, so their rows serve as second runs of the SFT and base models.
+Our prompts are English and single-turn, with no tools or counterparties, and one pair of safety contracts (plus paraphrases at evaluation). We use two backbones for the full chain (Llama-3.1-8B, Qwen2.5-7B), Qwen3 base models of four sizes, and three seeds for the main methods; the positive control uses one backbone and one seed per rate. The two-contract switch over-refuses safe requests, so it is evidence for the corollary, not yet a usable method. Refusal is triangulated by a phrase scorer and LLM judges whose per-answer agreement is low; no scorer is yet checked against human labels (Table~\ref{tab:human}). SwiPO received 13 tuning trials and DPO and GRPO fixed settings. The released PPO adapters carry no update, so their rows serve as second runs of the SFT and base models.
 
 \section*{Ethics Statement}
 
