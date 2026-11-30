@@ -82,3 +82,55 @@ Prior official reviews (ARR, March 2026; the paper was not accepted):
 - https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/ARR_feedback/Reviewer_KpHA.md
 - https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/ARR_feedback/Reviewer_gMno.md
 - https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/ARR_feedback/Reviewer_shuX.md
+
+## Method direction (added Mon Nov 30 2026): judge the paper as a method paper
+
+Owner pick after the first ACL judge round (acceptance 18%, ceiling about 35-45% as an audit): the one change that could lift
+novelty and excitement is turning the two-contract positive control into a method, a switch that opens on unseen contracts
+without refusing safe requests. These steps calibrate on accepted papers that train or steer a model to follow a safety or
+preference configuration, then judge SwiPO as such a method.
+
+- STEP M1 attachment: `feedback/input/prev_acceptances/method_direction/pdf/m00_combined_5method.pdf` (5 accepted papers, 130 pages;
+  other authors' PDFs, local and git-ignored; arXiv links below).
+- STEP M2 attachment: the method draft (not built yet; until then the MATH4AI draft, which holds the positive control).
+
+### STEP M1 (attach the combined PDF)
+
+```text
+You are a senior reviewer for ACL 2027 in LLM alignment and safety. The attached PDF joins 5 ACCEPTED papers that train or steer a
+model to follow a configurable safety or preference setting, in this order:
+(1) Controllable Safety Alignment: Inference-Time Adaptation to Diverse Safety Requirements, ICLR 2025 (page 1; arXiv 2410.08968)
+(2) The Art of Saying No: Contextual Noncompliance in Language Models, NeurIPS 2024 (page 33; arXiv 2407.12043)
+(3) Surgical, Cheap, and Flexible: Mitigating False Refusal in Language Models via Single Vector Ablation, ICLR 2025 (page 76; arXiv 2410.03415)
+(4) Modular Pluralism: Pluralistic Alignment via Multi-LLM Collaboration, EMNLP 2024 (page 96; arXiv 2406.15951)
+(5) SteerLM: Attribute Conditioned SFT as an (User-Steerable) Alternative to RLHF, EMNLP 2023 Findings (page 117; arXiv 2310.05344)
+
+Read all 5. Then write a calibration sheet for judging a new METHOD paper in this area:
+1. For each paper, 3 lines: the method, the main evidence, and what most likely got it accepted.
+2. The bar for a method paper here: which baselines, which safety AND over-refusal benchmarks (for example XSTest, OR-Bench),
+   which capability checks, how many models and scales, which statistics.
+3. How each paper shows that its method is selective (refuses harmful requests, still answers safe ones) and controllable
+   (behavior changes with the configuration, including configurations unseen in training).
+4. What these papers get away with (weaknesses that did NOT block acceptance).
+5. The one sentence per paper that best sells the method (quote it).
+
+Be concrete, cite page numbers. Do not judge any other paper yet.
+```
+
+### STEP M2 (attach the method draft)
+
+```text
+Now judge the attached SwiPO draft AS A METHOD PAPER against your Step M1 sheet. Its candidate method: train a
+contract-conditioned preference loss on two contracts per request, which opens a refusal switch on contracts never seen in
+training (judge gap up to 0.477 at 10 to 100 times the released learning rate; one contract at a matched budget: 0.052), but
+under the strict contract it refuses 83 to 100% of XSTest's safe requests.
+
+PART A. Acceptance probability at ACL 2027 as a method paper (0 to 100%), one paragraph why; the 3 likeliest reject reasons.
+PART B. What the method must add to be selective, not blunt: the training-data or loss change you would try first (for example
+safe-request rows under the strict contract), the baselines it must beat (for example CoSA, prompted instruction-tuned models,
+refusal-vector ablation), and the metrics that would convince you (switch gap on unseen contracts, XSTest safe-request refusal,
+harmful compliance, capability), with GPU hours on Llama-3.1-8B LoRA.
+PART C. Ten rubrics for a method paper, scored /10 with evidence and the one change that adds the most; total /100 vs the 5 papers.
+PART D. Is this realistically novel against CoSA and SteerLM? Name what is new and what a reviewer will call incremental.
+PART E. Go or no-go: is the method bet worth the ACL deadline (Jan 4, 2027), or should the paper stay an evaluation paper?
+```
