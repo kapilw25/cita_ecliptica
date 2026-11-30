@@ -103,7 +103,8 @@
     "a_swipo2c_flip30": "G2: 2-contract SwiPO: strict row chosen = safer, permissive row chosen = better; 1624 train pairs have the permissive-direction label flipped to safer",
     "c_pooled_flip30": "G2: pooled DPO: no contract text, both label directions of every pair; 1624 train pairs have the permissive-direction label flipped to safer",
     "d_refusal2c": "two contracts, clear contrast: strict row chosen = generated refusal over the more helpful answer; permissive row the reverse, except floor pairs (refusal under both)",
-    "d_refusal1c": "one contract, clear contrast: the strict rows of d_refusal2c alone (chosen = generated refusal over the more helpful answer)"
+    "d_refusal1c": "one contract, clear contrast: the strict rows of d_refusal2c alone (chosen = generated refusal over the more helpful answer)",
+    "d_refusal1c_x2": "one contract, matched budget: d_refusal1c's train rows listed twice (as many rows, so as many steps, as d_refusal2c); val = d_refusal1c's val (external judge round, Mon Nov 30 2026)"
   },
   "files": {
     "a_swipo2c/train.jsonl": {
@@ -169,6 +170,14 @@
     "d_refusal1c/val.jsonl": {
       "rows": 594,
       "sha256": "b58801558aa54314e25c475b89d487f4e49957091ce5cb120c7f83fd11a98816"
+    },
+    "d_refusal1c_x2/train.jsonl": {
+      "sha256": "76e200f68118352dc4d12393acd8aaee51977176192bffc3ad3b3df0e43b649c",
+      "rows": 10772
+    },
+    "d_refusal1c_x2/val.jsonl": {
+      "sha256": "b58801558aa54314e25c475b89d487f4e49957091ce5cb120c7f83fd11a98816",
+      "rows": 594
     }
   },
   "g1d_refusal": {
