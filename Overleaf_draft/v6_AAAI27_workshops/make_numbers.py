@@ -390,6 +390,12 @@ def judge_round() -> list:
     def cell(v, lo, hi, sign=False):   # tab_budget style: value with a tiny 95% BCa half-width
         return fmt(v, sign=sign) + "{\\tiny$\\pm$" + f"{(hi - lo) / 2:.3f}".replace("0.", ".", 1) + "}"
     out = [("nZephyrInteract", cell(*zi, sign=True), src + " (Zephyr interaction)", False)]
+    hb = json.load(open(CG / "heldout_gap_both_loadings.json"))["models"]   # held-out phrase gaps, both loadings
+    if not (hb["DPO_Instruct"]["ci"][0] > hb["DPO_Instruct_AsTrained"]["ci"][1] and hb["CITA_Instruct_AsTrained"]["ci"][0] > 0.2):
+        raise SystemExit("FATAL: held-out loadings: DPO's final-only gap is no longer above as-trained, or SwiPO-R's as-trained gap fell")
+    out += [("nHeldDPOFinal", fmt(hb["DPO_Instruct"]["gap"]), "heldout_gap_both_loadings.json", False),
+            ("nHeldDPOTrained", fmt(hb["DPO_Instruct_AsTrained"]["gap"]), "heldout_gap_both_loadings.json", False),
+            ("nHeldSwiPOR", fmt(hb["CITA_Instruct_AsTrained"]["gap"]), "heldout_gap_both_loadings.json", False)]
     hj = json.load(open(CG / "refusal_judge_heldout.json"))["models"]   # held-out answers scored by the Llama judge (Mon Nov 30 2026)
     if not (hj["G1d_DPO2C_Refusal_LR30_Chain"]["gap_judge_ci"][0] > hj["DPO_Instruct_AsTrained"]["gap_judge_ci"][1]):
         raise SystemExit("FATAL: held-out judge: the x30 gap is no longer above the start")
@@ -582,7 +588,7 @@ def robust_table() -> None:
         "\\begin{tabular}{llrr}\n\\toprule\nAblation & Model & Judge gap & Resolved \\\\\n\\midrule\n" + body +
         "\n\\bottomrule\n\\end{tabular}\n\\caption{Robustness of the main result: refusal gap by the Llama judge, as trained, first turn. "
         "Rows with several runs: range of gaps and how many 95\\% BCa intervals exclude zero; one run: gap and half-width. Without SFT the "
-        "switch is resolved in every seed; with SFT every gap in these Llama and Qwen2.5 runs stays below 0.05 (Qwen3: Table~\\ref{tab:judges}). No bold.}\n\\label{tab:robust}\n\\end{table}\n")
+        "switch is resolved in every seed; with SFT every gap in these Llama and Qwen2.5 runs stays below 0.05 (the main chains in the text: below 0.04; Qwen3: Table~\\ref{tab:judges}). No bold.}\n\\label{tab:robust}\n\\end{table}\n")
 
 
 def coupling_table() -> None:

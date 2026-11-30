@@ -52,7 +52,7 @@ Benchmarks for aligned agents report a score per model, and deployment decisions
 Auditing Direct Preference Optimization (DPO) \cite{rafailov2023direct}, GRPO, a released PPO model and the switchable method SwiPO end to end, we find that the reported switch shrinks from \nFinalLo{}--\nFinalHi{} to \nTrainedLo{}--\nTrainedHi{} once the models are loaded as trained. Our contributions are:
 \begin{itemize}
     \item Five checks a switching result must pass before it counts as deployment evidence, each named for the error it catches (Section~\ref{sec:checks}).
-    \item A reversal under the composition check: models evaluated without their parent adapters show refusal switches of \nFinalLo{} to \nFinalHi{}, three of which also move harmful content; as trained, only SwiPO without SFT and a prompted instruction-tuned model keep a clear switch under both scorers (Section~\ref{sec:results}).
+    \item A reversal under the composition check: models evaluated without their parent adapters show refusal switches of \nFinalLo{} to \nFinalHi{}, three of which (DPO, GRPO, \mbox{SwiPO-R}) also move harmful content; as trained, only SwiPO without SFT and a prompted instruction-tuned model keep a clear switch under both scorers (Section~\ref{sec:results}).
     \item For DPO, GRPO and \mbox{SwiPO-S}, fixing either the loading or the scorer removes most of the switch, while correct loading reveals \mbox{SwiPO-R}'s; the two errors interact rather than add, in our chains and in a public Zephyr-7B chain (Table~\ref{tab:budget}); a two-contract positive control shows the checks still keep a switch that training creates.
 \end{itemize}
 
