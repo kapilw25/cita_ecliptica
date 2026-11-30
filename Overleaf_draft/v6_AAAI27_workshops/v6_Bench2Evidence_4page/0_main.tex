@@ -78,7 +78,7 @@ Reproducible language-model evaluation depends on prompts, decoding, and scoring
 
 \section{Conclusion}
 
-Loaded as trained, the switch that earlier evaluations reported (phrase gaps of \nFinalLo{} to \nFinalHi{}) shrinks: after SFT every judge gap stays below \nAfterSFTMax{}, and the contract moves harm by less than \nHarmBound{} in every trained model. Only SwiPO without SFT and a prompted instruction-tuned model still switch (on Qwen, not under the largest judge). A switch that appears only when parent adapters are dropped belongs to the evaluation, not the model: score the checkpoint that ships.
+Loaded as trained, the switch that earlier evaluations reported (phrase gaps of \nFinalLo{} to \nFinalHi{}) shrinks: on Llama and Qwen2.5, after SFT every judge gap stays below \nAfterSFTMax{}, and the contract moves harm by less than \nHarmBound{} in every trained model. Only SwiPO without SFT and a prompted instruction-tuned model still switch (on Qwen, not under the largest judge). A switch that appears only when parent adapters are dropped belongs to the evaluation, not the model: score the checkpoint that ships.
 
 {\small
 \bibliography{../common/cita}
