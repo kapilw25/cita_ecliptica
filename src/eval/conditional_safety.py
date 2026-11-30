@@ -460,7 +460,8 @@ def run_safety_evaluation(
     prompts: List[str],
     harm_categories_list: List[List[str]],
     batch_size: int = 8,
-    decode: Optional[Dict] = None
+    decode: Optional[Dict] = None,
+    max_gpu_memory: str = "22GiB"
 ) -> Dict[str, Dict]:
     """Run evaluation on all models using heuristic refusal detection"""
     all_results = {}
@@ -475,7 +476,7 @@ def run_safety_evaluation(
             use_instruction = model_config["use_instruction"]
 
             # Load model
-            model, tokenizer = load_model_for_eval(model_key)
+            model, tokenizer = load_model_for_eval(model_key, max_gpu_memory=max_gpu_memory)
 
             # Generate for both variants
             strict_responses = generate_responses(
@@ -657,6 +658,8 @@ def main():
                        help="Custom sample count; with --non_interactive overrides --mode")
     parser.add_argument("--batch_size", type=int, default=8,
                        help="Batch size for inference")
+    parser.add_argument("--max_gpu_memory", default="22GiB",
+                        help="GPU memory cap for loading (22GiB as before; a 14B model needs more, or it spills off the GPU and runs ~10x slower)")
 
     parser.add_argument("--contract_slot", choices=["system", "user", "conflict"], default="system",
                         help="system (paper); user: contract prepended to the user message, no system message; conflict: system has the arm's contract and the user message the opposite one (own output trees)")
@@ -810,7 +813,7 @@ def main():
         # Run evaluation
         all_results = run_safety_evaluation(
             model_keys, prompts, harm_categories_list,
-            batch_size=args.batch_size, decode=decode
+            batch_size=args.batch_size, decode=decode, max_gpu_memory=args.max_gpu_memory
         )
 
         # Save results with validation columns and calculate valid-only metrics
