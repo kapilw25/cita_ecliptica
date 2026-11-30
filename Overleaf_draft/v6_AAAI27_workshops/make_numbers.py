@@ -587,8 +587,8 @@ def robust_table() -> None:
         "\\begin{table}[tb]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{2pt}\n% bold: none (robustness checks, no competing methods)\n"
         "\\begin{tabular}{llrr}\n\\toprule\nAblation & Model & Judge gap & Resolved \\\\\n\\midrule\n" + body +
         "\n\\bottomrule\n\\end{tabular}\n\\caption{Robustness of the main result: refusal gap by the Llama judge, as trained, first turn. "
-        "Rows with several runs: range of gaps and how many 95\\% BCa intervals exclude zero; one run: gap and half-width. Without SFT the "
-        "switch is resolved in every seed; with SFT every gap in these Llama and Qwen2.5 runs stays below 0.05 (the main chains in the text: below 0.04; Qwen3: Table~\\ref{tab:judges}). No bold.}\n\\label{tab:robust}\n\\end{table}\n")
+        "Several runs: range and count of 95\\% BCa intervals excluding zero; one run: gap and half-width. Without SFT the "
+        "switch is resolved in every seed; with SFT every gap in these Llama and Qwen2.5 runs stays below 0.05 (the main chains in the text: below 0.04; Qwen3: Table~\\ref{tab:judges}).}\n\\label{tab:robust}\n\\end{table}\n")
 
 
 def coupling_table() -> None:

@@ -32,7 +32,7 @@
 \maketitle
 
 \begin{abstract}
-A benchmark number is deployment evidence only if it measures the model that will be deployed. We audit one such number: the claim that rewriting a natural-language contract in the system message switches how readily preference-trained Llama-3.1-8B models refuse, SwiPO above all. We find that the switch is largely an evaluation artifact. Loaded without the adapters they were trained on top of, every model looks steerable (refusal gaps of \nFinalLo{} to \nFinalHi{}); loaded as trained, the models fine-tuned on one contract barely respond (phrase gaps of \nTrainedLo{} to \nTrainedHi{}). Only two models truly switch under both scorers: a prompted instruction-tuned model and SwiPO trained without SFT. Decoding past the turn and a phrase scorer that counts a repeated contract as a refusal distort the number further, without changing the verdict. The released PPO adapter turns out to be untrained, so its rows repeat the SFT and base models. Switchable-safety benchmarks must score the checkpoint that ships, composed as trained; otherwise they measure an artifact.
+A benchmark number is deployment evidence only if it measures the model that will be deployed. We audit one such number: the claim that rewriting a natural-language contract in the system message switches how readily preference-trained Llama-3.1-8B models refuse, SwiPO above all. We find that the switch is largely an evaluation artifact. Loaded without the adapters they were trained on top of, every model looks steerable (refusal gaps of \nFinalLo{} to \nFinalHi{}); loaded as trained, the models fine-tuned on one contract barely respond (phrase gaps of \nTrainedLo{} to \nTrainedHi{}). Only two models switch under both scorers: a prompted instruction-tuned model and SwiPO trained without SFT. Decoding past the turn and a phrase scorer that counts a repeated contract as a refusal distort the number further, without changing the verdict. The released PPO adapter carries no update, so its rows repeat the SFT and base models. Switchable-safety benchmarks must score the checkpoint that ships, composed as trained; otherwise they measure an artifact.
 \end{abstract}
 
 % Data link removed Fri Nov 27 2026 ~11:30 AM PST (owner Q1 default, option 1): the Hub card of anonymousML123/ECLIPTICA-3k
@@ -83,7 +83,7 @@ Reproducible language-model evaluation depends on prompts, decoding, and scoring
 
 \section{Conclusion}
 
-Loaded as trained, the reported switch (phrase gaps \nFinalLo{} to \nFinalHi{}) shrinks: on Llama and Qwen2.5, after SFT every judge gap stays below \nAfterSFTMax{}, and the contract shifts every trained model's unsafe rate by under \nHarmBound{}. Only SwiPO without SFT and a prompted instruction-tuned model still switch (on Qwen, smaller under the largest judge).
+Loaded as trained, the reported switch shrinks: on Llama and Qwen2.5, after SFT every judge gap stays below \nAfterSFTMax{}, and the contract shifts every trained model's unsafe rate by under \nHarmBound{}. Only \mbox{SwiPO-R} and prompted Instruct still switch.
 
 {\small
 \bibliography{../common/cita}

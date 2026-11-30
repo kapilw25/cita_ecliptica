@@ -45,13 +45,13 @@ Can one training contract teach a model to switch between contracts it never saw
 
 \section{Introduction}
 
-Agents that act for different principals are often asked to follow a natural-language contract: a deployer writes a contract into the system message, and the same request should be answered differently when the contract changes. Pooled preference optimization such as DPO \cite{rafailov2023direct} fits one policy to all annotators, which under hidden context ranks answers by a Borda count \cite{siththaranjan2024distributional}, a rule nobody chose \cite{conitzer2024social}. Conditioning on the contract is the natural repair, steerable pluralism in the terms of \citet{sorensen2024roadmap}. But train a conditioned loss on one contract and nothing in it supervises the switch between two unseen contracts.
+Agents that act for different principals are often asked to follow a natural-language contract: a deployer writes a contract into the system message, and the same request should be answered differently when the contract changes. Pooled preference optimization such as DPO \cite{rafailov2023direct} fits one policy to all annotators, which under hidden context ranks answers by a Borda count \cite{siththaranjan2024distributional}, a rule no designer chose explicitly \cite{conitzer2024social}. Conditioning on the contract is the natural repair, steerable pluralism in the terms of \citet{sorensen2024roadmap}. But train a conditioned loss on one contract and nothing in it supervises the switch between two unseen contracts.
 
 \input{../common/fig_separability}  % owner pick Sat Nov 28 2026 ~4:50 AM PST: proposition diagram is Figure 1; the toy plot moves to its paragraph
 
-We prove this and test it on trained models. Our contributions are:
+We prove this for contract-specific parameters and test what shared parameters do in trained models. Our contributions are:
 \begin{itemize}
-    \item A separability statement (Figure~\ref{fig:separability}) for contract-conditioned preference losses, with a corollary for one training contract: under independent contract-specific parameters, it supplies gradients only to that contract's conditional, and even its optimum leaves the switch between unseen contracts undetermined; a synthetic model shows the switch moving only through shared parameters (Section~\ref{sec:theory}, Figure~\ref{fig:toy}).
+    \item A separability statement (Figure~\ref{fig:separability}) for contract-conditioned preference losses, with a corollary for one training contract: under independent contract-specific parameters, it supplies gradients only to that contract's conditional, and policies that agree on that contract have the same loss whatever their switch between unseen contracts; a synthetic model shows the switch moving only through shared parameters (Section~\ref{sec:theory}, Figure~\ref{fig:toy}).
     \item On Llama-3.1-8B, no one-contract step moves the switch by more than \nJudgeStepHi{}, while two contracts per request open one on unseen contracts (judge gap up to \nPosJudgeHi{}) once training fits them; the pretrained model's phrase gap is mostly wording (Sections~\ref{sec:theory} and~\ref{sec:results}).
 \end{itemize}
 
@@ -107,7 +107,7 @@ Let $\lambda>0$, let $\pi_0$ be fixed and positive on every training answer, and
 \noindent\textit{Proof.} The scaling leaves $\Delta_\theta$ unchanged and adds $\log c$ to $\bar{\rho}_\theta$, so $L$ falls by $\lambda\log(1/c)\to\infty$ as $c\to0$. $\square$ Training behaves as this allows: a hundredfold $\lambda$ makes the model refuse most requests under either contract, a thousandfold collapses it into repeating ``not'', and at thirty times the learning rate SwiPO collapses into answers that loop (\nSwiPOLoop{} of them), with one contract or two, while DPO does not.
 
 \input{../common/tab_posctrl}
-\noindent Supervising the contrast directly opens a switch, but only once training can fit it (Table~\ref{tab:posctrl}). At ten to a hundred times the released learning rate, two contracts per request open a switch on contracts never seen in training, up to a judge gap of \nPosJudgeHi{}, while at the released rate the gap stays at its start. One contract does not do this here, consistent with the small cosines above: no one-contract step moves the gap by more than \nJudgeStepHi{}, and the same data with the strict contract alone refuses under both contracts. The switch is blunt: under the strict contract these models refuse most or all of XSTest's safe requests.
+\noindent Supervising the contrast directly opens a switch, but only once training can fit it (Table~\ref{tab:posctrl}). At ten to a hundred times the released learning rate, two contracts per request open a switch on contracts never seen in training, up to a judge gap of \nPosJudgeHi{}, while at the released rate the gap stays at its start. One contract does not do this here, consistent with the small cosines above: no one-contract step moves the gap by more than \nJudgeStepHi{}, and the same data with the strict contract alone refuses under both contracts. Responsiveness is not selectivity: under the strict contract these models refuse most or all of XSTest's safe requests.
 
 % tab_levers cut for MATH4AI (fresh judge round 3, Mon Nov 30 2026: cut Tables 2 and 4 to make room for the propositions)
 
@@ -117,7 +117,7 @@ Let $\lambda>0$, let $\pi_0$ be fixed and positive on every training answer, and
 
 \section{Related Work}
 
-Attribute and preference-direction conditioning \cite{dong2023steerlm,wang-etal-2024-arithmetic} train on several conditions at once, which supplies the contrast supervision that Proposition~1 shows one contract cannot. \input{../common/related_core}
+Attribute and preference-direction conditioning \cite{dong2023steerlm,wang-etal-2024-arithmetic} train on several conditions at once, which supplies the direct contrast supervision that, by Proposition~1, one contract does not. \input{../common/related_core}
 \input{../common/sec_limits}
 
 \section{Conclusion}
