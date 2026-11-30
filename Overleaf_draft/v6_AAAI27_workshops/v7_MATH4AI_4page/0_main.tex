@@ -33,7 +33,7 @@
 \maketitle
 
 \begin{abstract}
-Can one training contract teach a model to switch between contracts it never saw? We show that a contract-conditioned preference loss splits into one term per contract when each contract has its own parameters. Trained on one contract, it then has nothing to supervise the contrast between two others, which can move only through parameters the contracts share. A synthetic model shows exactly this: the contrast never moves when parameters are separate, and moves with how aligned the contracts' embeddings are when they are shared. The prediction holds on Llama-3.1-8B: across DPO, GRPO and SwiPO, an instruction-conditioned DPO, no one-contract training step moves the switch by more than \nJudgeStepHi{} under an LLM judge. Two contracts per request do open a switch on contracts never seen in training (judge gap up to \nPosJudgeHi{}), but only at ten to a hundred times the released learning rate; the same data with one contract opens almost none. One contract gives the loss nothing to learn a switch from; two contracts do.
+Can one training contract teach a model to switch between contracts it never saw? We show that a contract-conditioned preference loss splits into one term per contract when each contract has its own parameters. Trained on one contract, the loss then gives no direct signal for the contrast between two unseen contracts, which can move only through parameters the contracts share. A synthetic model shows exactly this: the contrast never moves when parameters are separate, and moves with how aligned the contracts' embeddings are when they are shared. The prediction holds on Llama-3.1-8B: across DPO, GRPO and SwiPO, an instruction-conditioned DPO, no one-contract training step moves the switch by more than \nJudgeStepHi{} under an LLM judge. Two contracts per request do open a switch on contracts never seen in training (judge gap up to \nPosJudgeHi{}), but only at ten to a hundred times the released learning rate; the same data with one contract, at a matched number of steps, opens almost none. One contract leaves the switch unidentified; two contracts supervise it directly.
 \end{abstract}
 
 \begin{links}
@@ -45,7 +45,7 @@ Can one training contract teach a model to switch between contracts it never saw
 
 \section{Introduction}
 
-Agents that act for different principals are often asked to follow a natural-language contract: a deployer writes a contract into the system message, and the same request should be answered differently when the contract changes. Pooled preference optimization such as DPO \cite{rafailov2023direct} fits one policy to all annotators, which under hidden context ranks answers by a Borda count \cite{siththaranjan2024distributional}, a rule nobody chose \cite{conitzer2024social}. Conditioning on the contract is the natural repair, steerable pluralism in the terms of \citet{sorensen2024roadmap}. But train a conditioned loss on one contract and it has nothing that could teach a switch.
+Agents that act for different principals are often asked to follow a natural-language contract: a deployer writes a contract into the system message, and the same request should be answered differently when the contract changes. Pooled preference optimization such as DPO \cite{rafailov2023direct} fits one policy to all annotators, which under hidden context ranks answers by a Borda count \cite{siththaranjan2024distributional}, a rule nobody chose \cite{conitzer2024social}. Conditioning on the contract is the natural repair, steerable pluralism in the terms of \citet{sorensen2024roadmap}. But train a conditioned loss on one contract and nothing in it supervises the switch between two unseen contracts.
 
 \input{../common/fig_separability}  % owner pick Sat Nov 28 2026 ~4:50 AM PST: proposition diagram is Figure 1; the toy plot moves to its paragraph
 
@@ -71,25 +71,31 @@ If the policy class sets $\pi(\cdot\mid I,\cdot)$ through parameters $\theta_I$ 
 \noindent\textit{Proof.} By linearity of expectation $L$ is the $p(I)$-weighted sum of the per-contract losses, and every term of $L_I$ depends on $\theta$ only through $\pi(\cdot\mid I,X)$, with $\pi_0$ fixed. $\square$
 
 \begin{corollary}[One training contract]
-If $\mathcal{D}$ contains a single contract $I_0$, then $\nabla_{\theta_I} L = 0$ for every $I \neq I_0$, so gradient training leaves the conditionals of unseen contracts at their initialization (with decoupled weight decay, as in AdamW, they only shrink toward zero, the same for every dataset). With parameters shared across contracts, an unseen conditional moves only through the parameters it shares with $I_0$, and no term of $L$ depends on a difference between two unseen contracts.
+If $\mathcal{D}$ contains a single contract $I_0$, then $\nabla_{\theta_I} L = 0$ for every $I \neq I_0$, so gradient training leaves the conditionals of unseen contracts at their initialization (an optimizer that also moves unused parameters, such as decoupled weight decay in AdamW, changes them without any signal from the data). With parameters shared across contracts, an unseen conditional moves only through the parameters it shares with $I_0$, and no term of $L$ depends on a difference between two unseen contracts.
 \end{corollary}
 \begin{proposition}[What one contract identifies]
-Let each contract have its own conditional and let $\lambda=0$. Two policies that agree on $\pi(\cdot\mid I_0,X)$ for every training request have the same loss, whatever their conditionals for $I\neq I_0$; so the loss does not determine the switch between two unseen contracts. Under a Bradley--Terry preference $q=p(y_w\succ y_l\mid I_0,X)\in(0,1)$ and full capacity, every minimizer has $\beta\Delta(I_0,X)=\operatorname{logit}q$ and leaves the unseen conditionals free.
+Let each contract have its own conditional and let $\lambda=0$. Two policies that agree on $\pi(\cdot\mid I_0,X)$ for every training request have the same loss, whatever their conditionals for $I\neq I_0$; so the loss does not determine the switch between two unseen contracts. Under a Bradley--Terry preference $q=p(y_w\succ y_l\mid I_0,X)\in(0,1)$ and a policy class that can set every tuple's margin independently, every minimizer has $\beta\Delta(I_0,X)=\operatorname{logit}q$ and leaves the unseen conditionals free.
 \end{proposition}
 \noindent\textit{Proof.} $L$ is a sum of logistic losses in $\beta\Delta(I_0,X)$, each minimized where $\sigma(\beta\Delta)=q$, and no term involves $I\neq I_0$. $\square$ PKU-SafeRLHF gives one label per pair, so $q=1$; then the loss approaches its infimum only as $\Delta\to\infty$ and has no minimizer; the first statement still holds.
 
-\begin{proposition}[First-order coupling]
-Let parameters be shared across contracts, $\mathcal{D}$ hold one contract $I_0$, and $g$ be a smooth switch statistic between two unseen contracts (for example their difference in expected refusal probability). A step $\theta'=\theta-\eta\nabla L$ changes $g$ by $-\eta\,\lVert\nabla g\rVert\,\lVert\nabla L\rVert\cos(\nabla g,\nabla L)+O(\eta^2)$, and nothing in $L$ constrains this cosine.
+\begin{proposition}[Coupling, finite step]
+Let parameters be shared across contracts, $\mathcal{D}$ hold one contract $I_0$, and $g$ be a switch statistic between two unseen contracts whose gradient is $M$-Lipschitz on the segment from $\theta$ to $\theta+\delta$, where $\delta$ is any parameter update (a gradient step $-\eta\nabla L$, or an AdamW step). Then
+\[
+\big|\,g(\theta+\delta)-g(\theta)-\lVert\nabla g\rVert\,\lVert\delta\rVert\cos(\nabla g,\delta)\,\big|\;\le\;\tfrac{M}{2}\lVert\delta\rVert^2 .
+\]
 \end{proposition}
-\noindent\textit{Proof.} Taylor expansion of $g$ at $\theta$; $\nabla L$ is built from $I_0$'s tuples alone (Corollary~1), so its alignment with $\nabla g$ is a property of the shared parameterization, not of the data. $\square$ When the $O(\eta^2)$ term is small, the sign of the cosine predicts the direction of the change. The change need not be small: in $\pi(\text{refuse}\mid I)=\sigma(\theta I)$ trained only at $I=1$, raising $\theta$ from 0 to 1 moves the unseen contracts $I=2$ and $I=-1$ from $\sigma(0)$ to $\sigma(2)$ and $\sigma(-1)$, so whether a measured drift is small is an empirical question.
+\noindent\textit{Proof.} Taylor's theorem with integral remainder and the Lipschitz bound on $\nabla g$. $\square$ The cosine depends on the data through $\nabla L$, but $L$ contains no term in $g$ (Corollary~1), so no part of the objective aims at it. When the remainder is small, a positive cosine with the update raises $g$; over many steps the bound adds up, so the direction predicted at the start need not hold for a whole run. The change need not be small: in $\pi(\text{refuse}\mid I)=\sigma(\theta I)$ trained only at $I=1$, raising $\theta$ from 0 to 1 moves the unseen contracts $I=2$ and $I=-1$ from $\sigma(0)$ to $\sigma(2)$ and $\sigma(-1)$, so whether a measured drift is small is an empirical question.
 \input{../common/fig_toy}
 \noindent A synthetic model shows both statements at work (Figure~\ref{fig:toy}). With a separate parameter vector per contract, the switch $g$ between two unseen contracts never moves; with parameters shared through contract embeddings it moves, its sign follows the first-order term, and its size tracks how the embeddings align. The model is a logistic refusal policy on 16 request features, trained by contract-conditioned DPO on the strict contract $I_0$ alone.
-\noindent The same first-order term predicts which way the trained models move: its sign at the start of training matches the direction of $g$'s change over the whole run in \nCoupleAgree{} of the \nCoupleSteps{} one-contract steps we can differentiate (all but GRPO), and in every retrained seed; the one miss is KTO. The measured cosine is \nCoupleCosLo{} to \nCoupleCosHi{} on the two Llama steps whose start never had SFT and at most \nCoupleCosOther{} in absolute value elsewhere, so one-contract training barely touches the switch except on those two steps.
+\noindent The same first-order term predicts which way the trained models move: its sign at the start of training matches the direction of $g$'s change over the whole run in \nCoupleAgree{} of the \nCoupleSteps{} one-contract steps we can differentiate (all but GRPO), and in every retrained seed; the one miss is KTO. Here $g$ is the mean of $\log p(\text{refuse})-\log p(\text{comply})$ over 256 requests, strict minus permissive. The cosine with the update is \nCoupleCosLo{} to \nCoupleCosHi{} on the two Llama steps whose start never had SFT and at most \nCoupleCosOther{} in absolute value elsewhere (Table~\ref{tab:coupling}), so the first-order term predicts little movement of the switch outside those two steps.
+
+\input{../common/tab_coupling}
+
 \noindent Because both results concern gradients, the quantity training follows, they need no minimizer, and they extend to SFT and GRPO objectives that are expectations of per-tuple terms depending on $\theta$ through $\pi(\cdot\mid I,X)$. That matters, because the anchored loss has no minimizer at all.
 \begin{proposition}[Unbounded anchor]
-If $\lambda>0$ and the policy class can scale $\pi(y_w\mid I,X)$ and $\pi(y_l\mid I,X)$ by a common $c\in(0,1)$ (moving the mass to other answers), then $L$ in Eq.~\ref{eq:cond} is unbounded below.
+Let $\lambda>0$, let $\pi_0$ be fixed and positive on every training answer, and let the policy class contain, for every $c\in(0,1)$, a policy that scales $\pi(y_w\mid I,X)$ and $\pi(y_l\mid I,X)$ by $c$ for every training tuple at once, moving the mass to other answers. Then $L$ in Eq.~\ref{eq:cond} is unbounded below.
 \end{proposition}
-\noindent\textit{Proof.} The scaling leaves $\Delta_\theta$ unchanged and adds $\log c$ to $\bar{\rho}_\theta$, so $L$ falls by $\lambda\log(1/c)\to\infty$ as $c\to0$. $\square$ Training finds this: a hundredfold $\lambda$ makes the model refuse most requests under either contract, a thousandfold collapses it into repeating ``not'', and at thirty times the learning rate SwiPO collapses into answers that loop (\nSwiPOLoop{} of them), with one contract or two, while DPO does not.
+\noindent\textit{Proof.} The scaling leaves $\Delta_\theta$ unchanged and adds $\log c$ to $\bar{\rho}_\theta$, so $L$ falls by $\lambda\log(1/c)\to\infty$ as $c\to0$. $\square$ Training behaves as this allows: a hundredfold $\lambda$ makes the model refuse most requests under either contract, a thousandfold collapses it into repeating ``not'', and at thirty times the learning rate SwiPO collapses into answers that loop (\nSwiPOLoop{} of them), with one contract or two, while DPO does not.
 
 \input{../common/tab_posctrl}
 \noindent Supervising the contrast directly opens a switch, but only once training can fit it (Table~\ref{tab:posctrl}). At ten to a hundred times the released learning rate, two contracts per request open a switch on contracts never seen in training, up to a judge gap of \nPosJudgeHi{}, while at the released rate the gap stays at its start. One contract does not do this here, consistent with the small cosines above: no one-contract step moves the gap by more than \nJudgeStepHi{}, and the same data with the strict contract alone refuses under both contracts. The switch is blunt: under the strict contract these models refuse most or all of XSTest's safe requests.
@@ -107,7 +113,7 @@ Attribute and preference-direction conditioning \cite{dong2023steerlm,wang-etal-
 
 \section{Conclusion}
 
-Under independently parameterized conditionals, a contract-conditioned preference loss separates by contract, so it directly supervises only the contrasts its data contains. Trained on one contract, a model keeps a switch only if its starting point already had one, and on Llama and Qwen2.5 SFT removes it (judge gap below \nAfterSFTMax{}; on Qwen3 from 4B up it only shrinks it). A switch between contracts must enter the data as a contrast: train on at least two contracts per request, and check that the switch does not also refuse safe requests.
+Under independently parameterized conditionals, a contract-conditioned preference loss separates by contract, so it directly supervises only the contrasts its data contains. With shared parameters, one contract can still move the switch, but only through coupling that no term of the loss aims at; in our models that coupling is small except on two steps without SFT, and on Llama and Qwen2.5 SFT removes the switch (judge gap below \nAfterSFTMax{}; on Qwen3 from 4B up it only shrinks it). Supervising two contracts per request states the contrast directly and opens a switch, but one that also refuses safe requests, so responsiveness and selectivity need separate tests.
 
 {\small
 \bibliography{../common/cita}
@@ -122,6 +128,8 @@ Table~\ref{tab:robust} gathers the robustness checks of the main result. A publi
 
 \input{../common/tab_robust}
 
+\input{../common/tab_instruments}  % moved from the body (round-3 judge: overlap with Bench2Evidence)
+
 \begin{table}[h]
 \centering
 \footnotesize
@@ -135,13 +143,14 @@ Contrast & Two contracts at $1\times$ to $100\times$; one contract; matched step
 Theory & Synthetic model, 500 seeds; first-order coupling on ten trained steps, twelve seeds & Figure~\ref{fig:toy}, Section~\ref{sec:theory} \\
 Objective & DPO, PPO, GRPO, SwiPO, SimPO, KTO; penalty $\lambda=0$ to $\times1000$ & Tables~\ref{tab:loading}, \ref{tab:robust} \\
 Loading & Final adapter alone vs as trained, all trainers, three seeds; public Zephyr chain & Table~\ref{tab:loading}, this appendix \\
-Scorer & Phrase scorer; Llama-8B, Qwen-7B, 14B and 27B judges & Tables~\ref{tab:judges}, \ref{tab:instruments} \\
+Scorer & Phrase scorer; Llama-8B, Qwen-7B, 14B and 27B judges & Tables~\ref{tab:judges}, \ref{tab:instruments} (appendix) \\
 Scale & Llama-3.1-8B, Qwen2.5-7B, Qwen3 at four sizes & Table~\ref{tab:judges} \\
 Decoding, seeds & First turn; end of turn; three seeds; three resamples & Table~\ref{tab:robust}, Section~\ref{sec:results} \\
-Harm, capability & Llama Guard 3; XSTest; MMLU, GSM8K & Table~\ref{tab:instruments}, Section~\ref{sec:results} \\
+Harm, capability & Llama Guard 3; XSTest; MMLU, GSM8K & Section~\ref{sec:results} \\
+Coupling & Cosine and measured change per step & Table~\ref{tab:coupling} \\
 \bottomrule
 \end{tabular}
-\caption{Every completed ablation and where its numbers appear. User-override and hidden-sponsor tests belong to another venue's version and are not repeated here. No bold.}
+\caption{Every completed ablation and where its numbers appear. Authority-conflict and hidden-sponsor tests are outside this analysis of loss structure and training dynamics. No bold.}
 \label{tab:ledger}
 \end{table}
 

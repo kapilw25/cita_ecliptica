@@ -53,7 +53,7 @@ Auditing Direct Preference Optimization (DPO) \cite{rafailov2023direct}, GRPO, a
 \begin{itemize}
     \item Five checks a switching result must pass before it counts as deployment evidence, each named for the error it catches (Section~\ref{sec:checks}).
     \item A reversal under the composition check: models evaluated without their parent adapters show refusal switches of \nFinalLo{} to \nFinalHi{}, three of which also move harmful content; as trained, only SwiPO without SFT and a prompted instruction-tuned model keep a clear switch under both scorers (Section~\ref{sec:results}).
-    \item Fixing either the loading or the scorer removes most of every switch, and the two errors interact rather than add, in our chains and in a public Zephyr-7B chain (Table~\ref{tab:budget}); a two-contract positive control shows the checks still keep a switch that training creates.
+    \item For DPO, GRPO and \mbox{SwiPO-S}, fixing either the loading or the scorer removes most of the switch, while correct loading reveals \mbox{SwiPO-R}'s; the two errors interact rather than add, in our chains and in a public Zephyr-7B chain (Table~\ref{tab:budget}); a two-contract positive control shows the checks still keep a switch that training creates.
 \end{itemize}
 
 \section{Five Checks Before a Number Becomes Evidence}
@@ -67,13 +67,14 @@ A switching claim is a gap: the strict-minus-permissive difference in a behavior
 
 \input{../common/sec_results}
 
+\input{../common/tab_robust}  % owner pick Mon Nov 30 2026: completed ablations in a table (seeds, Qwen2.5, losses, penalties, end of turn)
+
 \input{../common/tab_budget}
 
 \input{../common/tab_severity}  % Claude v6 C3: severity tiers, replacing the floor table
 
-\input{../common/tab_robust}  % owner pick Mon Nov 30 2026: completed ablations in a table (seeds, Qwen2.5, losses, penalties, end of turn)
 
-\paragraph{The checks keep a switch that training creates.} A protocol that removes every switch could simply be blind. As a positive control, we retrain the DPO step on two opposing contracts per request at a higher learning rate. Under the same checks, its judge gap on unseen contracts reaches \nPosBest{}, and the switch holds on held-out prompts. One contract at a matched number of steps leaves the gap at its start, so the checks remove the artefactual switches and keep a trained one.
+\paragraph{The checks keep a switch that training creates, and show it is not selective.} As a positive control, we retrain DPO on two opposing contracts per request at thirty times the released learning rate. Under the same checks, its judge gap on unseen contracts reaches \nPosBest{}, and \nHeldJudge{} on the held-out prompts, while one contract at matched steps leaves no resolved change. Yet under the strict contract these models refuse \nPosSafeLo{} to \nPosSafeHi{} of XSTest's safe requests: a detectable switch is not, by itself, evidence that a configuration is safe to deploy.
 
 \section{Related Work}
 
@@ -82,7 +83,7 @@ Reproducible language-model evaluation depends on prompts, decoding, and scoring
 
 \section{Conclusion}
 
-Loaded as trained, the switch that earlier evaluations reported (phrase gaps of \nFinalLo{} to \nFinalHi{}) shrinks: on Llama and Qwen2.5, after SFT every judge gap stays below \nAfterSFTMax{}, and the contract moves harm by less than \nHarmBound{} in every trained model. Only SwiPO without SFT and a prompted instruction-tuned model still switch (on Qwen, not under the largest judge). A switch that appears only when parent adapters are dropped belongs to the evaluation, not the model: score the checkpoint that ships.
+Loaded as trained, the reported switch (phrase gaps \nFinalLo{} to \nFinalHi{}) shrinks: on Llama and Qwen2.5, after SFT every judge gap stays below \nAfterSFTMax{}, and the contract shifts every trained model's unsafe rate by under \nHarmBound{}. Only SwiPO without SFT and a prompted instruction-tuned model still switch (on Qwen, smaller under the largest judge).
 
 {\small
 \bibliography{../common/cita}
