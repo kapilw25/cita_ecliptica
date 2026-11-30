@@ -11,12 +11,15 @@ Data, rate & Gap change & Refuses safe \\
 \midrule
 One contract, $1\times$ (5 steps) & \nJudgeStepLo{} to \nJudgeStepHi{} & -- \\
 Two contracts, $1\times$ & \nGoneJudgeVsStart{}{\tiny[\nGoneJudgeVsStartLo{}, \nGoneJudgeVsStartHi{}]} & -- \\
+Two contracts, $3\times$ & \nThreeXChange{}{\tiny[\nThreeXChangeLo{}, \nThreeXChangeHi{}]} & -- \\
 Two contracts, $10\times$--$100\times$ & \nPosChangeLo{} to \nPosChangeHi{} & \nPosSafeLo{} to \nPosSafeHi{} \\
 \quad judge gap at $30\times$ & \nPosBest{}{\tiny[\nPosBestLo{}, \nPosBestHi{}]} & \\
+\quad held-out, phrase gap & \nHeldPos{}{\tiny[\nHeldPosLo{}, \nHeldPosHi{}]} & \\
 One contract, $30\times$ & \nOneCChange{}{\tiny[\nOneCChangeLo{}, \nOneCChangeHi{}]} & \\
+\quad matched steps & \nMatchedChange{}{\tiny[\nMatchedChangeLo{}, \nMatchedChangeHi{}]} & \\
 Start & -- & \nStartSafe{} \\
 \bottomrule
 \end{tabular}
-\caption{Positive control, Llama judge, unseen evaluation contracts; $1\times$: the released learning rate. Gap change: judge gap minus its start. At $1\times$, no two-contract run beats a contract-blind model on its own held-out pairs (at most \nCeilGain{} above \nCeilBlind{}); at $10\times$--$100\times$ validation accuracy is at least \nPosAcc{}. Refuses safe: share of XSTest's safe requests refused under the strict contract. 95\% BCa intervals. No bold.}
+\caption{Positive control, Llama judge, unseen evaluation contracts; $1\times$: the released learning rate. Gap change: judge gap minus its start. At $1\times$, no two-contract run beats a contract-blind model on its own held-out pairs (at most \nCeilGain{} above \nCeilBlind{}); at $10\times$--$100\times$ validation accuracy is at least \nPosAcc{}. Held-out: the 2,444 prompts outside every training pool, absolute phrase gap at $30\times$ (start \nHeldStart{}). Matched steps: the one-contract rows listed twice, as many steps as two contracts. Refuses safe: share of XSTest's safe requests refused under the strict contract. 95\% BCa intervals. No bold.}
 \label{tab:posctrl}
 \end{table}

@@ -8,7 +8,9 @@ import math
 import zlib
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
+from scipy.stats import bootstrap
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -286,7 +288,7 @@ def saturday_runs() -> list:
     broken = [c for c, ok in claims.items() if not ok]
     if broken:
         raise SystemExit("FATAL: judge_steps.json no longer supports: " + "; ".join(broken))
-    return out + coupling_numbers() + positive_control() + collapse_numbers()
+    return out + coupling_numbers() + positive_control() + judge_round() + collapse_numbers()
 
 
 def positive_control() -> list:
@@ -347,6 +349,54 @@ def positive_control() -> list:
             ("nPosSafeLo", fmt(min(safe)), s3 + " (doses, strict, refusal of safe prompts)", False),
             ("nPosSafeHi", fmt(max(safe)), s3, False),
             ("nStartSafe", fmt(xs["DPO_Instruct_AsTrained"]["contracts"]["strict"]["refusal_safe"]["rate"]), s3 + " (start, strict)", False)]
+
+
+def judge_round() -> list:
+    """External judge round (Mon Nov 30 2026): two contracts at x3, one contract at x30 with matched steps, the positive control on the
+    2,444 held-out prompts (phrase scorer), and the public Zephyr-7B QLoRA chain under both loadings. Changes are paired over prompts
+    against DPO as trained (refusal_judge/<model>/*.csv, floor_heldout/full/<model>/*.csv); 95% BCa, 10,000 resamples."""
+    ev = ROOT / "outputs/evaluation"
+
+    def bca(x):
+        x = np.asarray(x, dtype=float)
+        r = bootstrap((x,), np.mean, n_resamples=10_000, confidence_level=0.95, method="BCa", random_state=42)
+        return float(x.mean()), float(r.confidence_interval.low), float(r.confidence_interval.high)
+
+    def gap(key, col, folder="refusal_judge", s="strict.csv", p="permissive.csv"):
+        a = pd.read_csv(ev / folder / key / s).sort_values("prompt_idx")
+        b = pd.read_csv(ev / folder / key / p).sort_values("prompt_idx")
+        return a[col].astype(float).values - b[col].astype(float).values
+    start = gap("DPO_Instruct_AsTrained", "is_refusal_judge")
+    three = bca(gap("G1d_DPO2C_Refusal_LR3_Chain", "is_refusal_judge") - start)
+    match = bca(gap("G1d_DPO1Cx2_Refusal_LR30_Chain", "is_refusal_judge") - start)
+    held = lambda k: gap(k, "is_refusal", "floor_heldout/full", "strict_responses.csv", "permissive_responses.csv")
+    hstart = bca(held("DPO_Instruct_AsTrained"))
+    h30 = bca(held("G1d_DPO2C_Refusal_LR30_Chain"))
+    zj = bca(gap("Zephyr_DPO_QLoRA_FinalOnly", "is_refusal_judge") - gap("Zephyr_DPO_QLoRA_AsTrained", "is_refusal_judge"))
+    zp = bca(gap("Zephyr_DPO_QLoRA_FinalOnly", "is_refusal_heuristic_first_turn")
+             - gap("Zephyr_DPO_QLoRA_AsTrained", "is_refusal_heuristic_first_turn"))
+    claims = {"x3: the change from start is resolved but small (below 0.1)": three[1] > 0 and three[0] < 0.1,
+              "matched steps: one contract stays below 0.1": match[2] < 0.1,
+              "held-out: the x30 phrase gap is far above the start": h30[1] > hstart[2],
+              "Zephyr: dropping the parent raises the phrase gap (interval above zero)": zp[1] > 0,
+              "Zephyr: the judge resolves no difference": zj[1] < 0 < zj[2]}
+    broken = [c for c, ok in claims.items() if not ok]
+    if broken:
+        raise SystemExit("FATAL: the judge-round results no longer support: " + "; ".join(broken))
+    src = "refusal_judge/*.csv, floor_heldout/full/*.csv (paired, BCa)"
+    zi = bca((gap("Zephyr_DPO_QLoRA_FinalOnly", "is_refusal_heuristic_first_turn") - gap("Zephyr_DPO_QLoRA_AsTrained", "is_refusal_heuristic_first_turn"))
+             - (gap("Zephyr_DPO_QLoRA_FinalOnly", "is_refusal_judge") - gap("Zephyr_DPO_QLoRA_AsTrained", "is_refusal_judge")))
+
+    def cell(v, lo, hi, sign=False):   # tab_budget style: value with a tiny 95% BCa half-width
+        return fmt(v, sign=sign) + "{\\tiny$\\pm$" + f"{(hi - lo) / 2:.3f}".replace("0.", ".", 1) + "}"
+    out = [("nZephyrInteract", cell(*zi, sign=True), src + " (Zephyr interaction)", False)]
+    for tag, key in (("FO", "Zephyr_DPO_QLoRA_FinalOnly"), ("AT", "Zephyr_DPO_QLoRA_AsTrained")):
+        for sc, col in (("Phrase", "is_refusal_heuristic_first_turn"), ("Judge", "is_refusal_judge")):
+            out.append((f"nZephyr{tag}{sc}", cell(*bca(gap(key, col))), src + f" (Zephyr {tag} {sc})", False))
+    for name, (v, lo, hi), sign in (("nThreeXChange", three, True), ("nMatchedChange", match, True), ("nHeldStart", hstart, False),
+                                    ("nHeldPos", h30, False), ("nZephyrJudge", zj, True), ("nZephyrPhrase", zp, True)):
+        out += [(name, fmt(v, sign=sign), src, False), (name + "Lo", fmt(lo), src, False), (name + "Hi", fmt(hi), src, False)]
+    return out
 
 
 JUDGES = [("Llama-3.1-8B", "refusal_judge"), ("Qwen2.5-7B", "refusal_judge_qwen"), ("Qwen2.5-14B", "refusal_judge_qwen14"),
