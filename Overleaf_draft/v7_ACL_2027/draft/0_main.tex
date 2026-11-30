@@ -97,7 +97,7 @@ A switching claim is a gap: the strict-minus-permissive difference in a behavior
 
 \input{../common/tab_budget}
 
-\input{../common/tab_severity}
+\input{tab_robustness}
 
 \paragraph{The composition error recurs in a public chain.} The alignment-handbook Zephyr-7B QLoRA chain \cite{tunstall2024zephyr} trains its DPO adapter on the merged SFT model, yet the adapter's configuration names only the Mistral-7B base, so loading it as published drops the parent (Table~\ref{tab:public_chain}). The same interaction appears: the final adapter alone inflates the gap under the phrase scorer, while the judge sees no resolved difference between the two loadings. SimPO \cite{meng2024simpo} and KTO \cite{ethayarajh2024kto} after SFT open no switch either (Llama judge \nSimPO{} and \nKTO{}).
 
@@ -131,5 +131,9 @@ Our prompts are English and single-turn, with no tools or counterparties, and on
 Whoever holds the system slot can switch a switchable model's safety behavior; the contract must come from an accountable principal, be disclosed and logged, and sit above a floor. Conditional Safety reuses public PKU-SafeRLHF requests, harmful by design; we add instructions and metadata but no harmful completions.
 
 \bibliography{../common/cita,acl_extra}
+
+\input{app_further}
+
+\input{../common/tab_severity}
 
 \end{document}
