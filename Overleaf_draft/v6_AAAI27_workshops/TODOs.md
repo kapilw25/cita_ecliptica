@@ -1,6 +1,6 @@
 # ✅ SwiPO TODOs (v4, v5, v6, v7)
 
-Updated Mon Nov 30 2026, 6:10 AM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
+Updated Mon Nov 30 2026, 3:10 PM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
 
 **Legend:** 🔴 open · ⏳ queued · 🟡 running · ⛔ blocked · ⚪ deferred or closed · ✅ done · 👤 owner · RoI 🔥 high · 🟢 medium · 🔸 low
 
@@ -8,12 +8,14 @@ Updated Mon Nov 30 2026, 6:10 AM PST; submissions on [Workshop Deadlines](https:
 
 Judge score and acceptance odds per review round.
 
-| 📄 Draft | ⏰ Due (PST) | 🟢 ChatGPT | 🟠 Claude | 🟣 Claude r5 | 🟣 Claude r6 | 🟣 Claude r7 |
-|---|---|---|---|---|---|---|
-| 🤝 [v4 LoyalAgents](v4_LoyalAgents_4page_astrained/0_main.pdf) | ✅ submitted Sat 3:59 AM | 🔹 74, 74% | 🔹 62, 55% | 🔹 63, 70% | 🔹 61, 60% | 🔹 61, 68% |
-| 🎯 [v5 MultiRobust](v5_MultiRobust_4page/0_main.pdf) | ✅ submitted Sat 3:59 AM | 🔹 76, 78% | 🔹 59, 45% | 🔹 57, 55% | 🔹 56, 55% | 🔹 64, 58% |
-| 📊 [v6 Bench2Evidence](v6_Bench2Evidence_4page/0_main.pdf) | 🟡 Wed Dec 2, 3:59 AM | 🔹 84, 86% | 🔹 66, 75% | ⚪ not run | ⚪ not run | ⚪ not run |
-| 📐 [v7 MATH4AI](v7_MATH4AI_4page/0_main.pdf) | 🟡 Wed Dec 2, 4:00 AM | 🔹 64, 52% | 🔹 54, 35% | ⚪ not run | ⚪ not run | ⚪ not run |
+| 📄 Draft | ⏰ Due (PST) | 🟢 ChatGPT | 🟠 Claude | 🟣 Claude r5 | 🟣 Claude r6 | 🟣 Claude r7 | 🟠 Claude fresh r3 (Mon 1 PM) | 🟢 ChatGPT r3 (Mon 2:45 PM) |
+|---|---|---|---|---|---|---|---|---|
+| 🤝 [v4 LoyalAgents](v4_LoyalAgents_4page_astrained/0_main.pdf) | ✅ submitted Sat 3:59 AM | 🔹 74, 74% | 🔹 62, 55% | 🔹 63, 70% | 🔹 61, 60% | 🔹 61, 68% | ⚪ frozen | ⚪ frozen |
+| 🎯 [v5 MultiRobust](v5_MultiRobust_4page/0_main.pdf) | ✅ submitted Sat 3:59 AM | 🔹 76, 78% | 🔹 59, 45% | 🔹 57, 55% | 🔹 56, 55% | 🔹 64, 58% | ⚪ frozen | ⚪ frozen |
+| 📊 [v6 Bench2Evidence](v6_Bench2Evidence_4page/0_main.pdf) | 🟡 Wed Dec 2, 3:59 AM | 🔹 84, 86% | 🔹 66, 75% | ⚪ not run | ⚪ not run | ⚪ not run | 🔹 69, 70% | 🔹 84, 85% (revised: 92%) |
+| 📐 [v7 MATH4AI](v7_MATH4AI_4page/0_main.pdf) | 🟡 Wed Dec 2, 4:00 AM | 🔹 64, 52% | 🔹 54, 35% | ⚪ not run | ⚪ not run | ⚪ not run | 🔹 60% (70% with fixes) | 🔹 78, 77% (revised: 88%) |
+
+Both round-3 judges: no new training run is needed for either venue; ChatGPT scores about 15 points above Claude, as on every draft, so plan on the Claude column.
 
 ## 🖥️ GPU tasks
 
@@ -21,7 +23,9 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| 🛑 Stop box, rotate token | 🔗 all | 👤 after both judges | 🔴 owner, alert then | 🔸 low, spend, secret |
+| ⚖️ Judge-score the 2,444 held-out answers (start, two contracts at 10×, 30×, 100×) with the Llama judge | 📊 v6, 📐 v7, 🎓 ACL | ⏰ Mon Nov 30, ~3:20 PM | 🟡 running since 3:05 PM (tmux heldout_judge, `refusal_judge.py --suite heldout`) | 🔥 high, held-out result is phrase-only now |
+| 🛑 Stop box, rotate token | 🔗 all | 👤 after the held-out job | 🔴 owner, adapters backed up | 🔸 low, spend, secret |
+| ⏭️ New training (extra two-contract seed, Qwen two-contract, GRPO) | 🎓 ACL | ⚪ after Dec 2 | ⚪ skipped for the workshops (both r3 judges: NO) | 🔸 low for Dec 2 |
 
 ## 🆕 New GPU tasks (external judge round, Mon Nov 30)
 
@@ -40,12 +44,19 @@ Decided by RoI and open deadlines, never asked (owner, Fri).
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| 📐 Gradient-sign table from logs | 📐 v7 | ⏰ ~2 h, no GPU | 🔴 judges ask | 🔥 high, theory-to-LLM link |
-| 📐 Unboundedness as Proposition 3 | 📐 v7 | ⏰ ~1 h | 🔴 judges ask | 🔥 high, math depth |
-| 🔢 Held-out and seed numbers | 📊 v6, 📐 v7 | ⏰ ~3 h, no GPU | 🔴 judges ask | 🟢 medium, contamination topic |
+| 📐 Gradient table from grad_coupling.json (cosine, predicted and observed change, per step), replacing Table 4 | 📐 v7 | ⏰ Mon Nov 30, ~6 PM | 🔴 open, data on disk | 🔥 high, theory-to-LLM link, cuts overlap with v6 |
+| 📐 Proposition 3: fix the sign (positive cosine lowers g), drop "not of the data", finite-step bound for any optimizer update, define g | 📐 v7 | ⏰ Mon Nov 30, ~5 PM | 🔴 open, confirmed errors | 🔥 high, soundness |
+| 📐 Proposition 4 assumption explicit; collapse "consistent with" it | 📐 v7 | ⏰ Mon Nov 30, ~5 PM | 🔴 open | 🟢 medium, soundness |
+| 📝 Conclusion and abstract: "does not identify", not "must enter as a contrast"; Table 1 caption gives the +0.025 | 📐 v7 | ⏰ Mon Nov 30, ~6 PM | 🔴 open | 🔥 high, overclaim |
+| 📊 Severity table becomes a deployment decision table (same failures, proposed action column) | 📊 v6 | ⏰ Mon Nov 30, ~7 PM | 🔴 open | 🔥 high, venue's central question |
+| ➕ Positive-control paragraph with intervals, matched-step change, held-out (judge once the job lands), safe refusal 0.832 to 1.000 | 📊 v6 | ⏰ Mon Nov 30, ~7 PM | ⛔ waits for the held-out job | 🔥 high, controls |
+| 🔍 Claim fixes: "removes most of every switch" (SwiPO-R goes the other way); "each model one contract" (except the control); 27B judge wording; name the Llama judge for the base gap | 📊 v6 | ⏰ Mon Nov 30, ~7 PM | 🔴 open, confirmed | 🔥 high, soundness |
+| 🔍 Both: capability numbers or a narrower claim; harm "intervals include zero"; robustness caption scoped to Llama and Qwen2.5 | 📊 v6, 📐 v7 | ⏰ Mon Nov 30, ~8 PM | 🔴 open | 🟢 medium, soundness |
+| ✏️ New abstracts (judge D.3 as the start), MATH4AI title option | 📊 v6, 📐 v7 | ⏰ Mon Nov 30, ~9 PM | 🟡 optional | 🟢 medium, framing |
+| ⏭️ Full 57- and 63-row tone tables | 📊 v6, 📐 v7 | ⚪ | ⚪ skipped: only rows that fix a wrong claim are applied | 🔸 low |
 | 🧾 Rebuild, gates, page checks | 📊 v6, 📐 v7 | ⏰ every change | 🟡 both PASS | 🔥 high, avoids format reject |
 | 🔁 Judge reread, Dec 2 | 📊 v6, 📐 v7 | 👤 Mon Nov 30, 6 PM | 🔴 owner | 🔥 high, last error catch |
-| 📝 OpenReview overlap disclosure | 📊 v6 | 👤 Tue Dec 1 | 🔴 owner | 🔥 high, avoids policy reject |
+| 📝 OpenReview overlap disclosure to both chairs (shared study, shared checkpoints); confirm MATH4AI's closing time zone | 📊 v6, 📐 v7 | 👤 Tue Dec 1 | 🔴 owner | 🔥 high, avoids policy reject |
 | 📦 Anonymous audit code link | 📊 v6 | 👤 Mon Nov 30, noon | 🟡 kit ready, owner uploads | 🟢 medium, artifact check |
 | 🧾 arXiv, SC4AI corrections | 🔗 arXiv, SC4AI | 👤 after Dec 2 | ⚪ deferred, owner posts | 🟢 medium, public record |
 | 🧾 MultiRobust camera-ready fix | 🔗 v5 | 👤 if accepted | ⚪ deferred, frozen draft | 🔥 high, wrong claim |
@@ -58,8 +69,9 @@ Work only a human rater can finish.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| 🧑‍⚖️ Blind labels, three raters | 📊 v6 | 👤 Mon Nov 30, noon | 🔴 owner, 2 raters | 🔥 high, scorer validity |
-| 📊 Kappa per scorer | 📊 v6 | ⏰ Mon Nov 30, 6 PM | ⛔ waits for labels | 🔥 high, scorer validity |
+| 🧑‍⚖️ 160 existing answers (40 echo or disagreement, 40 DPO both loadings, 40 SwiPO-R, 40 Zephyr), 2 raters, labels hidden | 📊 v6 | 👤 Tue Dec 1, noon | 🟡 optional, needs raters (3 to 6 person-hours) | 🔥 high, scorer validity (judge: +2 to 3) |
+| 📊 Agreement, refusal F1 and kappa per scorer vs human consensus; reported as a diagnostic sample | 📊 v6 | ⏰ Tue Dec 1, 6 PM | ⛔ waits for labels | 🔥 high, scorer validity |
+| ⏭️ 400-answer stratified study | 🎓 ACL | ⚪ after Dec 2 | ⚪ moved to the ACL TODOs | 🟢 medium for Dec 2 |
 
 ## ✅ Done
 
@@ -67,6 +79,10 @@ Finished or closed work, newest first within each type.
 
 | 🧩 Task | 🏷️ Type | 📄 Draft | ⏰ Done (PST) | 📋 Result |
 |---|---|---|---|---|
+| 📚 Every completed ablation covered | 💻 non-GPU | 📊 v6, 📐 v7 | ✅ Mon 2:05 PM | v6 robustness table in body; v7 appendix with robustness, Zephyr and ablation tables |
+| 📐 Propositions 3 (coupling) and 4 (unbounded anchor), AdamW and one-label caveats | 💻 non-GPU | 📐 v7 | ✅ Mon 1:40 PM | gates PASS; sign wording still to fix |
+| 🕶️ Anonymity: third-person footnote, released PPO adapters | 💻 non-GPU | 📊 v6 | ✅ Mon 1:40 PM | gates PASS |
+| ➕ Judge-round results into both drafts (3×, held-out, matched steps, Zephyr) | 💻 non-GPU | 📊 v6, 📐 v7 | ✅ Mon 1:40 PM | paired BCa macros with claim checks |
 | 📈 Qwen3-14B chain + judge | 🖥️ GPU | 📊 v6, 📐 v7 | ✅ Mon 1:49 AM | SFT leaves 0.071; SwiPO-R 0.126 |
 | 📈 Qwen3-4B chain + judge | 🖥️ GPU | 📊 v6, 📐 v7 | ✅ Sun 5:36 PM | SFT leaves 0.137; DPO removes |
 | 📈 Qwen3-8B chain + judge | 🖥️ GPU | 📊 v6, 📐 v7 | ✅ Sun 4:25 PM | SFT leaves 0.061; claim scoped |
