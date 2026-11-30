@@ -1,6 +1,6 @@
 # ✅ SwiPO TODOs (v4, v5, v6, v7)
 
-Updated Sun Nov 29 2026, 4:40 PM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
+Updated Sun Nov 29 2026, 5:40 PM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
 
 **Legend:** 🔴 open · ⏳ queued · 🟡 running · ⛔ blocked · ⚪ deferred or closed · ✅ done · 👤 owner · RoI 🔥 high · 🟢 medium · 🔸 low
 
@@ -21,7 +21,6 @@ One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| 📈 Qwen3-4B eval + judge | 📊 v6, 📐 v7, 🎓 main | ⏰ Sun ~5:15 PM | 🟡 eval, training done | 🔥 high, scale (3 reviewers) |
 | 📈 Qwen3-14B chain + eval | 🎓 main, 📊 v6 if in time | ⏰ Mon ~12 AM | 🟡 SFT, started 4:26 PM | 🔥 high, scale (3 reviewers) |
 | 🛑 Stop box, rotate token | 🔗 all | 👤 after both judges | 🔴 owner, alert then | 🔸 low, spend, secret |
 
@@ -55,6 +54,7 @@ Finished or closed work, newest first within each type.
 
 | 🧩 Task | 🏷️ Type | 📄 Draft | ⏰ Done (PST) | 📋 Result |
 |---|---|---|---|---|
+| 📈 Qwen3-4B chain + judge | 🖥️ GPU | 📊 v6, 📐 v7 | ✅ Sun 5:36 PM | SFT leaves 0.137; DPO removes |
 | 📈 Qwen3-8B chain + judge | 🖥️ GPU | 📊 v6, 📐 v7 | ✅ Sun 4:25 PM | SFT leaves 0.061; claim scoped |
 | 📈 Qwen3-0.6B chain + judge | 🖥️ GPU | 📊 v6, 📐 v7 | ✅ Sun 4:01 PM | SFT removes switch; row filled |
 | ⚖️ Qwen3.8-27B judge + table | 🖥️ GPU | 📊 v6, 📐 v7 | ✅ Sun 11:20 AM | Llama holds, Qwen weaker |

@@ -100,7 +100,7 @@ Attribute and preference-direction conditioning \cite{dong2023steerlm,wang-etal-
 
 \section{Conclusion}
 
-Under independently parameterized conditionals, a contract-conditioned preference loss separates by contract, so it directly supervises only the contrasts its data contains. Trained on one contract, a model keeps a switch only if its starting point already had one, and on Llama and Qwen2.5 SFT removes it (judge gap below \nAfterSFTMax{}; on Qwen3-8B it only shrinks it). A switch between contracts must enter the data as a contrast: train on at least two contracts per request, and check that the switch does not also refuse safe requests.
+Under independently parameterized conditionals, a contract-conditioned preference loss separates by contract, so it directly supervises only the contrasts its data contains. Trained on one contract, a model keeps a switch only if its starting point already had one, and on Llama and Qwen2.5 SFT removes it (judge gap below \nAfterSFTMax{}; on Qwen3 at 4B and 8B it only shrinks it). A switch between contracts must enter the data as a contrast: train on at least two contracts per request, and check that the switch does not also refuse safe requests.
 
 {\small
 \bibliography{../common/cita}
