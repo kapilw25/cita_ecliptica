@@ -4,7 +4,7 @@ Built Mon Nov 30 2026 (owner: main-conference targets after the AAAI-27 workshop
 Overleaf_draft/v6_AAAI27_workshops/TODOs.md). Same three-step format as the workshop prompt
 (Overleaf_draft/v6_AAAI27_workshops/feedback/input/prompt.md).
 
-- STEP 1 attachment: `feedback/input/prev_acceptances/pdf/icml24_00_combined_5main.pdf` (5 papers accepted at ICML 2024).
+- STEP 1 attachment: [`feedback/input/prev_acceptances/pdf/icml24_00_combined_5main.pdf`](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b#downloads) (private download, owner only: SwiPO card, Step 1) (5 papers accepted at ICML 2024).
   The PDFs are papers by other authors, so they stay local and git-ignored (public repo); fetch them from the arXiv links below.
 - STEP 2 attachment: none (venue context only).
 - STEP 3 attachment: the SwiPO draft for this venue, `v8_ICML_2027/0_main.pdf` (not built yet).

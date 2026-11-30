@@ -4,7 +4,7 @@ Built Mon Nov 30 2026 (owner: main-conference targets after the AAAI-27 workshop
 Overleaf_draft/v6_AAAI27_workshops/TODOs.md). Same three-step format as the workshop prompt
 (Overleaf_draft/v6_AAAI27_workshops/feedback/input/prompt.md).
 
-- STEP 1 attachment: `feedback/input/prev_acceptances/pdf/acl24_00_combined_5main.pdf` (5 papers accepted at ACL 2024 main conference).
+- STEP 1 attachment: [`feedback/input/prev_acceptances/pdf/acl24_00_combined_5main.pdf`](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b#downloads) (private download, owner only: SwiPO card, Step 1) (5 papers accepted at ACL 2024 main conference).
   The PDFs are papers by other authors, so they stay local and git-ignored (public repo); fetch them from the arXiv links below.
 - STEP 2 attachment: none (venue context only).
 - STEP 3 attachment: the SwiPO ACL draft, combined direction (built Mon Nov 30 2026): [draft/0_main.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v7_ACL_2027/draft/0_main.pdf) ([download](https://raw.githubusercontent.com/kapilw25/cita_ecliptica/main/Overleaf_draft/v7_ACL_2027/draft/0_main.pdf)). Main text about 7 of 8 pages; Table 10 lists planned experiments with red n/a cells (not yet run: judge them as planned work, not as missing results).
@@ -90,7 +90,7 @@ novelty and excitement is turning the two-contract positive control into a metho
 without refusing safe requests. These steps calibrate on accepted papers that train or steer a model to follow a safety or
 preference configuration, then judge SwiPO as such a method.
 
-- STEP M1 attachment: `feedback/input/prev_acceptances/method_direction/pdf/m00_combined_5method.pdf` (5 accepted papers, 130 pages;
+- STEP M1 attachment: [`feedback/input/prev_acceptances/method_direction/pdf/m00_combined_5method.pdf`](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b#downloads) (private download, owner only) (5 accepted papers, 130 pages;
   other authors' PDFs, local and git-ignored; arXiv links below).
 - STEP M2 attachment: the combined ACL draft [draft/0_main.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v7_ACL_2027/draft/0_main.pdf); its Section 3 and Table 2 hold the positive control (the method candidate).
 
