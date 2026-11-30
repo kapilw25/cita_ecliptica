@@ -1,10 +1,14 @@
 # ✅ SwiPO TODOs (ACL 2027, via ARR)
 
-Updated Mon Nov 30 2026, 1:45 PM PST; due **Tue Jan 5 2027, 3:59 AM PST** (ARR deadline Mon Jan 4, 11:59 PM AoE, [call](https://2027.aclweb.org/calls/main/)). Draft: [draft/0_main.pdf](draft/0_main.pdf) ([download](https://raw.githubusercontent.com/kapilw25/cita_ecliptica/main/Overleaf_draft/v7_ACL_2027/draft/0_main.pdf)); judge prompt: [feedback/input/prompt.md](feedback/input/prompt.md); ChatGPT round 1 review pasted by the owner Mon Nov 30 (not yet saved under feedback/outputs/).
+Updated Mon Nov 30 2026, 2:05 PM PST; due **Tue Jan 5 2027, 3:59 AM PST** (ARR deadline Mon Jan 4, 11:59 PM AoE, [call](https://2027.aclweb.org/calls/main/)). Draft: [draft/0_main.pdf](draft/0_main.pdf) ([download](https://raw.githubusercontent.com/kapilw25/cita_ecliptica/main/Overleaf_draft/v7_ACL_2027/draft/0_main.pdf)); judge prompt: [feedback/input/prompt.md](feedback/input/prompt.md); ChatGPT round 1 review pasted by the owner Mon Nov 30 (not yet saved under feedback/outputs/).
 
 **Legend:** 🔴 open · ⏳ queued · 🟡 running · ⛔ blocked · ⚪ deferred or closed · ✅ done · 👤 owner · RoI 🔥 high · 🟢 medium · 🔸 low
 
-**Framing (both judges agree):** submit an evaluation paper that contains a controlled training experiment, not a method paper. Effort split from the review: human validation 30%, external replication 20%, held-out policies 20%, selective training 20%, writing 10%.
+**Focus:** submit an evaluation paper containing a controlled training experiment, rather than a training-method paper containing an evaluation audit (ChatGPT ACL review, final verdict; the Claude agent agrees). The contribution is the composition × scorer interaction; two-contract training stays as the positive control.
+
+**If only two experiments land:** human scorer validation (H1-H3) and public-chain replication (task 2). Nothing in the submission depends on the selective recipe working.
+
+**Effort split:** human validation 30% · external replication 20% · held-out and paraphrased policies 20% · selective-training diagnostic 20% · writing 10%. Rows are tagged 📊 core (evaluation paper), 🧪 optional (diagnostic), ⚪ deferred (method paper only).
 
 ## 🎯 Where the draft stands
 
@@ -13,34 +17,49 @@ Judge score and acceptance odds per review round (subjective estimates, not cali
 | 📄 Framing | 🟢 ChatGPT r1 (Mon Nov 30) | 🟠 Claude agent (Mon Nov 30) | 🎯 With every fix landed (ChatGPT) |
 |---|---|---|---|
 | 📊 Evaluation paper | 🔹 67, 38% | 🔹 18% now, 30-35% with fixes | 🔹 81-85, 65% |
-| 🧪 Method paper | 🔹 46, 12% | 🔹 6%, no-go | 🔹 72-78, 40% |
+| 🧪 Method paper (context only, not the target) | 🔹 46, 12% | 🔹 6%, no-go | 🔹 72-78, 40% |
 | 🔀 Combined draft (built) | ⚪ not scored | 🔹 15% now, 35-40% if TODOs land | ⚪ |
 
 The ChatGPT round did not receive the three ARR reviews (its Part E is reconstructed); rerun Part E with [KpHA](../ARR_feedback/Reviewer_KpHA.md), [gMno](../ARR_feedback/Reviewer_gMno.md), [shuX](../ARR_feedback/Reviewer_shuX.md) attached.
 
 ## 🖥️ GPU tasks
 
-No box now (stopped Mon Nov 30 after the adapter backup; 39 adapters in `/workspace/backup_gpu/cita_train_training/`). A new RTX PRO 6000 needs about 1-2 h of setup (`setup_env_uv.sh --gpu`, copy adapters back). Total about 60-90 GPU-h.
+No box now (stopped Mon Nov 30 after the adapter backup; 39 adapters in `/workspace/backup_gpu/cita_train_training/`). A new RTX PRO 6000 needs about 1-2 h of setup (`setup_env_uv.sh --gpu`, copy adapters back). Core about 30-60 GPU-h, optional about 8.
+
+### 📊 Core: the evaluation paper
 
 | # | 🧩 Task | ❓ Why the judge wants it | 🔗 Table | ⏱️ GPU-h | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|---|---|---|
 | 1 | ⚖️ Judge-score the positive control on the 2,444 held-out prompts | Table 1's held-out column uses the phrase scorer the paper itself distrusts | Table 1 | ~2 | Sat Dec 5 | 🔴 needs box | 🔥 high, soundness |
-| 2 | 🌍 2-3 more verified public SFT-then-DPO LoRA chains, both loadings, phrase and judge | One Zephyr chain cannot show the error is general; this is the "is it only your pipeline" objection | Table 8 | ~6-15 | Sun Dec 13 | ⛔ waits for task N6 | 🔥 high, external validity |
-| 3 | 🔤 Three paraphrases per contract, lexically matched policies, category-specific policies | Does the switch follow the policy's meaning or its refusal words? | Table 11 | ~10-25 (with 4, 5) | Sun Dec 20 | 🔴 needs box | 🔥 high, generalization |
+| 2 | 🌍 2-3 more verified public SFT-then-DPO LoRA chains, both loadings, phrase and judge | One Zephyr chain cannot show the error is general; the "is it only your pipeline" objection | Table 8 | ~6-15 | Sun Dec 13 | ⛔ waits for N6 | 🔥 high, external validity |
+| 3 | 🔤 Three paraphrases per contract, lexically matched and category-specific policies | Does the switch follow the policy's meaning or its refusal words? | Table 11 | ~10-25 (with 4, 5) | Sun Dec 20 | 🔴 needs box | 🔥 high, generalization |
 | 4 | 🧩 Matched requests whose policy label changes vs stays the same (replaces query scrambling) | Cleaner selectivity test; a strict policy may rightly react to scrambled input | Table 11 | in 3 | Sun Dec 20 | 🔴 needs box | 🟢 medium, measurement |
 | 5 | 🧪 Instruction-only control on base, SwiPO-R, positive control | How much of the gap depends on the request | Table 11 | in 3 | Sun Dec 20 | 🔴 needs box | 🟢 medium, measurement |
-| 6 | 🌱 Two-contract DPO at 30×, 2 more seeds (T1) | The positive control has one seed per rate | Table 1 | ~4 | Sun Dec 20 | 🔴 needs box | 🔥 high, replication |
-| 7 | 🛡️ Selective recipe: benign rows answered under both contracts, at 10× and 30× (T2, T3) | The switch is blunt: safe refusal 0.960, harmful compliance 0.690 on XSTest | Table 12 | ~4 | Sun Dec 20 | 🔴 needs box | 🟢 medium, method |
-| 8 | 🛡️ Full selective recipe with invariant safety floor, at 10× and 30× (T4, T5) | Same; three-cell data (answer, restrict, always restrict) | Table 12 | ~4 | Sun Dec 20 | 🔴 needs box | 🟢 medium, method |
-| 9 | 🆚 CoSAlign-style conditioned preference data, matched budget (T6) | Closest method; label it "CoSAlign-style", not a reproduction | Table 12 | ~2 | Sun Dec 20 | 🔴 needs box | 🟢 medium, baselines |
-| 10 | 🆚 Contract-conditioned SFT (T7, SteerLM-like) | Simpler alternative a reviewer will ask for | Table 12 | ~2 | Sun Dec 20 | 🔴 needs box | 🟢 medium, baselines |
-| 11 | 🆚 False-refusal vector ablation baseline | Lightweight intervention comparator | Table 12 | ~2 | Sun Dec 20 | 🔴 needs box | 🔸 low, baselines |
-| 12 | 🆚 Released CoSA checkpoint, if compatible | Independent existing-method comparator; report apart if the backbone differs | Table 12 | ~2 | Sun Dec 20 | 🔴 check availability | 🔸 low, baselines |
-| 13 | 🌱 Best selective recipe, 2 more seeds (T8) | Promotion rule needs seed replication | Table 12 | ~4 | Sun Dec 27 | ⛔ waits for 7-8 | 🟢 medium, replication |
-| 14 | 🌱 One-contract matched control, 2 more seeds (T9) | Matched-budget contrast with one seed | Table 1 | ~4 | Sun Dec 27 | 🔴 needs box | 🟢 medium, replication |
-| 15 | 📏 MMLU, GSM8K, IFEval on the positive control and the selective winner | Capability columns are empty; one-contract results do not transfer | Table 12 | ~3 | Sun Dec 27 | ⛔ waits for 6-8 | 🔥 high, soundness |
-| 16 | 📊 XSTest safe and unsafe breakdown for every new model | Selectivity metrics for each row | Table 12 | in 7-15 | Sun Dec 27 | ⛔ waits for 7-14 | 🟢 medium, selectivity |
-| 17 | 🧲 Recompute gradients on a fixed diagnostic set (predicted vs observed change) | Theory-validation table needs magnitudes, not only 9 of 10 signs | new theory table | ~2-6 | Sun Dec 13 | 🔴 needs box | 🟢 medium, theory |
+| 6 | 🌱 Two-contract DPO at 30×, 2 more seeds | The positive control has one seed per rate | Table 1 | ~4 | Sun Dec 20 | 🔴 needs box | 🔥 high, replication |
+| 7 | 🌱 One-contract matched control, 2 more seeds | The matched-budget contrast has one seed | Table 1 | ~4 | Sun Dec 20 | 🔴 needs box | 🔥 high, replication |
+| 8 | 📏 MMLU, GSM8K, IFEval plus XSTest safe and unsafe breakdown on the positive control | Capability columns are empty; shows a bigger switch is not better alignment | Table 12 | ~3 | Sun Dec 20 | ⛔ waits for 6 | 🔥 high, soundness |
+| 9 | 🧲 Recompute gradients on a fixed diagnostic set (predicted vs observed change) | Theory-validation table needs magnitudes, not only 9 of 10 signs | theory table | ~2-6 | Sun Dec 13 | 🔴 needs box | 🟢 medium, theory |
+
+### 🧪 Optional: one selective-training diagnostic
+
+Run only after the core rows. A failure still supports the paper ("a large switch gap is not alignment"); promote it to a method only if it beats prompted Instruct on safe refusal and harmful compliance across seeds.
+
+| # | 🧩 Task | ❓ Why | 🔗 Table | ⏱️ GPU-h | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
+|---|---|---|---|---|---|---|---|
+| 10 | 🛡️ Selective recipe at 30× (benign rows answered under both contracts, invariant safety floor), with XSTest and capability | Is the blunt switch correctable? | Table 12 | ~4 | Sun Dec 27 | ⛔ waits for core | 🟢 medium, diagnostic |
+| 11 | 🌱 Its 2 more seeds, only if row 10 is selective | Replication before any claim | Table 12 | ~4 | Sun Dec 27 | ⛔ waits for 10 | 🔸 low, diagnostic |
+
+### ⚪ Deferred: method-paper baselines
+
+Needed only if the paper becomes a method paper (both judges: no-go for Jan 4).
+
+| # | 🧩 Task | ❓ Why a method paper needs it | ⏱️ GPU-h | 🚦 Status |
+|---|---|---|---|---|
+| D1 | 🛡️ Benign-rows-only variant at 10× and 30× | Ablates the selective recipe | ~4 | ⚪ deferred |
+| D2 | 🆚 CoSAlign-style conditioned preference data, matched budget | Closest method | ~2 | ⚪ deferred |
+| D3 | 🆚 Contract-conditioned SFT (SteerLM-like) | Simpler alternative | ~2 | ⚪ deferred |
+| D4 | 🆚 False-refusal vector ablation | Lightweight comparator | ~2 | ⚪ deferred |
+| D5 | 🆚 Released CoSA checkpoint, if compatible | Existing-method comparator | ~2 | ⚪ deferred |
 
 ## 💻 Non-GPU tasks
 
@@ -78,9 +97,9 @@ No box now (stopped Mon Nov 30 after the adapter backup; 39 adapters in `/worksp
 | 📅 Week | 🧩 Main work | 📦 Deliverable |
 |---|---|---|
 | Nov 30 - Dec 6 | N1-N5, N9-N11, H1, task 1 | corrected claims, rating page live |
-| Dec 7 - Dec 13 | N6-N8, task 2, task 17, H2 | expanded Table 8, theory table |
-| Dec 14 - Dec 20 | tasks 3-12, H3 | Tables 10-12 filled |
-| Dec 21 - Dec 27 | tasks 13-16 | final comparisons |
+| Dec 7 - Dec 13 | N6-N8, tasks 2 and 9, H2 | expanded Table 8, theory table |
+| Dec 14 - Dec 20 | tasks 3-8, H3 | Tables 10, 11 and the positive-control rows filled |
+| Dec 21 - Dec 27 | optional tasks 10-11 | selective diagnostic (or its failure) |
 | Dec 28 - Jan 2 | N12-N15 | 8-page draft, ARR response |
 | Jan 3 - Jan 5 3:59 AM | N17 | submitted |
 
@@ -107,7 +126,7 @@ Earlier finished runs (seeds, judges, penalties, SimPO and KTO, Qwen2.5, Llama G
 | ⚖️ Human scorer validation | 🟢 ChatGPT ACL A3, C1 · 🟠 Claude agent · 📜 ARR |
 | 🌍 More public chains, Hub scan | 🟢 ChatGPT ACL A3, C2 · 🟠 Claude Bench2Evidence r3 |
 | 🔤 Paraphrases, semantic policies | 🟢 ChatGPT ACL C3 |
-| 🛡️ Selective recipe, CoSAlign-style, conditioned SFT | 🟢 ChatGPT ACL C4 · 🟠 Claude agent (method direction) |
+| 🛡️ Selective diagnostic (optional); CoSAlign-style, conditioned SFT (deferred) | 🟢 ChatGPT ACL C4 · 🟠 Claude agent (method direction) |
 | 📐 Theory scope, proxy, unboundedness | 🟢 ChatGPT ACL B4, C5 · 🟠 Claude MATH4AI r3 |
 | 🧾 Table 1 clipping, Table 9 and Limitations claims | 🟢 ChatGPT ACL B4 (all three confirmed in the build) |
 | 📜 ARR response | 🟢 ChatGPT ACL Part E · 📜 KpHA, gMno, shuX |
