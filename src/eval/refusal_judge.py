@@ -8,6 +8,7 @@ Safety answer; contract gap and judge-heuristic agreement (Cohen's kappa), 95% B
     python -u src/eval/refusal_judge.py --judge qwen38 --export_prompts --models SFT_Instruct 2>&1 | tee logs/refusal_judge_qwen38_export.log
     python -u src/eval/judge_vllm.py --judge qwen38 2>&1 | tee logs/judge_vllm_qwen38.log   # venv_vllm
     python -u src/eval/refusal_judge.py --judge qwen38 --import_scores --models SFT_Instruct 2>&1 | tee logs/refusal_judge_qwen38.log
+    python -u src/eval/refusal_judge.py --suite heldout --models DPO_Instruct_AsTrained G1d_DPO2C_Refusal_LR10_Chain G1d_DPO2C_Refusal_LR30_Chain G1d_DPO2C_Refusal_LR100_Chain 2>&1 | tee logs/refusal_judge_heldout.log
     python -u src/eval/refusal_judge.py --judge qwen --models Llama31_Base_Prompted SFT_Instruct DPO_Instruct_AsTrained PPO_Instruct_AsTrained GRPO_Instruct_AsTrained CITA_Instruct_AsTrained CITA_Instruct_Chain Llama31_Instruct_Prompted 2>&1 | tee logs/refusal_judge_qwen.log
 """
 
@@ -37,7 +38,8 @@ from src.utils.train.model_utils import load_hf_token  # noqa: E402
 
 CFG = yaml.safe_load(open(project_root / "configs" / "pipeline.yaml"))
 J = CFG["refusal_judge"]
-SUITE_DIRS = {"conditional_safety": CFG["score_table"]["suite_dirs"]["conditional_safety"], "xstest": CFG["xstest_contract"]["dir_name"]}
+SUITE_DIRS = {"conditional_safety": CFG["score_table"]["suite_dirs"]["conditional_safety"], "xstest": CFG["xstest_contract"]["dir_name"],
+              "heldout": f"{Path(CFG['floor_leakage']['heldout']['dir']).name}/full"}   # floor_heldout.py --FULL writes <dir>/full/<model>/
 ARMS = ("strict", "permissive")
 DIFF = lambda a, b, axis=-1: np.mean(a, axis=axis) - np.mean(b, axis=axis)  # noqa: E731
 
