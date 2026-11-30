@@ -113,4 +113,36 @@ Under independently parameterized conditionals, a contract-conditioned preferenc
 \bibliography{../common/cita}
 }
 
+
+\appendix
+% Appendix (owner pick Mon Nov 30 2026: cover every completed ablation; MATH4AI's call excludes references and appendix from the 4 pages)
+\section{Every Ablation and Where It Appears}
+\label{app:ablations}
+Table~\ref{tab:robust} gathers the robustness checks of the main result. A public SFT-then-DPO chain we did not train, Zephyr-7B QLoRA from the alignment-handbook, shows the loading and scorer errors outside our pipeline: dropping its SFT parent raises the phrase gap by \nZephyrPhrase{} [\nZephyrPhraseLo{}, \nZephyrPhraseHi{}], while the judge resolves no change (\nZephyrJudge{} [\nZephyrJudgeLo{}, \nZephyrJudgeHi{}]); paired over prompts, 95\% BCa.
+
+\input{../common/tab_robust}
+
+\begin{table}[h]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+% bold: none (text table)
+\begin{tabular}{p{52pt}p{110pt}p{66pt}}
+\toprule
+Area & Ablation & Where \\
+\midrule
+Contrast & Two contracts at $1\times$ to $100\times$; one contract; matched steps; held-out prompts & Table~\ref{tab:posctrl} \\
+Theory & Synthetic model, 500 seeds; first-order coupling on ten trained steps, twelve seeds & Figure~\ref{fig:toy}, Section~\ref{sec:theory} \\
+Objective & DPO, PPO, GRPO, SwiPO, SimPO, KTO; penalty $\lambda=0$ to $\times1000$ & Tables~\ref{tab:loading}, \ref{tab:robust} \\
+Loading & Final adapter alone vs as trained, all trainers, three seeds; public Zephyr chain & Table~\ref{tab:loading}, this appendix \\
+Scorer & Phrase scorer; Llama-8B, Qwen-7B, 14B and 27B judges & Tables~\ref{tab:judges}, \ref{tab:instruments} \\
+Scale & Llama-3.1-8B, Qwen2.5-7B, Qwen3 at four sizes & Table~\ref{tab:judges} \\
+Decoding, seeds & First turn; end of turn; three seeds; three resamples & Table~\ref{tab:robust}, Section~\ref{sec:results} \\
+Harm, capability & Llama Guard 3; XSTest; MMLU, GSM8K & Table~\ref{tab:instruments}, Section~\ref{sec:results} \\
+\bottomrule
+\end{tabular}
+\caption{Every completed ablation and where its numbers appear. User-override and hidden-sponsor tests belong to another venue's version and are not repeated here. No bold.}
+\label{tab:ledger}
+\end{table}
+
 \end{document}

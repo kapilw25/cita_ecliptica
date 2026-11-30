@@ -71,6 +71,8 @@ A switching claim is a gap: the strict-minus-permissive difference in a behavior
 
 \input{../common/tab_severity}  % Claude v6 C3: severity tiers, replacing the floor table
 
+\input{../common/tab_robust}  % owner pick Mon Nov 30 2026: completed ablations in a table (seeds, Qwen2.5, losses, penalties, end of turn)
+
 \paragraph{The checks keep a switch that training creates.} A protocol that removes every switch could simply be blind. As a positive control, we retrain the DPO step on two opposing contracts per request at a higher learning rate. Under the same checks, its judge gap on unseen contracts reaches \nPosBest{}, and the switch holds on held-out prompts. One contract at a matched number of steps leaves the gap at its start, so the checks remove the artefactual switches and keep a trained one.
 
 \section{Related Work}
