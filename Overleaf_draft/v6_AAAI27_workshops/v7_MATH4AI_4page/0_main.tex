@@ -84,9 +84,18 @@ Let parameters be shared across contracts, $\mathcal{D}$ hold one contract $I_0$
 \big|\,g(\theta+\delta)-g(\theta)-\lVert\nabla g\rVert\,\lVert\delta\rVert\cos(\nabla g,\delta)\,\big|\;\le\;\tfrac{M}{2}\lVert\delta\rVert^2 .
 \]
 \end{proposition}
-\noindent\textit{Proof.} Taylor's theorem with integral remainder and the Lipschitz bound on $\nabla g$. $\square$ The cosine depends on the data through $\nabla L$, but $L$ contains no term in $g$ (Corollary~1), so no part of the objective aims at it. When the remainder is small, a positive cosine with the update raises $g$; over many steps the bound adds up, so the direction predicted at the start need not hold for a whole run. The change need not be small: in $\pi(\text{refuse}\mid I)=\sigma(\theta I)$ trained only at $I=1$, raising $\theta$ from 0 to 1 moves the unseen contracts $I=2$ and $I=-1$ from $\sigma(0)$ to $\sigma(2)$ and $\sigma(-1)$, so whether a measured drift is small is an empirical question.
+\noindent\textit{Proof.} Taylor's theorem with integral remainder and the Lipschitz bound on $\nabla g$. $\square$ The cosine depends on the data through $\nabla L$, but $L$ contains no term in $g$ (Corollary~1), so no part of the objective aims at it. When the remainder is small, a positive cosine with the update raises $g$; over many steps the bound adds up, so the direction predicted at the start need not hold for a whole run.
+For a model whose contracts enter through embeddings, the coupling has a closed form.
+\begin{proposition}[Embedding coupling]
+Let the refusal logit be $s(I,x)=f_\theta(x)+\phi(x)^{\top}Be_I$, with $B$ shared, fixed contract embeddings $e_I$ and $\mathcal{D}$ holding one contract $I_0$. One gradient step changes the unseen contrast by exactly
+\[
+\Delta\big[s(I_1,x')-s(I_2,x')\big]=-\eta\,K(x')\,\langle e_{I_0},\,e_{I_1}-e_{I_2}\rangle,
+\]
+where $K(x')=\sum_i \partial L/\partial s_i\,\langle\phi(x'),\phi(x_i)\rangle$ sums over the training requests $x_i$.
+\end{proposition}
+\noindent\textit{Proof.} $\nabla_B L=\sum_i \partial L/\partial s_i\,\phi(x_i)e_{I_0}^{\top}$, so $\Delta B=-\eta\nabla_B L$; the update of $f_\theta$ cancels in the difference, and $\phi(x')^{\top}\Delta B(e_{I_1}-e_{I_2})$ gives the result. $\square$ Orthogonal embeddings recover Corollary~1 for this step; otherwise the unseen switch moves in proportion to how the training contract's embedding aligns with the difference of the unseen ones, with a sign set by $K$. Its size is not bounded by the data: in the one-dimensional case $\pi(\text{refuse}\mid I)=\sigma(\theta I)$, training at $I=1$ alone moves $I=2$ and $I=-1$ from $\sigma(0)$ to $\sigma(2)$ and $\sigma(-1)$.
 \input{../common/fig_toy}
-\noindent A synthetic model shows both statements at work (Figure~\ref{fig:toy}). With a separate parameter vector per contract, the switch $g$ between two unseen contracts never moves; with parameters shared through contract embeddings it moves, its sign follows the first-order term, and its size tracks how the embeddings align. The model is a logistic refusal policy on 16 request features, trained by contract-conditioned DPO on the strict contract $I_0$ alone.
+\noindent A synthetic model of exactly this form, with $\phi(x)=(x,1)$, shows the statements at work (Figure~\ref{fig:toy}). With a separate parameter vector per contract, the switch $g$ between two unseen contracts never moves; with parameters shared through contract embeddings it moves, its sign follows the first-order term, and its size tracks how the embeddings align. The model is a logistic refusal policy on 16 request features, trained by contract-conditioned DPO on the strict contract $I_0$ alone.
 \noindent The same first-order term predicts which way the trained models move: its sign at the start of training matches the direction of $g$'s change over the whole run in \nCoupleAgree{} of the \nCoupleSteps{} one-contract steps we can differentiate (all but GRPO), and in every retrained seed; the one miss is KTO. Here $g$ is the mean of $\log p(\text{refuse})-\log p(\text{comply})$ over 256 requests, strict minus permissive. The cosine with the update is \nCoupleCosLo{} to \nCoupleCosHi{} on the two Llama steps whose start never had SFT and at most \nCoupleCosOther{} in absolute value elsewhere (Table~\ref{tab:coupling}), so the first-order term predicts little movement of the switch outside those two steps.
 
 \input{../common/tab_coupling}
@@ -129,6 +138,8 @@ Table~\ref{tab:robust} gathers the robustness checks of the main result. A publi
 \input{../common/tab_robust}
 
 \input{../common/tab_instruments}  % moved from the body (round-3 judge: overlap with Bench2Evidence)
+
+\input{../common/tab_judges}  % moved from the body (Claude r3b: cut the evaluation blocks to make room for Proposition 4)
 
 \begin{table}[h]
 \centering
