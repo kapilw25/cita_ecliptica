@@ -26,6 +26,10 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
   {
    "name": "MATH4AI",
    "pdf": "Overleaf_draft/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.pdf"
+  },
+  {
+   "name": "ACL",
+   "pdf": "Overleaf_draft/v7_ACL_2027/draft/0_main.pdf"
   }
  ],
  "experiments": [
@@ -174,7 +178,9 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
    "name": "Positive control, released rate",
    "todo": "Positive control, released",
    "keywords": [
-    "contract-blind"
+    "contract-blind",
+    "Two contracts, 1",
+    "released learning rate"
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
@@ -596,6 +602,67 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
     "Bench2Evidence": "TODOs Done table plans it only for MultiRobust",
     "MATH4AI": "TODOs Done table plans it only for MultiRobust"
    }
+  },
+  {
+   "id": "matched",
+   "name": "Matched-budget one-contract control",
+   "todo": "Matched-budget",
+   "keywords": [
+    "matched steps"
+   ],
+   "skip": {
+    "SC4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "LoyalAgents": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "MultiRobust": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "Bench2Evidence": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built"
+   }
+  },
+  {
+   "id": "public_chain",
+   "name": "Public zephyr LoRA chain, both loadings",
+   "todo": "public SFT-then-DPO",
+   "keywords": [
+    "Zephyr",
+    "public chain"
+   ],
+   "skip": {
+    "SC4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "LoyalAgents": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "MultiRobust": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "Bench2Evidence": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built"
+   }
+  },
+  {
+   "id": "lr3",
+   "name": "Two contracts at 3x",
+   "todo": "Two contracts at 3",
+   "keywords": [
+    "Two contracts, 3"
+   ],
+   "skip": {
+    "SC4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "LoyalAgents": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "MultiRobust": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "Bench2Evidence": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built"
+   }
+  },
+  {
+   "id": "heldout_pos",
+   "name": "Positive control on held-out prompts",
+   "todo": "held-out prompts\\b.*Positive|Positive control on the 2,444",
+   "keywords": [
+    "Held-out"
+   ],
+   "skip": {
+    "SC4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "LoyalAgents": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "MultiRobust": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "Bench2Evidence": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built"
+   }
   }
  ],
  "inventory": {
@@ -647,7 +714,10 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
      "scorer-validation sample",
      "sponsor labeling page",
      "Label 150",
-     "Sponsor labels into"
+     "Sponsor labels into",
+     "Gradient-sign table",
+     "Unboundedness as Proposition",
+     "Held-out and seed numbers"
     ]
    },
    {
@@ -697,7 +767,10 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
      "scorer-validation sample",
      "sponsor labeling page",
      "Label 150",
-     "Sponsor labels into"
+     "Sponsor labels into",
+     "Gradient-sign table",
+     "Unboundedness as Proposition",
+     "Held-out and seed numbers"
     ]
    },
    {
@@ -747,7 +820,10 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
      "scorer-validation sample",
      "sponsor labeling page",
      "Label 150",
-     "Sponsor labels into"
+     "Sponsor labels into",
+     "Gradient-sign table",
+     "Unboundedness as Proposition",
+     "Held-out and seed numbers"
     ]
    },
    {
@@ -797,7 +873,23 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
      "scorer-validation sample",
      "sponsor labeling page",
      "Label 150",
-     "Sponsor labels into"
+     "Sponsor labels into",
+     "Gradient-sign table",
+     "Unboundedness as Proposition",
+     "Held-out and seed numbers"
+    ]
+   },
+   {
+    "file": "Overleaf_draft/v6_AAAI27_workshops/TODOs.md",
+    "heading": "## 🆕 New GPU tasks (external judge round, Mon Nov 30)",
+    "name_col": 1,
+    "status_cols": [
+     6
+    ],
+    "ignore": [
+     "Gradient-sign table",
+     "Unboundedness as Proposition",
+     "Held-out and seed numbers"
     ]
    }
   ]
