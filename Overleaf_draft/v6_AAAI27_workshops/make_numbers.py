@@ -813,6 +813,19 @@ def dec2_round() -> list:
         if not (fi["llama_sft"]["eps0.05"]["ci"][1] < 0 and not res_(fi["llama_swipo_r"]["eps0.05"]) and not res_(fi["llama_dpo"]["eps0.05"])
                 and not any(res_(fi[k]["eps0.01"]) for k in fi)):
             raise SystemExit("FATAL: smaller-scale check changed: the text says only SFT stays resolved at t=0.05 and nothing at t=0.01")
+    f32j = PL / "fp32" / "fp32.json"   # the SwiPO-R whole-run estimate in float32 (judge round 4)
+    if f32j.exists():
+        f3 = json.load(open(f32j))["llama_swipo_r"]
+        ests = [f3[f"eps{e:g}"] for e in (0.1, 0.05, 0.01)]
+        means = [d["mean"] for d in ests]
+        if not (all(d["ci"][0] > 0 for d in ests) and all(abs(a - b) < 0.5 * min(means) for a in means for b in means)
+                and f3["delta_g"]["ci"][0] > 0 and min(means) > f3["delta_g"]["mean"]):
+            raise SystemExit("FATAL: fp32: the text says the estimate is resolved, stable across t, right in sign and larger than the change")
+        s32 = str(f32j.relative_to(ROOT))
+        out += [("nFpLo", fmt(min(means), 1, True), s32, False), ("nFpHi", fmt(max(means), 1, True), s32, False),
+                ("nFpDg", fmt(f3["delta_g"]["mean"], 1, True), s32 + " (fp32 measured change)", False)]
+    else:
+        out += [(k, NA, "fp32.json (pending)", False) for k in ("nFpLo", "nFpHi", "nFpDg")]
     gj = PL / "mergecheck" / "mergecheck.json"   # merged (as Table 1) vs unmerged end model, same box (judge round 3)
     if gj.exists():
         mc = json.load(open(gj))
@@ -918,7 +931,7 @@ def dec2_tables() -> None:
         "\\begin{tabular}{llllll}\n\\toprule\nStep & $\\langle\\nabla g,\\delta\\rangle$, $t{=}\\pm0.1$ & $t{=}\\pm0.05$ & $t{=}\\pm0.01$ & $\\Delta g$ & Remainder \\\\\n\\midrule\n" + "\n".join(body) +
         "\n\\bottomrule\n\\end{tabular}\n\\caption{Whole-run update direction (Proposition~3 with the realized update of the whole AdamW run, not one optimizer step). $\\delta$: the step's whole "
         "LoRA update; $t$ multiplies the effective weight change $sBA$, not $A$ or $B$, so $\\theta(t)=\\theta+t\\delta$ is exact, so $\\langle\\nabla g,\\delta\\rangle$ is the central difference of "
-        "$g$ at $t=\\pm0.1$ (smaller $t$: the same estimate at $\\pm0.05$ and $\\pm0.01$, three steps; at $\\pm0.01$ bf16 noise dominates; fp32 row: the SwiPO-R step recomputed in float32); $\\Delta g=g(1)-g(0)$; remainder: $\\Delta g-\\langle\\nabla g,\\delta\\rangle$. $g$ as in Table~\\ref{tab:coupling}, "
+        "$g$ at $t=\\pm0.1$ (smaller $t$: the same estimate at $\\pm0.05$ and $\\pm0.01$, three steps; at $\\pm0.01$ bf16 noise dominates; fp32 row: the SwiPO-R step recomputed in float32, where the estimate is stable in $t$; only SwiPO-R was recomputed); $\\Delta g=g(1)-g(0)$; remainder: $\\Delta g-\\langle\\nabla g,\\delta\\rangle$. $g$ as in Table~\\ref{tab:coupling}, "
         "256 requests. $\\Delta g$ keeps the adapter unmerged, as training ran; merging it into bf16 weights, as Table~\\ref{tab:coupling} does, "
         "lowers $g$ at the end by \\nMergeLo{} to \\nMergeHi{} on DPO, SwiPO-S and SwiPO-R and reproduces Table~\\ref{tab:coupling} exactly. "
         "95\\% BCa half-widths. No bold.}\n\\label{tab:update}\n\\end{table}\n")

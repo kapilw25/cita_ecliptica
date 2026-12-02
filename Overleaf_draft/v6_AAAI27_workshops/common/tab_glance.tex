@@ -15,7 +15,7 @@ Seeds, losses after SFT & SwiPO-S, DPO, SimPO \cite{meng2024simpo} (\nSimPO{}), 
 Larger judges, Qwen3 & Llama SwiPO-R: Qwen2.5-14B \nBigJudgeSwiPOR{}\,{\tiny[\nBigJudgeSwiPORLo{}, \nBigJudgeSwiPORHi{}]}, Qwen3.8-27B \nXLLSwiPOR{}\,{\tiny[\nXLLSwiPORLo{}, \nXLLSwiPORHi{}]}; Qwen3: gap after SFT resolved from 4B up & \apx{}T.~\ref{tab:judges} \\
 Public Zephyr chain & dropping the SFT parent: phrase \nZephyrPhrase{}\,{\tiny[\nZephyrPhraseLo{}, \nZephyrPhraseHi{}]}, judge \nZephyrJudge{}\,{\tiny[\nZephyrJudgeLo{}, \nZephyrJudgeHi{}]} & A \\
 Capability & MMLU accuracy within \nCapMMLU{} of the base; GSM8K (100 problems) within $\pm$\nCapGSM{}, unresolved & -- \\
-AdamW update $\delta$ & at $t{=}\pm0.1$ sign right on SwiPO-R, DPO, wrong on SFT; at $\pm\nFineEps{}$ only SFT's wrong sign resolved & \apx{}T.~\ref{tab:update} \\
+AdamW update $\delta$ & bf16: unstable as $t$ shrinks; fp32 (SwiPO-R): \nFpLo{} to \nFpHi{}, stable, sign right, size not (change \nFpDg{}) & \apx{}T.~\ref{tab:update} \\
 \bottomrule
 \end{tabular}
 \caption{Every completed ablation not shown in Table~\ref{tab:posctrl} or the text (margins: \apx{}T.~\ref{tab:margins}; anchor: \apx{}T.~\ref{tab:anchor}), one number each (95\% BCa); Detail: its table (A: Appendix~\ref{app:ablations}). No bold.}
