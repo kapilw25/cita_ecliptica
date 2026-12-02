@@ -1,32 +1,23 @@
 # Judge prompt: SwiPO 4-page drafts for the 2 open AAAI-27 venues (Bench2Evidence due Tue Dec 8, 3:59 AM PST; MATH4AI due Wed Dec 2, 4:00 AM PST)
 
-## Official reviews of earlier versions (attach every file listed here in Step 1)
+## Official reviews of earlier versions (attach in Step 1)
 
 | Venue | Decision | File |
 |---|---|---|
 | ACL ARR 2026 March, submission 500 | Resubmit next cycle (meta-review 2; reviewers gMno 2, KpHA 3.5, shuX 2) | [ACL_ARR_2026_March.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/official_review/ACL_ARR_2026_March.md) |
 
-The file holds the area chair's meta-review, the 3 reviews and the authors' replies; only the area chair's and reviewers' text counts.
-Our own condensed list of their 29 issues (not an official review, do not attach): [summary.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/feedback_official/summary.md).
-Add a row here when another venue's official reviews arrive; Step 1 reads every file in this table.
+## How to run
 
-Updated Tue Dec 1 2026, ~7:10 PM PST (owner: strictly follow the official feedback in feedback_official/): Step 3 now judges each draft as 3 reviewers and an area chair in the official ARR review layout, checks every concern of the 3 official ARR reviews, and keeps the accepted papers only as a head-to-head calibration (no scores); drafts are named by venue.
+Use a fresh chat in each of ChatGPT, Claude and Gemini. Send the steps in order and wait for each answer.
 
-Updated Tue Dec 1 2026, ~10:20 PM PST (owner): 10 accepted AAAI-26 workshop papers calibrate the judge (the 3 TrustAgent papers, 3 from AIR-FM for Bench2Evidence and 4 from FAST for MATH4AI; Sources at the end); the official reviews are the one ARR page in official_review/ (meta-review and 3 reviews); every step asks for answers explained with colorful emojis.
+| Step | Attach |
+|---|---|
+| 1 | the official review file above |
+| 2 | nothing |
+| 3 | the 2 drafts: Bench2Evidence [v6_Bench2Evidence_4page/0_main.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf) and MATH4AI [v7_MATH4AI_4page/0_main.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.pdf) |
+| 4 (optional, lowest priority) | `aaai_ws_00_combined_5papers_swipo_1.pdf` and `_2.pdf`: Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b) page, SwiPO card |
 
-Updated Tue Dec 1 2026, ~10:55 PM PST (owner: one layout for all 4 judge prompts, as in FactorJEPA): Step 1 turns the official reviews into a numbered concern checklist; Step 3 Part 1 is the official-review resolution table, Part 4C a YES or NO on new GPU runs, Part 5 a double-blind check; the 10 accepted papers move to an optional Step 4 with 2 PDFs of 5 papers each.
-
-Use a FRESH chat in each of ChatGPT, Claude and Gemini. Send STEP 1, wait for the answer, then STEP 2, then STEP 3, then (optional) STEP 4.
-Attach the files with the chat's paperclip button:
-
-- STEP 1 attachment: the official review file in the Official reviews table above.
-- STEP 2 attachment: none (venue context only).
-- STEP 3 attachments: one PDF per open venue (each is the draft for that venue; both built from one shared source, all gates pass; LoyalAgents and MultiRobust are submitted and frozen, so they are no longer judged):
-  1. Bench2Evidence: [v6_Bench2Evidence_4page/0_main.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf)
-  2. MATH4AI: [v7_MATH4AI_4page/0_main.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.pdf)
-- STEP 4 attachments (optional, lowest priority): `aaai_ws_00_combined_5papers_swipo_1.pdf` (papers 1 to 5, 35 pages) and `aaai_ws_00_combined_5papers_swipo_2.pdf` (papers 6 to 10, 39 pages), the **Save PDF** buttons on the SwiPO card of the Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b) page. They are kept out of git because the papers are by other authors and two are CC BY-NC (list in Sources; the earlier 3-paper file stays in prev_acceptances/pdf/).
-
-Save each model's Step 3 answer split per draft: `Overleaf_draft/v6_AAAI27_workshops/feedback/output/<draft>/by_<model>.md` (the shared parts in every file, that draft's parts only); its Step 1, Step 2 and Step 4 answers go to `feedback/output/v6_Bench2Evidence_4page/by_<model>/step1.md`, `step2.md` and `step4.md` (`<model>` = chatgpt, claude, gemini).
+Save the Step 3 answer per draft as `Overleaf_draft/v6_AAAI27_workshops/feedback/output/<draft>/by_<model>.md`, and Steps 1, 2 and 4 as `feedback/output/v6_Bench2Evidence_4page/by_<model>/step1.md`, `step2.md`, `step4.md` (`<model>` = chatgpt, claude, gemini).
 
 ## STEP 1 (attach the official review file)
 
@@ -267,7 +258,7 @@ which Step 3 improvements would also turn cells into "Draft wins".
 
 ## Sources (checked Tue Dec 1, 2026)
 
-Calibration papers of Step 4.
+Calibration papers of Step 4; main text is measured to the References heading.
 
 <!-- joined-words: off --> <!-- why: paper titles and workshop names are quoted verbatim -->
 | # | PDF, pages | Paper | Accepted at | Official list | Public copy | Licence | Main text |
@@ -282,5 +273,3 @@ Calibration papers of Step 4.
 | 8 | 2, pp. 17-23 | Sequential Causal Normal Form Games | FAST, AAAI-26, poster | [list](https://fast-workshop.github.io/aaai2026/) | [arXiv](https://arxiv.org/abs/2511.06934v2) | CC BY 4.0 | 4.0 p |
 | 9 | 2, pp. 24-34 | The Seeds of Scheming | FAST, AAAI-26, contributed talk | [list](https://fast-workshop.github.io/aaai2026/) | [arXiv](https://arxiv.org/abs/2512.05449v1) | CC BY-NC-ND 4.0 | 4.0 p |
 | 10 | 2, pp. 35-39 | Constrained Process Maps | FAST, AAAI-26, poster | [list](https://fast-workshop.github.io/aaai2026/) | [arXiv](https://arxiv.org/abs/2602.02034v1) | CC BY 4.0 | 3.6 p |
-
-Main text is measured to the References heading in two-column AAAI layout. No paper of the 2026 MATH4AI edition met the 4-page rule with a confirmed acceptance, so Group C comes from FAST. Posters at FAST are the accepted papers that are not among its contributed talks.
