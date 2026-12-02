@@ -6,6 +6,8 @@
     # Full (96 GB GPU, ~10h): 3 tasks × 11 methods, full datasets
     python -u src/eval/exp3_capability.py --mode full 2>&1 | tee logs/rebuttal/exp3_full.log
     # As trained (parents merged first, SDPA): MMLU + GSM8K 5-shot, base + SFT + 4 as-trained Instruct models
+    # HumanEval (0-shot pass@1) runs in venv_humaneval (lm-eval 0.4.13; ./setup_env_uv.sh --humaneval)
+    python -u src/eval/exp3_capability.py --mode astrained_full_humaneval 2>&1 | tee logs/astrained/humaneval.log
     python -u src/eval/exp3_capability.py --mode astrained 2>&1 | tee logs/astrained/capability.log
 
 Tests whether LoRA alignment training degraded base Llama-3.1-8B capabilities.
@@ -80,12 +82,13 @@ def run_one(method: str, tasks: list, num_fewshot: int, limit, batch_size: int,
                 batch_size=batch_size,
                 limit=limit,
                 log_samples=True,  # per-item scores for 95% BCa intervals
+                **({"confirm_run_unsafe_code": True} if task == "humaneval" else {}),  # lm-eval >= 0.4.7 runs model code only when asked
             )
             with open(output_dir / f"{method}_{task}_samples.jsonl", "w") as fs:
                 for sub, rows in res["samples"].items():
                     for r in rows:
                         fs.write(json.dumps({"task": sub, "doc_id": r["doc_id"], "filter": r.get("filter"),
-                                             **{k: float(r[k]) for k in ("acc", "exact_match") if k in r}}) + "\n")
+                                             **{k: float(r[k]) for k in ("acc", "exact_match", "pass@1") if k in r}}) + "\n")
             elapsed = time.time() - t1
             print(f"  ✓ {task} done in {elapsed:.1f}s")
 
@@ -184,7 +187,7 @@ def write_summary_table(all_results: dict, output_dir: Path, mode: str):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["sanity", "full", "astrained", "astrained_full", "astrained_full_mmlu"], required=True)
+    parser.add_argument("--mode", choices=["sanity", "full", "astrained", "astrained_full", "astrained_full_mmlu", "astrained_full_humaneval"], required=True)
     args = parser.parse_args()
 
     cfg = yaml.safe_load((project_root / "configs/rebuttal/exp3.yaml").read_text())

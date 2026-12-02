@@ -81,6 +81,20 @@ astrained_full_mmlu:                     # G9 MMLU rerun (Wed Dec 2 2026): batch
   batch_size: 4
   attn_implementation: sdpa
 
+astrained_full_humaneval:                # G9 HumanEval, 0-shot pass@1 (the task's own setting), run in venv_humaneval (lm-eval 0.4.13)
+  tasks: ["humaneval"]
+  num_fewshot: 0
+  limit: null
+  methods:
+    - base
+    - SFT_Instruct
+    - DPO_Instruct_AsTrained
+    - CITA_Instruct_AsTrained
+    - CITA_Instruct_Chain
+    - G1d_DPO2C_Refusal_LR30_Chain
+  batch_size: 16
+  attn_implementation: sdpa
+
 # Common
 output_dir: outputs/rebuttal/exp3_capability
 base_model: meta-llama/Llama-3.1-8B

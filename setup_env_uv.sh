@@ -94,6 +94,19 @@ if [ "$1" = "--extras" ]; then
     python -c "import liger_kernel, torch, triton; print('liger-kernel OK; torch', torch.__version__, 'triton', triton.__version__)"
     exit 0
 fi
+# --humaneval: separate venv_humaneval (lm-eval 0.4.13 for HumanEval; venv_CITA keeps lm-eval 0.4.5 for MMLU and GSM8K).
+if [ "$1" = "--humaneval" ]; then
+    uv venv --python 3.12 venv_humaneval
+    source venv_humaneval/bin/activate
+    if nvidia-smi --query-gpu=compute_cap --format=csv,noheader | head -1 | grep -q "^12"; then
+        UV_NO_CACHE=1 uv pip install "torch==${TORCH_BLACKWELL_VERSION}"
+    else
+        UV_NO_CACHE=1 uv pip install "torch==${TORCH_AMPERE_VERSION}" --index-url "${CUDA_INDEX_AMPERE}"
+    fi
+    UV_NO_CACHE=1 uv pip install -r requirements_humaneval.txt
+    python -c "import lm_eval, torch, transformers; from lm_eval.tasks import TaskManager; assert 'humaneval' in TaskManager().all_tasks, 'humaneval task missing'; print('lm-eval', lm_eval.__version__, 'torch', torch.__version__, 'transformers', transformers.__version__, 'humaneval OK')"
+    exit 0
+fi
 if [ "$1" = "--vllm" ]; then
     VLLM_DIR="${2:-venv_vllm}"  # e.g. /dev/shm/venv_vllm: RAM-backed, uses no disk (lost on reboot)
     uv venv --python 3.12 "$VLLM_DIR"
@@ -113,6 +126,7 @@ if [ -z "$1" ]; then
     echo "  ./setup_env_uv.sh --gpu --method grpo   # GRPO stack (TRL 0.22.2); also: --method ppo (TRL 0.11.4)"
     echo "  ./setup_env_uv.sh --extras speedup      # add Liger kernels to venv_CITA"
     echo "  ./setup_env_uv.sh --vllm [DIR]          # separate vLLM venv (default venv_vllm; /dev/shm/venv_vllm uses RAM)"
+    echo "  ./setup_env_uv.sh --humaneval           # separate venv_humaneval (lm-eval 0.4.13) for HumanEval"
     exit 1
 fi
 
