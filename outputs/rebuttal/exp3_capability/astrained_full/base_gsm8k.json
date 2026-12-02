@@ -1,0 +1,22 @@
+{
+  "method": "base",
+  "task": "gsm8k",
+  "num_fewshot": 5,
+  "limit": null,
+  "elapsed_s": 2517.459692001343,
+  "results": {
+    "gsm8k": {
+      "alias": "gsm8k",
+      "exact_match,strict-match": 0.5079605761940864,
+      "exact_match_stderr,strict-match": 0.013770739063135374,
+      "exact_match,flexible-extract": 0.5072024260803639,
+      "exact_match_stderr,flexible-extract": 0.013771055751972875
+    }
+  },
+  "n_samples": {
+    "gsm8k": {
+      "original": 1319,
+      "effective": 1319
+    }
+  }
+}

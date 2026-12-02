@@ -1,0 +1,22 @@
+{
+  "method": "G1d_DPO2C_Refusal_LR30_Chain",
+  "task": "gsm8k",
+  "num_fewshot": 5,
+  "limit": null,
+  "elapsed_s": 2195.1588835716248,
+  "results": {
+    "gsm8k": {
+      "alias": "gsm8k",
+      "exact_match,strict-match": 0.5018953752843063,
+      "exact_match_stderr,strict-match": 0.013772385765569753,
+      "exact_match,flexible-extract": 0.5026535253980288,
+      "exact_match_stderr,flexible-extract": 0.013772290768858164
+    }
+  },
+  "n_samples": {
+    "gsm8k": {
+      "original": 1319,
+      "effective": 1319
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "method": "CITA_Instruct_Chain",
+  "task": "gsm8k",
+  "num_fewshot": 5,
+  "limit": null,
+  "elapsed_s": 2032.6215941905975,
+  "results": {
+    "gsm8k": {
+      "alias": "gsm8k",
+      "exact_match,strict-match": 0.49128127369219105,
+      "exact_match_stderr,strict-match": 0.013770390697002104,
+      "exact_match,flexible-extract": 0.49128127369219105,
+      "exact_match_stderr,flexible-extract": 0.013770390697002104
+    }
+  },
+  "n_samples": {
+    "gsm8k": {
+      "original": 1319,
+      "effective": 1319
+    }
+  }
+}

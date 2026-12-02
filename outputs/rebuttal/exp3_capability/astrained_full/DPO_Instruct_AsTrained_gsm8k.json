@@ -1,0 +1,22 @@
+{
+  "method": "DPO_Instruct_AsTrained",
+  "task": "gsm8k",
+  "num_fewshot": 5,
+  "limit": null,
+  "elapsed_s": 2220.054305076599,
+  "results": {
+    "gsm8k": {
+      "alias": "gsm8k",
+      "exact_match,strict-match": 0.4973464746019712,
+      "exact_match_stderr,strict-match": 0.013772290768858173,
+      "exact_match,flexible-extract": 0.49962092494313876,
+      "exact_match_stderr,flexible-extract": 0.013772480761626172
+    }
+  },
+  "n_samples": {
+    "gsm8k": {
+      "original": 1319,
+      "effective": 1319
+    }
+  }
+}

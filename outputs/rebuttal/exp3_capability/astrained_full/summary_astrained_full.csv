@@ -1,0 +1,7 @@
+method,gsm8k,humaneval,mmlu
+base,0.5080,—,—
+SFT_Instruct,0.4602,—,—
+DPO_Instruct_AsTrained,0.4973,—,—
+CITA_Instruct_AsTrained,0.5315,—,—
+CITA_Instruct_Chain,0.4913,—,—
+G1d_DPO2C_Refusal_LR30_Chain,0.5019,—,—

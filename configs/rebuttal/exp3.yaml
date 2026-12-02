@@ -67,6 +67,20 @@ astrained_full:
   batch_size: 16
   attn_implementation: sdpa
 
+astrained_full_mmlu:                     # G9 MMLU rerun (Wed Dec 2 2026): batch 16 asked for 11 GB of logits beside 3 other jobs and ran out of memory
+  tasks: ["mmlu"]
+  num_fewshot: 5
+  limit: null
+  methods:
+    - base
+    - SFT_Instruct
+    - DPO_Instruct_AsTrained
+    - CITA_Instruct_AsTrained
+    - CITA_Instruct_Chain
+    - G1d_DPO2C_Refusal_LR30_Chain
+  batch_size: 4
+  attn_implementation: sdpa
+
 # Common
 output_dir: outputs/rebuttal/exp3_capability
 base_model: meta-llama/Llama-3.1-8B
