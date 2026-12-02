@@ -129,7 +129,13 @@ With separate conditionals, a contract-conditioned preference loss supervises on
 }
 
 
+\clearpage
+\onecolumn  % owner Wed Dec 2 2026 ~2:30 AM PST: appendix on its own pages in one column, visibly apart from the 4-page body
 \appendix
+% appendix tables stay in reading order under the heading (no floating above it): table becomes a non-floating block
+\makeatletter
+\renewenvironment{table}[1][]{\par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{table}\centering}{\end{minipage}\par\medskip}
+\makeatother
 % Appendix (owner pick Mon Nov 30 2026: cover every completed ablation; MATH4AI's call excludes references and appendix from the 4 pages)
 \section{Detail Tables for Every Ablation}
 \label{app:ablations}
