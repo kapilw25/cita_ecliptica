@@ -822,10 +822,13 @@ def dec2_round() -> list:
                 and f3["delta_g"]["ci"][0] > 0 and min(means) > f3["delta_g"]["mean"]):
             raise SystemExit("FATAL: fp32: the text says the estimate is resolved, stable across t, right in sign and larger than the change")
         s32 = str(f32j.relative_to(ROOT))
+        f32e = yaml.safe_load(open(ROOT / "configs/pipeline.yaml"))["pair_logps"]["fp32"]["eps"]
+        out += [("nFpTmin", f"{min(f32e):g}", "configs/pipeline.yaml pair_logps.fp32.eps", False),
+                ("nFpTmax", f"{max(f32e):g}", "configs/pipeline.yaml pair_logps.fp32.eps", False)]
         out += [("nFpLo", fmt(min(means), 1, True), s32, False), ("nFpHi", fmt(max(means), 1, True), s32, False),
                 ("nFpDg", fmt(f3["delta_g"]["mean"], 1, True), s32 + " (fp32 measured change)", False)]
     else:
-        out += [(k, NA, "fp32.json (pending)", False) for k in ("nFpLo", "nFpHi", "nFpDg")]
+        out += [(k, NA, "fp32.json (pending)", False) for k in ("nFpLo", "nFpHi", "nFpDg", "nFpTmin", "nFpTmax")]
     gj = PL / "mergecheck" / "mergecheck.json"   # merged (as Table 1) vs unmerged end model, same box (judge round 3)
     if gj.exists():
         mc = json.load(open(gj))
