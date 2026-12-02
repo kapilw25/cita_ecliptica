@@ -1,5 +1,16 @@
 # Judge prompt: SwiPO 4-page drafts for the 2 open AAAI-27 venues (Bench2Evidence due Tue Dec 8, 3:59 AM PST; MATH4AI due Wed Dec 2, 4:00 AM PST)
 
+## Official reviews of earlier versions (attach every file listed here in Step 3)
+
+| Venue | Reviewer | File |
+|---|---|---|
+| ARR March 2026, submission 500 | gMno (overall 2, soundness 2) | [Reviewer_gMno.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/feedback_official/Reviewer_gMno.md) |
+| ARR March 2026, submission 500 | KpHA (overall 3.5, soundness 4) | [Reviewer_KpHA.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/feedback_official/Reviewer_KpHA.md) |
+| ARR March 2026, submission 500 | shuX (overall 2, soundness 2.5) | [Reviewer_shuX.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/feedback_official/Reviewer_shuX.md) |
+
+Our own condensed list of their 29 issues (not an official review, do not attach): [summary.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/feedback_official/summary.md).
+Add a row here when another venue's official reviews arrive; Step 3 reads every file in this table.
+
 Updated Tue Dec 1 2026, ~7:10 PM PST (owner: strictly follow the official feedback in feedback_official/): Step 3 now judges each draft as 3 reviewers and an area chair in the official ARR review layout, checks every concern of the 3 official ARR reviews, and keeps the accepted papers only as a head-to-head calibration (no scores); drafts are named by venue.
 
 Use a FRESH chat in each of ChatGPT, Claude and Gemini. Send STEP 1, wait for the answer, then STEP 2, wait, then STEP 3.
@@ -58,7 +69,7 @@ natural-language contract actually switches; replicated on Qwen2.5-7B and on Qwe
 
 Venue 1. From Agent Benchmarks to Deployment Evidence (AAAI-27 Bridge, Bench2Evidence)
 - URL: https://bench-to-evidence.github.io/ (OpenReview AAAI.org/2027/Bridge/Bench2Evidence)
-- Deadline: Wed Dec 2 2026, 3:59 AM PST (Dec 1 AoE). Results Sun Dec 13.
+- Deadline: extended to Dec 7 2026, AoE (Tue Dec 8, 3:59 AM PST). Results Sun Dec 13.
 - About: "A headline score records whether an agent met its objective. It does not say how,
   whether the tasks resemble your setting, or whether the agent leaked data, broke policy,
   took an unacceptable action, or needed so much correction that it saved no one any time."
@@ -218,14 +229,3 @@ ROI first (acceptance gain per GPU hour):
 (Bench2Evidence by Dec 8; MATH4AI by Dec 2 only if the run takes a few hours): task | draft | section, table or appendix
 where the result goes | what to cut | what the draft says if the result is negative.
 ```
-
-## Official reviews of earlier versions (attach every file listed here in Step 3)
-
-| Venue | Reviewer | File |
-|---|---|---|
-| ARR March 2026, submission 500 | gMno (overall 2, soundness 2) | [Reviewer_gMno.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/feedback_official/Reviewer_gMno.md) |
-| ARR March 2026, submission 500 | KpHA (overall 3.5, soundness 4) | [Reviewer_KpHA.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/feedback_official/Reviewer_KpHA.md) |
-| ARR March 2026, submission 500 | shuX (overall 2, soundness 2.5) | [Reviewer_shuX.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/feedback_official/Reviewer_shuX.md) |
-
-Our own condensed list of their 29 issues (not an official review, do not attach): [summary.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/feedback_official/summary.md).
-Add a row here when another venue's official reviews arrive; Step 3 reads every file in this table.
