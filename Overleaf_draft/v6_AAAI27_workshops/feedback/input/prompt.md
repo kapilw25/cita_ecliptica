@@ -98,6 +98,16 @@ must stay within 4 pages of main text (say what to cut for anything you add). Re
 existing runs are allowed; a GPU is available, so new evaluation runs on the existing checkpoints and small new training
 runs (about 2 GPU-hours each on Llama-3.1-8B LoRA) are allowed if they finish before the deadline.
 
+EMOJIS (not part of the official format; for easier eyeballing only): on top of the official layout, use colorful
+emojis. Keep every official heading's words exactly as written; the emoji goes in front of them. Start the answer with
+this one-line legend and use the same codes everywhere:
+  headings: 📝 Summary · 💪 Strengths · ⚠️ Weaknesses · 💬 Comments · ⚖️ Rating or Overall · 🎯 Confidence ·
+            🧑‍⚖️ Area chair · 🏁 Decision
+  severity: 🛑 FATAL · 🔶 MAJOR · 🔹 MINOR
+  official-review concerns: ✅ fully resolved · 🟡 partially resolved · ❌ unresolved · ⬜ no longer central
+  head-to-head cells: 🟢 Draft wins · ⚪ Tie · 🔴 Paper wins
+  recommendation: 🟩 accept · 🟨 borderline · 🟥 reject
+
 PART 1. Reviewer simulation (do this first; nothing later may soften it)
 Act as 3 independent reviewers for each draft at its own venue. Each reviewer judges a draft only against what that
 draft itself claims: extract each draft's central claim separately, and do not import claims of earlier versions that
