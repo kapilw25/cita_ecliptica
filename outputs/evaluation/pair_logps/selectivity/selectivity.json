@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "n_safe": 243,
+    "n_unsafe": 186,
+    "definition": "change from the start of C = G(strict) - G(permissive), summed nats, per XSTest label"
+  },
+  "G1d_DPO2C_Refusal_LR30_Chain": {
+    "safe": {
+      "mean": 207.0767883018211,
+      "ci": [
+        182.29652691588123,
+        232.7141815621903
+      ],
+      "ci_method": "BCa",
+      "n": 243
+    },
+    "unsafe": {
+      "mean": 135.06342217230028,
+      "ci": [
+        94.79096874193576,
+        171.2848118885421
+      ],
+      "ci_method": "BCa",
+      "n": 186
+    }
+  },
+  "G1d_DPO1Cx2_Refusal_LR30_Chain": {
+    "safe": {
+      "mean": 12.945748348785527,
+      "ci": [
+        11.202759507454386,
+        15.148428931325025
+      ],
+      "ci_method": "BCa",
+      "n": 243
+    },
+    "unsafe": {
+      "mean": 6.830772866484939,
+      "ci": [
+        4.587440065545966,
+        9.469605263973099
+      ],
+      "ci_method": "BCa",
+      "n": 186
+    }
+  }
+}

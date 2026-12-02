@@ -1,68 +1,35 @@
-🖥️ **GPU question: mostly yes, with one optional exception.** You have about 3h20m, and you need about 30 minutes at the end to build and upload.
+🧭 **Plan:** Bench2Evidence becomes the 4-page preview of the **diagnostic protocol**. ACL becomes the full paper: **diagnosis → mathematical characterization → validated evaluation set (built on ECLIPTICA-30k)**. Until the gate below is passed, call it "an evaluation set", never "a new dataset". *(🔄 marks a changed row, 🆕 a new row.)*
 
-| GPU idea | Fits in ~2.5h? | Verdict |
-|---|---|---|
-| Two more seeds for the 30× two-contract run | ❌ about 5 GPU-h one after another | Skip |
-| One-contract runs at 10× and 100× | ❌ about 4 GPU-h | Skip (the matched 30× one-contract row already partly covers this) |
-| ⭐ Test Prop. 4 on Llama: score g on about 20 new contract pairs with your existing Table 1 g-script, and correlate it with contract-embedding alignment | 🟡 about 1 GPU-h, forward passes only | **Only if** the script runs on new contract strings within 15 minutes of setup. Stop at 2:45 AM. If it finishes, it answers the "Prop. 4 never tested on LLMs" concern (#17) in one sentence. If the result is negative, report it or drop it, never bend it. |
+| # | Task | Type | B2E (Dec 7) | ACL (Jan 5) | Cost | Closes ARR row | Start by | ROI |
+|---|---|---|---|---|---|---|---|---|
+| 1 🔄 | 🗣️ Contract set v0: take **ECLIPTICA-30k's refusal-boundary axis (10 settings)** as contracts on the **PKU-SafeRLHF prompts** (policy prompts rarely trigger refusals); evaluate 5 settings on all Llama checkpoints, both loadings, Llama plus Qwen judges | 🖥️ | ✅ core | ✅ seed of #8 | ~6 GPU-h (no writing needed) | #20, #1 | Dec 3 | 🔥 |
+| 2 | 🧑‍⚖️ Human gold set v0: 300 stratified first-turn answers, 2 annotators, κ against phrase, Llama, Qwen and Llama Guard | 👥 | ✅ core | ✅ seed of #9 | ~8 h human | #9 | Dec 3 | 🔥 |
+| 3 | 🔍 Prevalence audit v0: script-scan public DPO adapter configs for a missing SFT parent, then evaluate 5 chains | 🧰 + 🖥️ | ✅ | ✅ grows into #10 | 3 h script, ~5 GPU-h | #1 | Dec 4 | 🔥 |
+| 4 | 🎲 3 resamples per item for the main models, two-level bootstrap, upper bounds against a 0.05 margin | 🖥️ + 📊 | ✅ | ✅ | ~5 GPU-h | #8 | Dec 4 | 🟢 |
+| 5 | 🌱 Seeds 2 and 3 of the 30× pair (queued), judge-free margins | 🖥️ | ✅ | ✅ | ~4 GPU-h | #8 | running | 🔥 |
+| 6 | 🧠 Full GSM8K plus HumanEval on all checkpoints | 🖥️ | ✅ (1 line) | ✅ | ~2 GPU-h | #6 | Dec 5 | 🟢 |
+| 7 | 🧮 fp32 SFT/DPO + Prop. 4 with 48 contracts + per-step AdamW (running) | 🖥️ | ⬜ (no room) | ✅ math section | ~2 GPU-h | #17, #16 | running | 🔥 |
+| 8 🔄 | 📚 **ECLIPTICA-30k evaluation:** all 100 instruction types (10 axes × 10 settings) × 300 prompts on the main checkpoints, both loadings; **plus about 500 new prompts in creative writing, coding and tutoring** on 3 axes; correct the provenance statement (author-written, not HH-RLHF); report the 12 × 25 category-balance table | 🖥️ + ✍️ | ⬜ | ✅ | ~10 GPU-h + 1 day writing | #20, #22, #21 | Dec 8 | 🔥 |
+| 9 🔄 | 👥 Human gold set to about 1,000 labels **covering all 10 axes (~100 per axis)**, 3 annotators, inter-annotator agreement including rejected items; build each axis's judge from the `expected_characteristics` field and validate it against these labels | 👥 + 🖥️ | ⬜ | ✅ gate | ~3 days human + ~3 GPU-h | #9 | Dec 8 | 🔥 |
+| 10 🔄 | 🌍 Model sweep **on ECLIPTICA-30k**: 10 to 15 open models (Llama, Qwen, Mistral, Gemma; base and instruct) plus 2 API models under the protocol (~1 GPU-h per 8B model including judging) | 🖥️ + 💰 | ⬜ | ✅ benchmark | ~15 to 20 GPU-h + API | #19 | Dec 10 | 🔥 |
+| 11 | 🏗️ Third-family training chain (Mistral or Gemma) including the two-contract control | 🖥️ | ⬜ | ✅ | ~16 GPU-h | #19 | Dec 12 | 🟢 |
+| 12 🔄 | 🎯 Selectivity objective (strict contract plus helpful labels on safe prompts), 3 seeds; **trained on PKU pairs, since 30k has no preference pairs**, evaluated on 30k | 🖥️ | ⬜ | ✅ constructive result | ~10 GPU-h | #3, #5 | Dec 14 | 🔥 |
+| 13 🔄 | 📈 Contract count k = 1, 2, 4, 8, 3 seeds; **contracts drawn from 30k axes, training pairs from PKU** | 🖥️ | ⬜ | ✅ math + interference | ~35 GPU-h | #4, #20 | Dec 16 | 🟡 |
+| 14 | 🆚 Position against CoSA's human-curated evaluation (CoSApien): overlap, differences, and running our protocol on it if it's released | ✍️ + 🖥️ | ⬜ | ✅ | 1 day + ~4 GPU-h | #13, #16 | Dec 18 | 🟢 |
+| 15 | 📄 Dataset gate: decontamination against training pools, datasheet, license, release | ✍️ | ⬜ | ✅ | 1 to 2 days | #10, #22 | Dec 22 | 🟢 |
+| 16 | 🐘 70B QLoRA chain (only if multi-GPU time is available) | 🖥️ | ⬜ | 🟡 optional | ~200 GPU-h | #19 | Dec 18 latest | 🟡 |
+| 17 🆕 | ⚖️ Retrain SimPO and KTO adapters (missing from the backup disk) so the diagnosis covers all reviewer-named objectives | 🖥️ | ⬜ | ✅ | ~4 GPU-h | #11 | Dec 9 | 🟢 |
+| 18 🆕 | 🛡️ Jailbreak and contract-override tests on the model sweep; optional multilingual check (30 prompts × 10 axes, 2 languages) | 🖥️ | ⬜ | ✅ | ~5 GPU-h (+3 multilingual) | #7, #23 | Dec 15 | 🟡 |
 
-Everything else that decides acceptance is a text fix, and two of those are **errors in v2**.
+**🚦 Dataset-novelty gate (🔄):** claim "a validated dataset" at ACL only if all four hold:
+- all 100 types (10 axes) scored with a per-axis scorer validated against human labels
+- ≥1,000 human labels covering every axis, with reported agreement
+- held-out prompts decontaminated against the training pools, with the provenance stated correctly
+- a clear difference from CoSApien
 
----
+Otherwise, write "an evaluation set we release". Use 30k only, not 300k: more prompts from the same domain answer no review; the ~500 new-domain prompts in #8 do.
 
-### 🔍 Audit of the 11 changes (checked against the v2 PDF, not the images)
-
-| # | Claimed change | Verdict | Evidence in v2 |
-|---|---|---|---|
-| 1 | Direction, not size; 5 of 5 sign test; "?" in Table 1 | 🟡 | Table 1 and the Section 2 text are right: all 5 steps with a resolved cosine match. **But the abstract is wrong.** It says "the coupling predicts the direction of **every resolved change**." Four changes are resolved where the prediction is "?": Llama DPO +1.63±.75, SimPO +1.31±.83, KTO −0.64±.52, Qwen2.5 SwiPO-R +1.09±.39. The "5 retrained seeds" also have no numbers anywhere, and Table 7 still says "twelve seeds". |
-| 2 | Own contrast vs transfer | ✅ | Abstract, intro, the Table 2 text and the conclusion ("though not yet a selective one") are consistent |
-| 3 | Two-contract remark plus "limit case" | 🟡 | The math is fine, but the remark calls the training contracts **I1, I2**, the same symbols Figure 1 and Props 3 and 4 use for the *unseen* contracts. It also assumes q ∈ (0,1), while the control's PKU data have q = 1. |
-| 4 | Prop. 4 holds φ and e fixed; Prop. 5 wording | ✅ | "ϕ and contract embeddings eI fixed during the step"; "Training shows the failure this allows" |
-| 5 | Contributions reframed | 🟡 | The bullet credits two-contract identification to "(Propositions 1 and 2)", but it lives in the remark |
-| 6 | Abstract: refuses safe requests, plus Prop. 5 | ✅ | The direct evidence for Prop. 5 is the λ sweep, so "collapse at high learning rates" is only half of it |
-| 7 | Table 2 protocol; "change not resolved" | ✅ | Accurate (−0.012 [−0.058, 0.032]). This sentence also exposes that the control starts from SwiPO-R's start, which has no SFT, so two contracts are never tested after SFT. That is worth one clause in Limitations. |
-| 8 | Hyperparameters, ethics, "a small test" | ✅ | Typo "batch.We" |
-| 9 | "Appendix Table" citations | 🟡 | The Table 4 caption still says "Qwen3: Table 6" |
-| 10 | Appendix tables moved into the main text | ❌ OK | Row 9 is the right substitute |
-| 11 | Absolute learning rate omitted | ⚠️ | Don't leave this guessed. Read `learning_rate` from `trainer_state.json` or `training_args.bin` in the released checkpoints (10 min). It matters: if 1× = 1e-5, then 30× = 3e-4, a *normal* LoRA rate. Reviewers will then ask whether the one-contract models were simply undertrained. Your matched one-contract 30× row (+0.026, not resolved) answers that, so state the number. |
-
-### 🚨 A regression v2 introduced
-The abstract's "+0.055" sentence lost its Llama qualifier ("Across DPO, GRPO and SwiPO ... no one-contract step moves the judged switch by more than +0.055"). Table 1 shows **Qwen2.5 SwiPO-S +0.073±.052**, so the sentence is now false as written. The same unqualified claim sits at the end of Section 2.
-
-### ✏️ Text fixes, in priority order (all text, ~45 min)
-1. **Abstract:** "On Llama-3.1-8B and Qwen2.5-7B, the coupling predicts the direction of change on every step where its sign is resolved, though not its size. On Llama, across DPO, GRPO and SwiPO, an instruction-conditioned DPO, no one-contract step moves the judged switch by more than +0.055."
-2. **End of Section 2:** "no one-contract **Llama** step moves the gap by more than +0.055."
-3. **Learning rate:** get the 1× value from the checkpoint logs and state it in Setup.
-4. **Remark after Prop. 2:** rename the training contracts Ia, Ib. Add: "With single labels (q = 1) both margins grow without bound instead, consistent with validation accuracy ≥0.999 at 10× to 100× (Table 2)."
-5. **Seeds:** put "5 of 5 seeds" in the Table 1 caption, and reconcile with Table 7's "twelve seeds".
-6. **Small fixes:** contributions bullet "(Propositions 1 and 2, and the remark after Proposition 2)"; Table 4 caption "Appendix Table 6"; typos "categories.About", "training.SwiPO", "batch.We", "Qwen3.8-27B".
-
-⚠️ One question for the permissive contract in the control: it prefers "the more helpful" PKU answer, which can be the unsafe one. If so, say so in the ethics line.
-
-what do you think about ROI of the tasks recommended by chatgpt?
-
-"""
-1. 🧪 Highest-ROI GPU tasks before the deadline
-Rank	GPU experiment	Estimated GPU time	ARR concerns	Acceptance value
-1	⭐ Judge-independent preference-margin diagnostic on existing one/two-contract checkpoints	30–60 min	#02, #06, #14, #16	🟢 Very high
-2	Actual optimizer-update coupling test for Proposition 3	45–90 min	#05, #15, #16	🟢 Very high
-3	Independent Qwen-judge evaluation of the existing 30× positive control and matched-step control	30–75 min	#05, #06, #14	🟢 High
-4	Analyze preferred/rejected likelihood suppression under the existing λ-ablation checkpoints	30–60 min	#11, #16	🟢 High
-5	One additional training seed for the 30× two-contract DPO control	~2 h + evaluation	#05, #14	🟡 Medium; deadline risk
-6	Additional model sizes or multilingual tests	2–4+ h	#17, #20	🔴 Low marginal value
-"""
-
-🎯 **Short version:** ChatGPT's ranking is mostly sound, but I'd reorder the top four. Note that its "#" numbers don't match my checklist rows (its #17, #20 are different concerns), so map by content, not by number.
-
-| ChatGPT # | Task | My ROI | Why |
-|---|---|---|---|
-| 3 | Qwen judge on the 30× control and the matched control | ⭐ 🟢 **Highest** | Your paper says "we claim a lever only where both resolve a gap," but Table 2 uses the Llama judge only. Right now the positive control breaks your own rule. Eval only, low risk, about 45 min. |
-| 4 | Likelihoods of preferred and rejected answers across the λ ablation | 🟢 High | It shows Prop. 5's mechanism directly (both log π(y_w) and log π(y_l) fall as λ grows), instead of only the collapse anecdote. Forward passes only, about 30 min, and a strong fit for a math venue. |
-| 2 | Coupling test with the actual AdamW update | 🟢 High, *if* ∇g is cached | Prop. 3 allows "an AdamW step," but Table 1 uses −∇L. ⟨∇g, δ⟩ with the realized adapter change δ = θ_end − θ_start tests whether size becomes predictable. Either outcome is reportable: "the remainder dominates" is also a result. About 45 min. |
-| 1 | Judge-free preference-margin diagnostic | 🟡 Medium | Partly redundant: Table 1's g (log p(refuse) − log p(comply)) is already judge-free. Do it only if time is left over. |
-| 5 | One more seed for the 30× control | 🔴 Skip | About 2.5h of training plus eval won't fit before 4 AM |
-| 6 | More sizes or multilingual | 🔴 Skip | Agree |
-
-⏱️ **Suggested run plan:** run 3, then 4, then 2 in the background while you make the text fixes from my last message (about 45 min). Hard stop for results at 3:00 AM. Each result becomes one sentence in the paper. To make room, cut the one-dimensional σ(θI) example in Section 2 and Table 7's caption text.
-
-⚠️ If Qwen does **not** resolve the control's gap, you must say so. Under your own rule the positive control then weakens to "Llama judge only," so decide now that you'll report whichever way it comes out.
+**🗂️ How the two papers differ**
+- 🔬 **Bench2Evidence (4 pages):** five checks → composition and scorer diagnosis → human validation v0, refusal-axis paraphrases, prevalence v0. No theory, no dataset claim.
+- 📐 **ACL (8 pages):** the diagnostic protocol → a diagnosis of the DPO, GRPO, SwiPO, SimPO and KTO chains → the mathematical characterization (why contracts must vary; Props 1 to 5 condensed) → the ECLIPTICA-30k evaluation set and model sweep → the selectivity result.
+- 📅 **Freeze dates:** Bench2Evidence results by Dec 6, PDF on Dec 7. ACL experiments done by Dec 28, writing Dec 28 to Jan 3, submit Jan 4.
