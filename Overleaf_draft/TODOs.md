@@ -49,7 +49,7 @@
 | N6b | 📄 Dataset release gate: datasheet, annotation protocol, license, cost, reproducibility manifest (checkpoint hashes, judge prompts, stopping rules, dataset fingerprints, GPU cost) | 🟡 pilot | ✅ mandatory | 1–2 days | Dec 22 | 🔴 | 🔥 |
 | N7 | 🏛️ ACL writing: Propositions 1–5 condensed, diagnosis, benchmark, selectivity result | ⬜ | ✅ | Dec 28 – Jan 3 | Dec 28 | 🔴 | 🔥 |
 | N9 | 📊 Statistical audit: paired treatment differences, training-seed and generation variance, multiplicity across tests | ✅ | ✅ | 3–5 h | Dec 5 | 🔴 | 🔥 |
-| N10 | 🗂️ ARR #01–#32 resolution matrix and explanation of revisions (required if ACL is filed as a resubmission of submission 500) | ⬜ | ✅ | 0.5 day | Dec 28 | 🔴 | 🔥 |
+| N10 | 🗂️ ARR #01–#32 resolution matrix and explanation of revisions (ACL is filed as a resubmission of ARR submission 500, owner pick Dec 2) | ⬜ | ✅ | 0.5 day | Dec 28 | 🔴 | 🔥 |
 | N8 | 🎓 MATH4AI camera-ready if accepted: author block in OpenReview order (with Vasu Sharma), code and data links back | ⬜ | ⬜ | 30 min | on decision | ⚪ waiting | 🟢 |
 
 ## 📝 Text fixes from earlier audits
