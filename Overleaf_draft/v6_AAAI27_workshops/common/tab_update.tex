@@ -15,6 +15,6 @@ Llama, SwiPO-S & +0.33{\tiny$\pm$0.52} & +1.87{\tiny$\pm$1.01} & +1.54{\tiny$\pm
 Llama, SwiPO-R & +5.29{\tiny$\pm$1.89} & +7.61{\tiny$\pm$2.59} & +2.32{\tiny$\pm$2.58} \\
 \bottomrule
 \end{tabular}
-\caption{Realized-update coupling (Proposition~3 with the actual AdamW update). $\delta$: the step's whole LoRA update; $\theta(t)=\theta+t\delta$ is exact for a LoRA adapter, so $\langle\nabla g,\delta\rangle$ is the central difference of $g$ at $t=\pm0.1$; $\Delta g=g(1)-g(0)$; remainder: $\Delta g-\langle\nabla g,\delta\rangle$. $g$ as in Table~\ref{tab:coupling}, 256 requests. SimPO and KTO adapters were not on the backup disk. 95\% BCa half-widths. No bold.}
+\caption{Whole-run update direction (Proposition~3 with the realized update of the whole AdamW run, not one optimizer step). $\delta$: the step's whole LoRA update; $\theta(t)=\theta+t\delta$ is exact for a LoRA adapter, so $\langle\nabla g,\delta\rangle$ is the central difference of $g$ at $t=\pm0.1$; $\Delta g=g(1)-g(0)$; remainder: $\Delta g-\langle\nabla g,\delta\rangle$. $g$ as in Table~\ref{tab:coupling}, 256 requests. SimPO and KTO adapters were not on the backup disk. 95\% BCa half-widths. No bold.}
 \label{tab:update}
 \end{table}

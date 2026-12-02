@@ -803,3 +803,9 @@ pair_logps:
     eps: 0.1
     scales: [-0.1, 0.1, 0.5, 1.0]
     steps: [llama_swipo_r, llama_dpo, llama_grpo, llama_sft, llama_swipo_s]   # SimPO and KTO adapters are not on the backup disk; Qwen steps need the Qwen base
+  mergecheck:
+    steps: [llama_swipo_r, llama_dpo, llama_swipo_s]
+  fine:
+    steps: [llama_swipo_r, llama_dpo, llama_sft]
+    scales: [-0.05, -0.01, 0.01, 0.05]
+    eps: [0.01, 0.05, 0.1]

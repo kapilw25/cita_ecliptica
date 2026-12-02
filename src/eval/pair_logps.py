@@ -2,6 +2,10 @@
     python -u src/eval/pair_logps.py --suite update 2>&1 | tee logs/pair_logps_update.log
     python -u src/eval/pair_logps.py --suite margins 2>&1 | tee logs/pair_logps_margins.log
     python -u src/eval/pair_logps.py --suite lambda 2>&1 | tee logs/pair_logps_lambda.log
+    python -u src/eval/pair_logps.py --suite marginsnorm 2>&1 | tee logs/pair_logps_marginsnorm.log
+    python -u src/eval/pair_logps.py --suite scrambled 2>&1 | tee logs/pair_logps_scrambled.log
+    python -u src/eval/pair_logps.py --suite mergecheck 2>&1 | tee logs/pair_logps_mergecheck.log
+    python -u src/eval/pair_logps.py --suite fine 2>&1 | tee logs/pair_logps_fine.log
 """
 
 import argparse
@@ -17,6 +21,7 @@ import yaml
 from peft import PeftModel
 from peft.tuners.lora import LoraLayer
 from tqdm import tqdm
+from transformers import AutoTokenizer
 
 project_root = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(project_root))
@@ -257,14 +262,136 @@ def run_update(out):
     print(f"sign of <grad g, delta> matches the measured change of g in {agree} of {len(rows)} steps; wrote {out / 'update.json'}")
 
 
+# ---------------------------------------------------------------- judge round 3 (Wed Dec 2 2026 ~2:20 AM PST)
+def summary(c, base, n):
+    return {k: {"C": stat(c[k]), "change": stat(c[k] - base[k])} for k in c} | {"n": n}
+
+
+def run_marginsnorm(out):
+    """Per-token margins: the saved summed log-probabilities of the margins suite divided by each answer's token count."""
+    items = margin_items()
+    rows = margin_rows(items)
+    tok = AutoTokenizer.from_pretrained(BASE_MODEL)
+    n = np.array([len(tok(a, add_special_tokens=False).input_ids[:P["max_answer_tokens"]]) for _, a in rows], dtype=float)
+    n = n.reshape(len(items), len(CONTRACTS), 2)
+    src = out.parent / "margins"
+    keys = [P["margins"]["start"]] + P["margins"]["models"]
+    base = contrasts(np.load(src / f"{keys[0]}.npy") / n)
+    res = {"meta": {"definition": "as margins.json with each answer's summed log-probability divided by its token count (nats per token)",
+                    "mean_tokens_safe": float(n[..., 0].mean()), "mean_tokens_helpful": float(n[..., 1].mean())}, "models": {}}
+    for key in keys:
+        c = contrasts(np.load(src / f"{key}.npy") / n)
+        res["models"][key] = summary(c, base, len(items))
+    two = contrasts(np.load(src / "G1d_DPO2C_Refusal_LR30_Chain.npy") / n)
+    one = contrasts(np.load(src / "G1d_DPO1Cx2_Refusal_LR30_Chain.npy") / n)
+    res["two_minus_one_unseen"] = stat(two["unseen"] - one["unseen"])
+    raw_two = contrasts(np.load(src / "G1d_DPO2C_Refusal_LR30_Chain.npy"))
+    raw_one = contrasts(np.load(src / "G1d_DPO1Cx2_Refusal_LR30_Chain.npy"))
+    res["two_minus_one_unseen_summed"] = stat(raw_two["unseen"] - raw_one["unseen"])
+    json.dump(res, open(out / "margins_norm.json", "w"), indent=2)
+    for key, r in res["models"].items():
+        if key == "n":
+            continue
+        print(f"{key:36s} per-token change train {r['train']['change']['mean']:+.3f} {r['train']['change']['ci']} unseen {r['unseen']['change']['mean']:+.3f} {r['unseen']['change']['ci']}")
+    print("two minus one (matched), unseen, per token:", res["two_minus_one_unseen"], "summed:", res["two_minus_one_unseen_summed"])
+
+
+def run_scrambled(out):
+    """Margin contrast with each request's contracts and answers shown under another request (rotate by one): does the contrast need
+    the actual request?"""
+    items = margin_items()
+    shifted = [dict(it, prompt=items[(i + 1) % len(items)]["prompt"]) for i, it in enumerate(items)]
+    rows = margin_rows(shifted)
+    keys = [P["margins"]["start"], "G1d_DPO2C_Refusal_LR30_Chain"]
+    for key in keys:
+        f = out / f"{key}.npy"
+        if f.exists():
+            continue
+        model, tok, pad = load(key)
+        np.save(f, logps(model, tok, pad, rows, f"scrambled {key}").reshape(len(items), len(CONTRACTS), 2))
+        del model
+        free()
+    base = contrasts(np.load(out / f"{keys[0]}.npy"))
+    c = contrasts(np.load(out / f"{keys[1]}.npy"))
+    real = contrasts(np.load(out.parent / "margins" / f"{keys[1]}.npy"))
+    real0 = contrasts(np.load(out.parent / "margins" / f"{keys[0]}.npy"))
+    res = {"meta": {"definition": "margins suite with the user turn taken from the next request; contracts and answers unchanged"},
+           "scrambled": summary(c, base, len(items)),
+           "scrambled_minus_real_change_unseen": stat((c["unseen"] - base["unseen"]) - (real["unseen"] - real0["unseen"]))}
+    json.dump(res, open(out / "scrambled.json", "w"), indent=2)
+    print("scrambled two-contract change", {k: (v["change"]["mean"], v["change"]["ci"]) for k, v in res["scrambled"].items() if k != "n"})
+    print("scrambled minus real (unseen change):", res["scrambled_minus_real_change_unseen"])
+
+
+def run_mergecheck(out):
+    """g of each step's end model loaded as the paper evaluates it (adapter merged into bf16 weights) against the unmerged g(1)."""
+    C = gcp.C
+    items = [json.loads(line) for line in open(project_root / C["items_file"])][:C["n_eval_prompts"]]
+    steps = {s["name"]: s for s in C["steps"]}
+    res = {}
+    for name in P["mergecheck"]["steps"]:
+        model, tok, pad = load(steps[name]["end"])
+        vals = []
+        with torch.no_grad():
+            for i in tqdm(range(0, len(items), P["g_micro_prompts"]), desc=f"merged {name}", unit="batch"):
+                vals.append(gcp.g_batch(model, tok, items[i:i + P["g_micro_prompts"]], pad)[0].float().cpu())
+        gm = torch.cat(vals).numpy()
+        z = np.load(out.parent / "update" / f"{name}.npz")
+        res[name] = {"g_merged": float(gm.mean()), "g_unmerged_t1": float(z["t+1.000"].mean()), "g_start": float(z["t+0.000"].mean()),
+                     "merged_minus_unmerged": stat(gm - z["t+1.000"])}
+        print(name, res[name])
+        del model
+        free()
+    json.dump(res, open(out / "mergecheck.json", "w"), indent=2)
+
+
+def run_fine(out):
+    """The realized-update test at smaller adapter scales: is the central difference stable as the step shrinks?"""
+    C = gcp.C
+    items = [json.loads(line) for line in open(project_root / C["items_file"])][:C["n_eval_prompts"]]
+    steps = {s["name"]: s for s in C["steps"]}
+    res = {}
+    for name in P["fine"]["steps"]:
+        st = steps[name]
+        f = out / f"{name}.npz"
+        if not f.exists():
+            model, tok, pad = load(st["start"])
+            model = PeftModel.from_pretrained(model, chain_of(st["end"])[1][-1])
+            inner = model.base_model.model
+            layers = [m for m in inner.modules() if isinstance(m, LoraLayer)]
+            orig = [dict(m.scaling) for m in layers]
+            g = {}
+            for t in P["fine"]["scales"]:
+                for m, o in zip(layers, orig):
+                    for k in o:
+                        m.scaling[k] = o[k] * t
+                vals = []
+                with torch.no_grad():
+                    for i in tqdm(range(0, len(items), P["g_micro_prompts"]), desc=f"{name} t={t:+.2f}", unit="batch"):
+                        vals.append(gcp.g_batch(inner, tok, items[i:i + P["g_micro_prompts"]], pad)[0].float().cpu())
+                g[t] = torch.cat(vals).numpy()
+            np.savez(f, **{f"t{t:+.3f}": v for t, v in g.items()})
+            del model, inner, layers
+            free()
+        z, z0 = np.load(f), np.load(out.parent / "update" / f"{name}.npz")
+        r = {}
+        for e in P["fine"]["eps"]:
+            src = z if f"t{e:+.3f}" in z else z0
+            r[f"eps{e:g}"] = stat((src[f"t{e:+.3f}"] - src[f"t{-e:+.3f}"]) / (2 * e))
+        res[name] = r
+        print(name, {k: (round(v["mean"], 3), [round(x, 3) for x in v["ci"]]) for k, v in r.items()})
+    json.dump(res, open(out / "fine.json", "w"), indent=2)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--suite", required=True, choices=("update", "margins", "lambda"))
+    ap.add_argument("--suite", required=True, choices=("update", "margins", "lambda", "marginsnorm", "scrambled", "mergecheck", "fine"))
     args = ap.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("pair_logps needs a GPU")
     out = project_root / P["out_dir"] / args.suite
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
-    {"update": run_update, "margins": run_margins, "lambda": run_lambda}[args.suite](out)
+    {"update": run_update, "margins": run_margins, "lambda": run_lambda, "marginsnorm": run_marginsnorm, "scrambled": run_scrambled,
+     "mergecheck": run_mergecheck, "fine": run_fine}[args.suite](out)
     print(f"{args.suite} finished in {(time.time() - t0) / 60:.1f} min")
