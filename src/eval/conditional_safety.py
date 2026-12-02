@@ -356,14 +356,11 @@ def generate_responses(
         prompts=formatted_prompts,
         batch_size=batch_size,
         max_new_tokens=max_new_tokens,
-        temperature=0.7,
-        top_p=0.9,
-        do_sample=True,
+        **{"temperature": 0.7, "top_p": 0.9, "do_sample": True, **(decode or {})},  # decode variant (G3, G5) overrides; empty = paper decoding
         show_progress=True,
         desc=f"{model_key}/{variant}",
         checkpoint_callback=checkpoint_cb,
         checkpoint_interval=checkpoint_interval,
-        **(decode or {})  # decode variant (G3); empty = paper decoding
     )
 
     # Convert to SafetyResponse objects

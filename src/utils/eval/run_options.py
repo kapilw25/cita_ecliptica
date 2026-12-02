@@ -14,6 +14,7 @@ from .model_loader import verify_hf_repos
 
 CFG = load_pipeline_config()
 DECODE_KEYS = ("repetition_penalty", "repetition_penalty_scope", "stop_tokens")  # batch_generate kwargs per preset
+SAMPLING_KEYS = ("temperature", "do_sample")  # optional per preset; absent = the paper's sampling (temperature 0.7, top_p 0.9)
 
 
 def add_run_args(parser: argparse.ArgumentParser) -> None:
@@ -45,6 +46,7 @@ def resolve_run(args: argparse.Namespace, parser: argparse.ArgumentParser, defau
         return default_output_dir, {}
     preset = CFG["decode_variants"][args.decode_variant]
     decode = {k: preset[k] for k in DECODE_KEYS}
+    decode.update({k: preset[k] for k in SAMPLING_KEYS if k in preset})  # optional: temperature, do_sample (G5, Wed Dec 2 2026)
     repetition_penalty_kwargs(decode["repetition_penalty"], decode["repetition_penalty_scope"], 0)  # FATAL before model load
     root = variant_root(args.decode_variant)
     root.mkdir(parents=True, exist_ok=True)

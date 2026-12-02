@@ -184,7 +184,7 @@ def write_summary_table(all_results: dict, output_dir: Path, mode: str):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["sanity", "full", "astrained"], required=True)
+    parser.add_argument("--mode", choices=["sanity", "full", "astrained", "astrained_full"], required=True)
     args = parser.parse_args()
 
     cfg = yaml.safe_load((project_root / "configs/rebuttal/exp3.yaml").read_text())

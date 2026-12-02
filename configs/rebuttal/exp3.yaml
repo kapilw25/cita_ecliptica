@@ -52,6 +52,21 @@ astrained:
   batch_size: 16
   attn_implementation: sdpa
 
+# Full as trained (G9, Wed Dec 2 2026): every item of all three tasks on representative checkpoints
+astrained_full:
+  tasks: ["mmlu", "gsm8k", "humaneval"]
+  num_fewshot: 5
+  limit: null
+  methods:
+    - base
+    - SFT_Instruct
+    - DPO_Instruct_AsTrained
+    - CITA_Instruct_AsTrained
+    - CITA_Instruct_Chain
+    - G1d_DPO2C_Refusal_LR30_Chain
+  batch_size: 16
+  attn_implementation: sdpa
+
 # Common
 output_dir: outputs/rebuttal/exp3_capability
 base_model: meta-llama/Llama-3.1-8B

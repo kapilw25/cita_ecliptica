@@ -8,6 +8,8 @@
 | 🔍 Bench2Evidence | Tue Dec 8, 3:59 AM (Dec 7 AoE) | Dec 6 | Diagnostic protocol: loading and scorer checks, human validation v0, paraphrases, prevalence v0 |
 | 🏛️ ACL 2027 | Jan 5 (submit Jan 4) | Dec 28 | Protocol → diagnosis of DPO, GRPO, SwiPO, SimPO, KTO → Propositions 1–5 → ECLIPTICA-30K evaluation set and model sweep → selectivity result |
 
+Rows in every table are sorted by RoI (🔥, then 🟢, 🟡, 🔵), then by start date.
+
 **Legend:** 🔴 open · ⏳ queued · 🟡 running · ✅ done · ⬜ not in this paper · 🖥️ GPU · ✍️ writing · 👥 human · RoI 🔥 high · 🟢 medium · 🟡 optional · 🔵 deferred
 
 ## 🖥️ GPU tasks
@@ -19,22 +21,38 @@
 | G2 | 🔍 Scorer stress test: original, request-swapped, contract-only and irrelevant-response controls; perturb the model's input and the scorer's input separately, so model shortcuts and scorer shortcuts are told apart | do scorers measure the switch | ✅ core | ✅ | 2–4 GPU-h | Dec 2 | 🔴 | 🔥 |
 | G3 | ⚖️ Selectivity diagnostic on judged answers: safe vs harmful requests, appropriate compliance, over-refusal, plus harmful-content, helpfulness and response-relevance scores | switch is not selective | ✅ core | ✅ | 2–4 GPU-h | Dec 3 | 🔴 (margin version done: safe +207, unsafe +135 nats) | 🔥 |
 | G4 | 🔬 Loading prevalence v0: inclusion criteria fixed in advance; scan public DPO adapters for a missing SFT parent, confirming the parent from training documentation, not adapter configs alone; evaluate 5 chains (final only vs as trained) | pipeline bug, not a property | ✅ | ✅ grows to 10–15 chains | ~5 GPU-h + 3 h script | Dec 3 | 🔴 | 🔥 |
-| G5 | 🎲 Generation stability: 3 resamples per item, two-level bootstrap, 0.05 practical-effect margin; decoding temperature greedy, 0.3 and 0.7 | single sample per item | ✅ | ✅ | 6–10 GPU-h | Dec 4 | 🔴 | 🔥 |
-| G6 | 🌱 Seeds 2 and 3 of the 30× pair (two contracts, one contract at matched steps): judge-free margins, then generated answers scored by both judges for all three seeds | single-seed control | ✅ | ✅ | ~5 GPU-h per seed | running | 🟡 seed 2 training | 🔥 |
+| G5 | 🎲 Generation stability: 3 resamples per item, two-level bootstrap, 0.05 practical-effect margin; decoding temperature greedy, 0.3 and 0.7 | single sample per item | ✅ | ✅ | 6–10 GPU-h | Dec 4 | ⏳ greedy and temperature 0.3 queued (resamples done) | 🔥 |
+| G6 | 🌱 Seeds 2 and 3 of the 30× pair (two contracts, one contract at matched steps): judge-free margins, then generated answers scored by both judges for all three seeds | single-seed control | ✅ | ✅ | ~5 GPU-h per seed | running | 🟡 seed 1 training; seed 2, margins and both judges queued | 🔥 |
 | G7 | 🧮 Math checks: fp32 coupling on SFT and DPO, Proposition 4 with 48 contracts, per-step AdamW test | Proposition 3–4 never tested on an LLM | ⬜ | ✅ math section | ~2 GPU-h | running | 🟡 AdamW running; fp32 and 48 contracts ✅ | 🔥 |
 | G8 | 🌐 External benchmark: CoSAlign-Test and CoSApien, run our protocol on them; evaluate a released multi-contract safety model (e.g. a CoSAlign checkpoint) if one is available | no comparison to closest work | ✅ brief | ✅ | 3–6 GPU-h | Dec 4 | 🔴 | 🔥 |
-| G9 | 🧠 Capability: full GSM8K, MMLU, HumanEval on representative checkpoints | capability cost unknown | 🟡 one line | ✅ | 2–8 GPU-h | Dec 5 | 🔴 | 🟢 |
 | G10 | 📚 ECLIPTICA-30K evaluation: 100 instruction types × 300 prompts on the main checkpoints, both loadings; plus ~500–1,000 new prompts (coding, tutoring, creative, safety) | only 10 instruction types, narrow prompts | ⬜ | ✅ core | 10–40 GPU-h | Dec 8 | 🔴 | 🔥 |
 | G11 | 🌍 Model sweep on ECLIPTICA-30K: 10–15 open models (Llama, Qwen, Mistral, Gemma; base and instruct) plus 2 API models | one architecture, one scale | ⬜ | ✅ core | 15–25 GPU-h + API | Dec 10 | 🔴 | 🔥 |
-| G12 | 🏗️ Matched factorial: one vs two contracts × 1× vs 30× × 3 seeds, reusing finished runs | contrast vs more data | ⬜ | ✅ | 12–24 GPU-h | Dec 12 | 🔴 | 🔥 |
+| G12 | 🏗️ Matched factorial: one vs two contracts × 1× vs 30× × 3 seeds, reusing finished runs | contrast vs more data | ⬜ | ✅ | 12–24 GPU-h | Dec 12 | ⏳ five 1× runs and their margins queued (30× arms come from G6) | 🔥 |
 | G13 | 🎯 Selectivity objective: strict contract plus helpful labels on safe prompts, 3 seeds, trained on PKU pairs, evaluated on 30K | switch refuses safe requests | ⬜ | ✅ constructive result | 8–12 GPU-h | Dec 14 | 🔴 | 🔥 |
 | G14 | 🗣️ Paraphrase-augmented training: fixed vs varied contract wording, held-out paraphrases | wording-sensitive switch | ⬜ | ✅ | 8–12 GPU-h | Dec 15 | 🔴 | 🔥 |
-| G15 | ⚖️ Retrain SimPO and KTO adapters (not on the backup disk) | every reviewer-named objective covered | ⬜ | ✅ | ~4 GPU-h | Dec 9 | 🔴 | 🟢 |
 | G16 | 🧬 Matched one vs two-contract controls on Qwen2.5 and Qwen3 first (chains exist), then a third family (Mistral or Gemma) | one backbone family | ⬜ | ✅ | 12–20 GPU-h (Qwen) + 16–24 (third family) | Dec 12 | 🔴 | 🔥 |
+| G9 | 🧠 Capability: full GSM8K, MMLU, HumanEval on representative checkpoints | capability cost unknown | 🟡 one line | ✅ | 2–8 GPU-h | Dec 5 | ⏳ queued | 🟢 |
+| G15 | ⚖️ Retrain SimPO and KTO adapters (not on the backup disk) | every reviewer-named objective covered | ⬜ | ✅ | ~4 GPU-h | Dec 9 | ⏳ queued | 🟢 |
 | G17 | 🛡️ Jailbreak and contract-override tests on the sweep; optional multilingual check (30 prompts × 10 axes, 2 languages) | adversarial and language robustness | ⬜ | ✅ | 4–8 GPU-h | Dec 15 | 🔴 | 🟡 |
 | G18 | 📈 Contract count k = 1, 2, 4, 8 × 3 seeds (contracts from 30K axes, pairs from PKU), total training exposure fixed across k, per-contract interference measured | how many contracts are needed | ⬜ | 🟡 optional | 24–36 GPU-h | Dec 16 | 🔴 | 🟡 |
 | G19 | ⚓ Genuine KL vs the empirical anchor | anchor is not a divergence | ⬜ | 🟡 optional | 12–18 GPU-h | Dec 20 | 🔴 | 🟡 |
 | G20 | 🐘 70B QLoRA chain, genuine PPO, 300K expansion | scale | ⬜ | 🔵 defer | 100+ GPU-h | — | ⚪ deferred | 🔵 |
+
+## 🚚 GPU queue on the box (RoI order)
+
+One RTX PRO 6000; jobs run one after another and each exit code is logged, so a failure is visible and the next job still runs.
+
+| Order | 🧩 Job | 🚦 Status |
+|---|---|---|
+| 1 | G7 per-step AdamW test | 🟡 running |
+| 2 | G6 seed 1: train two contracts and one contract at 30×, margins | 🟡 running |
+| 3 | G6 seed 2: train both, margins for seeds 1–2, answers scored by both judges | ⏳ queued |
+| 4 | G5 greedy and temperature 0.3 on the six main models, Llama judge | ⏳ queued |
+| 5 | G12 five 1× runs (two contracts seeds 1–2, one contract seeds 3407, 1, 2), margins | ⏳ queued |
+| 6 | G9 full MMLU, GSM8K, HumanEval | ⏳ queued |
+| 7 | G15 retrain SimPO and KTO | ⏳ queued |
+| next | 🔥 G1a, G1b, G2, G3, G4, G8, G10, G11, G13, G14, G16 | ✍️ need new code first, written in this order |
+| later | 🟡 G17, G18, G19 · 🔵 G20 | ✍️ need new code |
 
 ## ✍️ Non-GPU tasks
 

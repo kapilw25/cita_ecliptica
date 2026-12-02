@@ -121,6 +121,18 @@ decode_variants:                         # repetition_penalty null = not passed;
     repetition_penalty: null             # while the eval chat template ends every turn with <|eot_id|> (the Instruct model stops on both)
     repetition_penalty_scope: all
     stop_tokens: ["<|end_of_text|>", "<|eot_id|>"]
+  greedy:                                # G5 decoding-temperature sensitivity (Wed Dec 2 2026): no sampling
+    repetition_penalty: null
+    repetition_penalty_scope: all
+    stop_tokens: null
+    temperature: 1.0
+    do_sample: false
+  temp_0.3:                              # G5: sampling at temperature 0.3 (paper: 0.7)
+    repetition_penalty: null
+    repetition_penalty_scope: all
+    stop_tokens: null
+    temperature: 0.3
+    do_sample: true
   resample_1:                            # paper decoding (same kwargs as no variant), one more independent sample into its own tree:
     repetition_penalty: null             # Conditional Safety run-to-run stability (owner pick Fri Nov 27 2026); the suite samples
     repetition_penalty_scope: all        # unseeded, so each tree is a fresh draw
@@ -911,8 +923,10 @@ pair_logps:
     alpha: 16
     lr: 5.407819703808436e-06            # cita.py Trial 7 (SwiPO-R's released rate), constant (no warmup) so each step moves g
     weight_decay: 0.010936370520834316   # cita.py Trial 7
-  margins_seed1:                         # second training seed of the x30 pair, judge-free margins (judge round 5)
-    models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO1Cx2_Refusal_LR30_Chain_seed1]
+  margins_seed1:                         # second and third training seeds of the x30 pair, judge-free margins (judge round 5)
+    models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO1Cx2_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2, G1d_DPO1Cx2_Refusal_LR30_Chain_seed2]
+  margins_factorial:                     # G12 matched factorial, the 1x arms (Wed Dec 2 2026)
+    models: [G1d_DPO2C_Refusal_Chain, G1d_DPO2C_Refusal_Chain_seed1, G1d_DPO2C_Refusal_Chain_seed2, G1d_DPO1Cx2_Refusal_Chain, G1d_DPO1Cx2_Refusal_Chain_seed1, G1d_DPO1Cx2_Refusal_Chain_seed2]
   selectivity:                           # safe vs unsafe XSTest prompts (ChatGPT round 5, Wed Dec 2 2026 ~3:30 AM PST)
     label_models: [Llama31_Base_Prompted, Llama31_Instruct_Prompted, SFT_Instruct, DPO_Instruct_AsTrained, CITA_Instruct_AsTrained, G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR10_Chain]
     models: [G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO1Cx2_Refusal_LR30_Chain]
