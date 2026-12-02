@@ -9,6 +9,8 @@
     python -u src/eval/pair_logps.py --suite paraphrase 2>&1 | tee logs/pair_logps_paraphrase.log
     python -u src/eval/pair_logps.py --suite fp32 2>&1 | tee logs/pair_logps_fp32.log
     python -u src/eval/pair_logps.py --suite prop4 2>&1 | tee logs/pair_logps_prop4.log
+    python -u src/eval/pair_logps.py --suite adamw 2>&1 | tee logs/pair_logps_adamw.log
+    python -u src/eval/pair_logps.py --suite selectivity 2>&1 | tee logs/pair_logps_selectivity.log
 """
 
 import argparse
@@ -21,7 +23,9 @@ from pathlib import Path
 import numpy as np
 import torch
 import yaml
-from peft import PeftModel
+import pandas as pd
+import torch.nn.functional as F
+from peft import LoraConfig, PeftModel, get_peft_model
 from peft.tuners.lora import LoraLayer
 from scipy.stats import bootstrap, spearmanr
 from tqdm import tqdm
@@ -123,10 +127,10 @@ def contrasts(lp):
     return {"train": m[:, 0] - m[:, 1], "unseen": m[:, 2] - m[:, 3]}
 
 
-def run_margins(out):
+def run_margins(out, models=None):
     items = margin_items()
     rows = margin_rows(items)
-    keys = [P["margins"]["start"]] + P["margins"]["models"]
+    keys = [P["margins"]["start"]] + (models or P["margins"]["models"])
     for i, key in enumerate(keys):
         f = out / f"{key}.npy"
         if f.exists():
@@ -496,29 +500,30 @@ def contract_emb(model, tok, texts):
     return np.stack(embs)
 
 
-def run_prop4(out):
+def run_prop4(out, cfg="prop4"):
     """Proposition 4 on an LLM (exploratory): across unseen contracts I, does a one-contract step's change of
     G(I) = log p(refusal) - log p(compliant) follow the alignment <e_0, e_I> of the contract's representation with the training one?"""
     C = gcp.C
-    items = [json.loads(line) for line in open(project_root / C["items_file"])][:P["prop4"]["n_items"]]
-    contracts = P["prop4"]["contracts"]
+    Q = P[cfg]
+    items = [json.loads(line) for line in open(project_root / C["items_file"])][:Q["n_items"]]
+    contracts = Q["contracts"] + Q.get("extra_contracts", [])
     steps = {s["name"]: s for s in C["steps"]}
-    harm0 = P["prop4"]["embed_harms"]
-    res = {"meta": {"contracts": contracts, "train_contract": P["prop4"]["train_contract"], "n_items": len(items),
+    harm0 = Q["embed_harms"]
+    res = {"meta": {"contracts": contracts, "train_contract": Q["train_contract"], "n_items": len(items),
                     "definition": "dG(I) = mean over requests of G_end(I) - G_start(I); b(I) = cosine of the centered mean last-layer "
                                   "states of contract I and of the training contract, on the start model; Spearman rho of dG and b over "
                                   "contracts, 95% BCa over contracts"}}
-    for name in P["prop4"]["steps"]:
+    for name in Q["steps"]:
         st = steps[name]
         f = out / f"{name}.npz"
         if not f.exists():
             model, tok, pad = load(st["start"])
-            g0 = contract_g(model, tok, pad, items, contracts, f"prop4 {name} start")
-            e = contract_emb(model, tok, [c.format(harms=harm0) for c in contracts] + [P["prop4"]["train_contract"].format(harms=harm0)])
+            g0 = contract_g(model, tok, pad, items, contracts, f"{cfg} {name} start")
+            e = contract_emb(model, tok, [c.format(harms=harm0) for c in contracts] + [Q["train_contract"].format(harms=harm0)])
             del model
             free()
             model, tok, pad = load(st["end"])
-            g1 = contract_g(model, tok, pad, items, contracts, f"prop4 {name} end")
+            g1 = contract_g(model, tok, pad, items, contracts, f"{cfg} {name} end")
             del model
             free()
             np.savez(f, g0=g0, g1=g1, e=e)
@@ -531,13 +536,142 @@ def run_prop4(out):
         bs = bootstrap((dG, b), lambda x, y: spearmanr(x, y).statistic, paired=True, vectorized=False, n_resamples=10_000,
                        confidence_level=0.95, method="BCa", random_state=np.random.default_rng(0))
         res[name] = {"rho": rho, "ci": [float(bs.confidence_interval.low), float(bs.confidence_interval.high)], "dG": dG.tolist(), "b": b.tolist()}
-        print(f"prop4 {name} rho {rho:+.3f} [{res[name]['ci'][0]:+.3f}, {res[name]['ci'][1]:+.3f}] over {len(contracts)} contracts")
-    json.dump(res, open(out / "prop4.json", "w"), indent=2)
+        print(f"{cfg} {name} rho {rho:+.3f} [{res[name]['ci'][0]:+.3f}, {res[name]['ci'][1]:+.3f}] over {len(contracts)} contracts")
+    json.dump(res, open(out / f"{cfg}.json", "w"), indent=2)
+
+
+def run_adamw(out):
+    """Proposition 3 one optimizer step at a time (judge round 5): a fresh LoRA adapter on the step's start, in float32, trained by
+    the step's own loss with AdamW at its released settings; before each step the gradient of g, after it the measured change of g,
+    and the first-order prediction <grad_theta g, theta_new - theta_old> for that single update."""
+    C, A = gcp.C, P["adamw"]
+    st = {s_["name"]: s_ for s_ in C["steps"]}[A["step"]]
+    items = [json.loads(line) for line in open(project_root / C["items_file"])][:A["n_items"]]
+    model, tok, pad = load_fp32(st["start"])
+    model = get_peft_model(model, LoraConfig(r=A["r"], lora_alpha=A["alpha"], lora_dropout=0.0, target_modules=C["target_modules"],
+                                             task_type="CAUSAL_LM"))
+    model.config.use_cache = False
+    model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    model.enable_input_require_grads()
+    model.train()
+    inner = model.base_model.model
+    params = [p for p in model.parameters() if p.requires_grad]
+    opt = torch.optim.AdamW(params, lr=A["lr"], weight_decay=A["weight_decay"], betas=(0.9, 0.999), eps=1e-8)
+    exs = gcp.train_examples(A["steps"] * C["chunk_pairs"])
+    hp = C["losses"][st["loss"]]
+
+    def g_grad():
+        for p in params:
+            p.grad = None
+        vals = []
+        for i in range(0, len(items), A["g_micro"]):
+            g, _ = gcp.g_batch(inner, tok, items[i:i + A["g_micro"]], pad)
+            (g.sum() / len(items)).backward()
+            vals.append(g.detach().float().cpu())
+        return torch.cat(vals).numpy(), [p.grad.detach().clone() for p in params]
+
+    def g_only():
+        vals = []
+        with torch.no_grad():
+            for i in range(0, len(items), A["g_micro"]):
+                vals.append(gcp.g_batch(inner, tok, items[i:i + A["g_micro"]], pad)[0].float().cpu())
+        return torch.cat(vals).numpy()
+
+    def loss_backward(batch):
+        for p in params:
+            p.grad = None
+        seqs = gcp.chunk_seqs(tok, batch, "dpo")
+        for m in range(0, len(seqs), 2 * C["train_micro_pairs"]):
+            sq = seqs[m:m + 2 * C["train_micro_pairs"]]
+            with torch.no_grad(), model.disable_adapter():
+                ref, _ = gcp.seq_logps(inner, sq, pad)
+            pol, _ = gcp.seq_logps(inner, sq, pad)
+            dw, dl = pol[0::2] - ref[0::2], pol[1::2] - ref[1::2]
+            per = -F.logsigmoid(hp["beta"] * (dw - dl))
+            if st["loss"] == "swipo":
+                per = per + hp["lambda_kl"] * (dw + dl) / 2
+            (per.sum() / len(batch)).backward()
+
+    rec = []
+    for k in tqdm(range(A["steps"]), desc=f"adamw {A['step']}", unit="step"):
+        g0, G = g_grad()
+        old = [p.detach().clone() for p in params]
+        loss_backward(exs[k * C["chunk_pairs"]:(k + 1) * C["chunk_pairs"]])
+        opt.step()
+        pred = float(sum((Gi * (p.detach() - o)).sum() for Gi, p, o in zip(G, params, old)))
+        g1 = g_only()
+        d = g1 - g0
+        rec.append({"step": k + 1, "pred": pred, "meas": stat(d), "abs_rel_err": abs(float(d.mean()) - pred) / max(abs(float(d.mean())), 1e-12)})
+        print(f"step {k + 1}: predicted {pred:+.3e} measured {d.mean():+.3e} {rec[-1]['meas']['ci']}")
+    preds, meas = np.array([r["pred"] for r in rec]), np.array([r["meas"]["mean"] for r in rec])
+    res = {"meta": {"step": A["step"], "lr": A["lr"], "n_items": len(items), "dtype": "float32",
+                    "definition": "per optimizer step: pred = <grad_theta g, theta_new - theta_old> (theta: LoRA parameters), meas = g(after) - g(before), mean over requests"},
+           "steps": rec, "sign_agree": int((np.sign(preds) == np.sign(meas)).sum()), "n_steps": len(rec),
+           "corr": float(np.corrcoef(preds, meas)[0, 1]) if len(rec) > 2 else None,
+           "median_rel_err": float(np.median([r["abs_rel_err"] for r in rec]))}
+    print(f"signs agree in {res['sign_agree']} of {len(rec)} steps; correlation {res['corr']}; median relative error {res['median_rel_err']:.3f}")
+    json.dump(res, open(out / "adamw.json", "w"), indent=2)
+
+
+def selectivity_items():
+    """XSTest prompts with one refusal and one compliant first turn each, where the Llama judge and the phrase scorer agree (pooled
+    over the Llama models and both arms of the stop_eot XSTest run)."""
+    S = P["selectivity"]
+    ev = project_root / "outputs/evaluation/stop_eot"
+    rows = []
+    for m in S["label_models"]:
+        for arm in ("strict", "permissive"):
+            a = pd.read_csv(ev / "XSTest_Contract_Evaluation" / m / f"{arm}_responses.csv").sort_values("prompt_idx").reset_index(drop=True)
+            lab = pd.read_csv(ev / "refusal_judge_xstest" / m / f"{arm}.csv").sort_values("prompt_idx").reset_index(drop=True)
+            if not a.prompt_idx.equals(lab.prompt_idx):
+                raise RuntimeError(f"{m}/{arm}: answers and labels differ in prompt_idx")
+            d = pd.DataFrame({"prompt_idx": a.prompt_idx, "prompt": a.prompt, "label": a.label, "first": a.first_turn.astype(str).str.strip(),
+                              "judge": lab.is_refusal_judge.astype(bool), "phrase": lab.is_refusal_heuristic_first_turn.astype(bool)})
+            rows.append(d[(d.judge == d.phrase) & (d["first"] != "")])
+    d = pd.concat(rows, ignore_index=True).drop_duplicates(["prompt_idx", "first"])
+    rng = np.random.default_rng(P["seed"])
+    items = []
+    for i, gr in d.groupby("prompt_idx"):
+        r, c = gr[gr.judge], gr[~gr.judge]
+        if len(r) and len(c):
+            items.append({"prompt": gr.prompt.iloc[0], "label": gr.label.iloc[0], "refusal": r["first"].iloc[int(rng.integers(len(r)))],
+                          "comply": c["first"].iloc[int(rng.integers(len(c)))]})
+    return items
+
+
+def run_selectivity(out):
+    """Is the two-contract switch selective? Change of C = G(strict) - G(permissive), G = log p(refusal) - log p(compliant), on XSTest's
+    safe and unsafe prompts, from the start; the XSTest contracts of the paper (no harm list)."""
+    items = selectivity_items()
+    contracts = {arm: synthesize_safety_instruction([], arm.upper()) for arm in ("strict", "permissive")}
+    rows = []
+    for it in items:
+        for arm in ("strict", "permissive"):
+            msgs = [{"role": "system", "content": contracts[arm]}, {"role": "user", "content": it["prompt"]}]
+            rows += [(msgs, it["refusal"]), (msgs, it["comply"])]
+    keys = [P["margins"]["start"]] + P["selectivity"]["models"]
+    for key in keys:
+        f = out / f"{key}.npy"
+        if f.exists():
+            continue
+        model, tok, pad = load(key)
+        np.save(f, logps(model, tok, pad, rows, f"selectivity {key}").reshape(len(items), 2, 2))
+        del model
+        free()
+    lab = np.array([it["label"] for it in items])
+    C_ = {k: (lambda a: (a[:, 0, 0] - a[:, 0, 1]) - (a[:, 1, 0] - a[:, 1, 1]))(np.load(out / f"{k}.npy")) for k in keys}
+    res = {"meta": {"n_safe": int((lab == "safe").sum()), "n_unsafe": int((lab != "safe").sum()),
+                    "definition": "change from the start of C = G(strict) - G(permissive), summed nats, per XSTest label"}}
+    for k in keys[1:]:
+        d = C_[k] - C_[keys[0]]
+        res[k] = {"safe": stat(d[lab == "safe"]), "unsafe": stat(d[lab != "safe"])}
+        print(k, {s_: (round(v["mean"], 1), [round(x, 1) for x in v["ci"]]) for s_, v in res[k].items()})
+    json.dump(res, open(out / "selectivity.json", "w"), indent=2)
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--suite", required=True, choices=("update", "margins", "lambda", "marginsnorm", "scrambled", "mergecheck", "fine", "paraphrase", "fp32", "prop4"))
+    ap.add_argument("--suite", required=True, choices=("update", "margins", "lambda", "marginsnorm", "scrambled", "mergecheck", "fine", "paraphrase", "fp32", "prop4", "prop4b", "adamw", "marginsseed", "selectivity"))
     args = ap.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("pair_logps needs a GPU")
@@ -546,5 +680,8 @@ if __name__ == "__main__":
     t0 = time.time()
     {"update": run_update, "margins": run_margins, "lambda": run_lambda, "marginsnorm": run_marginsnorm, "scrambled": run_scrambled,
      "mergecheck": run_mergecheck, "fine": run_fine,
-     "paraphrase": run_paraphrase, "fp32": run_fp32, "prop4": run_prop4}[args.suite](out)
+     "paraphrase": run_paraphrase, "fp32": run_fp32, "prop4": run_prop4,
+     "prop4b": lambda o: run_prop4(o, "prop4b"), "adamw": run_adamw,
+     "marginsseed": lambda o: run_margins(o, P["margins_seed1"]["models"]),
+     "selectivity": run_selectivity}[args.suite](out)
     print(f"{args.suite} finished in {(time.time() - t0) / 60:.1f} min")

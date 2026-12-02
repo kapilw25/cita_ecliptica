@@ -248,7 +248,10 @@ for _key, _dir, _name in (("G1d_DPO1C_Refusal_LR30_Chain", "d_dpo1c_refusal_lr30
 # External judge round (Mon Nov 30 2026): a matched-budget one-contract control (d_refusal1c_x2: the strict rows of d_refusal2c listed
 # twice, so as many training steps as the two-contract run at the same x30 rate) and a two-contract dose at x3 (locates the threshold).
 for _key, _dir, _name in (("G1d_DPO1Cx2_Refusal_LR30_Chain", "d_dpo1c_x2_refusal_lr30_chain", "DPO, lambda 0, one contract, matched steps, x30"),
-                          ("G1d_DPO2C_Refusal_LR3_Chain", "d_dpo2c_refusal_lr3_chain", "DPO, lambda 0, two contracts, x3")):
+                          ("G1d_DPO2C_Refusal_LR3_Chain", "d_dpo2c_refusal_lr3_chain", "DPO, lambda 0, two contracts, x3"),
+                          # second training seed of the x30 pair (judge round 5, Wed Dec 2 2026 ~3:30 AM PST)
+                          ("G1d_DPO2C_Refusal_LR30_Chain_seed1", "d_dpo2c_refusal_lr30_chain_seed1", "DPO, lambda 0, two contracts, x30, seed 1"),
+                          ("G1d_DPO1Cx2_Refusal_LR30_Chain_seed1", "d_dpo1c_x2_refusal_lr30_chain_seed1", "DPO, lambda 0, one contract, matched steps, x30, seed 1")):
     MODELS[_key] = {**MODELS["CITA_Instruct_Chain"],
                     "hf_repo": str(project_root / f"outputs/training/g1/{_dir}/lora_model_CITA_Instruct"),
                     "display_name": f"G1d {_name}, refusal vs helpful (SFT, DPO chain)"}
