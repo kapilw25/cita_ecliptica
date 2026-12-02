@@ -671,7 +671,7 @@ def capability_numbers() -> list:
     return out
 
 
-WORDS = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+WORDS = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 16: "sixteen"}
 PL = ROOT / "outputs/evaluation/pair_logps"   # src/eval/pair_logps.py (GPU, Wed Dec 2 2026)
 
 
@@ -829,6 +829,18 @@ def dec2_round() -> list:
                 ("nMergeHi", fmt(d[-1], 2), str(gj.relative_to(ROOT)) + " (largest)", False)]
     else:
         out += [(k, NA, "mergecheck.json (pending)", False) for k in ("nMergeLo", "nMergeHi")]
+    p4 = PL / "prop4" / "prop4.json"   # Proposition 4 on an LLM, exploratory (judge round 4)
+    if p4.exists():
+        q4 = json.load(open(p4))
+        if any(q4[k]["ci"][0] > 0 or q4[k]["ci"][1] < 0 for k in ("llama_swipo_r", "llama_dpo")):
+            raise SystemExit("FATAL: Proposition 4 on Llama: a correlation is now resolved; the text says neither is")
+        src4 = str(p4.relative_to(ROOT))
+        for nm, k in (("nPfourR", "llama_swipo_r"), ("nPfourD", "llama_dpo")):
+            out += [(nm, fmt(q4[k]["rho"], 2, True), src4, False), (nm + "Lo", fmt(q4[k]["ci"][0], 2), src4, False),
+                    (nm + "Hi", fmt(q4[k]["ci"][1], 2), src4, False)]
+        out.append(("nPfourN", WORDS.get(len(q4["meta"]["contracts"]), str(len(q4["meta"]["contracts"]))), src4, False))
+    else:
+        out += [(k, NA, "prop4.json (pending)", False) for k in ("nPfourR", "nPfourRLo", "nPfourRHi", "nPfourD", "nPfourDLo", "nPfourDHi", "nPfourN")]
     aj = PL / "lambda" / "lambda.json"   # anchor sweep (pair_logps --suite lambda)
     if aj.exists():
         am = json.load(open(aj))["models"]

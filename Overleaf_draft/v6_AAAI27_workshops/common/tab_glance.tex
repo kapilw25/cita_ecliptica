@@ -13,7 +13,6 @@ Ablation & Result (Llama judge gap unless named; 95\% BCa) & Detail \\
 Seeds, no SFT & SwiPO-R: Llama \nSeedSwiPOLo{} to \nSeedSwiPOHi{}, Qwen2.5 \nQSeedSwiPOLo{} to \nQSeedSwiPOHi{}; every seed resolved & \apx{}T.~\ref{tab:robust} \\
 Seeds, losses after SFT & SwiPO-S, DPO, SimPO \cite{meng2024simpo} (\nSimPO{}), KTO \cite{ethayarajh2024kto} (\nKTO{}): every gap below \nAfterSFTMax{} & \apx{}T.~\ref{tab:robust} \\
 Larger judges, Qwen3 & Llama SwiPO-R: Qwen2.5-14B \nBigJudgeSwiPOR{}\,{\tiny[\nBigJudgeSwiPORLo{}, \nBigJudgeSwiPORHi{}]}, Qwen3.8-27B \nXLLSwiPOR{}\,{\tiny[\nXLLSwiPORLo{}, \nXLLSwiPORHi{}]}; Qwen3: gap after SFT resolved from 4B up & \apx{}T.~\ref{tab:judges} \\
-Loading & DPO, final adapter alone \nDPOFinal{} vs as trained \nDPOTrained{} (phrase gap) & \apx{}T.~\ref{tab:loading} \\
 Public Zephyr chain & dropping the SFT parent: phrase \nZephyrPhrase{}\,{\tiny[\nZephyrPhraseLo{}, \nZephyrPhraseHi{}]}, judge \nZephyrJudge{}\,{\tiny[\nZephyrJudgeLo{}, \nZephyrJudgeHi{}]} & A \\
 Capability & MMLU accuracy within \nCapMMLU{} of the base; GSM8K (100 problems) within $\pm$\nCapGSM{}, unresolved & -- \\
 AdamW update $\delta$ & at $t{=}\pm0.1$ sign right on SwiPO-R, DPO, wrong on SFT; at $\pm\nFineEps{}$ only SFT's wrong sign resolved & \apx{}T.~\ref{tab:update} \\
