@@ -1,5 +1,5 @@
 \documentclass[letterpaper]{article} % DO NOT CHANGE THIS
-\usepackage{aaai2027}  % DO NOT CHANGE THIS (camera-ready style: MATH4AI review is single-blind)
+\usepackage[submission]{aaai2027}  % DO NOT CHANGE THIS (anonymous review version: owner Wed Dec 2 2026 ~2:35 AM PST, submit MATH4AI double-blind)
 \nocopyright  % non-archival workshop: the AAAI copyright line does not apply to this paper
 \usepackage[hyphens]{url}  % DO NOT CHANGE THIS
 \usepackage{graphicx} % DO NOT CHANGE THIS
@@ -26,7 +26,8 @@
 
 \title{Can One Contract Teach a Model to Switch? Contract-Wise Separability and the Limits of Single-Contract Preference Optimization}  % owner pick Fri Nov 27 2026 ~6:05 PM PST: question title as the hook (was the ChatGPT judge's title, ~7:20 AM pick, now the subtitle)
 
-\input{../common/authors}
+\author{Anonymous Authors}  % owner Wed Dec 2 2026 ~2:35 AM PST: double-blind submission; camera-ready restores \input{../common/authors}
+\affiliations{Anonymous Institution}
 
 \begin{document}
 
@@ -36,12 +37,7 @@
 Can one training contract teach a model to switch between contracts it never saw? We show that when each contract has its own parameters, a contract-conditioned preference loss splits into one term per contract. One training contract then leaves the switch between unseen contracts unidentified; only shared parameters can move it. A synthetic model shows exactly this: the contrast never moves when parameters are separate, and moves with how aligned the contracts' embeddings are when they are shared. On Llama-3.1-8B and Qwen2.5-7B, the coupling at the start predicts the direction of change on every step where its sign is resolved, though not its size. On Llama, across DPO, GRPO and SwiPO, an instruction-conditioned DPO, no one-contract step moves the judged switch by more than \nJudgeStepHi{}. We find that two contracts per request, at a raised learning rate, restore the switch after SFT on contracts never seen in training (judge gap up to \nPosJudgeHi{}, confirmed by a second judge). One contract at matched steps shows no measurable increase in the judged gap, and the new switch refuses most safe requests. We also prove that SwiPO's anchor makes its loss unbounded below when the policy can lower both training answers at once, and we observe failures consistent with this at high anchor weights and learning rates.
 \end{abstract}
 
-\begin{links}
-    % aaai2027.sty defines \link with an em dash ("--- "); use a colon (house style: no em dashes)
-    \renewcommand{\link}[2]{\par\textbf{#1}: \url{#2}}%
-    \link{Code}{github.com/kapilw25/cita_ecliptica}
-    \link{Data}{hf.co/datasets/anonymousML123/ECLIPTICA-3k}
-\end{links}
+% Code and data links removed for double-blind review (the repository and the Hub card name the authors); restore them for camera-ready (see v4 LoyalAgents).
 
 \section{Introduction}
 
