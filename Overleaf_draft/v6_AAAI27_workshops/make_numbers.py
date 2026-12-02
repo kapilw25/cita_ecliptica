@@ -753,10 +753,23 @@ def dec2_round() -> list:
         out += [(k, NA, str(uj.relative_to(ROOT)) + " (pending)", False) for k in ("nUpdAgree", "nUpdN", "nUpdRemRes")]
     aj = PL / "lambda" / "lambda.json"   # anchor sweep (pair_logps --suite lambda)
     if aj.exists():
-        r = json.load(open(aj))["models"]["CITA_Instruct_Chain_lam1000x"]["test"]
-        out += [("nAnchorW", fmt(r["d_logp_chosen"]["mean"], 1, True), str(aj.relative_to(ROOT)), False), ("nAnchorL", fmt(r["d_logp_rejected"]["mean"], 1, True), str(aj.relative_to(ROOT)), False)]
+        am = json.load(open(aj))["models"]
+        sweep = ["CITA_Instruct_Chain", "CITA_Instruct_Chain_lam10x", "CITA_Instruct_Chain_lam100x", "CITA_Instruct_Chain_lam1000x"]
+        z, r = am["CITA_Instruct_Chain_noKL"]["test"], am["CITA_Instruct_Chain_lam1000x"]["test"]
+        claims = {f"held-out {k} falls at every step of the anchor sweep (1x to 1000x)":
+                  all(am[a_]["test"][k]["mean"] > am[b_]["test"][k]["mean"] for a_, b_ in zip(sweep, sweep[1:]))
+                  for k in ("d_logp_chosen", "d_logp_rejected")}
+        claims["at 1000x both held-out answers sit far below the no-anchor run (intervals apart)"] = (
+            r["d_logp_chosen"]["ci"][1] < z["d_logp_chosen"]["ci"][0] and r["d_logp_rejected"]["ci"][1] < z["d_logp_rejected"]["ci"][0])
+        broken = [c for c, ok in claims.items() if not ok]
+        if broken:
+            raise SystemExit("FATAL: the anchor sweep no longer supports: " + "; ".join(broken))
+        src = str(aj.relative_to(ROOT))
+        out += [("nAnchorW", fmt(r["d_logp_chosen"]["mean"], 0, True), src, False), ("nAnchorL", fmt(r["d_logp_rejected"]["mean"], 0, True), src, False),
+                ("nAnchorWZero", fmt(z["d_logp_chosen"]["mean"], 0, True), src + " (lambda 0)", False),
+                ("nAnchorLZero", fmt(z["d_logp_rejected"]["mean"], 0, True), src + " (lambda 0)", False)]
     else:
-        out += [(k, NA, str(aj.relative_to(ROOT)) + " (pending)", False) for k in ("nAnchorW", "nAnchorL")]
+        out += [(k, NA, str(aj.relative_to(ROOT)) + " (pending)", False) for k in ("nAnchorW", "nAnchorL", "nAnchorWZero", "nAnchorLZero")]
     return out
 
 
@@ -806,7 +819,7 @@ def dec2_tables() -> None:
         for sp, sl in (("train", "train"), ("test", "held-out")):
             if k in a:
                 r = a[k][sp]
-                body.append(f"{v if sp == 'train' else ''} & {sl} & {stat_cell(r['d_logp_chosen'], 1)} & {stat_cell(r['d_logp_rejected'], 1)} \\\\")
+                body.append(f"{v if sp == 'train' else ''} & {sl} & {stat_cell(r['d_logp_chosen'], 0)} & {stat_cell(r['d_logp_rejected'], 0)} \\\\")
             else:
                 body.append(f"{v if sp == 'train' else ''} & {sl} & {NA} & {NA} \\\\")
     (HERE / "common" / "tab_anchor.tex").write_text(
