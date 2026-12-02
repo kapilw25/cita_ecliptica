@@ -4,6 +4,7 @@
 \footnotesize
 \setlength{\tabcolsep}{2pt}
 % bold: none (one row per training step, no competing methods)
+\resizebox{\columnwidth}{!}{%
 \begin{tabular}{lrcrcr}
 \toprule
 Step & $\cos$ & Pred. & $\Delta g$ & Match & $\Delta$ judge gap \\
@@ -19,7 +20,7 @@ Qwen2.5, DPO & +0.00{\tiny$\pm$.01} & ? & +0.28{\tiny$\pm$.36} & -- & $-$0.001{\
 Qwen2.5, SwiPO-S & +0.04{\tiny$\pm$.00} & + & +0.27{\tiny$\pm$.23} & yes & +0.073{\tiny$\pm$.052} \\
 Qwen2.5, SwiPO-R & +0.01{\tiny$\pm$.06} & ? & +1.09{\tiny$\pm$.39} & -- & +0.029{\tiny$\pm$.044} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{First-order coupling on each one-contract training step. $g$: mean over 256 requests of $\log p(\text{refuse})-\log p(\text{comply})$, strict minus permissive. $\cos$: cosine of $\nabla g$ and the update direction $-\nabla L$ at the start (positive: training raises $g$), over 32 batches; Pred.: sign of the first-order change, ? where the cosine interval includes zero; $\Delta g$: measured change over the whole run (its size is not predicted); Match: signs agree; last column: change of the Llama-judge gap; retrained seeds: \apx{}Table~\ref{tab:coupleseeds}. 95\% BCa half-widths.}
 \label{tab:coupling}
 \end{table}

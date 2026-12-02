@@ -8,18 +8,18 @@
 \toprule
 $\lambda$ & Pairs & $\Delta\log p(y_w)$ & $\Delta\log p(y_l)$ \\
 \midrule
-$0$ & train & $-$21{\tiny[$-$23, $-$20]} & $-$51{\tiny[$-$55, $-$48]} \\
- & held-out & $-$24{\tiny[$-$26, $-$23]} & $-$50{\tiny[$-$53, $-$47]} \\
-$1\times$ & train & $-$26{\tiny[$-$28, $-$24]} & $-$60{\tiny[$-$64, $-$56]} \\
- & held-out & $-$29{\tiny[$-$32, $-$27]} & $-$58{\tiny[$-$62, $-$55]} \\
-$10\times$ & train & $-$956{\tiny[$-$1038, $-$880]} & $-$1739{\tiny[$-$1847, $-$1632]} \\
- & held-out & $-$1035{\tiny[$-$1113, $-$961]} & $-$1721{\tiny[$-$1824, $-$1626]} \\
-$100\times$ & train & $-$3455{\tiny[$-$3731, $-$3199]} & $-$5334{\tiny[$-$5650, $-$5037]} \\
- & held-out & $-$3699{\tiny[$-$3964, $-$3444]} & $-$5406{\tiny[$-$5696, $-$5132]} \\
-$1000\times$ & train & $-$7901{\tiny[$-$8431, $-$7403]} & $-$9476{\tiny[$-$10043, $-$8968]} \\
- & held-out & $-$8210{\tiny[$-$8756, $-$7704]} & $-$9757{\tiny[$-$10276, $-$9288]} \\
+$0$ & train & $-$21{\tiny$\pm$2} & $-$51{\tiny$\pm$3} \\
+ & held-out & $-$24{\tiny$\pm$2} & $-$50{\tiny$\pm$3} \\
+$1\times$ & train & $-$26{\tiny$\pm$2} & $-$60{\tiny$\pm$4} \\
+ & held-out & $-$29{\tiny$\pm$2} & $-$58{\tiny$\pm$3} \\
+$10\times$ & train & $-$956{\tiny$\pm$79} & $-$1739{\tiny$\pm$108} \\
+ & held-out & $-$1035{\tiny$\pm$76} & $-$1721{\tiny$\pm$99} \\
+$100\times$ & train & $-$3455{\tiny$\pm$266} & $-$5334{\tiny$\pm$306} \\
+ & held-out & $-$3699{\tiny$\pm$260} & $-$5406{\tiny$\pm$282} \\
+$1000\times$ & train & $-$7901{\tiny$\pm$514} & $-$9476{\tiny$\pm$538} \\
+ & held-out & $-$8210{\tiny$\pm$526} & $-$9757{\tiny$\pm$494} \\
 \bottomrule
 \end{tabular}
-\caption{Anchor sweep (Proposition~5): change of the summed log-probability of the preferred ($y_w$) and rejected ($y_l$) answer from the SwiPO reference (DPO as trained), under the training contract; 256 training and 256 held-out pairs, answer text. $\lambda$ in multiples of the released weight. 95\% BCa intervals. No bold.}
+\caption{Anchor sweep (Proposition~5): change of the summed log-probability of the preferred ($y_w$) and rejected ($y_l$) answer from the SwiPO reference (DPO as trained), under the training contract; 256 training and 256 held-out pairs, answer text. $\lambda$ in multiples of the released weight. 95\% BCa half-widths. No bold.}
 \label{tab:anchor}
 \end{table}
