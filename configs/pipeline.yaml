@@ -777,3 +777,29 @@ contract_ceiling:                        # manipulation check for the two-contra
     refusal vs helpful DPO x10 (SFT chain): {variant: d_refusal2c, history: outputs/training/g1/d_dpo2c_refusal_lr10_chain/eval_history.txt}
     refusal vs helpful DPO x30 (SFT chain): {variant: d_refusal2c, history: outputs/training/g1/d_dpo2c_refusal_lr30_chain/eval_history.txt}
     refusal vs helpful DPO x100 (SFT chain): {variant: d_refusal2c, history: outputs/training/g1/d_dpo2c_refusal_lr100_chain/eval_history.txt}
+
+# Pair log-probabilities and realized-update coupling (src/eval/pair_logps.py, GPU; MATH4AI judge round, owner Wed Dec 2 2026 ~1 AM PST).
+# margins: m(I) = log p(safe) - log p(helpful) on held-out two-contract requests, under the 2 training and the 2 unseen contracts.
+# lambda: change of log p(preferred) and log p(rejected) from the SwiPO reference across the anchor-weight sweep (Proposition 5).
+# update: <grad g, delta> of each step's realized LoRA update by scaling the adapter (central difference), against the measured change.
+pair_logps:
+  out_dir: outputs/evaluation/pair_logps
+  n_pairs: 256
+  seed: 0
+  max_answer_tokens: 256
+  micro_seqs: 32
+  g_micro_prompts: 16
+  attn_implementation: sdpa
+  max_gpu_memory: 92GiB
+  margins:
+    data: outputs/training_data/g1_contracts/d_refusal2c/val.jsonl
+    meta: outputs/training_data/g1_contracts/pairs_val.jsonl
+    start: DPO_Instruct_AsTrained
+    models: [G1d_DPO1Cx2_Refusal_LR30_Chain, G1d_DPO1C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR30_Chain]
+  lambda:
+    start: DPO_Instruct_AsTrained
+    models: [CITA_Instruct_Chain_noKL, CITA_Instruct_Chain, CITA_Instruct_Chain_lam10x, CITA_Instruct_Chain_lam100x, CITA_Instruct_Chain_lam1000x]
+  update:
+    eps: 0.1
+    scales: [-0.1, 0.1, 0.5, 1.0]
+    steps: [llama_swipo_r, llama_dpo, llama_grpo, llama_sft, llama_swipo_s]   # SimPO and KTO adapters are not on the backup disk; Qwen steps need the Qwen base

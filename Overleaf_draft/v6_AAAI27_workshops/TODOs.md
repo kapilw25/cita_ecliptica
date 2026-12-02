@@ -1,6 +1,6 @@
 # ✅ SwiPO TODOs (v4, v5, v6, v7)
 
-Updated Mon Nov 30 2026, 5:20 PM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
+Updated Wed Dec 2 2026, 1:10 AM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
 
 **Legend:** 🔴 open · ⏳ queued · 🟡 running · ⛔ blocked · ⚪ deferred or closed · ✅ done · 👤 owner · RoI 🔥 high · 🟢 medium · 🔸 low
 
@@ -12,20 +12,25 @@ Judge score and acceptance odds per review round.
 |---|---|---|---|---|---|---|---|---|---|
 | 🤝 [v4 LoyalAgents](v4_LoyalAgents_4page_astrained/0_main.pdf) | ✅ submitted Sat 3:59 AM | 🔹 74, 74% | 🔹 62, 55% | 🔹 63, 70% | 🔹 61, 60% | 🔹 61, 68% | ⚪ frozen | ⚪ frozen | ⚪ frozen |
 | 🎯 [v5 MultiRobust](v5_MultiRobust_4page/0_main.pdf) | ✅ submitted Sat 3:59 AM | 🔹 76, 78% | 🔹 59, 45% | 🔹 57, 55% | 🔹 56, 55% | 🔹 64, 58% | ⚪ frozen | ⚪ frozen | ⚪ frozen |
-| 📊 [v6 Bench2Evidence](v6_Bench2Evidence_4page/0_main.pdf) | 🟡 Wed Dec 2, 3:59 AM | 🔹 84, 86% | 🔹 66, 75% | ⚪ not run | ⚪ not run | ⚪ not run | 🔹 69, 70% | 🔹 84, 85% (revised: 92%) | 🔹 66, 80% |
+| 📊 [v6 Bench2Evidence](v6_Bench2Evidence_4page/0_main.pdf) | 🟡 Tue Dec 8, 3:59 AM (extended) | 🔹 84, 86% | 🔹 66, 75% | ⚪ not run | ⚪ not run | ⚪ not run | 🔹 69, 70% | 🔹 84, 85% (revised: 92%) | 🔹 66, 80% |
 | 📐 [v7 MATH4AI](v7_MATH4AI_4page/0_main.pdf) | 🟡 Wed Dec 2, 4:00 AM | 🔹 64, 52% | 🔹 54, 35% | ⚪ not run | ⚪ not run | ⚪ not run | 🔹 60% (70% with fixes) | 🔹 78, 77% (revised: 88%) | 🔹 61, 60% |
 
 Both round-3 judges: no new training run is needed for either venue; ChatGPT scores about 15 points above Claude, as on every draft, so plan on the Claude column.
 
 ## 🖥️ GPU tasks
 
-One RTX PRO 6000 (96 GB); watchdog pushes status every 15 minutes.
+New RTX PRO 6000 (96 GB, vast.ai 63662117) started Wed Dec 2 ~12:55 AM PST for the MATH4AI judge round (ChatGPT and Claude, `logs/review_AI_judge/`). Results land by 3:00 AM; drafts show red n/a until then. MATH4AI is due 4:00 AM.
 
-| 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
-|---|---|---|---|---|
-| 🛑 Stop box, rotate token | 🔗 all | 👤 now | 🔴 owner: every GPU job done, results home | 🔸 low, spend, secret |
-| 🧪 LLM test of embedding alignment: 8 unseen contract pairs on SFT, DPO, SwiPO-S (Claude r3b C5) | 📐 v7 | ⚪ ~4 GPU-h | ⚪ optional, may be null; box should be stopped | 🔸 low |
-| ⏭️ New training (extra two-contract seed, Qwen two-contract, GRPO) | 🎓 ACL | ⚪ after Dec 2 | ⚪ skipped for the workshops (both r3 judges: NO) | 🔸 low for Dec 2 |
+| # | 🧩 Task | ❓ Why the judges want it | 📄 Draft | ⏱️ GPU time | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
+|---|---|---|---|---|---|---|---|
+| 0 | 🔌 Box setup: env, Llama-3.1-8B, 8 adapters from the backup disk | needed by rows 1 to 4 | 🔗 all | ~25 min | Wed 1:25 AM | 🟡 running | 🔥 high, blocks everything |
+| 1 | ⭐ Preference-margin contrast without a judge: log p(safe) minus log p(helpful) on 256 held-out requests, two training contracts and two unseen contracts; start, one contract (half data and matched steps), two contracts at 30× | Proposition 2 is about margins, Table 2 about a judged gap; this links them (ChatGPT #1) | 📐 v7 | ~15 min | Wed 1:45 AM | ⏳ queued | 🔥 high |
+| 2 | 🧲 Realized-update coupling: ⟨∇g, δ⟩ of each step's actual AdamW update (adapter scaled by ±0.1) against the measured change of g; 5 Llama steps, GRPO included | Proposition 3 speaks of the real update, Table 1 uses −∇L at the start (ChatGPT #2, Claude #3) | 📐 v7 | ~30 min | Wed 2:15 AM | ⏳ queued | 🔥 high; SimPO and KTO adapters are not on the backup disk, so 5 of 7 Llama steps |
+| 3 | ⚖️ Qwen-14B judge on the matched-step one-contract run and the 3× run | The paper's rule needs both judges; the 30× rows already pass (Qwen 0.55, change +0.51 [0.47, 0.55]) | 📐 v7 | ~20 min | Wed 2:30 AM | ⏳ judge downloading | 🟢 medium (30× already confirmed on disk) |
+| 4 | 🎛️ Anchor sweep: change of log p(preferred) and log p(rejected) from the reference at λ = 0, 1×, 10×, 100×, 1000× | Shows Proposition 5's mechanism (both answers pushed down) instead of only the collapse (ChatGPT #4, Claude #2) | 📐 v7 | ~15 min | Wed 2:00 AM | ⏳ queued | 🟢 medium-high |
+| 5 | 🛑 Stop box, rotate HF token | spend and the copied secret | 🔗 all | none | Wed ~3:00 AM | 👤 owner, after results come home | 🔸 low, spend, secret |
+| ⚪ | 🧪 LLM test of embedding alignment (Claude r3b C5, Claude 7A Prop. 4) | Proposition 4 has no LLM test | 📐 v7 | ~1 to 4 GPU-h | after Dec 2 | ⚪ deferred | 🔸 low before 4 AM |
+| ⚪ | ⏭️ New training (extra two-contract seed, Qwen two-contract, GRPO) | seeds for the control | 🎓 ACL | ~2.5 h each | after Dec 2 | ⚪ skipped for the workshops (both judges: no time) | 🔸 low for Dec 2 |
 
 ## 🆕 New GPU tasks (external judge round, Mon Nov 30)
 
