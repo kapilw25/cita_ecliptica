@@ -92,8 +92,8 @@ KpHA and shuX). Follow those official reviews strictly: write in their layout an
 Use your Step 1 calibration sheet only in Part 4. Always name a draft by its venue, never by a folder code.
 
 Rules for every part: be specific and honest. Cite page, section, table, figure or quoted sentence for every point. Do not
-invent results the paper does not contain. Hard constraint for any suggestion: it must be doable before THAT VENUE's
-deadline (MATH4AI: Wed Dec 2, 4:00 AM PST; Bench2Evidence: Tue Dec 8, 3:59 AM PST, Dec 7 AoE, extended), and the paper
+invent results the paper does not contain. Hard constraint for any suggestion (except the conference plan in Part 7B):
+it must be doable before THAT VENUE's deadline (MATH4AI: Wed Dec 2, 4:00 AM PST; Bench2Evidence: Tue Dec 8, 3:59 AM PST, Dec 7 AoE, extended), and the paper
 must stay within 4 pages of main text (say what to cut for anything you add). Rewriting, re-analysis and new tables from
 existing runs are allowed; a GPU is available, so new evaluation runs on the existing checkpoints and small new training
 runs (about 2 GPU-hours each on Llama-3.1-8B LoRA) are allowed if they finish before the deadline.
@@ -201,6 +201,22 @@ PART 6. Across the 2 versions (once, after both Part 5 tables)
 - Would a program chair who sees both submissions read them as distinct papers, each fitted to its venue's call, or as
   one paper sent twice? Name what makes each version distinct and what most needs to change for a version that reads
   as a duplicate.
+
+PART 7. Plan: short-term changes for the workshops, long-term GPU tasks for the conference
+7A. Short term (workshops). One table of changes per draft before its deadline (MATH4AI: Wed Dec 2, 4:00 AM PST;
+Bench2Evidence: Tue Dec 8, 3:59 AM PST), ranked by how many FATAL or MAJOR grounds each removes:
+  # | draft | change | kind (writing / re-analysis of existing runs / GPU run with rough hours) | official concern or
+  reviewer weakness it closes | what to cut to stay within 4 pages
+7B. Long term (conference). The targets are ACL 2027 main via ARR (Mon Jan 4, 2027; long paper, 8 pages) and ICML 2027
+main (abstract Thu Jan 14, full paper Fri Jan 22, 2027, both AoE; 8 pages). One table of GPU tasks, sorted by highest
+ROI first (acceptance gain per GPU hour):
+  # | experiment (models, sizes, seeds, data) | what it tests and which official ARR concern or reviewer weakness it
+  answers | rough GPU hours | ROI (high / medium / low, with one line why) | conference it serves (ACL, ICML or both) |
+  how a positive, a negative and an inconclusive outcome would change the conference paper | latest start date to
+  finish before Jan 4 (ACL) or Jan 14 (ICML)
+7C. Spill-over into the workshops. Which 7B tasks could finish early enough to add results to a workshop draft
+(Bench2Evidence by Dec 8; MATH4AI by Dec 2 only if the run takes a few hours): task | draft | section, table or appendix
+where the result goes | what to cut | what the draft says if the result is negative.
 ```
 
 ## Official reviews of earlier versions (attach every file listed here in Step 3)
