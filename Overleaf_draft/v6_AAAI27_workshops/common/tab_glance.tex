@@ -1,0 +1,31 @@
+% common/tab_glance.tex: MATH4AI body table, every completed ablation with one number (owner pick Wed Dec 2 2026 ~2:05 AM PST,
+% "Hybrid": the call excludes the appendix from the 4 pages, but a reader who skips it still sees every result). Numbers: numbers.tex
+% only; red n/a marks an experiment not run. Detail tables in the appendix.
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+% bold: none (one row per ablation, no competing methods)
+\begin{tabular}{p{58pt}p{126pt}l}
+\toprule
+Ablation & Result (Llama judge gap unless named; 95\% BCa) & Detail \\
+\midrule
+Seeds, no SFT & SwiPO-R: Llama \nSeedSwiPOLo{} to \nSeedSwiPOHi{}, Qwen2.5 \nQSeedSwiPOLo{} to \nQSeedSwiPOHi{}; every seed resolved & \apx{}T.~\ref{tab:robust} \\
+Seeds, losses after SFT & SwiPO-S, DPO, SimPO \cite{meng2024simpo} (\nSimPO{}), KTO \cite{ethayarajh2024kto} (\nKTO{}): every gap below \nAfterSFTMax{} & \apx{}T.~\ref{tab:robust} \\
+Larger judges, Qwen3 & SwiPO-R: Qwen-14B \nBigJudgeSwiPOR{}\,{\tiny[\nBigJudgeSwiPORLo{}, \nBigJudgeSwiPORHi{}]}, 27B \nXLQSwiPOR{}\,{\tiny[\nXLQSwiPORLo{}, \nXLQSwiPORHi{}]}; Qwen3: gap after SFT resolved from 4B up & \apx{}T.~\ref{tab:judges} \\
+Loading & DPO, final adapter alone \nDPOFinal{} vs as trained \nDPOTrained{} (phrase gap) & \apx{}T.~\ref{tab:loading} \\
+Public Zephyr chain & dropping the SFT parent: phrase \nZephyrPhrase{}\,{\tiny[\nZephyrPhraseLo{}, \nZephyrPhraseHi{}]}, judge \nZephyrJudge{}\,{\tiny[\nZephyrJudgeLo{}, \nZephyrJudgeHi{}]} & A \\
+Capability & MMLU within \nCapMMLU{} of the base; GSM8K within $\pm$\nCapGSM{}, unresolved & A \\
+Coupling, seeds & \nCoupleResSeeds{} of \nCoupleResSeeds{} retrained seeds on resolved steps match & \apx{}T.~\ref{tab:coupleseeds} \\
+AdamW update $\delta$ & $\langle\nabla g,\delta\rangle$ resolved on \nUpdFoRes{} of \nUpdN{} steps; sign right on SwiPO-R, DPO, wrong on SFT & \apx{}T.~\ref{tab:update} \\
+\quad SimPO, KTO & \textcolor{red}{n/a} (adapters not on disk) & \\
+Margin contrast & unseen contracts: two contracts \nMarTwoUnseen{}, one at matched steps \nMarOneUnseen{} nats & \apx{}T.~\ref{tab:margins} \\
+Anchor $\lambda$ & held-out $\Delta\log p(y_w)$, $\Delta\log p(y_l)$: \nAnchorWZero{}, \nAnchorLZero{} at $0$; \nAnchorW{}, \nAnchorL{} at $1000\times$ & \apx{}T.~\ref{tab:anchor} \\
+Second judge, control & Qwen-14B: $30\times$ \nQPosBest{}\,{\tiny[\nQPosBestLo{}, \nQPosBestHi{}]}; matched steps \nQMatchedCell{} & T.~\ref{tab:posctrl} \\
+Held-out prompts & $30\times$ judge gap \nHeldJudge{}\,{\tiny[\nHeldJudgeLo{}, \nHeldJudgeHi{}]} (start \nHeldJudgeStart{}) & T.~\ref{tab:posctrl} \\
+Prop.~4 on an LLM & contract-embedding alignment vs $g$: \textcolor{red}{n/a} (not run) & \\
+\bottomrule
+\end{tabular}
+\caption{Every completed ablation, one number each (95\% BCa); Detail: its table (A: Appendix~\ref{app:ablations}). Red n/a: not run. No bold.}
+\label{tab:glance}
+\end{table}

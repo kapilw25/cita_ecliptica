@@ -100,7 +100,7 @@ where $K(x')=\sum_i \partial L/\partial s_i\,\langle\phi(x'),\phi(x_i)\rangle$ s
 
 \input{../common/tab_coupling}
 
-\noindent Because both results concern gradients, the quantity training follows, they need no minimizer, and they extend to SFT and GRPO objectives that are expectations of per-tuple terms depending on $\theta$ through $\pi(\cdot\mid I,X)$. With an anchor, the loss need not even be bounded below.
+\noindent Both results concern gradients, so they need no minimizer and extend to SFT and GRPO objectives built from per-tuple terms. With an anchor, the loss need not even be bounded below.
 \begin{proposition}[Unbounded anchor]
 Let $\lambda>0$, let $\pi_0$ be fixed and positive on every training answer, and let the policy class contain, for every $c\in(0,1)$, a policy that scales $\pi(y_w\mid I,X)$ and $\pi(y_l\mid I,X)$ by $c$ for every training tuple at once, moving the mass to other answers. Then $L$ in Eq.~\ref{eq:cond} is unbounded below.
 \end{proposition}
@@ -122,7 +122,7 @@ Attribute and preference-direction conditioning \cite{dong2023steerlm,wang-etal-
 
 \section{Conclusion}
 
-With separate conditionals, a contract-conditioned preference loss supervises only the contrasts its data contains. With shared parameters, one contract can still move the switch, but only through coupling, which predicts its direction, not its size; on Llama and Qwen2.5, SFT removes the switch. Two contracts per request bring it back on unseen contracts, though not yet selectively.
+With separate conditionals, a contract-conditioned preference loss supervises only the contrasts its data contains. With shared parameters, one contract moves the switch only through coupling, which predicts its direction, not its size; on Llama and Qwen2.5, SFT removes the switch. Two contracts per request bring it back, not yet selectively.
 
 {\small
 \bibliography{../common/cita}
@@ -131,7 +131,7 @@ With separate conditionals, a contract-conditioned preference loss supervises on
 
 \appendix
 % Appendix (owner pick Mon Nov 30 2026: cover every completed ablation; MATH4AI's call excludes references and appendix from the 4 pages)
-\section{Every Ablation and Where It Appears}
+\section{Detail Tables for Every Ablation}
 \label{app:ablations}
 Table~\ref{tab:robust} gathers the robustness checks of the main result. A public SFT-then-DPO chain we did not train, Zephyr-7B QLoRA from the alignment-handbook, shows the loading and scorer errors outside our pipeline: dropping its SFT parent raises the phrase gap by \nZephyrPhrase{} [\nZephyrPhraseLo{}, \nZephyrPhraseHi{}], while the judge resolves no change (\nZephyrJudge{} [\nZephyrJudgeLo{}, \nZephyrJudgeHi{}]); paired over prompts, 95\% BCa.
 
@@ -151,28 +151,6 @@ Table~\ref{tab:robust} gathers the robustness checks of the main result. A publi
 
 \input{../common/tab_judges}  % moved from the body (Claude r3b: cut the evaluation blocks to make room for Proposition 4)
 
-\begin{table}[h]
-\centering
-\footnotesize
-\setlength{\tabcolsep}{2pt}
-% bold: none (text table)
-\begin{tabular}{p{52pt}p{110pt}p{66pt}}
-\toprule
-Area & Ablation & Where \\
-\midrule
-Contrast & Two contracts at $1\times$ to $100\times$; one contract; matched steps; held-out prompts; Qwen-14B judge; margin contrast & Tables~\ref{tab:posctrl}, \ref{tab:margins} \\
-Theory & Synthetic model, 500 seeds; first-order coupling on ten trained steps and \nCoupleSeeds{} retrained seeds (\nCoupleResSeeds{} on resolved steps); realized update on five steps & Figure~\ref{fig:toy}, Tables~\ref{tab:coupling}, \ref{tab:update} \\
-Objective & DPO, PPO, GRPO, SwiPO, SimPO, KTO; penalty $\lambda=0$ to $\times1000$, with likelihoods & Tables~\ref{tab:loading}, \ref{tab:robust}, \ref{tab:anchor} \\
-Loading & Final adapter alone vs as trained, all trainers, three seeds; public Zephyr chain & Table~\ref{tab:loading}, this appendix \\
-Scorer & Phrase scorer; Llama-8B, Qwen-7B, 14B and 27B judges & Tables~\ref{tab:judges}, \ref{tab:instruments} (appendix) \\
-Scale & Llama-3.1-8B, Qwen2.5-7B, Qwen3 at four sizes & Table~\ref{tab:judges} \\
-Decoding, seeds & First turn; end of turn; three seeds; three resamples & Table~\ref{tab:robust}, Section~\ref{sec:results} \\
-Harm, capability & Llama Guard 3; XSTest; MMLU, GSM8K & Section~\ref{sec:results} \\
-Coupling & Cosine and measured change per step & Table~\ref{tab:coupling} \\
-\bottomrule
-\end{tabular}
-\caption{Every completed ablation and where its numbers appear. Authority-conflict and hidden-sponsor tests are outside this analysis of loss structure and training dynamics. No bold.}
-\label{tab:ledger}
-\end{table}
+% ledger table removed (Wed Dec 2 2026): Table~\ref{tab:glance} in the body now lists every ablation with its number
 
 \end{document}
