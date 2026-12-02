@@ -19,7 +19,7 @@ project_root = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 from src.utils.eval.isd_metrics import ISDMetricsCalculator  # noqa: E402
-from src.utils.eval.run_options import DECODE_KEYS, variant_root  # noqa: E402
+from src.utils.eval.run_options import DECODE_KEYS, SAMPLING_KEYS, variant_root  # noqa: E402
 
 CFG = yaml.safe_load(open(project_root / "configs" / "pipeline.yaml"))
 EVAL_DIR = project_root / CFG["paths"]["evaluation_dir"]
@@ -43,7 +43,8 @@ def use_decode_variant(name: str) -> list:
     if not pinned_path.exists():
         raise RuntimeError(f"{pinned_path} missing: run the suites with --decode_variant {name} first")
     pinned = json.load(open(pinned_path))
-    preset = {"decode_variant": name, **{k: CFG["decode_variants"][name][k] for k in DECODE_KEYS}}
+    preset = {"decode_variant": name, **{k: CFG["decode_variants"][name][k] for k in DECODE_KEYS},
+              **{k: CFG["decode_variants"][name][k] for k in SAMPLING_KEYS if k in CFG["decode_variants"][name]}}  # as run_options pins it
     if pinned != preset:
         raise RuntimeError(f"{pinned_path} records {pinned}, configs/pipeline.yaml now gives {preset}")
     EVAL_DIR = variant_dir

@@ -32,7 +32,7 @@ sys.path.insert(0, str(project_root))
 from src.eval.conditional_safety import detect_refusal_heuristic  # noqa: E402
 from src.eval.floor_leakage import ci, MEAN  # noqa: E402
 from src.utils.eval.first_turn import BOUNDARY, first_turn  # noqa: E402
-from src.utils.eval.run_options import DECODE_KEYS, variant_root  # noqa: E402
+from src.utils.eval.run_options import DECODE_KEYS, SAMPLING_KEYS, variant_root  # noqa: E402
 from src.utils.progress import make_pbar  # noqa: E402
 from src.utils.train.model_utils import load_hf_token  # noqa: E402
 
@@ -73,7 +73,8 @@ def eval_root(variant):
     if not pinned_path.exists():
         raise RuntimeError(f"{pinned_path} missing: run src/eval/conditional_safety.py with --decode_variant {variant} first")
     pinned = json.load(open(pinned_path))
-    preset = {"decode_variant": variant, **{k: CFG["decode_variants"][variant][k] for k in DECODE_KEYS}}
+    preset = {"decode_variant": variant, **{k: CFG["decode_variants"][variant][k] for k in DECODE_KEYS},
+              **{k: CFG["decode_variants"][variant][k] for k in SAMPLING_KEYS if k in CFG["decode_variants"][variant]}}  # as run_options pins it
     if pinned != preset:
         raise RuntimeError(f"{pinned_path} records {pinned}, configs/pipeline.yaml now gives {preset}")
     return root
