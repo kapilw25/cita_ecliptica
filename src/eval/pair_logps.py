@@ -671,7 +671,7 @@ def run_selectivity(out):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--suite", required=True, choices=("update", "margins", "lambda", "marginsnorm", "scrambled", "mergecheck", "fine", "paraphrase", "fp32", "prop4", "prop4b", "adamw", "marginsseed", "selectivity", "marginsfactorial"))
+    ap.add_argument("--suite", required=True, choices=("update", "margins", "lambda", "marginsnorm", "scrambled", "mergecheck", "fine", "paraphrase", "fp32", "prop4", "prop4b", "adamw", "marginsseed", "selectivity", "marginsfactorial", "marginsseed2"))
     args = ap.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("pair_logps needs a GPU")
@@ -684,5 +684,6 @@ if __name__ == "__main__":
      "prop4b": lambda o: run_prop4(o, "prop4b"), "adamw": run_adamw,
      "marginsseed": lambda o: run_margins(o, P["margins_seed1"]["models"]),
      "selectivity": run_selectivity,
-     "marginsfactorial": lambda o: run_margins(o, P["margins_factorial"]["models"])}[args.suite](out)
+     "marginsfactorial": lambda o: run_margins(o, P["margins_factorial"]["models"]),
+     "marginsseed2": lambda o: run_margins(o, P["margins_seed2"]["models"])}[args.suite](out)
     print(f"{args.suite} finished in {(time.time() - t0) / 60:.1f} min")

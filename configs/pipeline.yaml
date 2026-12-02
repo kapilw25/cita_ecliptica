@@ -924,6 +924,8 @@ pair_logps:
     lr: 5.407819703808436e-06            # cita.py Trial 7 (SwiPO-R's released rate), constant (no warmup) so each step moves g
     weight_decay: 0.010936370520834316   # cita.py Trial 7
   margins_seed1:                         # second and third training seeds of the x30 pair, judge-free margins (judge round 5)
+    models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO1Cx2_Refusal_LR30_Chain_seed1]
+  margins_seed2:                         # seeds 1 and 2 together, run after seed 2 has trained (lane B)
     models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO1Cx2_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2, G1d_DPO1Cx2_Refusal_LR30_Chain_seed2]
   margins_factorial:                     # G12 matched factorial, the 1x arms (Wed Dec 2 2026)
     models: [G1d_DPO2C_Refusal_Chain, G1d_DPO2C_Refusal_Chain_seed1, G1d_DPO2C_Refusal_Chain_seed2, G1d_DPO1Cx2_Refusal_Chain, G1d_DPO1Cx2_Refusal_Chain_seed1, G1d_DPO1Cx2_Refusal_Chain_seed2]
