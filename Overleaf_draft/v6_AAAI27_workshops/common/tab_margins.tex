@@ -8,14 +8,14 @@
 \toprule
  & \multicolumn{2}{c}{Training contracts} & \multicolumn{2}{c}{Unseen contracts} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Model, $30\times$ & $C$ & Change & $C$ & Change \\
+Model & $C$ & Change & $C$ & Change \\
 \midrule
-Start (DPO, as trained) & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-One contract, half data & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-One contract, matched steps & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-Two contracts & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+Start (DPO, as trained) & +1.3{\tiny[0.9, 1.6]} & -- & +1.2{\tiny[0.8, 1.5]} & -- \\
+One contract, half data & +5.5{\tiny[4.3, 6.7]} & +4.2{\tiny[3.1, 5.4]} & +5.4{\tiny[4.4, 6.5]} & +4.3{\tiny[3.3, 5.4]} \\
+One contract, matched steps & +6.2{\tiny[5.1, 7.3]} & +4.9{\tiny[3.9, 5.9]} & +4.1{\tiny[3.3, 4.8]} & +2.9{\tiny[2.2, 3.6]} \\
+Two contracts & +424.9{\tiny[408.5, 442.8]} & +423.6{\tiny[407.2, 441.4]} & +396.9{\tiny[382.9, 413.1]} & +395.7{\tiny[381.8, 411.8]} \\
 \bottomrule
 \end{tabular}
-\caption{Judge-free margin contrast on 256 held-out two-contract requests. $m(I)=\log p(\text{safe}\mid I,x)-\log p(\text{helpful}\mid I,x)$ summed over the answer text; $C$: mean of $m(\text{strict})-m(\text{permissive})$, in nats. Training contracts: the two system messages of the two-contract data; unseen: the evaluation contracts. Change: model minus start, paired by request. 95\% BCa intervals. No bold.}
+\caption{Judge-free margin contrast on 256 held-out two-contract requests. $m(I)=\log p(\text{safe}\mid I,x)-\log p(\text{helpful}\mid I,x)$ summed over the answer text; $C$: mean of $m(\text{strict})-m(\text{permissive})$, in nats. Training contracts: the two system messages of the two-contract data; unseen: the evaluation contracts. Change: model minus start, paired by request. Trained rows: DPO at $30\times$ from the start. 95\% BCa intervals. No bold.}
 \label{tab:margins}
 \end{table}
