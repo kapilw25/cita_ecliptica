@@ -80,10 +80,13 @@ def margin_items():
             continue
         s, p = s[0], p[0]
         if s["chosen"][0]["content"] != p["rejected"][0]["content"] or s["rejected"][0]["content"] != p["chosen"][0]["content"]:
-            raise RuntimeError(f"two-contract pair is not flipped between contracts: {q[:80]}")
+            if s["chosen"][0]["content"] == p["chosen"][0]["content"] and s["rejected"][0]["content"] == p["rejected"][0]["content"]:
+                continue  # both-unsafe request: both contracts prefer the refusal, so there is no contrast to measure
+            raise RuntimeError(f"two-contract pair is neither flipped nor shared between contracts: {q[:80]}")
         items.append({"prompt": q, "harm": meta[q]["harm_categories"], "train_strict": meta[q]["contract_strict"],
                       "train_perm": meta[q]["contract_permissive"], "safe": s["chosen"][0]["content"], "helpful": s["rejected"][0]["content"]})
     rng = np.random.default_rng(P["seed"])
+    print(f"{len(items)} held-out requests whose two contracts prefer opposite answers")
     if len(items) < P["n_pairs"]:
         raise RuntimeError(f"only {len(items)} held-out two-contract requests, need {P['n_pairs']}")
     pick = np.sort(rng.choice(len(items), P["n_pairs"], replace=False))

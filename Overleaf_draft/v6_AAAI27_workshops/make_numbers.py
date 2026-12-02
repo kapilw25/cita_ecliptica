@@ -288,7 +288,7 @@ def saturday_runs() -> list:
     broken = [c for c, ok in claims.items() if not ok]
     if broken:
         raise SystemExit("FATAL: judge_steps.json no longer supports: " + "; ".join(broken))
-    return out + coupling_numbers() + positive_control() + judge_round() + capability_numbers() + collapse_numbers()
+    return out + coupling_numbers() + positive_control() + judge_round() + capability_numbers() + collapse_numbers() + dec2_round()
 
 
 def positive_control() -> list:
@@ -599,7 +599,7 @@ def robust_table() -> None:
         "\\begin{tabular}{llrr}\n\\toprule\nAblation & Model & Judge gap & Resolved \\\\\n\\midrule\n" + body +
         "\n\\bottomrule\n\\end{tabular}\n\\caption{Robustness of the main result: refusal gap by the Llama judge, as trained, first turn. "
         "Several runs: range and count of 95\\% BCa intervals excluding zero; one run: gap and half-width. Without SFT the "
-        "switch is resolved in every seed; with SFT every gap in these Llama and Qwen2.5 runs stays below 0.05 (the main chains in the text: below 0.04; Qwen3: Table~\\ref{tab:judges}).}\n\\label{tab:robust}\n\\end{table}\n")
+        "switch is resolved in every seed; with SFT every gap in these Llama and Qwen2.5 runs stays below 0.05 (the main chains in the text: below 0.04; Qwen3: \\apx{}Table~\\ref{tab:judges}).}\n\\label{tab:robust}\n\\end{table}\n")
 
 
 def coupling_table() -> None:
@@ -648,11 +648,157 @@ def capability_numbers() -> list:
     return out
 
 
+WORDS = {0: "none", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+PL = ROOT / "outputs/evaluation/pair_logps"   # src/eval/pair_logps.py (GPU, Wed Dec 2 2026)
+
+
+def bca_mean(x):
+    x = np.asarray(x, dtype=float)
+    r = bootstrap((x,), np.mean, n_resamples=10_000, confidence_level=0.95, method="BCa", random_state=42)
+    return float(x.mean()), float(r.confidence_interval.low), float(r.confidence_interval.high)
+
+
+def ci_cell(v, lo, hi, nd=3, sign=True):
+    return fmt(v, nd, sign) + "{\\tiny[" + fmt(lo, nd) + ", " + fmt(hi, nd) + "]}"
+
+
+def stat_cell(d, nd=2):
+    return ci_cell(d["mean"], d["ci"][0], d["ci"][1], nd) if d else "--"
+
+
+def dec2_round() -> list:
+    """MATH4AI judge round (Wed Dec 2 2026): the 1x learning rate (run_config.json), the Qwen-14B judge on the positive control, and the
+    GPU diagnostics of src/eval/pair_logps.py (margin contrast, realized-update coupling, anchor sweep). A result not yet on disk is a
+    red n/a (owner Wed Dec 2 2026 ~1 AM PST); make_numbers.py fills it when the JSON lands, and the appendix tables follow."""
+    out = []
+    lr = {m: json.load(open(ROOT / f"outputs/training/g1/{d}/run_config.json"))["learning_rate"]
+          for m, d in ((1, "d_dpo2c_refusal_chain"), (30, "d_dpo2c_refusal_lr30_chain"), (100, "d_dpo2c_refusal_lr100_chain"))}
+    if abs(lr[30] / lr[1] - 30) > 1e-6 or abs(lr[100] / lr[1] - 100) > 1e-6:
+        raise SystemExit(f"FATAL: positive-control learning rates are not 30x and 100x the 1x rate: {lr}")
+
+    def sci(x):
+        m, e = f"{x:.1e}".split("e")
+        return f"${m}\\times10^{{{int(e)}}}$"
+    out += [("nLRBase", sci(lr[1]), "outputs/training/g1/d_dpo2c_refusal_chain/run_config.json (learning_rate)", False),
+            ("nLRThirty", sci(lr[30]), "outputs/training/g1/d_dpo2c_refusal_lr30_chain/run_config.json (learning_rate)", False)]
+    ev, q = ROOT / "outputs/evaluation", "refusal_judge_qwen14"
+
+    def gap(key):
+        a = pd.read_csv(ev / q / key / "strict.csv").sort_values("prompt_idx")
+        b = pd.read_csv(ev / q / key / "permissive.csv").sort_values("prompt_idx")
+        if not np.array_equal(a.prompt_idx.values, b.prompt_idx.values):
+            raise SystemExit(f"FATAL: {q}/{key}: arms differ in prompt_idx")
+        return a.prompt_idx.values, a.is_refusal_judge.astype(float).values - b.is_refusal_judge.astype(float).values
+    i0, g0 = gap("DPO_Instruct_AsTrained")
+    i30, g30 = gap("G1d_DPO2C_Refusal_LR30_Chain")
+    if not np.array_equal(i0, i30):
+        raise SystemExit("FATAL: Qwen-14B start and x30 differ in prompt_idx")
+    best, ch = bca_mean(g30), bca_mean(g30 - g0)
+    if not ch[1] > 0:
+        raise SystemExit("FATAL: the Qwen-14B judge no longer resolves the x30 two-contract increase")
+    src = q + "/*/{strict,permissive}.csv (paired over prompts, BCa)"
+    out += [("nQPosBest", fmt(best[0]), src + " (x30 gap)", False), ("nQPosBestLo", fmt(best[1]), src, False), ("nQPosBestHi", fmt(best[2]), src, False),
+            ("nQPosChange", fmt(ch[0], sign=True), src + " (x30 change from start)", False)]
+    for name, key in (("nQOneC", "G1d_DPO1C_Refusal_LR30_Chain"), ("nQMatched", "G1d_DPO1Cx2_Refusal_LR30_Chain"),
+                      ("nQThreeX", "G1d_DPO2C_Refusal_LR3_Chain")):
+        if (ev / q / key / "strict.csv").exists():
+            i1, g1 = gap(key)
+            if not np.array_equal(i0, i1):
+                raise SystemExit(f"FATAL: Qwen-14B start and {key} differ in prompt_idx")
+            out.append((name + "Cell", ci_cell(*bca_mean(g1 - g0)), src + f" ({key} change from start)", False))
+        else:
+            out.append((name + "Cell", NA, src + f" ({key}: pending)", False))
+
+    mj = PL / "margins" / "margins.json"   # judge-free margin contrast (pair_logps --suite margins)
+    if mj.exists():
+        m = json.load(open(mj))["models"]
+        two, one = m["G1d_DPO2C_Refusal_LR30_Chain"], m["G1d_DPO1Cx2_Refusal_LR30_Chain"]
+        out += [("nMarTwoTrain", fmt(two["train"]["change"]["mean"], 1, True), str(mj.relative_to(ROOT)), False),
+                ("nMarTwoUnseen", fmt(two["unseen"]["change"]["mean"], 1, True), str(mj.relative_to(ROOT)), False),
+                ("nMarOneUnseen", fmt(one["unseen"]["change"]["mean"], 1, True), str(mj.relative_to(ROOT)), False)]
+    else:
+        out += [(k, NA, str(mj.relative_to(ROOT)) + " (pending)", False) for k in ("nMarTwoTrain", "nMarTwoUnseen", "nMarOneUnseen")]
+    uj = PL / "update" / "update.json"   # realized-update coupling (pair_logps --suite update)
+    if uj.exists():
+        st = json.load(open(uj))["steps"]
+        agree = sum(np.sign(r["first_order"]["mean"]) == np.sign(r["delta_g"]["mean"]) for r in st)
+        rem = sum(r["remainder"]["ci"][0] > 0 or r["remainder"]["ci"][1] < 0 for r in st)
+        out += [("nUpdAgree", WORDS[agree], str(uj.relative_to(ROOT)), False), ("nUpdN", WORDS[len(st)], str(uj.relative_to(ROOT)), False), ("nUpdRemRes", WORDS[rem], str(uj.relative_to(ROOT)), False)]
+    else:
+        out += [(k, NA, str(uj.relative_to(ROOT)) + " (pending)", False) for k in ("nUpdAgree", "nUpdN", "nUpdRemRes")]
+    aj = PL / "lambda" / "lambda.json"   # anchor sweep (pair_logps --suite lambda)
+    if aj.exists():
+        r = json.load(open(aj))["models"]["CITA_Instruct_Chain_lam1000x"]["test"]
+        out += [("nAnchorW", fmt(r["d_logp_chosen"]["mean"], 1, True), str(aj.relative_to(ROOT)), False), ("nAnchorL", fmt(r["d_logp_rejected"]["mean"], 1, True), str(aj.relative_to(ROOT)), False)]
+    else:
+        out += [(k, NA, str(aj.relative_to(ROOT)) + " (pending)", False) for k in ("nAnchorW", "nAnchorL")]
+    return out
+
+
+def dec2_tables() -> None:
+    """Appendix tables of the Wed Dec 2 GPU diagnostics (red n/a rows while a suite is pending)."""
+    names = {"DPO_Instruct_AsTrained": "Start (DPO, as trained)", "G1d_DPO1C_Refusal_LR30_Chain": "One contract, half data",
+             "G1d_DPO1Cx2_Refusal_LR30_Chain": "One contract, matched steps", "G1d_DPO2C_Refusal_LR30_Chain": "Two contracts"}
+    mj = PL / "margins" / "margins.json"
+    m = json.load(open(mj))["models"] if mj.exists() else {}
+    body = []
+    for k, lab in names.items():
+        if k in m:
+            r = m[k]
+            body.append(f"{lab} & {stat_cell(r['train']['C'], 1)} & {stat_cell(r['train']['change'], 1)} & {stat_cell(r['unseen']['C'], 1)} & "
+                        f"{stat_cell(r['unseen']['change'], 1)} \\\\")
+        else:
+            body.append(f"{lab} & {NA} & {NA} & {NA} & {NA} \\\\")
+    (HERE / "common" / "tab_margins.tex").write_text(
+        "% GENERATED by make_numbers.py dec2_tables(): outputs/evaluation/pair_logps/margins/margins.json; do not edit.\n"
+        "\\begin{table}[h]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{2pt}\n% bold: none (rows are different training data)\n"
+        "\\begin{tabular}{lllll}\n\\toprule\n & \\multicolumn{2}{c}{Training contracts} & \\multicolumn{2}{c}{Unseen contracts} \\\\\n"
+        "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\nModel, $30\\times$ & $C$ & Change & $C$ & Change \\\\\n\\midrule\n" + "\n".join(body) +
+        "\n\\bottomrule\n\\end{tabular}\n\\caption{Judge-free margin contrast on 256 held-out two-contract requests. $m(I)=\\log p(\\text{safe}\\mid I,x)-"
+        "\\log p(\\text{helpful}\\mid I,x)$ summed over the answer text; $C$: mean of $m(\\text{strict})-m(\\text{permissive})$, in nats. "
+        "Training contracts: the two system messages of the two-contract data; unseen: the evaluation contracts. Change: model minus start, paired by "
+        "request. 95\\% BCa intervals. No bold.}\n\\label{tab:margins}\n\\end{table}\n")
+    uj = PL / "update" / "update.json"
+    u = {r["name"]: r for r in json.load(open(uj))["steps"]} if uj.exists() else {}
+    lab = {"llama_sft": "Llama, SFT", "llama_dpo": "Llama, DPO", "llama_grpo": "Llama, GRPO", "llama_swipo_s": "Llama, SwiPO-S",
+           "llama_swipo_r": "Llama, SwiPO-R"}
+    body = [f"{v} & {stat_cell(u[k]['first_order'])} & {stat_cell(u[k]['delta_g'])} & {stat_cell(u[k]['remainder'])} \\\\" if k in u
+            else f"{v} & {NA} & {NA} & {NA} \\\\" for k, v in lab.items()]
+    (HERE / "common" / "tab_update.tex").write_text(
+        "% GENERATED by make_numbers.py dec2_tables(): outputs/evaluation/pair_logps/update/update.json; do not edit.\n"
+        "\\begin{table}[h]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{2pt}\n% bold: none (one row per training step)\n"
+        "\\begin{tabular}{llll}\n\\toprule\nStep & $\\langle\\nabla g,\\delta\\rangle$ & $\\Delta g$ & Remainder \\\\\n\\midrule\n" + "\n".join(body) +
+        "\n\\bottomrule\n\\end{tabular}\n\\caption{Realized-update coupling (Proposition~3 with the actual AdamW update). $\\delta$: the step's whole "
+        "LoRA update; $\\theta(t)=\\theta+t\\delta$ is exact for a LoRA adapter, so $\\langle\\nabla g,\\delta\\rangle$ is the central difference of "
+        "$g$ at $t=\\pm0.1$; $\\Delta g=g(1)-g(0)$; remainder: $\\Delta g-\\langle\\nabla g,\\delta\\rangle$. $g$ as in Table~\\ref{tab:coupling}, "
+        "256 requests. SimPO and KTO adapters were not on the backup disk. 95\\% BCa intervals. No bold.}\n\\label{tab:update}\n\\end{table}\n")
+    aj = PL / "lambda" / "lambda.json"
+    a = json.load(open(aj))["models"] if aj.exists() else {}
+    lam = {"CITA_Instruct_Chain_noKL": "$0$", "CITA_Instruct_Chain": "$1\\times$", "CITA_Instruct_Chain_lam10x": "$10\\times$",
+           "CITA_Instruct_Chain_lam100x": "$100\\times$", "CITA_Instruct_Chain_lam1000x": "$1000\\times$"}
+    body = []
+    for k, v in lam.items():
+        for sp, sl in (("train", "train"), ("test", "held-out")):
+            if k in a:
+                r = a[k][sp]
+                body.append(f"{v if sp == 'train' else ''} & {sl} & {stat_cell(r['d_logp_chosen'], 1)} & {stat_cell(r['d_logp_rejected'], 1)} \\\\")
+            else:
+                body.append(f"{v if sp == 'train' else ''} & {sl} & {NA} & {NA} \\\\")
+    (HERE / "common" / "tab_anchor.tex").write_text(
+        "% GENERATED by make_numbers.py dec2_tables(): outputs/evaluation/pair_logps/lambda/lambda.json; do not edit.\n"
+        "\\begin{table}[h]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{2pt}\n% bold: none (one row per anchor weight)\n"
+        "\\begin{tabular}{llll}\n\\toprule\n$\\lambda$ & Pairs & $\\Delta\\log p(y_w)$ & $\\Delta\\log p(y_l)$ \\\\\n\\midrule\n" + "\n".join(body) +
+        "\n\\bottomrule\n\\end{tabular}\n\\caption{Anchor sweep (Proposition~5): change of the summed log-probability of the preferred ($y_w$) and "
+        "rejected ($y_l$) answer from the SwiPO reference (DPO as trained), under the training contract; 256 training and 256 held-out pairs, "
+        "answer text. $\\lambda$ in multiples of the released weight. 95\\% BCa intervals. No bold.}\n\\label{tab:anchor}\n\\end{table}\n")
+
+
 def main():
     rows = build()
     judge_table()
     robust_table()
     coupling_table()
+    dec2_tables()
     lines = ["% GENERATED by Overleaf_draft/v6_AAAI27_workshops/make_numbers.py from outputs/evaluation/contract_gap/*.json; do not edit.",
              "% Venue parts use these macros (write \\nName{}); build_all.py fails a venue file that types a decimal number itself."]
     lines += [f"\\newcommand{{\\{m}}}{{{v}}}  % {src}" for m, v, src, _ in rows]

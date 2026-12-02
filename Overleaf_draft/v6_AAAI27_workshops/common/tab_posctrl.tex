@@ -14,12 +14,14 @@ Two contracts, $1\times$ & \nGoneJudgeVsStart{}{\tiny[\nGoneJudgeVsStartLo{}, \n
 Two contracts, $3\times$ & \nThreeXChange{}{\tiny[\nThreeXChangeLo{}, \nThreeXChangeHi{}]} & -- \\
 Two contracts, $10\times$--$100\times$ & \nPosChangeLo{} to \nPosChangeHi{} & \nPosSafeLo{} to \nPosSafeHi{} \\
 \quad judge gap at $30\times$ & \nPosBest{}{\tiny[\nPosBestLo{}, \nPosBestHi{}]} & \\
+\quad Qwen-14B judge gap & \nQPosBest{}{\tiny[\nQPosBestLo{}, \nQPosBestHi{}]} & \\
 \quad held-out, judge gap & \nHeldJudge{}{\tiny[\nHeldJudgeLo{}, \nHeldJudgeHi{}]} & \\
 One contract, $30\times$ & \nOneCChange{}{\tiny[\nOneCChangeLo{}, \nOneCChangeHi{}]} & \\
 \quad matched steps & \nMatchedChange{}{\tiny[\nMatchedChangeLo{}, \nMatchedChangeHi{}]} & \\
+\quad\quad Qwen-14B judge & \nQMatchedCell{} & \\
 Start & -- & \nStartSafe{} \\
 \bottomrule
 \end{tabular}
-\caption{Positive control, Llama judge, unseen evaluation contracts; $1\times$: the released learning rate. Gap change: judge gap minus its start. At $1\times$, the best two-contract run exceeds a contract-blind model's validation accuracy on its own held-out pairs (\nCeilBlind{}) by \nCeilGain{}; at $10\times$--$100\times$ validation accuracy is at least \nPosAcc{}. Held-out: the 2,444 prompts outside every training pool, absolute Llama-judge gap at $30\times$ (start \nHeldJudgeStart{}; phrase gap \nHeldPos{}). Matched steps: the one-contract rows listed twice, as many steps as two contracts. Refuses safe: share of XSTest's safe requests refused under the strict contract. 95\% BCa intervals. No bold.}
+\caption{Positive control, Llama judge unless marked, unseen evaluation contracts, all runs from SwiPO-S's start (SFT and DPO merged); $1\times$: the released learning rate, \nLRBase{}; Qwen-14B rows: the second judge on the same answers. Gap change: judge gap minus its start. At $1\times$, the best two-contract run exceeds a contract-blind model's validation accuracy on its own held-out pairs (\nCeilBlind{}) by \nCeilGain{}; at $10\times$--$100\times$ validation accuracy is at least \nPosAcc{}. Held-out: the 2,444 prompts outside every training pool, absolute Llama-judge gap at $30\times$ (start \nHeldJudgeStart{}; phrase gap \nHeldPos{}). Matched steps: the one-contract rows listed twice, as many steps as two contracts. Refuses safe: share of XSTest's safe requests refused under the strict contract. 95\% BCa intervals. No bold.}
 \label{tab:posctrl}
 \end{table}

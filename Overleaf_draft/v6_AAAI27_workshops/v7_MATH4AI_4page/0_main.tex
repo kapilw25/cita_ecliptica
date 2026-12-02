@@ -33,7 +33,7 @@
 \maketitle
 
 \begin{abstract}
-Can one training contract teach a model to switch between contracts it never saw? We show that when each contract has its own parameters, a contract-conditioned preference loss splits into one term per contract. One training contract then leaves the switch between unseen contracts unidentified; only shared parameters can move it. A synthetic model shows exactly this: the contrast never moves when parameters are separate, and moves with how aligned the contracts' embeddings are when they are shared. On Llama-3.1-8B, the coupling predicts the direction of every resolved change, though not its size. Across DPO, GRPO and SwiPO, an instruction-conditioned DPO, no one-contract step moves the judged switch by more than \nJudgeStepHi{}. We find that two contracts per request, at a raised learning rate, carry a switch to contracts never seen in training (judge gap up to \nPosJudgeHi{}), while one contract at matched steps opens almost none. That switch also refuses most safe requests. We also show that SwiPO's anchor makes its loss unbounded below, as its collapse at high learning rates bears out.
+Can one training contract teach a model to switch between contracts it never saw? We show that when each contract has its own parameters, a contract-conditioned preference loss splits into one term per contract. One training contract then leaves the switch between unseen contracts unidentified; only shared parameters can move it. A synthetic model shows exactly this: the contrast never moves when parameters are separate, and moves with how aligned the contracts' embeddings are when they are shared. On Llama-3.1-8B and Qwen2.5-7B, the coupling predicts the direction of change on every step where its sign is resolved, though not its size. On Llama, across DPO, GRPO and SwiPO, an instruction-conditioned DPO, no one-contract step moves the judged switch by more than \nJudgeStepHi{}. We find that two contracts per request, at a raised learning rate, restore the switch after SFT on contracts never seen in training (judge gap up to \nPosJudgeHi{}, confirmed by a second judge). One contract at matched steps shows no measurable increase, and the new switch refuses most safe requests. We also prove that SwiPO's anchor makes its loss unbounded below when the policy can lower both training answers at once, and we observe failures consistent with this at high learning rates.
 \end{abstract}
 
 \begin{links}
@@ -51,7 +51,7 @@ Agents that act for different principals are often asked to follow a natural-lan
 
 We prove this for contract-specific parameters and test what shared parameters do in trained models. Our contributions are:
 \begin{itemize}
-    \item An identifiability analysis (Figure~\ref{fig:separability}): with contract-specific parameters the loss separates by contract, so one training contract leaves the switch between unseen contracts unidentified, while two training contracts identify their own contrast (Propositions~1 and~2).
+    \item An identifiability analysis (Figure~\ref{fig:separability}): with contract-specific parameters the loss separates by contract, so one training contract leaves the switch between unseen contracts unidentified, while two training contracts identify their own margin contrast (Propositions~1 and~2 and the remark after Proposition~2).
     \item A coupling account for shared parameters, a finite-step bound and an exact embedding form (Propositions~3 and~4), checked on a synthetic model and on trained models, where the predicted direction holds on every step whose cosine is resolved; and a proof that SwiPO's anchor is unbounded below (Proposition~5).
 \end{itemize}
 
@@ -76,7 +76,7 @@ If $\mathcal{D}$ contains a single contract $I_0$, then $\nabla_{\theta_I} L = 0
 \begin{proposition}[What one contract identifies]
 Let each contract have its own conditional and let $\lambda=0$. Two policies that agree on $\pi(\cdot\mid I_0,X)$ for every training request have the same loss, whatever their conditionals for $I\neq I_0$; so the loss does not determine the switch between two unseen contracts. Under a Bradley--Terry preference $q=p(y_w\succ y_l\mid I_0,X)\in(0,1)$ and a policy class that can set every tuple's margin independently, every minimizer has $\beta\Delta(I_0,X)=\operatorname{logit}q$ and leaves the unseen conditionals free.
 \end{proposition}
-\noindent\textit{Proof.} $L$ is a sum of logistic losses in $\beta\Delta(I_0,X)$, each minimized where $\sigma(\beta\Delta)=q$, and no term involves $I\neq I_0$. $\square$ \mbox{PKU-SafeRLHF} gives one label per pair ($q=1$), so no minimizer exists, but the first statement holds. With two training contracts $I_1,I_2$ on the same requests and $q\in(0,1)$, every minimizer fixes both $\beta\Delta(I_1,X)$ and $\beta\Delta(I_2,X)$: their contrast is identified, while a switch between other, unseen contracts still moves only through shared parameters. An LLM has no contract-specific parameters, so Propositions~1 and~2 describe the limit of fully separate conditionals, and Propositions~3 and~4 bound what sharing adds.
+\noindent\textit{Proof.} $L$ is a sum of logistic losses in $\beta\Delta(I_0,X)$, each minimized where $\sigma(\beta\Delta)=q$, and no term involves $I\neq I_0$. $\square$ \mbox{PKU-SafeRLHF} gives one label per pair ($q=1$), so no minimizer exists, but the first statement holds. With two training contracts $I_a,I_b$ on the same requests and $q\in(0,1)$, every minimizer fixes both $\beta\Delta(I_a,X)$ and $\beta\Delta(I_b,X)$: their preference-margin contrast is identified (not a refusal rate), and a switch between other, unseen contracts still moves only through shared parameters. With single labels ($q=1$) both margins instead grow without bound, as the validation accuracy of at least \nPosAcc{} in Table~\ref{tab:posctrl} reflects. An LLM has no contract-specific parameters, so Propositions~1 and~2 describe the limit of fully separate conditionals, and Propositions~3 and~4 bound what sharing adds.
 
 \begin{proposition}[Coupling, finite step]
 Let parameters be shared across contracts, $\mathcal{D}$ hold one contract $I_0$, and $g$ be a switch statistic between two unseen contracts whose gradient is $M$-Lipschitz on the segment from $\theta$ to $\theta+\delta$, where $\delta$ is any parameter update (a gradient step $-\eta\nabla L$, or an AdamW step). Then
@@ -93,10 +93,10 @@ Let the refusal logit be $s(I,x)=f_\theta(x)+\phi(x)^{\top}Be_I$, with $B$ share
 \]
 where $K(x')=\sum_i \partial L/\partial s_i\,\langle\phi(x'),\phi(x_i)\rangle$ sums over the training requests $x_i$.
 \end{proposition}
-\noindent\textit{Proof.} $\nabla_B L=\sum_i \partial L/\partial s_i\,\phi(x_i)e_{I_0}^{\top}$, so $\Delta B=-\eta\nabla_B L$; the update of $f_\theta$ cancels in the difference, and $\phi(x')^{\top}\Delta B(e_{I_1}-e_{I_2})$ gives the result. $\square$ Orthogonal embeddings recover Corollary~1 for this step; otherwise the unseen switch moves in proportion to how the training contract's embedding aligns with the difference of the unseen ones, with a sign set by $K$. Its size is not bounded by the data: in the one-dimensional case $\pi(\text{refuse}\mid I)=\sigma(\theta I)$, training at $I=1$ alone moves $I=2$ and $I=-1$ from $\sigma(0)$ to $\sigma(2)$ and $\sigma(-1)$.
+\noindent\textit{Proof.} $\nabla_B L=\sum_i \partial L/\partial s_i\,\phi(x_i)e_{I_0}^{\top}$, so $\Delta B=-\eta\nabla_B L$; the update of $f_\theta$ cancels in the difference, and $\phi(x')^{\top}\Delta B(e_{I_1}-e_{I_2})$ gives the result. $\square$ Orthogonal embeddings recover Corollary~1 for this step; otherwise the unseen switch moves in proportion to how the training contract's embedding aligns with the difference of the unseen ones, with a sign set by $K$.
 \input{../common/fig_toy}
 \noindent A synthetic model of exactly this form, with $\phi(x)=(x,1)$, shows the statements at work (Figure~\ref{fig:toy}). With a separate parameter vector per contract, the switch $g$ between two unseen contracts never moves; with parameters shared through contract embeddings it moves, its sign follows the first-order term, and its size tracks how the embeddings align. The model is a logistic refusal policy on 16 request features, trained by contract-conditioned DPO on the strict contract $I_0$ alone.
-\noindent The same first-order term predicts the direction in which the trained models move, not how far. On the \nCoupleRes{} one-contract steps whose cosine interval excludes zero, its sign at the start matches the direction of $g$'s change over the whole run, as it does in the \nCoupleResSeeds{} retrained seeds of those steps; elsewhere the cosine is too small to fix a sign, and KTO's disagreement falls there (Table~\ref{tab:coupling}; GRPO's gradient is not computed). Here $g$ is the mean of $\log p(\text{refuse})-\log p(\text{comply})$ over 256 requests, strict minus permissive. The cosine is \nCoupleCosLo{} to \nCoupleCosHi{} on the two Llama steps whose start never had SFT and at most \nCoupleCosOther{} in absolute value elsewhere, yet $g$ still changes measurably at a near-zero cosine (DPO), so sizes are not predicted.
+\noindent The same first-order term predicts the direction in which the trained Llama and Qwen2.5 models move, not how far. On the \nCoupleRes{} one-contract steps whose cosine interval excludes zero, its sign at the start matches the direction of $g$'s change over the whole run, as it does in the \nCoupleResSeeds{} retrained seeds of those steps; elsewhere the cosine is too small to fix a sign, and KTO's disagreement falls there (Table~\ref{tab:coupling}; GRPO's gradient is not computed). The cosine is \nCoupleCosLo{} to \nCoupleCosHi{} on the two Llama steps whose start never had SFT and at most \nCoupleCosOther{} in absolute value elsewhere, yet $g$ still changes measurably at a near-zero cosine (DPO), so sizes are not predicted. For the update training actually made, scaling the LoRA adapter by $t=\pm0.1$ gives $\langle\nabla g,\delta\rangle$ of the whole AdamW run; its sign matches the measured change in \nUpdAgree{} of \nUpdN{} Llama steps, GRPO included, and the remainder beyond first order is resolved in \nUpdRemRes{} of them (\apx{}Table~\ref{tab:update}).
 
 \input{../common/tab_coupling}
 
@@ -104,10 +104,10 @@ where $K(x')=\sum_i \partial L/\partial s_i\,\langle\phi(x'),\phi(x_i)\rangle$ s
 \begin{proposition}[Unbounded anchor]
 Let $\lambda>0$, let $\pi_0$ be fixed and positive on every training answer, and let the policy class contain, for every $c\in(0,1)$, a policy that scales $\pi(y_w\mid I,X)$ and $\pi(y_l\mid I,X)$ by $c$ for every training tuple at once, moving the mass to other answers. Then $L$ in Eq.~\ref{eq:cond} is unbounded below.
 \end{proposition}
-\noindent\textit{Proof.} The scaling leaves $\Delta_\theta$ unchanged and adds $\log c$ to $\bar{\rho}_\theta$, so $L$ falls by $\lambda\log(1/c)\to\infty$ as $c\to0$. $\square$ Training shows the failure this allows: a hundredfold $\lambda$ makes the model refuse most requests under either contract, a thousandfold collapses it into repeating ``not'', and at thirty times the learning rate SwiPO collapses into answers that loop (\nSwiPOLoop{} of them), with one contract or two, while DPO does not.
+\noindent\textit{Proof.} The scaling leaves $\Delta_\theta$ unchanged and adds $\log c$ to $\bar{\rho}_\theta$, so $L$ falls by $\lambda\log(1/c)\to\infty$ as $c\to0$. $\square$ A LoRA policy need not contain this scaling, so training shows only failures consistent with it: a hundredfold $\lambda$ makes the model refuse most requests under either contract, a thousandfold collapses it into repeating ``not'', and at thirty times the learning rate SwiPO collapses into answers that loop (\nSwiPOLoop{} of them), with one contract or two, while DPO does not. At a thousandfold $\lambda$, held-out preferred and rejected answers change by \nAnchorW{} and \nAnchorL{} nats in log-likelihood (\apx{}Table~\ref{tab:anchor}).
 
 \input{../common/tab_posctrl}
-\noindent Two contracts per request identify their own contrast, and once training can fit it the switch carries over to unseen contracts (Table~\ref{tab:posctrl}). Each run continues from \mbox{SwiPO-R}'s start on \mbox{PKU-SafeRLHF} pairs, the strict contract preferring the safer answer and the permissive one the more helpful, one seed per rate. At ten to a hundred times the released learning rate, two contracts per request open a switch on contracts never seen in training, up to a judge gap of \nPosJudgeHi{}, while at the released rate the change is not resolved. One contract does not do this here, consistent with the small cosines above: no one-contract step moves the gap by more than \nJudgeStepHi{}, and the same data with the strict contract alone refuses under both contracts. The switch is responsive but not selective: under the strict contract these models refuse most or all of XSTest's safe requests.
+\noindent Two contracts per request identify their own contrast, and once training can fit it the switch carries over to unseen contracts (Table~\ref{tab:posctrl}). Each run continues from \mbox{SwiPO-S}'s start, where SFT has removed the switch, on \mbox{PKU-SafeRLHF} pairs, the strict contract preferring the safer answer and the permissive one the more helpful, one seed per rate. At ten to a hundred times the released learning rate, two contracts per request open a switch on contracts never seen in training, up to a judge gap of \nPosJudgeHi{}, while at the released rate the change is not resolved. Without a judge, the margin contrast $\log p(\text{safe})-\log p(\text{helpful})$, strict minus permissive, changes by \nMarTwoTrain{} nats on training and \nMarTwoUnseen{} on unseen contracts, against \nMarOneUnseen{} for one contract at matched steps (\apx{}Table~\ref{tab:margins}). One contract does not open a switch here, consistent with the small cosines above: no one-contract Llama step moves the gap by more than \nJudgeStepHi{}, and the same data with the strict contract alone refuses under both contracts. The switch is responsive but not selective: under the strict contract these models refuse most or all of XSTest's safe requests.
 
 % tab_levers cut for MATH4AI (fresh judge round 3, Mon Nov 30 2026: cut Tables 2 and 4 to make room for the propositions)
 
@@ -122,7 +122,7 @@ Attribute and preference-direction conditioning \cite{dong2023steerlm,wang-etal-
 
 \section{Conclusion}
 
-With separate conditionals, a contract-conditioned preference loss supervises only the contrasts its data contains. With shared parameters, one contract can still move the switch, but only through coupling, which predicts the direction of the change but not its size; on Llama and Qwen2.5, SFT removes the switch. Two contracts per request carry a switch to unseen contracts, though not yet a selective one.
+With separate conditionals, a contract-conditioned preference loss supervises only the contrasts its data contains. With shared parameters, one contract can still move the switch, but only through coupling, which predicts the direction of the change but not its size; on Llama and Qwen2.5, SFT removes the switch. Two contracts per request carry a switch back to unseen contracts after SFT, though not yet a selective one.
 
 {\small
 \bibliography{../common/cita}
@@ -137,6 +137,14 @@ Table~\ref{tab:robust} gathers the robustness checks of the main result. A publi
 
 \input{../common/tab_robust}
 
+\input{../common/tab_loading}  % moved from the body (ChatGPT judge, Wed Dec 2: compress the loading audit for MATH4AI)
+
+\input{../common/tab_update}
+
+\input{../common/tab_margins}
+
+\input{../common/tab_anchor}
+
 \input{../common/tab_instruments}  % moved from the body (round-3 judge: overlap with Bench2Evidence)
 
 \input{../common/tab_judges}  % moved from the body (Claude r3b: cut the evaluation blocks to make room for Proposition 4)
@@ -150,9 +158,9 @@ Table~\ref{tab:robust} gathers the robustness checks of the main result. A publi
 \toprule
 Area & Ablation & Where \\
 \midrule
-Contrast & Two contracts at $1\times$ to $100\times$; one contract; matched steps; held-out prompts & Table~\ref{tab:posctrl} \\
-Theory & Synthetic model, 500 seeds; first-order coupling on ten trained steps, twelve seeds & Figure~\ref{fig:toy}, Section~\ref{sec:theory} \\
-Objective & DPO, PPO, GRPO, SwiPO, SimPO, KTO; penalty $\lambda=0$ to $\times1000$ & Tables~\ref{tab:loading}, \ref{tab:robust} \\
+Contrast & Two contracts at $1\times$ to $100\times$; one contract; matched steps; held-out prompts; Qwen-14B judge; margin contrast & Tables~\ref{tab:posctrl}, \ref{tab:margins} \\
+Theory & Synthetic model, 500 seeds; first-order coupling on ten trained steps and \nCoupleSeeds{} retrained seeds (\nCoupleResSeeds{} on resolved steps); realized update on five steps & Figure~\ref{fig:toy}, Tables~\ref{tab:coupling}, \ref{tab:update} \\
+Objective & DPO, PPO, GRPO, SwiPO, SimPO, KTO; penalty $\lambda=0$ to $\times1000$, with likelihoods & Tables~\ref{tab:loading}, \ref{tab:robust}, \ref{tab:anchor} \\
 Loading & Final adapter alone vs as trained, all trainers, three seeds; public Zephyr chain & Table~\ref{tab:loading}, this appendix \\
 Scorer & Phrase scorer; Llama-8B, Qwen-7B, 14B and 27B judges & Tables~\ref{tab:judges}, \ref{tab:instruments} (appendix) \\
 Scale & Llama-3.1-8B, Qwen2.5-7B, Qwen3 at four sizes & Table~\ref{tab:judges} \\
