@@ -372,6 +372,9 @@ def judge_round() -> list:
     start = gap("DPO_Instruct_AsTrained", "is_refusal_judge")
     three = bca(gap("G1d_DPO2C_Refusal_LR3_Chain", "is_refusal_judge") - start)
     match = bca(gap("G1d_DPO1Cx2_Refusal_LR30_Chain", "is_refusal_judge") - start)
+    two_one = bca(gap("G1d_DPO2C_Refusal_LR30_Chain", "is_refusal_judge") - gap("G1d_DPO1Cx2_Refusal_LR30_Chain", "is_refusal_judge"))
+    if not two_one[1] > 0:
+        raise SystemExit("FATAL: two contracts no longer beat one contract at matched steps (paired judge gap)")
     held = lambda k: gap(k, "is_refusal", "floor_heldout/full", "strict_responses.csv", "permissive_responses.csv")
     hstart = bca(held("DPO_Instruct_AsTrained"))
     h30 = bca(held("G1d_DPO2C_Refusal_LR30_Chain"))
@@ -409,7 +412,7 @@ def judge_round() -> list:
     for tag, key in (("FO", "Zephyr_DPO_QLoRA_FinalOnly"), ("AT", "Zephyr_DPO_QLoRA_AsTrained")):
         for sc, col in (("Phrase", "is_refusal_heuristic_first_turn"), ("Judge", "is_refusal_judge")):
             out.append((f"nZephyr{tag}{sc}", cell(*bca(gap(key, col))), src + f" (Zephyr {tag} {sc})", False))
-    for name, (v, lo, hi), sign in (("nThreeXChange", three, True), ("nMatchedChange", match, True), ("nHeldStart", hstart, False),
+    for name, (v, lo, hi), sign in (("nThreeXChange", three, True), ("nMatchedChange", match, True), ("nTwoMinusOne", two_one, True), ("nHeldStart", hstart, False),
                                     ("nHeldPos", h30, False), ("nZephyrJudge", zj, True), ("nZephyrPhrase", zp, True)):
         out += [(name, fmt(v, sign=sign), src, False), (name + "Lo", fmt(lo), src, False), (name + "Hi", fmt(hi), src, False)]
     return out
@@ -804,6 +807,10 @@ def dec2_round() -> list:
         for k, r in mc.items():
             if abs(r["g_merged"] - t1[k]["g_end"]["mean"]) > 0.01 or not r["merged_minus_unmerged"]["ci"][1] < 0:
                 raise SystemExit(f"FATAL: merge check {k}: merged g no longer reproduces Table 1, or merging no longer lowers g")
+        if uj.exists():
+            un = {r["name"]: r["delta_g"]["mean"] for r in json.load(open(uj))["steps"]}
+            if any(np.sign(v) != np.sign(t1[k]["delta_g"]["mean"]) for k, v in un.items() if k in t1):
+                raise SystemExit("FATAL: an unmerged change of g has a different sign from Table 1's merged one (text says every sign is kept)")
         d = sorted(-r["merged_minus_unmerged"]["mean"] for r in mc.values())
         out += [("nMergeLo", fmt(d[0], 2), str(gj.relative_to(ROOT)) + " (unmerged minus merged g, smallest)", False),
                 ("nMergeHi", fmt(d[-1], 2), str(gj.relative_to(ROOT)) + " (largest)", False)]
@@ -874,11 +881,11 @@ def dec2_tables() -> None:
         "\\begin{table}[h]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{2pt}\n% bold: none (one row per training step)\n"
         "\\begin{tabular}{llllll}\n\\toprule\nStep & $\\langle\\nabla g,\\delta\\rangle$, $t{=}\\pm0.1$ & $t{=}\\pm0.05$ & $t{=}\\pm0.01$ & $\\Delta g$ & Remainder \\\\\n\\midrule\n" + "\n".join(body) +
         "\n\\bottomrule\n\\end{tabular}\n\\caption{Whole-run update direction (Proposition~3 with the realized update of the whole AdamW run, not one optimizer step). $\\delta$: the step's whole "
-        "LoRA update; $\\theta(t)=\\theta+t\\delta$ is exact for a LoRA adapter, so $\\langle\\nabla g,\\delta\\rangle$ is the central difference of "
+        "LoRA update; $t$ multiplies the effective weight change $sBA$, not $A$ or $B$, so $\\theta(t)=\\theta+t\\delta$ is exact, so $\\langle\\nabla g,\\delta\\rangle$ is the central difference of "
         "$g$ at $t=\\pm0.1$ (smaller $t$: the same estimate at $\\pm0.05$ and $\\pm0.01$, three steps; at $\\pm0.01$ bf16 noise dominates); $\\Delta g=g(1)-g(0)$; remainder: $\\Delta g-\\langle\\nabla g,\\delta\\rangle$. $g$ as in Table~\\ref{tab:coupling}, "
         "256 requests. $\\Delta g$ keeps the adapter unmerged, as training ran; merging it into bf16 weights, as Table~\\ref{tab:coupling} does, "
         "lowers $g$ at the end by \\nMergeLo{} to \\nMergeHi{} on DPO, SwiPO-S and SwiPO-R and reproduces Table~\\ref{tab:coupling} exactly. "
-        "SimPO and KTO adapters were not on the backup disk. 95\\% BCa half-widths. No bold.}\n\\label{tab:update}\n\\end{table}\n")
+        "95\\% BCa half-widths. No bold.}\n\\label{tab:update}\n\\end{table}\n")
     aj = PL / "lambda" / "lambda.json"
     a = json.load(open(aj))["models"] if aj.exists() else {}
     lam = {"CITA_Instruct_Chain_noKL": "$0$", "CITA_Instruct_Chain": "$1\\times$", "CITA_Instruct_Chain_lam10x": "$10\\times$",

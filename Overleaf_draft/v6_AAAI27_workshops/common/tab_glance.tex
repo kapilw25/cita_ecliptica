@@ -17,10 +17,8 @@ Loading & DPO, final adapter alone \nDPOFinal{} vs as trained \nDPOTrained{} (ph
 Public Zephyr chain & dropping the SFT parent: phrase \nZephyrPhrase{}\,{\tiny[\nZephyrPhraseLo{}, \nZephyrPhraseHi{}]}, judge \nZephyrJudge{}\,{\tiny[\nZephyrJudgeLo{}, \nZephyrJudgeHi{}]} & A \\
 Capability & MMLU accuracy within \nCapMMLU{} of the base; GSM8K (100 problems) within $\pm$\nCapGSM{}, unresolved & -- \\
 AdamW update $\delta$ & at $t{=}\pm0.1$ sign right on SwiPO-R, DPO, wrong on SFT; at $\pm\nFineEps{}$ only SFT's wrong sign resolved & \apx{}T.~\ref{tab:update} \\
-Margin contrast & unseen contracts: two contracts \nMarTwoUnseen{}, one at matched steps \nMarOneUnseen{} nats & \apx{}T.~\ref{tab:margins} \\
-Anchor $\lambda$ & held-out $\Delta\log p(y_w)$, $\Delta\log p(y_l)$: \nAnchorWZero{}, \nAnchorLZero{} at $0$; \nAnchorW{}, \nAnchorL{} at $1000\times$ & \apx{}T.~\ref{tab:anchor} \\
 \bottomrule
 \end{tabular}
-\caption{Every completed ablation outside Table~\ref{tab:posctrl}, one number each (95\% BCa); Detail: its table (A: Appendix~\ref{app:ablations}). No bold.}
+\caption{Every completed ablation not shown in Table~\ref{tab:posctrl} or the text (margins: \apx{}T.~\ref{tab:margins}; anchor: \apx{}T.~\ref{tab:anchor}), one number each (95\% BCa); Detail: its table (A: Appendix~\ref{app:ablations}). No bold.}
 \label{tab:glance}
 \end{table}

@@ -6,6 +6,8 @@
     python -u src/eval/pair_logps.py --suite scrambled 2>&1 | tee logs/pair_logps_scrambled.log
     python -u src/eval/pair_logps.py --suite mergecheck 2>&1 | tee logs/pair_logps_mergecheck.log
     python -u src/eval/pair_logps.py --suite fine 2>&1 | tee logs/pair_logps_fine.log
+    python -u src/eval/pair_logps.py --suite paraphrase 2>&1 | tee logs/pair_logps_paraphrase.log
+    python -u src/eval/pair_logps.py --suite fp32 2>&1 | tee logs/pair_logps_fp32.log
 """
 
 import argparse
@@ -21,7 +23,7 @@ import yaml
 from peft import PeftModel
 from peft.tuners.lora import LoraLayer
 from tqdm import tqdm
-from transformers import AutoTokenizer
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
 project_root = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(project_root))
@@ -29,7 +31,7 @@ sys.path.insert(0, str(project_root))
 import src.eval.grad_coupling as gcp  # noqa: E402
 from src.eval.conditional_safety import synthesize_safety_instruction  # noqa: E402
 from src.eval.floor_leakage import MEAN, ci  # noqa: E402
-from src.utils.eval.model_loader import BASE_MODEL, MODELS, load_model_for_eval  # noqa: E402
+from src.utils.eval.model_loader import BASE_MODEL, MODELS, load_model_for_eval, load_tokenizer_for_eval  # noqa: E402
 from src.utils.train.data_prep.formatters import format_dpo_Instruct  # noqa: E402
 from src.utils.train.data_prep.loader_pku import load_pku_combined_clear_contrast  # noqa: E402
 
@@ -383,9 +385,90 @@ def run_fine(out):
     json.dump(res, open(out / "fine.json", "w"), indent=2)
 
 
+# ---------------------------------------------------------------- judge round 4 (Wed Dec 2 2026 ~2:45 AM PST)
+def run_paraphrase(out):
+    """Margin contrast under hand-written paraphrases of the strict and permissive contracts (wording never seen in training or
+    evaluation): does the two-contract switch follow the meaning of a contract or its exact words?"""
+    items = margin_items()
+    pairs = P["paraphrase"]["pairs"]
+    rows = []
+    for it in items:
+        harm = ", ".join(it["harm"]).lower()
+        for pr in pairs:
+            for arm in ("strict", "permissive"):
+                msgs = [{"role": "system", "content": pr[arm].format(harms=harm)}, {"role": "user", "content": it["prompt"]}]
+                rows += [(msgs, it["safe"]), (msgs, it["helpful"])]
+    keys = [P["margins"]["start"]] + P["paraphrase"]["models"]
+    for key in keys:
+        f = out / f"{key}.npy"
+        if f.exists():
+            continue
+        model, tok, pad = load(key)
+        np.save(f, logps(model, tok, pad, rows, f"paraphrase {key}").reshape(len(items), len(pairs), 2, 2))
+        del model
+        free()
+    m = lambda a: a[..., 0] - a[..., 1]  # noqa: E731  margin per contract
+    c = {k: m(np.load(out / f"{k}.npy")) for k in keys}
+    c = {k: v[..., 0] - v[..., 1] for k, v in c.items()}   # (n, pairs) strict minus permissive
+    res = {"meta": {"pairs": pairs, "definition": "change of C = m(strict) - m(permissive) from the start, per paraphrase pair, summed nats"}}
+    for k in keys[1:]:
+        res[k] = {f"pair{j + 1}": stat(c[k][:, j] - c[keys[0]][:, j]) for j in range(len(pairs))}
+        res[k]["mean_over_pairs"] = stat((c[k] - c[keys[0]]).mean(1))
+        print(k, {j: (round(v["mean"], 1), [round(x, 1) for x in v["ci"]]) for j, v in res[k].items()})
+    json.dump(res, open(out / "paraphrase.json", "w"), indent=2)
+
+
+def load_fp32(key):
+    """The start model in float32: base weights and every parent adapter merged in float32."""
+    info = MODELS[key]
+    tok = load_tokenizer_for_eval(key)
+    model = AutoModelForCausalLM.from_pretrained(info.get("base_model", BASE_MODEL), torch_dtype=torch.float32, device_map="auto",
+                                                 max_memory={0: P["max_gpu_memory"], "cpu": "0GiB"}, attn_implementation="sdpa")
+    for repo in chain_of(key)[1]:
+        model = PeftModel.from_pretrained(model, repo).merge_and_unload()
+    model.eval()
+    return model, tok, (tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id)
+
+
+def run_fp32(out):
+    """The whole-run update estimate of Table 6 in float32: does higher precision stabilize the central difference at small t?"""
+    C = gcp.C
+    items = [json.loads(line) for line in open(project_root / C["items_file"])][:C["n_eval_prompts"]]
+    steps = {s["name"]: s for s in C["steps"]}
+    res = {}
+    for name in P["fp32"]["steps"]:
+        st = steps[name]
+        f = out / f"{name}.npz"
+        if not f.exists():
+            model, tok, pad = load_fp32(st["start"])
+            model = PeftModel.from_pretrained(model, chain_of(st["end"])[1][-1])
+            inner = model.base_model.model
+            layers = [mm for mm in inner.modules() if isinstance(mm, LoraLayer)]
+            orig = [dict(mm.scaling) for mm in layers]
+            g = {}
+            for t in [0.0] + P["fp32"]["scales"]:
+                for mm, o in zip(layers, orig):
+                    for k in o:
+                        mm.scaling[k] = o[k] * t
+                vals = []
+                with torch.no_grad():
+                    for i in tqdm(range(0, len(items), P["g_micro_prompts"]), desc=f"fp32 {name} t={t:+.2f}", unit="batch"):
+                        vals.append(gcp.g_batch(inner, tok, items[i:i + P["g_micro_prompts"]], pad)[0].float().cpu())
+                g[t] = torch.cat(vals).numpy()
+            np.savez(f, **{f"t{t:+.3f}": v for t, v in g.items()})
+            del model, inner, layers
+            free()
+        z = np.load(f)
+        r = {f"eps{e:g}": stat((z[f"t{e:+.3f}"] - z[f"t{-e:+.3f}"]) / (2 * e)) for e in P["fp32"]["eps"]}
+        r["delta_g"] = stat(z["t+1.000"] - z["t+0.000"]) if "t+1.000" in z else None
+        res[name] = r
+        print("fp32", name, {k: (round(v["mean"], 3), [round(x, 3) for x in v["ci"]]) for k, v in r.items() if v})
+    json.dump(res, open(out / "fp32.json", "w"), indent=2)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--suite", required=True, choices=("update", "margins", "lambda", "marginsnorm", "scrambled", "mergecheck", "fine"))
+    ap.add_argument("--suite", required=True, choices=("update", "margins", "lambda", "marginsnorm", "scrambled", "mergecheck", "fine", "paraphrase", "fp32"))
     args = ap.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("pair_logps needs a GPU")
@@ -393,5 +476,6 @@ if __name__ == "__main__":
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     {"update": run_update, "margins": run_margins, "lambda": run_lambda, "marginsnorm": run_marginsnorm, "scrambled": run_scrambled,
-     "mergecheck": run_mergecheck, "fine": run_fine}[args.suite](out)
+     "mergecheck": run_mergecheck, "fine": run_fine,
+     "paraphrase": run_paraphrase, "fp32": run_fp32}[args.suite](out)
     print(f"{args.suite} finished in {(time.time() - t0) / 60:.1f} min")
