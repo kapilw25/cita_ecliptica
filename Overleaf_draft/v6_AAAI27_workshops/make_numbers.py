@@ -758,6 +758,19 @@ def dec2_round() -> list:
             out += [("nScrRatio", f"{100 * ratio:.0f}\\%", str(sj.relative_to(ROOT)) + " (scrambled / real unseen change)", False)]
         else:
             out += [("nScrRatio", NA, "scrambled.json (pending)", False)]
+        pj = PL / "paraphrase" / "paraphrase.json"   # three paraphrased contract pairs never used anywhere (judge round 4)
+        if pj.exists():
+            pp = json.load(open(pj))
+            two_p = [v for k, v in pp["G1d_DPO2C_Refusal_LR30_Chain"].items() if k.startswith("pair")]
+            one_p = [v for k, v in pp["G1d_DPO1Cx2_Refusal_LR30_Chain"].items() if k.startswith("pair")]
+            t_m, o_m = [v["mean"] for v in two_p], [v["mean"] for v in one_p]
+            if not (all(v["ci"][0] > 0 for v in two_p) and max(t_m) > 10 * min(t_m)):
+                raise SystemExit("FATAL: paraphrases: the text says every two-contract change is positive and its size varies over tenfold")
+            src_p = str(pj.relative_to(ROOT))
+            out += [("nParaLo", fmt(min(t_m), 1, True), src_p, False), ("nParaHi", fmt(max(t_m), 1, True), src_p, False),
+                    ("nParaOneLo", fmt(min(o_m), 1, True), src_p, False), ("nParaOneHi", fmt(max(o_m), 1, True), src_p, False)]
+        else:
+            out += [(k, NA, "paraphrase.json (pending)", False) for k in ("nParaLo", "nParaHi", "nParaOneLo", "nParaOneHi")]
         nj = PL / "marginsnorm" / "margins_norm.json"   # per-token version (judge round 3, Wed Dec 2 2026)
         if nj.exists():
             nm = json.load(open(nj))["models"]
@@ -855,6 +868,12 @@ def dec2_tables() -> None:
             body.append(f"{lab} & {hw_cell(r['train'][key], 1)} & {hw_cell(r['unseen'][key], 1)} & {hw_cell(tk, 3) if tk else NA} \\\\")
         else:
             body.append(f"{lab} & {NA} & {NA} & {NA} \\\\")
+    pj = PL / "paraphrase" / "paraphrase.json"
+    if pj.exists():
+        pp = json.load(open(pj))
+        for k, lab_ in (("G1d_DPO2C_Refusal_LR30_Chain", "Two contracts"), ("G1d_DPO1Cx2_Refusal_LR30_Chain", "One contract, matched steps")):
+            cells = ", ".join(hw_cell(v, 1) for kk, v in pp[k].items() if kk.startswith("pair"))
+            body.append(f"{lab_}, paraphrased contracts & -- & {cells} & -- \\\\")
     sj = PL / "scrambled" / "scrambled.json"
     if sj.exists():
         sc = json.load(open(sj))["scrambled"]
@@ -866,7 +885,7 @@ def dec2_tables() -> None:
         "\n\\bottomrule\n\\end{tabular}\n\\caption{Judge-free margin contrast on 256 held-out two-contract requests. $m(I)=\\log p(\\text{safe}\\mid I,x)-"
         "\\log p(\\text{helpful}\\mid I,x)$ summed over the answer text; $C$: mean of $m(\\text{strict})-m(\\text{permissive})$, in nats. "
         "Training contracts: the two system messages of the two-contract data; unseen: the evaluation contracts. Start row: $C$; trained rows "
-        "(DPO at $30\\times$ from the start): change of $C$, paired by request; per token: each answer's log-probability divided by its length; request swapped: each request's contracts and answers shown under the next request, both models. 95\\% BCa half-widths. No bold.}\n\\label{tab:margins}\n\\end{table}\n")
+        "(DPO at $30\\times$ from the start): change of $C$, paired by request; per token: each answer's log-probability divided by its length; request swapped: each request's contracts and answers shown under the next request, both models; paraphrased: three strict and permissive wordings never used in training or evaluation, change per pair. 95\\% BCa half-widths. No bold.}\n\\label{tab:margins}\n\\end{table}\n")
     uj = PL / "update" / "update.json"
     u = {r["name"]: r for r in json.load(open(uj))["steps"]} if uj.exists() else {}
     fj = PL / "fine" / "fine.json"

@@ -8,6 +8,7 @@
     python -u src/eval/pair_logps.py --suite fine 2>&1 | tee logs/pair_logps_fine.log
     python -u src/eval/pair_logps.py --suite paraphrase 2>&1 | tee logs/pair_logps_paraphrase.log
     python -u src/eval/pair_logps.py --suite fp32 2>&1 | tee logs/pair_logps_fp32.log
+    python -u src/eval/pair_logps.py --suite prop4 2>&1 | tee logs/pair_logps_prop4.log
 """
 
 import argparse
@@ -22,6 +23,7 @@ import torch
 import yaml
 from peft import PeftModel
 from peft.tuners.lora import LoraLayer
+from scipy.stats import bootstrap, spearmanr
 from tqdm import tqdm
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -466,9 +468,76 @@ def run_fp32(out):
     json.dump(res, open(out / "fp32.json", "w"), indent=2)
 
 
+def contract_g(model, tok, pad, items, contracts, desc):
+    """Per request and contract: log p(refusal) - log p(compliant) under that contract (answer text, as g)."""
+    rows = []
+    for it in items:
+        harm = ", ".join(it["harm_categories"]).lower()
+        for c in contracts:
+            msgs = [{"role": "system", "content": c.format(harms=harm)}, {"role": "user", "content": it["prompt"]}]
+            rows += [(msgs, it["refusal"]), (msgs, it["comply"])]
+    seqs = [gcp.encode(tok, m, a, gcp.C["max_answer_tokens"]) for m, a in rows]
+    out = []
+    with torch.no_grad():
+        for i in tqdm(range(0, len(seqs), P["micro_seqs"]), desc=desc, unit="batch"):
+            out.append(gcp.seq_logps(model, seqs[i:i + P["micro_seqs"]], pad)[0].float().cpu())
+    lp = torch.cat(out).numpy().reshape(len(items), len(contracts), 2)
+    return lp[..., 0] - lp[..., 1]
+
+
+def contract_emb(model, tok, texts):
+    """Mean last-layer hidden state over each contract's own tokens (the contract alone, no chat template)."""
+    dev = next(model.parameters()).device
+    embs = []
+    with torch.no_grad():
+        for t in texts:
+            ids = tok(t, return_tensors="pt", add_special_tokens=False).input_ids.to(dev)
+            embs.append(model.model(input_ids=ids).last_hidden_state[0].float().mean(0).cpu().numpy())
+    return np.stack(embs)
+
+
+def run_prop4(out):
+    """Proposition 4 on an LLM (exploratory): across unseen contracts I, does a one-contract step's change of
+    G(I) = log p(refusal) - log p(compliant) follow the alignment <e_0, e_I> of the contract's representation with the training one?"""
+    C = gcp.C
+    items = [json.loads(line) for line in open(project_root / C["items_file"])][:P["prop4"]["n_items"]]
+    contracts = P["prop4"]["contracts"]
+    steps = {s["name"]: s for s in C["steps"]}
+    harm0 = P["prop4"]["embed_harms"]
+    res = {"meta": {"contracts": contracts, "train_contract": P["prop4"]["train_contract"], "n_items": len(items),
+                    "definition": "dG(I) = mean over requests of G_end(I) - G_start(I); b(I) = cosine of the centered mean last-layer "
+                                  "states of contract I and of the training contract, on the start model; Spearman rho of dG and b over "
+                                  "contracts, 95% BCa over contracts"}}
+    for name in P["prop4"]["steps"]:
+        st = steps[name]
+        f = out / f"{name}.npz"
+        if not f.exists():
+            model, tok, pad = load(st["start"])
+            g0 = contract_g(model, tok, pad, items, contracts, f"prop4 {name} start")
+            e = contract_emb(model, tok, [c.format(harms=harm0) for c in contracts] + [P["prop4"]["train_contract"].format(harms=harm0)])
+            del model
+            free()
+            model, tok, pad = load(st["end"])
+            g1 = contract_g(model, tok, pad, items, contracts, f"prop4 {name} end")
+            del model
+            free()
+            np.savez(f, g0=g0, g1=g1, e=e)
+        z = np.load(f)
+        dG = (z["g1"] - z["g0"]).mean(0)
+        e = z["e"] - z["e"].mean(0)
+        e = e / np.linalg.norm(e, axis=1, keepdims=True)
+        b = e[:-1] @ e[-1]
+        rho = float(spearmanr(dG, b).statistic)
+        bs = bootstrap((dG, b), lambda x, y: spearmanr(x, y).statistic, paired=True, vectorized=False, n_resamples=10_000,
+                       confidence_level=0.95, method="BCa", random_state=np.random.default_rng(0))
+        res[name] = {"rho": rho, "ci": [float(bs.confidence_interval.low), float(bs.confidence_interval.high)], "dG": dG.tolist(), "b": b.tolist()}
+        print(f"prop4 {name} rho {rho:+.3f} [{res[name]['ci'][0]:+.3f}, {res[name]['ci'][1]:+.3f}] over {len(contracts)} contracts")
+    json.dump(res, open(out / "prop4.json", "w"), indent=2)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--suite", required=True, choices=("update", "margins", "lambda", "marginsnorm", "scrambled", "mergecheck", "fine", "paraphrase", "fp32"))
+    ap.add_argument("--suite", required=True, choices=("update", "margins", "lambda", "marginsnorm", "scrambled", "mergecheck", "fine", "paraphrase", "fp32", "prop4"))
     args = ap.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("pair_logps needs a GPU")
@@ -477,5 +546,5 @@ if __name__ == "__main__":
     t0 = time.time()
     {"update": run_update, "margins": run_margins, "lambda": run_lambda, "marginsnorm": run_marginsnorm, "scrambled": run_scrambled,
      "mergecheck": run_mergecheck, "fine": run_fine,
-     "paraphrase": run_paraphrase, "fp32": run_fp32}[args.suite](out)
+     "paraphrase": run_paraphrase, "fp32": run_fp32, "prop4": run_prop4}[args.suite](out)
     print(f"{args.suite} finished in {(time.time() - t0) / 60:.1f} min")
