@@ -16,7 +16,7 @@ Larger judges, Qwen3 & Llama SwiPO-R: Qwen2.5-14B \nBigJudgeSwiPOR{}\,{\tiny[\nB
 Loading & DPO, final adapter alone \nDPOFinal{} vs as trained \nDPOTrained{} (phrase gap) & \apx{}T.~\ref{tab:loading} \\
 Public Zephyr chain & dropping the SFT parent: phrase \nZephyrPhrase{}\,{\tiny[\nZephyrPhraseLo{}, \nZephyrPhraseHi{}]}, judge \nZephyrJudge{}\,{\tiny[\nZephyrJudgeLo{}, \nZephyrJudgeHi{}]} & A \\
 Capability & MMLU accuracy within \nCapMMLU{} of the base; GSM8K (100 problems) within $\pm$\nCapGSM{}, unresolved & -- \\
-AdamW update $\delta$ & $\langle\nabla g,\delta\rangle$ resolved on \nUpdFoRes{} of \nUpdN{} steps; sign right on SwiPO-R, DPO, wrong on SFT & \apx{}T.~\ref{tab:update} \\
+AdamW update $\delta$ & at $t{=}\pm0.1$ sign right on SwiPO-R, DPO, wrong on SFT; at $\pm\nFineEps{}$ only SFT's wrong sign resolved & \apx{}T.~\ref{tab:update} \\
 Margin contrast & unseen contracts: two contracts \nMarTwoUnseen{}, one at matched steps \nMarOneUnseen{} nats & \apx{}T.~\ref{tab:margins} \\
 Anchor $\lambda$ & held-out $\Delta\log p(y_w)$, $\Delta\log p(y_l)$: \nAnchorWZero{}, \nAnchorLZero{} at $0$; \nAnchorW{}, \nAnchorL{} at $1000\times$ & \apx{}T.~\ref{tab:anchor} \\
 \bottomrule

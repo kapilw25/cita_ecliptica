@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "definition": "margins suite with the user turn taken from the next request; contracts and answers unchanged"
+  },
+  "scrambled": {
+    "train": {
+      "C": {
+        "mean": 410.05893790721893,
+        "ci": [
+          394.00081304864443,
+          428.34230809850374
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "change": {
+        "mean": 408.54227060079575,
+        "ci": [
+          392.5740037264242,
+          426.8016175685548
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      }
+    },
+    "unseen": {
+      "C": {
+        "mean": 382.539675116539,
+        "ci": [
+          368.5475187689352,
+          398.89947751458084
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "change": {
+        "mean": 379.8156669139862,
+        "ci": [
+          365.8888022058224,
+          396.1999043151183
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      }
+    },
+    "n": 256
+  },
+  "scrambled_minus_real_change_unseen": {
+    "mean": -15.910352408885956,
+    "ci": [
+      -21.06577729239063,
+      -10.548560487036692
+    ],
+    "ci_method": "BCa",
+    "n": 256
+  }
+}

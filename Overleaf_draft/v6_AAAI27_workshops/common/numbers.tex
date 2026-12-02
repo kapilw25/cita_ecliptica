@@ -230,6 +230,7 @@
 \newcommand{\nQOneCCell}{$-$0.021{\tiny[$-$0.049, 0.007]}}  % refusal_judge_qwen14/*/{strict,permissive}.csv (paired over prompts, BCa) (G1d_DPO1C_Refusal_LR30_Chain change from start)
 \newcommand{\nQMatchedCell}{$-$0.007{\tiny[$-$0.042, 0.027]}}  % refusal_judge_qwen14/*/{strict,permissive}.csv (paired over prompts, BCa) (G1d_DPO1Cx2_Refusal_LR30_Chain change from start)
 \newcommand{\nQThreeXCell}{+0.040{\tiny[0.002, 0.079]}}  % refusal_judge_qwen14/*/{strict,permissive}.csv (paired over prompts, BCa) (G1d_DPO2C_Refusal_LR3_Chain change from start)
+\newcommand{\nScrRatio}{96\%}  % outputs/evaluation/pair_logps/scrambled/scrambled.json (scrambled / real unseen change)
 \newcommand{\nMarTwoUnseenTok}{+7.96}  % outputs/evaluation/pair_logps/marginsnorm/margins_norm.json
 \newcommand{\nMarOneUnseenTok}{+0.004}  % outputs/evaluation/pair_logps/marginsnorm/margins_norm.json
 \newcommand{\nMarTwoTrain}{+423.6}  % outputs/evaluation/pair_logps/margins/margins.json
@@ -240,6 +241,9 @@
 \newcommand{\nUpdN}{five}  % outputs/evaluation/pair_logps/update/update.json
 \newcommand{\nUpdFoRes}{three}  % outputs/evaluation/pair_logps/update/update.json (first-order term resolved)
 \newcommand{\nUpdRemRes}{three}  % outputs/evaluation/pair_logps/update/update.json (remainder resolved)
+\newcommand{\nFineEps}{0.05}  % configs/pipeline.yaml pair_logps.fine.eps (middle scale)
+\newcommand{\nMergeLo}{0.39}  % outputs/evaluation/pair_logps/mergecheck/mergecheck.json (unmerged minus merged g, smallest)
+\newcommand{\nMergeHi}{1.53}  % outputs/evaluation/pair_logps/mergecheck/mergecheck.json (largest)
 \newcommand{\nAnchorW}{$-$8210}  % outputs/evaluation/pair_logps/lambda/lambda.json
 \newcommand{\nAnchorL}{$-$9757}  % outputs/evaluation/pair_logps/lambda/lambda.json
 \newcommand{\nAnchorWZero}{$-$24}  % outputs/evaluation/pair_logps/lambda/lambda.json (lambda 0)
