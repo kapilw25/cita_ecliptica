@@ -2,41 +2,53 @@
 
 ## Official reviews of earlier versions (attach every file listed here in Step 3)
 
-| Venue | Reviewer | File |
+| Venue | Decision | File |
 |---|---|---|
-| ARR March 2026, submission 500 | gMno (overall 2, soundness 2) | [Reviewer_gMno.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/feedback_official/Reviewer_gMno.md) |
-| ARR March 2026, submission 500 | KpHA (overall 3.5, soundness 4) | [Reviewer_KpHA.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/feedback_official/Reviewer_KpHA.md) |
-| ARR March 2026, submission 500 | shuX (overall 2, soundness 2.5) | [Reviewer_shuX.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/feedback_official/Reviewer_shuX.md) |
+| ACL ARR 2026 March, submission 500 | Resubmit next cycle (meta-review 2; reviewers gMno 2, KpHA 3.5, shuX 2) | [ACL_ARR_2026_March.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/official_review/ACL_ARR_2026_March.md) |
 
+The file holds the area chair's meta-review, the 3 reviews and the authors' replies; only the area chair's and reviewers' text counts.
 Our own condensed list of their 29 issues (not an official review, do not attach): [summary.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/feedback_official/summary.md).
 Add a row here when another venue's official reviews arrive; Step 3 reads every file in this table.
 
 Updated Tue Dec 1 2026, ~7:10 PM PST (owner: strictly follow the official feedback in feedback_official/): Step 3 now judges each draft as 3 reviewers and an area chair in the official ARR review layout, checks every concern of the 3 official ARR reviews, and keeps the accepted papers only as a head-to-head calibration (no scores); drafts are named by venue.
 
+Updated Tue Dec 1 2026, ~10:20 PM PST (owner): Step 1 calibrates on 10 accepted AAAI-26 workshop papers (the 3 TrustAgent papers, 3 from AIR-FM for Bench2Evidence and 4 from FAST for MATH4AI; Sources at the end); the official reviews are the one ARR page in official_review/ (meta-review and 3 reviews); every step asks for answers explained with colorful emojis.
+
 Use a FRESH chat in each of ChatGPT, Claude and Gemini. Send STEP 1, wait for the answer, then STEP 2, wait, then STEP 3.
 Attach the files with the chat's paperclip button (open each link below and use GitHub's download button):
 
-- STEP 1 attachment: [aaai26ws_trustagent_00_combined_3short.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/feedback/input/prev_acceptances/pdf/aaai26ws_trustagent_00_combined_3short.pdf): the 3 SHORT papers (about 4 pages of main text) accepted at the AAAI-26 workshop "How Can We Trust and Control Agentic AI?", 23 pages, 3.6 MB (owner pick Fri Nov 27 2026: calibrate on short papers only, since our drafts are 4 pages). Paper 1 starts on page 1, paper 2 on page 6, paper 3 on page 18.
+- STEP 1 attachment: `aaai_ws_00_combined_10papers_swipo.pdf` (10 SHORT papers accepted at AAAI-26 workshops, 74 pages, 6.2 MB): the **Save PDF** button on the SwiPO card of the Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b) page. It is kept out of git because the papers are by other authors and two are CC BY-NC (owner pick Tue Dec 1 2026: 10 papers, as in the other projects; the earlier 3-paper file stays in prev_acceptances/pdf/). Page ranges are in Step 1.
 - STEP 2 attachment: none (venue context only)
-- STEP 3 attachments: the 3 official review files in the Official reviews table below, and one PDF per open venue (each is the draft for that venue; both built from one shared source, all gates pass; LoyalAgents and MultiRobust are submitted and frozen, so they are no longer judged):
+- STEP 3 attachments: the official review file in the Official reviews table above, and one PDF per open venue (each is the draft for that venue; both built from one shared source, all gates pass; LoyalAgents and MultiRobust are submitted and frozen, so they are no longer judged):
   1. Bench2Evidence: [v6_Bench2Evidence_4page/0_main.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf)
   2. MATH4AI: [v7_MATH4AI_4page/0_main.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.pdf)
 
 Save each model's Step 3 answer split per draft, as in p03: `Overleaf_draft/v6_AAAI27_workshops/feedback/output/<draft>/by_<model>.md` (the shared parts in every file, that draft's parts only); its Step 1 and Step 2 answers go to `feedback/output/v6_Bench2Evidence_4page/by_<model>/step1.md` and `step2.md` (`<model>` = chatgpt, claude, gemini).
 
 
-## STEP 1 (attach the combined PDF of 3 short accepted papers)
+## STEP 1 (attach the combined PDF of 10 short accepted papers)
 
 ```text
-You are a senior program-committee member for AAAI workshops on AI safety, alignment and
-trustworthy agents. The attached PDF joins 3 SHORT papers (about 4 pages of main text each)
-ACCEPTED at an AAAI-26 workshop ("How Can We Trust and Control Agentic AI?"), in this order:
-(1) The Trust Paradox: When Over-Alignment Reduces Human Trust in Agentic AI (starts page 1),
-(2) When Refusals Fail: Unstable Safety Mechanisms in Long-Context LLM Agents (page 6),
-(3) From Biased Chatbots to Biased Agents: Examining Role Assignment Effects on LLM Agent
-Robustness (page 18).
+[explain answers with colorful emojis (though not official)]
+You are a senior program-committee member for AAAI workshops on AI safety, alignment, evaluation
+and the mathematical foundations of AI agents. The attached 74-page PDF joins 10 SHORT papers
+(about 4 pages of main text each) ACCEPTED at AAAI-26 workshops, grouped by the venue type they
+calibrate (page ranges are pages of the combined PDF):
+Group A, trustworthy and controllable agents ("How Can We Trust and Control Agentic AI?", TrustAgent):
+(1) The Trust Paradox: When Over-Alignment Reduces Human Trust in Agentic AI, pp. 1-5
+(2) When Refusals Fail: Unstable Safety Mechanisms in Long-Context LLM Agents, pp. 6-17
+(3) From Biased Chatbots to Biased Agents: Examining Role Assignment Effects on LLM Agent Robustness, pp. 18-23
+Group B, evaluation reliability (for Bench2Evidence; AIR-FM, Assessing and Improving Reliability of Foundation Models):
+(4) Beyond Blind Spots: Analytic Hints for Mitigating LLM-Based Evaluation Pitfalls, pp. 24-27 (poster)
+(5) LLMs are Overconfident: Evaluating Confidence Interval Calibration with FermiEval, pp. 28-35 (oral)
+(6) Quantifying Conversational Reliability of Large Language Models under Multi-Turn Interaction, pp. 36-45 (poster)
+Group C, mathematical foundations of agents (for MATH4AI; FAST, Foundations of Agentic Systems Theory):
+(7) Does Self-Evaluation Enable Wireheading in Language Models?, pp. 46-51 (contributed talk)
+(8) Sequential Causal Normal Form Games: Theory, Computation, and Strategic Signaling, pp. 52-58 (poster)
+(9) The Seeds of Scheming: Weakness of Will in the Building Blocks of Agentic Systems, pp. 59-69 (contributed talk)
+(10) Constrained Process Maps for Multi-Agent Generative AI Workflows, pp. 70-74 (poster)
 
-Read all 3. Then write a calibration sheet I will use to judge new 4-page papers:
+Read all 10. Then write a calibration sheet I will use to judge new 4-page papers:
 
 1. For each paper, 3 lines: core claim, the main evidence (tables/figures), and what most
    likely got it accepted.
@@ -50,6 +62,8 @@ Read all 3. Then write a calibration sheet I will use to judge new 4-page papers
    taxonomies, and whether it separates serious failures from minor ones.
 7. What a 4-page paper must show to be accepted, and what it may leave out (baselines,
    ablations, appendix material).
+8. For each group A to C: what that community's reviewers reward most, and how its bar differs
+   from the other groups (for example, how much proof Group C expects next to experiments).
 
 Be concrete, cite page numbers. Do not judge any other paper yet; I will send it next.
 ```
@@ -57,6 +71,7 @@ Be concrete, cite page numbers. Do not judge any other paper yet; I will send it
 ## STEP 2 (no attachment: the 2 venues)
 
 ```text
+[explain answers with colorful emojis (though not official)]
 Next I will send 2 versions of one study, "SwiPO", each tailored to one AAAI-27 venue that is
 still open. Read the 2 venue descriptions below and keep them in mind; do not judge anything
 yet. Reply with one short paragraph per venue saying what its reviewers will look for first.
@@ -94,12 +109,13 @@ versions load only each model's final adapter, which these drafts correct. Each 
 and results sections; each venue gets its own title, abstract, introduction and framing.
 ```
 
-## STEP 3 (attach the 2 PDFs and the 3 official review files)
+## STEP 3 (attach the 2 PDFs and the official review file)
 
 ```text
+[explain answers with colorful emojis (though not official)]
 Now judge the 2 attached PDFs: the Bench2Evidence draft and the MATH4AI draft of SwiPO, one per venue from Step 2. Also
-attached: the 3 official reviews of an earlier version of this work (ARR March 2026, submission 500, reviewers gMno,
-KpHA and shuX). Follow those official reviews strictly: write in their layout and check every one of their concerns.
+attached: the official reviews of an earlier version of this work (ARR March 2026, submission 500: the area chair's
+meta-review and reviewers gMno, KpHA and shuX; the authors' replies in that file do not count). Follow those official reviews strictly: write in their layout and check every one of their concerns.
 Use your Step 1 calibration sheet only in Part 4. Always name a draft by its venue, never by a folder code.
 
 Rules for every part: be specific and honest. Cite page, section, table, figure or quoted sentence for every point. Do not
@@ -183,16 +199,16 @@ PART 3. Finish, per draft, in this order:
 - Feasible improvements before the deadline.
 - Fundamental weaknesses that cannot be resolved before submission.
 
-PART 4. Calibration against the 3 accepted short papers of Step 1 (never used for the decision in Parts 1 to 3)
+PART 4. Calibration against the 10 accepted short papers of Step 1 (never used for the decision in Parts 1 to 3)
 RANKING RULE for this part: give no scores and no percentages. Every judgment is a head-to-head comparison of each
-draft with each of the 3 accepted papers, each accepted paper judged as if it were submitted to that draft's venue
-today. Each cell says "Draft wins", "Tie" or "Paper wins". Each row ends with "Draft wins W of 3 (ties T, loses L)": a
-bigger W is better, 3 of 3 is the best.
+draft with each of the 10 accepted papers, each accepted paper judged as if it were submitted to that draft's venue
+today. Each cell says "Draft wins", "Tie" or "Paper wins". Each row ends with "Draft wins W of 10 (ties T, loses L)": a
+bigger W is better, 10 of 10 is the best.
 4A. Acceptance: one table, accepted paper | Bench2Evidence draft ahead of it? | MATH4AI draft ahead of it? | one-line
-why; then, for each draft, "Draft wins W of 3 (ties T, loses L)" and one paragraph on why.
+why; then, for each draft, "Draft wins W of 10 (ties T, loses L)" and one paragraph on why.
 4B. Ten rubrics: choose the 10 rubrics reviewers for these venues weigh most for this paper (justify each in one line).
 Head-to-head table: two rows per rubric (one per draft), one column per accepted paper, each cell Draft wins / Tie /
-Paper wins, and a last column "Draft wins W of 3" for that row.
+Paper wins, and a last column "Draft wins W of 10" for that row.
 4C. Start with YES or NO on its own line: is any NEW GPU run needed? Say YES only when a run removes a FATAL or MAJOR
 ground that a text, proof or table fix with existing numbers cannot. Then: which of the Part 2 improvements would also
 turn cells into "Draft wins", per draft, ranked by how many; plus what to CUT to make room.
@@ -229,3 +245,21 @@ ROI first (acceptance gain per GPU hour):
 (Bench2Evidence by Dec 8; MATH4AI by Dec 2 only if the run takes a few hours): task | draft | section, table or appendix
 where the result goes | what to cut | what the draft says if the result is negative.
 ```
+
+## Sources (checked Tue Dec 1, 2026)
+
+<!-- joined-words: off --> <!-- why: paper titles and workshop names are quoted verbatim -->
+| # | Paper | Accepted at | Official list | Public copy | Licence | Main text |
+|---|---|---|---|---|---|---|
+| 1 | The Trust Paradox | TrustAgent, AAAI-26 | [list](https://trustagenticai.github.io/AAAI2026/paper.html) | earlier 3-paper file in prev_acceptances/pdf/ | not recorded | about 4 p |
+| 2 | When Refusals Fail | TrustAgent, AAAI-26 | [list](https://trustagenticai.github.io/AAAI2026/paper.html) | earlier 3-paper file in prev_acceptances/pdf/ | not recorded | about 4 p |
+| 3 | From Biased Chatbots to Biased Agents | TrustAgent, AAAI-26, poster | [OpenReview](https://openreview.net/forum?id=WavZ34iiGB) | [arXiv](https://arxiv.org/abs/2602.12285) | CC BY 4.0 | 4.0 p |
+| 4 | Beyond Blind Spots | AIR-FM, AAAI-26, poster | [list](https://llmrel.github.io/accepted-papers/) | [arXiv](https://arxiv.org/abs/2512.16272v2) | CC BY 4.0 | 3.5 p |
+| 5 | LLMs are Overconfident (FermiEval) | AIR-FM, AAAI-26, oral | [list](https://llmrel.github.io/accepted-papers/) | [arXiv](https://arxiv.org/abs/2510.26995v1) | CC BY 4.0 | 3.9 p |
+| 6 | Quantifying Conversational Reliability | AIR-FM, AAAI-26, poster | [list](https://llmrel.github.io/accepted-papers/) | [arXiv](https://arxiv.org/abs/2603.01423v1) | CC BY-NC-SA 4.0 | 4.0 p |
+| 7 | Does Self-Evaluation Enable Wireheading? | FAST, AAAI-26, contributed talk | [list](https://fast-workshop.github.io/aaai2026/) | [arXiv](https://arxiv.org/abs/2511.23092v2) | CC BY 4.0 | 4.1 p |
+| 8 | Sequential Causal Normal Form Games | FAST, AAAI-26, poster | [list](https://fast-workshop.github.io/aaai2026/) | [arXiv](https://arxiv.org/abs/2511.06934v2) | CC BY 4.0 | 4.0 p |
+| 9 | The Seeds of Scheming | FAST, AAAI-26, contributed talk | [list](https://fast-workshop.github.io/aaai2026/) | [arXiv](https://arxiv.org/abs/2512.05449v1) | CC BY-NC-ND 4.0 | 4.0 p |
+| 10 | Constrained Process Maps | FAST, AAAI-26, poster | [list](https://fast-workshop.github.io/aaai2026/) | [arXiv](https://arxiv.org/abs/2602.02034v1) | CC BY 4.0 | 3.6 p |
+
+Main text is measured to the References heading in two-column AAAI layout. No paper of the 2026 MATH4AI edition met the 4-page rule with a confirmed acceptance, so Group C comes from FAST. Posters at FAST are the accepted papers that are not among its contributed talks.
