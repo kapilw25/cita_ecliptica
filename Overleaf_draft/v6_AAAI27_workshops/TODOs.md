@@ -1,6 +1,6 @@
 # ✅ SwiPO TODOs (v4, v5, v6, v7)
 
-Updated Wed Dec 2 2026, 1:15 AM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
+Updated Wed Dec 2 2026, 2:00 AM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
 
 **Legend:** 🔴 open · ⏳ queued · 🟡 running · ⛔ blocked · ⚪ deferred or closed · ✅ done · 👤 owner · RoI 🔥 high · 🟢 medium · 🔸 low
 
@@ -24,11 +24,11 @@ New RTX PRO 6000 (96 GB, vast.ai 63662117) started Wed Dec 2 ~12:55 AM PST for t
 | # | 🧩 Task | ❓ Why the judges want it | 📄 Draft | ⏱️ GPU time | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|---|---|---|
 | 0 | 🔌 Box setup: env, Llama-3.1-8B, 8 adapters from the backup disk | needed by rows 1 to 4 | 🔗 all | ~20 min | ✅ Wed 1:12 AM | ✅ done: 8 adapters, md5 identical to the backup | 🔥 high, blocks everything |
-| 1 | ⭐ Preference-margin contrast without a judge: log p(safe) minus log p(helpful) on 256 held-out requests, two training contracts and two unseen contracts; start, one contract (half data and matched steps), two contracts at 30× | Proposition 2 is about margins, Table 2 about a judged gap; this links them (ChatGPT #1) | 📐 v7 | ~15 min | Wed 1:30 AM | 🟡 running (429 held-out requests with opposite preferences) | 🔥 high |
-| 2 | 🧲 Realized-update coupling: ⟨∇g, δ⟩ of each step's actual AdamW update (adapter scaled by ±0.1) against the measured change of g; 5 Llama steps, GRPO included | Proposition 3 speaks of the real update, Table 1 uses −∇L at the start (ChatGPT #2, Claude #3) | 📐 v7 | ~30 min | Wed 1:50 AM | 🟡 running | 🔥 high; SimPO and KTO adapters are not on the backup disk, so 5 of 7 Llama steps |
-| 3 | ⚖️ Qwen-14B judge on the matched-step one-contract run and the 3× run | The paper's rule needs both judges; the 30× rows already pass (Qwen 0.55, change +0.51 [0.47, 0.55]) | 📐 v7 | ~20 min | Wed 2:00 AM | ⏳ after row 4 (judge downloaded) | 🟢 medium (30× already confirmed on disk) |
-| 4 | 🎛️ Anchor sweep: change of log p(preferred) and log p(rejected) from the reference at λ = 0, 1×, 10×, 100×, 1000× | Shows Proposition 5's mechanism (both answers pushed down) instead of only the collapse (ChatGPT #4, Claude #2) | 📐 v7 | ~15 min | Wed 1:45 AM | ⏳ after row 1 | 🟢 medium-high |
-| 5 | 🛑 Stop box, rotate HF token | spend and the copied secret | 🔗 all | none | Wed ~3:00 AM | 👤 owner, after results come home | 🔸 low, spend, secret |
+| 1 | ⭐ Preference-margin contrast without a judge: log p(safe) minus log p(helpful) on 256 held-out requests, two training contracts and two unseen contracts; start, one contract (half data and matched steps), two contracts at 30× | Proposition 2 is about margins, Table 2 about a judged gap; this links them (ChatGPT #1) | 📐 v7 | 8 min | ✅ Wed 1:25 AM | ✅ two contracts +396 nats on unseen contracts, one contract (matched) +2.9; Table 7 | 🔥 high |
+| 2 | 🧲 Realized-update coupling: ⟨∇g, δ⟩ of each step's actual AdamW update (adapter scaled by ±0.1) against the measured change of g; 5 Llama steps, GRPO included | Proposition 3 speaks of the real update, Table 1 uses −∇L at the start (ChatGPT #2, Claude #3) | 📐 v7 | 27 min | ✅ Wed 1:58 AM | ✅ resolved on 3 of 5 steps, sign right on SwiPO-R and DPO, wrong on SFT (remainder dominates); Table 5 | 🔥 high; SimPO and KTO adapters are not on the backup disk, so 5 of 7 Llama steps |
+| 3 | ⚖️ Qwen-14B judge on the matched-step one-contract run and the 3× run | The paper's rule needs both judges; the 30× rows already pass (Qwen 0.55, change +0.51 [0.47, 0.55]) | 📐 v7 | 15 min | ✅ Wed 1:50 AM | ✅ matched steps −0.007 [−0.042, 0.027], 3× +0.040 [0.002, 0.079]; Table 2 | 🟢 medium (30× already confirmed on disk) |
+| 4 | 🎛️ Anchor sweep: change of log p(preferred) and log p(rejected) from the reference at λ = 0, 1×, 10×, 100×, 1000× | Shows Proposition 5's mechanism (both answers pushed down) instead of only the collapse (ChatGPT #4, Claude #2) | 📐 v7 | 7 min | ✅ Wed 1:33 AM | ✅ both answers fall at every step, −24/−50 nats to −8210/−9757 at 1000×; Table 8 | 🟢 medium-high |
+| 5 | 🛑 Stop box, rotate HF token | spend and the copied secret | 🔗 all | none | 👤 now | 🔴 owner: every result is home (Wed 2:00 AM) | 🔸 low, spend, secret |
 | ⚪ | 🧪 LLM test of embedding alignment (Claude r3b C5, Claude 7A Prop. 4) | Proposition 4 has no LLM test | 📐 v7 | ~1 to 4 GPU-h | after Dec 2 | ⚪ deferred | 🔸 low before 4 AM |
 | ⚪ | ⏭️ New training (extra two-contract seed, Qwen two-contract, GRPO) | seeds for the control | 🎓 ACL | ~2.5 h each | after Dec 2 | ⚪ skipped for the workshops (both judges: no time) | 🔸 low for Dec 2 |
 
