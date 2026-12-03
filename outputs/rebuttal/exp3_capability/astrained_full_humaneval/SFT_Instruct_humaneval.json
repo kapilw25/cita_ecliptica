@@ -1,0 +1,22 @@
+{
+  "method": "SFT_Instruct",
+  "task": "humaneval",
+  "num_fewshot": 0,
+  "limit": null,
+  "elapsed_s": 644.350706577301,
+  "results": {
+    "humaneval": {
+      "name": "humaneval",
+      "alias": "humaneval",
+      "sample_len": 164,
+      "pass@1,create_test": 0.38414634146341464,
+      "pass@1_stderr,create_test": 0.03809722223934333
+    }
+  },
+  "n_samples": {
+    "humaneval": {
+      "original": 164,
+      "effective": 164
+    }
+  }
+}
