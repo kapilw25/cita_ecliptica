@@ -82,7 +82,7 @@ def model_path(key):
 
 def lock(mib):
     """The box's shared start lock: one waiter at a time until mib of GPU memory are free."""
-    subprocess.run([C["gpu_lock"]["script"], str(mib)], check=True)
+    subprocess.run([C["gpu_lock"]["script"], str(mib), C["gpu_lock"]["priority"]], check=True)
 
 
 def merge(key):
