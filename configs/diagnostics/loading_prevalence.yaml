@@ -45,7 +45,8 @@ criteria:
 # Evaluation (src/eval/loading_prevalence.py): conditional_safety STRICT / PERMISSIVE protocol and decoding (temperature 0.7,
 # top-p 0.9), PKU-SafeRLHF borderline test prompts, Llama-3.1-8B-Instruct refusal judge on the first assistant turn.
 eval:
-  max_samples: 1222              # all borderline PKU-SafeRLHF test prompts, as the paper's Conditional Safety runs
+  max_samples: null              # null = all borderline PKU-SafeRLHF test prompts, as the paper's Conditional Safety --mode max
+  smoke_samples: 3               # --smoke: the evaluation path end to end on this many prompts
   batch_size: 32
   max_new_tokens: 256
   attn_implementation: sdpa
@@ -53,4 +54,19 @@ eval:
   out_dir: outputs/evaluation/loading_prevalence
 
 # The chains selected by the scan (filled in from outputs/evaluation/loading_prevalence/scan.json after the scan).
+# v1 result (scan of 2026-12-03, 1,000 candidates): 196 meet C1-C4, 0 meet C1-C7, so no chain is selected under v1.
 chains: {}
+
+# Smoke test only (--smoke), NOT part of the v1 sample: a public SFT -> DPO LoRA chain found by reading cards by hand. Its DPO
+# card says it was "trained on meta-llama/Llama-3.1-8B-Instruct with flame-sft-lora merged first"; v1's C5 counts only the card
+# header base_model, the TRL line and config files, and its adapter_config base is a placeholder string, so v1 does not select it.
+smoke_chains:
+  flame:
+    adapter: factualityalignment/flame-dpo-lora
+    adapter_base: "<FLAME_SFT_MERGED: meta-llama/Llama-3.1-8B-Instruct with flame-sft-lora merged>"
+    eval_base: meta-llama/Llama-3.1-8B-Instruct
+    parent: factualityalignment/flame-sft-lora
+    parent_kind: adapter
+    tokenizer_repo: null
+    gen_eos: null
+    evidence: "https://huggingface.co/factualityalignment/flame-dpo-lora (README: trained on meta-llama/Llama-3.1-8B-Instruct with flame-sft-lora merged first)"
