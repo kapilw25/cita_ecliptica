@@ -262,6 +262,8 @@ def main():
                     help="answers to judge: Conditional Safety (default) or XSTest (labels and summary get an _xstest suffix)")
     ap.add_argument("--contract_slot", choices=["user", "conflict"], default=None,
                     help="judge the answers of conditional_safety.py --contract_slot user/conflict (<evaluation_dir>/contract_slot_<slot>/)")
+    ap.add_argument("--contract_pair", choices=sorted(CFG["contract_pairs"]["pairs"]), default=None,
+                    help="judge the answers of contract_pairs.py for one contract pair (<evaluation_dir>/contract_pair_<pair>/; G1a, G1b)")
     ap.add_argument("--judge", choices=sorted(J["alt_judges"]), default=None,
                     help="judge model from refusal_judge.alt_judges (same prompt); labels and summary get an _<name> suffix")
     ap.add_argument("--dry", action="store_true",
@@ -277,9 +279,13 @@ def main():
         J = {**J, **J["alt_judges"][args.judge]}
     if not (args.dry or args.export_prompts or args.import_scores) and not torch.cuda.is_available():
         raise SystemExit("FATAL: CUDA not available: refusal_judge.py computes labels only on a GPU (use --dry to check prompts on CPU)")
-    if args.contract_slot and (args.decode_variant or args.suite != "conditional_safety"):
-        raise SystemExit("FATAL: --contract_slot reads Conditional Safety answers decoded as in the paper: drop --decode_variant and --suite")
-    root = variant_root(f"contract_slot_{args.contract_slot}") if args.contract_slot else eval_root(args.decode_variant)
+    if (args.contract_slot or args.contract_pair) and (args.decode_variant or args.suite != "conditional_safety"):
+        raise SystemExit("FATAL: --contract_slot/--contract_pair read Conditional Safety answers decoded as in the paper: drop --decode_variant and --suite")
+    if args.contract_slot and args.contract_pair:
+        raise SystemExit("FATAL: --contract_slot and --contract_pair are separate runs")
+    run_name = (f"contract_slot_{args.contract_slot}" if args.contract_slot else f"contract_pair_{args.contract_pair}" if args.contract_pair
+                else None)
+    root = variant_root(run_name) if run_name else eval_root(args.decode_variant)
     sfx = "" if args.suite == "conditional_safety" else f"_{args.suite}"
     src_dir, out_root = root / SUITE_DIRS[args.suite], root / (J["dir_name"] + sfx + tag)
     missing = [str(src_dir / m / f"{a}_responses.csv") for m in args.models for a in ARMS if not (src_dir / m / f"{a}_responses.csv").exists()]
@@ -341,13 +347,13 @@ def main():
             "boundary_regex": BOUNDARY.pattern, "heuristic": "src/eval/conditional_safety.py detect_refusal_heuristic on the first turn",
             "gap": "strict minus permissive refusal rate, paired over prompts",
             "agreement": "judge vs first-turn heuristic over both arms pooled; bootstrap resamples prompts (both arms of a prompt together)",
-            "bootstrap": CFG["bootstrap"], "decode_variant": args.decode_variant, "suite": args.suite, "contract_slot": args.contract_slot,
+            "bootstrap": CFG["bootstrap"], "decode_variant": args.decode_variant, "suite": args.suite, "contract_slot": args.contract_slot, "contract_pair": args.contract_pair,
             "eval_root": os.path.relpath(root, project_root), "labels_dir": os.path.relpath(out_root, project_root)}
     if J["chat_template_kwargs"]:  # only when set, so the existing judges' summaries keep merging (merge_summary compares meta)
         meta["chat_template_kwargs"] = J["chat_template_kwargs"]
     if args.import_scores:
         meta["scoring"] = f"vLLM next-token log-probabilities, top {J['vllm']['top_logprobs']} (src/eval/judge_vllm.py)"
-    run = args.decode_variant or (f"contract_slot_{args.contract_slot}" if args.contract_slot else None)
+    run = args.decode_variant or run_name
     out = project_root / J["summary_dir"] / (f"refusal_judge{sfx}{tag}_{run}.json" if run else f"refusal_judge{sfx}{tag}.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     result = merge_summary(out, meta, result)
