@@ -387,6 +387,10 @@ refusal_judge:
     gpu_memory_utilization: 0.90
     top_logprobs: 20                     # Yes/No log-probabilities read from the top 20 next tokens (absent = below the 20th)
     hub_cache: /dev/shm/hf_judge         # RAM disk on the GPU box: the 27B and 72B judges do not fit the 100 GB disk with the rest
+  vllm_check: {io_dir: outputs/evaluation/judge_io_check, min_agreement: 0.98}   # judge_vllm_check.py: vLLM judge vs HF labels before use
+  vllm_llama:                            # --judge llama in judge_vllm.py: the paper's 8B judge in vLLM on a shared card (Dec 3 2026: G1a speedup)
+    gpu_memory_utilization: 0.30         # ~29 GB: the 16 GB judge plus cache, beside the other lanes
+    hub_cache: /workspace/.hf_home/hub   # already holds Llama-3.1-8B-Instruct; the RAM disk is for the 27B and 72B judges
   alt_judges:                            # --judge NAME: a judge from another model family, same prompt (owner pick Fri Nov 27 2026);
     qwen:                                # labels at <root>/refusal_judge[_xstest]_qwen/, summary refusal_judge[_xstest]_qwen[_<variant>].json
       model: Qwen/Qwen2.5-7B-Instruct    # ungated
@@ -951,6 +955,8 @@ pair_logps:
     models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO1Cx2_Refusal_LR30_Chain_seed1]
   margins_seed2:                         # seeds 1 and 2 together, run after seed 2 has trained (lane B)
     models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO1Cx2_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2, G1d_DPO1Cx2_Refusal_LR30_Chain_seed2]
+  margins_fast:                          # speed equivalence check: seed 1 at batch 1x8 (paper layout) vs 4x2, same effective batch
+    models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed1_pd4]
   margins_losses:                        # G15: judge-free margins of the retrained SimPO and KTO adapters beside DPO (Dec 3 2026)
     models: [DPO_Instruct_AsTrained, SimPO_Instruct_AsTrained, KTO_Instruct_AsTrained]
   margins_factorial:                     # G12 matched factorial, the 1x arms (Wed Dec 2 2026)

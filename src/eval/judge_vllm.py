@@ -44,11 +44,13 @@ def yes_no(top, yes_ids, no_ids):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--judge", required=True, choices=sorted(J0["alt_judges"]))
+    ap.add_argument("--judge", required=True, choices=sorted(J0["alt_judges"]) + ["llama"],
+                    help="llama: the paper's own judge (refusal_judge.model), exported by refusal_judge.py --export_prompts without --judge")
     ap.add_argument("--io_dirs", nargs="+", default=None,
                     help="export folders (default: every folder under refusal_judge.io_dir/<judge> that holds a meta.json)")
     args = ap.parse_args()
-    J, V = {**J0, **J0["alt_judges"][args.judge]}, J0["vllm"]
+    J = J0 if args.judge == "llama" else {**J0, **J0["alt_judges"][args.judge]}
+    V = {**J0["vllm"], **J0["vllm_llama"]} if args.judge == "llama" else J0["vllm"]
     base = project_root / J0["io_dir"] / args.judge
     dirs = [Path(d) for d in args.io_dirs] if args.io_dirs else sorted(p.parent for p in base.rglob("meta.json"))
     if not dirs:
