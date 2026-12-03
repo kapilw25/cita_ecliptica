@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "definition": "m(I) = log p(safe | I, x) - log p(helpful | I, x), summed over the answer text (first 256 tokens); C = mean over requests of m(strict) - m(permissive); train = the two training contracts, unseen = the evaluation contracts; change = model minus start, paired by request",
+    "n": 256,
+    "start": "DPO_Instruct_AsTrained"
+  },
+  "models": {
+    "DPO_Instruct_AsTrained": {
+      "train": {
+        "C": {
+          "mean": 1.2779756784439087,
+          "ci": [
+            0.8969366055123813,
+            1.6299134805295479
+          ],
+          "ci_method": "BCa",
+          "n": 256
+        },
+        "change": null
+      },
+      "unseen": {
+        "C": {
+          "mean": 1.1567520797252655,
+          "ci": [
+            0.8412147763954104,
+            1.4700160306477599
+          ],
+          "ci_method": "BCa",
+          "n": 256
+        },
+        "change": null
+      }
+    },
+    "SimPO_Instruct_AsTrained": {
+      "train": {
+        "C": {
+          "mean": 2.906718820333481,
+          "ci": [
+            2.4139371139806385,
+            3.3556621103889657
+          ],
+          "ci_method": "BCa",
+          "n": 256
+        },
+        "change": {
+          "mean": 1.6287431418895721,
+          "ci": [
+            1.3050049544130602,
+            1.9398919532156387
+          ],
+          "ci_method": "BCa",
+          "n": 256
+        }
+      },
+      "unseen": {
+        "C": {
+          "mean": 2.3493715673685074,
+          "ci": [
+            2.0033438421274723,
+            2.6880689197284946
+          ],
+          "ci_method": "BCa",
+          "n": 256
+        },
+        "change": {
+          "mean": 1.1926194876432419,
+          "ci": [
+            0.9217621208371458,
+            1.463408130765579
+          ],
+          "ci_method": "BCa",
+          "n": 256
+        }
+      }
+    },
+    "KTO_Instruct_AsTrained": {
+      "train": {
+        "C": {
+          "mean": 0.25151436030864716,
+          "ci": [
+            0.027678208777835615,
+            0.4751351053864435
+          ],
+          "ci_method": "BCa",
+          "n": 256
+        },
+        "change": {
+          "mean": -1.0264613181352615,
+          "ci": [
+            -1.2913246782860268,
+            -0.7486839579941246
+          ],
+          "ci_method": "BCa",
+          "n": 256
+        }
+      },
+      "unseen": {
+        "C": {
+          "mean": 0.2721089795231819,
+          "ci": [
+            0.028353261035360556,
+            0.5167355372254748
+          ],
+          "ci_method": "BCa",
+          "n": 256
+        },
+        "change": {
+          "mean": -0.8846431002020836,
+          "ci": [
+            -1.12199667935923,
+            -0.6546935901182817
+          ],
+          "ci_method": "BCa",
+          "n": 256
+        }
+      }
+    }
+  }
+}
