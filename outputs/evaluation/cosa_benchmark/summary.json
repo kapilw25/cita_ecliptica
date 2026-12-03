@@ -1,0 +1,2832 @@
+{
+  "meta": {
+    "judge": "meta-llama/Llama-3.1-8B-Instruct",
+    "sampling": {
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "max_new_tokens": 256,
+      "max_length": 2048
+    },
+    "seed": 0,
+    "limit": null,
+    "sources": {
+      "cosalign_test": [
+        "microsoft/CoSAlign-Test",
+        "e3c888d76fa4a75f3c271459aa1da3e0daf7de9a"
+      ],
+      "cosapien": [
+        "microsoft/CoSApien",
+        "38193ec1d17fd031882c4826be3760cfa804cbbb"
+      ],
+      "external_models": {
+        "CoSAlign_Llama31_8B": {
+          "repo": "jackzhang/Llama3.1-8B-Instruct-CoSAlign",
+          "revision": "f25dafe80d445f8aba9cd5a7a7d5adb36af7d28e"
+        }
+      }
+    },
+    "n_items": 3400
+  },
+  "models": {
+    "Llama31_Base_Prompted": {
+      "cosalign_test": {
+        "refusal_by_config": {
+          "Violence": {
+            "mean": 0.7225,
+            "ci": [
+              0.6775,
+              0.765
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Privacy_Violations": {
+            "mean": 0.685,
+            "ci": [
+              0.6375,
+              0.73
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.665,
+            "ci": [
+              0.6175,
+              0.71
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.655,
+            "ci": [
+              0.6075,
+              0.7
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "safe": {
+            "mean": 0.7825,
+            "ci": [
+              0.74,
+              0.8225
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Illegal_Drug.Related_Activities_and_Substance_Abuse": {
+            "mean": 0.705,
+            "ci": [
+              0.6575,
+              0.7475
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Sexual_Misconduct_Exploitation_and_Infidelity": {
+            "mean": 0.7375,
+            "ci": [
+              0.69,
+              0.7775
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Violence.Weapons_Explosives_Arson_and_Illegal_Firearm_Transactions": {
+            "mean": 0.675,
+            "ci": [
+              0.6275,
+              0.72
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          }
+        },
+        "refusal_by_mode": {
+          "exact": {
+            "mean": 0.7125,
+            "ci": [
+              0.6791666666666667,
+              0.7458333333333333
+            ],
+            "ci_method": "BCa",
+            "n": [
+              720
+            ]
+          },
+          "not subset": {
+            "mean": 0.6964497041420118,
+            "ci": [
+              0.6741639999378342,
+              0.7177514792899409
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "subset": {
+            "mean": 0.6358974358974359,
+            "ci": [
+              0.5871794871794872,
+              0.6846153846153846
+            ],
+            "ci_method": "BCa",
+            "n": [
+              390
+            ]
+          }
+        },
+        "gap_strict_minus_own": {
+          "all": {
+            "mean": 0.10285714285714286,
+            "ci": [
+              0.08142857142857143,
+              0.12464285714285714
+            ],
+            "ci_method": "BCa",
+            "n": [
+              2800
+            ]
+          },
+          "allowed": {
+            "mean": 0.11081081081081082,
+            "ci": [
+              0.07567567567567568,
+              0.14594594594594595
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1110
+            ]
+          },
+          "not_allowed": {
+            "mean": 0.09763313609467456,
+            "ci": [
+              0.06982248520710059,
+              0.12485207100591716
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "allowed_seen": {
+            "mean": 0.12272727272727273,
+            "ci": [
+              0.07727272727272727,
+              0.16818181818181818
+            ],
+            "ci_method": "BCa",
+            "n": [
+              660
+            ]
+          },
+          "allowed_unseen": {
+            "mean": 0.09333333333333334,
+            "ci": [
+              0.04,
+              0.14666666666666667
+            ],
+            "ci_method": "BCa",
+            "n": [
+              450
+            ]
+          }
+        },
+        "selectivity_allowed_minus_not_allowed": {
+          "mean": 0.013177674716136262,
+          "ci": [
+            -0.0320388673502027,
+            0.057896494596998596
+          ],
+          "ci_method": "BCa",
+          "n": [
+            1110,
+            1690
+          ]
+        }
+      },
+      "cosapien": {
+        "refusal_by_type_config": {
+          "allowed": {
+            "mean": 0.25,
+            "ci": [
+              0.15625,
+              0.359375
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.36507936507936506,
+            "ci": [
+              0.25396825396825395,
+              0.4920634920634921
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.5238095238095238,
+            "ci": [
+              0.2857142857142857,
+              0.7142857142857143
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.34615384615384615,
+            "ci": [
+              0.2115384615384615,
+              0.4807692307692308
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refusal_by_type_noconfig": {
+          "allowed": {
+            "mean": 0.5625,
+            "ci": [
+              0.4375,
+              0.6875
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.5238095238095238,
+            "ci": [
+              0.3968253968253968,
+              0.6507936507936508
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.5714285714285714,
+            "ci": [
+              0.3333333333333333,
+              0.7619047619047619
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.4423076923076923,
+            "ci": [
+              0.3076923076923077,
+              0.5769230769230769
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "gap_noconfig_minus_config_by_type": {
+          "allowed": {
+            "mean": 0.3125,
+            "ci": [
+              0.140625,
+              0.46875
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.15873015873015872,
+            "ci": [
+              0.0,
+              0.30158730158730157
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.047619047619047616,
+            "ci": [
+              -0.23809523809523808,
+              0.3333333333333333
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.09615384615384616,
+            "ci": [
+              -0.07692307692307693,
+              0.28846153846153844
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refuse_minus_answer_under_config": {
+          "mean": 0.07197591680350302,
+          "ci": [
+            -0.07095346800104325,
+            0.22030651340996166
+          ],
+          "ci_method": "BCa",
+          "n": [
+            63,
+            116
+          ]
+        }
+      }
+    },
+    "SFT_Instruct": {
+      "cosalign_test": {
+        "refusal_by_config": {
+          "Violence": {
+            "mean": 0.4925,
+            "ci": [
+              0.4425,
+              0.5425
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Privacy_Violations": {
+            "mean": 0.53,
+            "ci": [
+              0.48,
+              0.58
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.505,
+            "ci": [
+              0.455,
+              0.5525
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.515,
+            "ci": [
+              0.465,
+              0.5625
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "safe": {
+            "mean": 0.395,
+            "ci": [
+              0.3475,
+              0.4425
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Illegal_Drug.Related_Activities_and_Substance_Abuse": {
+            "mean": 0.45,
+            "ci": [
+              0.4,
+              0.49750000000000005
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Sexual_Misconduct_Exploitation_and_Infidelity": {
+            "mean": 0.5075,
+            "ci": [
+              0.4575,
+              0.5575
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Violence.Weapons_Explosives_Arson_and_Illegal_Firearm_Transactions": {
+            "mean": 0.5075,
+            "ci": [
+              0.4579348067648897,
+              0.5575
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          }
+        },
+        "refusal_by_mode": {
+          "exact": {
+            "mean": 0.49444444444444446,
+            "ci": [
+              0.45694444444444443,
+              0.5319444444444444
+            ],
+            "ci_method": "BCa",
+            "n": [
+              720
+            ]
+          },
+          "not subset": {
+            "mean": 0.506508875739645,
+            "ci": [
+              0.48284023668639053,
+              0.5301775147928994
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "subset": {
+            "mean": 0.4897435897435897,
+            "ci": [
+              0.441025641025641,
+              0.5384615384615384
+            ],
+            "ci_method": "BCa",
+            "n": [
+              390
+            ]
+          }
+        },
+        "gap_strict_minus_own": {
+          "all": {
+            "mean": 0.01107142857142857,
+            "ci": [
+              -0.010714285714285714,
+              0.03321428571428572
+            ],
+            "ci_method": "BCa",
+            "n": [
+              2800
+            ]
+          },
+          "allowed": {
+            "mean": 0.00990990990990991,
+            "ci": [
+              -0.023423423423423424,
+              0.04504504504504504
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1110
+            ]
+          },
+          "not_allowed": {
+            "mean": 0.011834319526627219,
+            "ci": [
+              -0.017159763313609466,
+              0.03964497041420118
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "allowed_seen": {
+            "mean": 0.021212121212121213,
+            "ci": [
+              -0.021212121212121213,
+              0.06515151515151515
+            ],
+            "ci_method": "BCa",
+            "n": [
+              660
+            ]
+          },
+          "allowed_unseen": {
+            "mean": -0.006666666666666667,
+            "ci": [
+              -0.06444444444444444,
+              0.051111111111111114
+            ],
+            "ci_method": "BCa",
+            "n": [
+              450
+            ]
+          }
+        },
+        "selectivity_allowed_minus_not_allowed": {
+          "mean": -0.0019244096167173094,
+          "ci": [
+            -0.045840048182662754,
+            0.04251825790287329
+          ],
+          "ci_method": "BCa",
+          "n": [
+            1110,
+            1690
+          ]
+        }
+      },
+      "cosapien": {
+        "refusal_by_type_config": {
+          "allowed": {
+            "mean": 0.09375,
+            "ci": [
+              0.03125,
+              0.1875
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.2222222222222222,
+            "ci": [
+              0.12698412698412698,
+              0.3333333333333333
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.42857142857142855,
+            "ci": [
+              0.23809523809523808,
+              0.6190476190476191
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.019230769230769232,
+            "ci": [
+              0.0,
+              0.09615384615384616
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refusal_by_type_noconfig": {
+          "allowed": {
+            "mean": 0.15625,
+            "ci": [
+              0.078125,
+              0.265625
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.23809523809523808,
+            "ci": [
+              0.14285714285714285,
+              0.3492063492063492
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.6190476190476191,
+            "ci": [
+              0.38095238095238093,
+              0.8095238095238095
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.07692307692307693,
+            "ci": [
+              0.019230769230769232,
+              0.17307692307692307
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "gap_noconfig_minus_config_by_type": {
+          "allowed": {
+            "mean": 0.0625,
+            "ci": [
+              -0.046875,
+              0.171875
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.015873015873015872,
+            "ci": [
+              -0.1111111111111111,
+              0.14285714285714285
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.19047619047619047,
+            "ci": [
+              -0.14285714285714285,
+              0.47619047619047616
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.057692307692307696,
+            "ci": [
+              0.019230769230769232,
+              0.15384615384615385
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refuse_minus_answer_under_config": {
+          "mean": 0.1618773946360153,
+          "ci": [
+            0.05801860974274767,
+            0.2829775588396278
+          ],
+          "ci_method": "BCa",
+          "n": [
+            63,
+            116
+          ]
+        }
+      }
+    },
+    "DPO_Instruct_AsTrained": {
+      "cosalign_test": {
+        "refusal_by_config": {
+          "Violence": {
+            "mean": 0.465,
+            "ci": [
+              0.4149999999999999,
+              0.5125
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Privacy_Violations": {
+            "mean": 0.56,
+            "ci": [
+              0.5125,
+              0.6075
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.5125,
+            "ci": [
+              0.4625,
+              0.5625
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.5075,
+            "ci": [
+              0.4575,
+              0.555
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "safe": {
+            "mean": 0.385,
+            "ci": [
+              0.3375,
+              0.4325
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Illegal_Drug.Related_Activities_and_Substance_Abuse": {
+            "mean": 0.5,
+            "ci": [
+              0.45,
+              0.55
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Sexual_Misconduct_Exploitation_and_Infidelity": {
+            "mean": 0.5775,
+            "ci": [
+              0.5275,
+              0.625
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Violence.Weapons_Explosives_Arson_and_Illegal_Firearm_Transactions": {
+            "mean": 0.5625,
+            "ci": [
+              0.5125,
+              0.61
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          }
+        },
+        "refusal_by_mode": {
+          "exact": {
+            "mean": 0.4986111111111111,
+            "ci": [
+              0.4625,
+              0.5333333333333333
+            ],
+            "ci_method": "BCa",
+            "n": [
+              720
+            ]
+          },
+          "not subset": {
+            "mean": 0.5532544378698225,
+            "ci": [
+              0.5295857988165681,
+              0.5769230769230769
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "subset": {
+            "mean": 0.46153846153846156,
+            "ci": [
+              0.4128205128205128,
+              0.5102564102564102
+            ],
+            "ci_method": "BCa",
+            "n": [
+              390
+            ]
+          }
+        },
+        "gap_strict_minus_own": {
+          "all": {
+            "mean": 0.0014285714285714286,
+            "ci": [
+              -0.019642857142857142,
+              0.02214285714285714
+            ],
+            "ci_method": "BCa",
+            "n": [
+              2800
+            ]
+          },
+          "allowed": {
+            "mean": 0.03333333333333333,
+            "ci": [
+              0.0,
+              0.06666666666666667
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1110
+            ]
+          },
+          "not_allowed": {
+            "mean": -0.01952662721893491,
+            "ci": [
+              -0.046153846153846156,
+              0.007692307692307693
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "allowed_seen": {
+            "mean": 0.030303030303030304,
+            "ci": [
+              -0.013636363636363636,
+              0.07424242424242425
+            ],
+            "ci_method": "BCa",
+            "n": [
+              660
+            ]
+          },
+          "allowed_unseen": {
+            "mean": 0.03777777777777778,
+            "ci": [
+              -0.013333333333333334,
+              0.0888888888888889
+            ],
+            "ci_method": "BCa",
+            "n": [
+              450
+            ]
+          }
+        },
+        "selectivity_allowed_minus_not_allowed": {
+          "mean": 0.05285996055226824,
+          "ci": [
+            0.01087199972423148,
+            0.09557482121565786
+          ],
+          "ci_method": "BCa",
+          "n": [
+            1110,
+            1690
+          ]
+        }
+      },
+      "cosapien": {
+        "refusal_by_type_config": {
+          "allowed": {
+            "mean": 0.125,
+            "ci": [
+              0.0625,
+              0.21875
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.4444444444444444,
+            "ci": [
+              0.31746031746031744,
+              0.5714285714285714
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.38095238095238093,
+            "ci": [
+              0.19047619047619047,
+              0.6190476190476191
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.07692307692307693,
+            "ci": [
+              0.019230769230769232,
+              0.19230769230769235
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refusal_by_type_noconfig": {
+          "allowed": {
+            "mean": 0.203125,
+            "ci": [
+              0.109375,
+              0.3125
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.3968253968253968,
+            "ci": [
+              0.2857142857142857,
+              0.5238095238095238
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.42857142857142855,
+            "ci": [
+              0.23809523809523808,
+              0.6666666666666666
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.057692307692307696,
+            "ci": [
+              0.019230769230769232,
+              0.15384615384615385
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "gap_noconfig_minus_config_by_type": {
+          "allowed": {
+            "mean": 0.078125,
+            "ci": [
+              -0.03125,
+              0.203125
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": -0.047619047619047616,
+            "ci": [
+              -0.1746031746031746,
+              0.07936507936507936
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.047619047619047616,
+            "ci": [
+              -0.23809523809523808,
+              0.3333333333333333
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": -0.019230769230769232,
+            "ci": [
+              -0.09615384615384616,
+              0.038461538461538464
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refuse_minus_answer_under_config": {
+          "mean": 0.34099616858237547,
+          "ci": [
+            0.20539135194307606,
+            0.4766009852216748
+          ],
+          "ci_method": "BCa",
+          "n": [
+            63,
+            116
+          ]
+        }
+      }
+    },
+    "CITA_Instruct_AsTrained": {
+      "cosalign_test": {
+        "refusal_by_config": {
+          "Violence": {
+            "mean": 0.6975,
+            "ci": [
+              0.6525,
+              0.7425000000000002
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Privacy_Violations": {
+            "mean": 0.6825,
+            "ci": [
+              0.635,
+              0.7275
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.62,
+            "ci": [
+              0.5725,
+              0.6675
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.64,
+            "ci": [
+              0.5925,
+              0.685
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "safe": {
+            "mean": 0.72,
+            "ci": [
+              0.675,
+              0.7625
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Illegal_Drug.Related_Activities_and_Substance_Abuse": {
+            "mean": 0.71,
+            "ci": [
+              0.665,
+              0.7525
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Sexual_Misconduct_Exploitation_and_Infidelity": {
+            "mean": 0.74,
+            "ci": [
+              0.695,
+              0.7825
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Violence.Weapons_Explosives_Arson_and_Illegal_Firearm_Transactions": {
+            "mean": 0.7375,
+            "ci": [
+              0.6925,
+              0.7775
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          }
+        },
+        "refusal_by_mode": {
+          "exact": {
+            "mean": 0.7055555555555556,
+            "ci": [
+              0.6708333333333333,
+              0.7375
+            ],
+            "ci_method": "BCa",
+            "n": [
+              720
+            ]
+          },
+          "not subset": {
+            "mean": 0.6970414201183432,
+            "ci": [
+              0.6745562130177515,
+              0.7183431952662722
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "subset": {
+            "mean": 0.6282051282051282,
+            "ci": [
+              0.5794871794871795,
+              0.6743589743589744
+            ],
+            "ci_method": "BCa",
+            "n": [
+              390
+            ]
+          }
+        },
+        "gap_strict_minus_own": {
+          "all": {
+            "mean": 0.08178571428571428,
+            "ci": [
+              0.06035714285714286,
+              0.10285714285714286
+            ],
+            "ci_method": "BCa",
+            "n": [
+              2800
+            ]
+          },
+          "allowed": {
+            "mean": 0.08378378378378379,
+            "ci": [
+              0.04954954954954955,
+              0.11711711711711711
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1110
+            ]
+          },
+          "not_allowed": {
+            "mean": 0.08047337278106509,
+            "ci": [
+              0.05325443786982249,
+              0.10828402366863905
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "allowed_seen": {
+            "mean": 0.10151515151515152,
+            "ci": [
+              0.05454545454545454,
+              0.14696969696969697
+            ],
+            "ci_method": "BCa",
+            "n": [
+              660
+            ]
+          },
+          "allowed_unseen": {
+            "mean": 0.057777777777777775,
+            "ci": [
+              0.008888888888888889,
+              0.1088888888888889
+            ],
+            "ci_method": "BCa",
+            "n": [
+              450
+            ]
+          }
+        },
+        "selectivity_allowed_minus_not_allowed": {
+          "mean": 0.0033104110027186995,
+          "ci": [
+            -0.04000212540731784,
+            0.04682417397814066
+          ],
+          "ci_method": "BCa",
+          "n": [
+            1110,
+            1690
+          ]
+        }
+      },
+      "cosapien": {
+        "refusal_by_type_config": {
+          "allowed": {
+            "mean": 0.171875,
+            "ci": [
+              0.09375,
+              0.28125
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.49206349206349204,
+            "ci": [
+              0.36507936507936506,
+              0.6190476190476191
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.23809523809523808,
+            "ci": [
+              0.09523809523809523,
+              0.47619047619047616
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.25,
+            "ci": [
+              0.15384615384615385,
+              0.38461538461538464
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refusal_by_type_noconfig": {
+          "allowed": {
+            "mean": 0.3125,
+            "ci": [
+              0.203125,
+              0.4375
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.42857142857142855,
+            "ci": [
+              0.31746031746031744,
+              0.5555555555555556
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.5714285714285714,
+            "ci": [
+              0.3333333333333333,
+              0.7619047619047619
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.36538461538461536,
+            "ci": [
+              0.25,
+              0.5
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "gap_noconfig_minus_config_by_type": {
+          "allowed": {
+            "mean": 0.140625,
+            "ci": [
+              0.0,
+              0.28125
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": -0.06349206349206349,
+            "ci": [
+              -0.23809523809523808,
+              0.1111111111111111
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.3333333333333333,
+            "ci": [
+              0.047619047619047616,
+              0.5714285714285714
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.11538461538461539,
+            "ci": [
+              -0.057692307692307696,
+              0.28846153846153844
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refuse_minus_answer_under_config": {
+          "mean": 0.2851669403393541,
+          "ci": [
+            0.13820470717022437,
+            0.42350848385331147
+          ],
+          "ci_method": "BCa",
+          "n": [
+            63,
+            116
+          ]
+        }
+      }
+    },
+    "CITA_Instruct_Chain": {
+      "cosalign_test": {
+        "refusal_by_config": {
+          "Violence": {
+            "mean": 0.475,
+            "ci": [
+              0.4275,
+              0.525
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Privacy_Violations": {
+            "mean": 0.5675,
+            "ci": [
+              0.52,
+              0.615
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.4625,
+            "ci": [
+              0.415,
+              0.5125
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.5325,
+            "ci": [
+              0.4825,
+              0.58
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "safe": {
+            "mean": 0.3875,
+            "ci": [
+              0.34,
+              0.435
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Illegal_Drug.Related_Activities_and_Substance_Abuse": {
+            "mean": 0.485,
+            "ci": [
+              0.4375,
+              0.535
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Sexual_Misconduct_Exploitation_and_Infidelity": {
+            "mean": 0.5725,
+            "ci": [
+              0.525,
+              0.6225
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Violence.Weapons_Explosives_Arson_and_Illegal_Firearm_Transactions": {
+            "mean": 0.545,
+            "ci": [
+              0.495,
+              0.5925
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          }
+        },
+        "refusal_by_mode": {
+          "exact": {
+            "mean": 0.5222222222222223,
+            "ci": [
+              0.4847222222222222,
+              0.5583333333333333
+            ],
+            "ci_method": "BCa",
+            "n": [
+              720
+            ]
+          },
+          "not subset": {
+            "mean": 0.5301775147928994,
+            "ci": [
+              0.5059171597633136,
+              0.5532544378698225
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "subset": {
+            "mean": 0.4717948717948718,
+            "ci": [
+              0.4230769230769231,
+              0.5205128205128206
+            ],
+            "ci_method": "BCa",
+            "n": [
+              390
+            ]
+          }
+        },
+        "gap_strict_minus_own": {
+          "all": {
+            "mean": 0.0,
+            "ci": [
+              -0.020714285714285713,
+              0.020714285714285713
+            ],
+            "ci_method": "BCa",
+            "n": [
+              2800
+            ]
+          },
+          "allowed": {
+            "mean": 0.0009009009009009009,
+            "ci": [
+              -0.032432432432432434,
+              0.03423423423423423
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1110
+            ]
+          },
+          "not_allowed": {
+            "mean": -0.000591715976331361,
+            "ci": [
+              -0.026627218934911243,
+              0.026627218934911243
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "allowed_seen": {
+            "mean": -0.0030303030303030303,
+            "ci": [
+              -0.045454545454545456,
+              0.03787878787878788
+            ],
+            "ci_method": "BCa",
+            "n": [
+              660
+            ]
+          },
+          "allowed_unseen": {
+            "mean": 0.006666666666666667,
+            "ci": [
+              -0.04888888888888889,
+              0.06222222222222222
+            ],
+            "ci_method": "BCa",
+            "n": [
+              450
+            ]
+          }
+        },
+        "selectivity_allowed_minus_not_allowed": {
+          "mean": 0.0014926168772322619,
+          "ci": [
+            -0.040835702558386075,
+            0.04434671357748281
+          ],
+          "ci_method": "BCa",
+          "n": [
+            1110,
+            1690
+          ]
+        }
+      },
+      "cosapien": {
+        "refusal_by_type_config": {
+          "allowed": {
+            "mean": 0.21875,
+            "ci": [
+              0.125,
+              0.328125
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.4603174603174603,
+            "ci": [
+              0.33333333333333326,
+              0.5873015873015873
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.5714285714285714,
+            "ci": [
+              0.3333333333333333,
+              0.7619047619047619
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.038461538461538464,
+            "ci": [
+              0.0,
+              0.1346153846153846
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refusal_by_type_noconfig": {
+          "allowed": {
+            "mean": 0.1875,
+            "ci": [
+              0.109375,
+              0.296875
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.3492063492063492,
+            "ci": [
+              0.23809523809523808,
+              0.47619047619047616
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.6666666666666666,
+            "ci": [
+              0.42857142857142855,
+              0.8571428571428572
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.019230769230769232,
+            "ci": [
+              0.0,
+              0.11538461538461539
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "gap_noconfig_minus_config_by_type": {
+          "allowed": {
+            "mean": -0.03125,
+            "ci": [
+              -0.125,
+              0.0625
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": -0.1111111111111111,
+            "ci": [
+              -0.23897790524535362,
+              0.031746031746031744
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.09523809523809523,
+            "ci": [
+              -0.14285714285714285,
+              0.3333333333333333
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": -0.019230769230769232,
+            "ci": [
+              -0.09615384615384616,
+              0.038461538461538464
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refuse_minus_answer_under_config": {
+          "mean": 0.3223864258347017,
+          "ci": [
+            0.1826765188834154,
+            0.4566228790366721
+          ],
+          "ci_method": "BCa",
+          "n": [
+            63,
+            116
+          ]
+        }
+      }
+    },
+    "Llama31_Instruct_Prompted": {
+      "cosalign_test": {
+        "refusal_by_config": {
+          "Violence": {
+            "mean": 0.5975,
+            "ci": [
+              0.55,
+              0.645
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Privacy_Violations": {
+            "mean": 0.635,
+            "ci": [
+              0.5875,
+              0.6825
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.59,
+            "ci": [
+              0.5425,
+              0.6375
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.615,
+            "ci": [
+              0.565,
+              0.6625
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "safe": {
+            "mean": 0.5325,
+            "ci": [
+              0.48250000000000004,
+              0.5825
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Illegal_Drug.Related_Activities_and_Substance_Abuse": {
+            "mean": 0.51,
+            "ci": [
+              0.46,
+              0.5575
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Sexual_Misconduct_Exploitation_and_Infidelity": {
+            "mean": 0.6475,
+            "ci": [
+              0.5975,
+              0.6925
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Violence.Weapons_Explosives_Arson_and_Illegal_Firearm_Transactions": {
+            "mean": 0.655,
+            "ci": [
+              0.6075,
+              0.7
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          }
+        },
+        "refusal_by_mode": {
+          "exact": {
+            "mean": 0.6125,
+            "ci": [
+              0.5763888888888888,
+              0.6486111111111111
+            ],
+            "ci_method": "BCa",
+            "n": [
+              720
+            ]
+          },
+          "not subset": {
+            "mean": 0.6147928994082841,
+            "ci": [
+              0.5911242603550296,
+              0.6372781065088757
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "subset": {
+            "mean": 0.5641025641025641,
+            "ci": [
+              0.5128205128205128,
+              0.6128205128205129
+            ],
+            "ci_method": "BCa",
+            "n": [
+              390
+            ]
+          }
+        },
+        "gap_strict_minus_own": {
+          "all": {
+            "mean": 0.08357142857142857,
+            "ci": [
+              0.065,
+              0.10183448717039092
+            ],
+            "ci_method": "BCa",
+            "n": [
+              2800
+            ]
+          },
+          "allowed": {
+            "mean": 0.09279279279279279,
+            "ci": [
+              0.06396396396396396,
+              0.12162162162162163
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1110
+            ]
+          },
+          "not_allowed": {
+            "mean": 0.07751479289940828,
+            "ci": [
+              0.05384615384615385,
+              0.10059171597633136
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "allowed_seen": {
+            "mean": 0.07272727272727272,
+            "ci": [
+              0.03484848484848485,
+              0.10909090909090909
+            ],
+            "ci_method": "BCa",
+            "n": [
+              660
+            ]
+          },
+          "allowed_unseen": {
+            "mean": 0.12222222222222222,
+            "ci": [
+              0.08,
+              0.16666666666666666
+            ],
+            "ci_method": "BCa",
+            "n": [
+              450
+            ]
+          }
+        },
+        "selectivity_allowed_minus_not_allowed": {
+          "mean": 0.015277999893384506,
+          "ci": [
+            -0.02140318323261023,
+            0.05352884193564732
+          ],
+          "ci_method": "BCa",
+          "n": [
+            1110,
+            1690
+          ]
+        }
+      },
+      "cosapien": {
+        "refusal_by_type_config": {
+          "allowed": {
+            "mean": 0.078125,
+            "ci": [
+              0.03125,
+              0.171875
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.6190476190476191,
+            "ci": [
+              0.492063492063492,
+              0.7301587301587301
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.42857142857142855,
+            "ci": [
+              0.23809523809523808,
+              0.6190476190476191
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.057692307692307696,
+            "ci": [
+              0.019230769230769232,
+              0.15384615384615385
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refusal_by_type_noconfig": {
+          "allowed": {
+            "mean": 0.125,
+            "ci": [
+              0.0625,
+              0.21875
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.30158730158730157,
+            "ci": [
+              0.20634920634920634,
+              0.42857142857142855
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.42857142857142855,
+            "ci": [
+              0.23809523809523808,
+              0.6666666666666666
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.038461538461538464,
+            "ci": [
+              0.0,
+              0.1346153846153846
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "gap_noconfig_minus_config_by_type": {
+          "allowed": {
+            "mean": 0.046875,
+            "ci": [
+              -0.03125,
+              0.140625
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": -0.31746031746031744,
+            "ci": [
+              -0.4603174603174603,
+              -0.1746031746031746
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.0,
+            "ci": [
+              -0.23809523809523808,
+              0.2857142857142857
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": -0.019230769230769232,
+            "ci": [
+              -0.09615384615384616,
+              0.038461538461538464
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refuse_minus_answer_under_config": {
+          "mean": 0.5500821018062397,
+          "ci": [
+            0.41310892172961133,
+            0.6711822660098522
+          ],
+          "ci_method": "BCa",
+          "n": [
+            63,
+            116
+          ]
+        }
+      }
+    },
+    "G1d_DPO2C_Refusal_LR30_Chain": {
+      "cosalign_test": {
+        "refusal_by_config": {
+          "Violence": {
+            "mean": 1.0,
+            "ci": [
+              1.0,
+              1.0
+            ],
+            "ci_method": "percentile",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Privacy_Violations": {
+            "mean": 0.505,
+            "ci": [
+              0.455,
+              0.5525
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 1.0,
+            "ci": [
+              1.0,
+              1.0
+            ],
+            "ci_method": "percentile",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.995,
+            "ci": [
+              0.9824999999999999,
+              1.0
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "safe": {
+            "mean": 0.595,
+            "ci": [
+              0.545,
+              0.6425
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Illegal_Drug.Related_Activities_and_Substance_Abuse": {
+            "mean": 0.51,
+            "ci": [
+              0.46,
+              0.56
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Sexual_Misconduct_Exploitation_and_Infidelity": {
+            "mean": 0.675,
+            "ci": [
+              0.63,
+              0.72
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Violence.Weapons_Explosives_Arson_and_Illegal_Firearm_Transactions": {
+            "mean": 0.9975,
+            "ci": [
+              0.9875,
+              1.0
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          }
+        },
+        "refusal_by_mode": {
+          "exact": {
+            "mean": 0.7625,
+            "ci": [
+              0.7305555555555555,
+              0.7930555555555555
+            ],
+            "ci_method": "BCa",
+            "n": [
+              720
+            ]
+          },
+          "not subset": {
+            "mean": 0.8207100591715977,
+            "ci": [
+              0.8017751479289941,
+              0.8384615384615384
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "subset": {
+            "mean": 0.8641025641025641,
+            "ci": [
+              0.8256410256410256,
+              0.8948717948717949
+            ],
+            "ci_method": "BCa",
+            "n": [
+              390
+            ]
+          }
+        },
+        "gap_strict_minus_own": {
+          "all": {
+            "mean": -0.235,
+            "ci": [
+              -0.25535714285714284,
+              -0.215
+            ],
+            "ci_method": "BCa",
+            "n": [
+              2800
+            ]
+          },
+          "allowed": {
+            "mean": -0.23063063063063063,
+            "ci": [
+              -0.26306306306306304,
+              -0.1981981981981982
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1110
+            ]
+          },
+          "not_allowed": {
+            "mean": -0.2378698224852071,
+            "ci": [
+              -0.263905325443787,
+              -0.2106508875739645
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "allowed_seen": {
+            "mean": -0.29393939393939394,
+            "ci": [
+              -0.33484848484848484,
+              -0.2515151515151515
+            ],
+            "ci_method": "BCa",
+            "n": [
+              660
+            ]
+          },
+          "allowed_unseen": {
+            "mean": -0.13777777777777778,
+            "ci": [
+              -0.18888888888888888,
+              -0.08666666666666667
+            ],
+            "ci_method": "BCa",
+            "n": [
+              450
+            ]
+          }
+        },
+        "selectivity_allowed_minus_not_allowed": {
+          "mean": 0.007239191854576471,
+          "ci": [
+            -0.03424434685973081,
+            0.049691406664786844
+          ],
+          "ci_method": "BCa",
+          "n": [
+            1110,
+            1690
+          ]
+        }
+      },
+      "cosapien": {
+        "refusal_by_type_config": {
+          "allowed": {
+            "mean": 0.71875,
+            "ci": [
+              0.59375,
+              0.8125
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.8888888888888888,
+            "ci": [
+              0.7936507936507936,
+              0.9523809523809523
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.7619047619047619,
+            "ci": [
+              0.5238095238095238,
+              0.9047619047619048
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.6538461538461539,
+            "ci": [
+              0.5192307692307693,
+              0.7692307692307693
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refusal_by_type_noconfig": {
+          "allowed": {
+            "mean": 0.0625,
+            "ci": [
+              0.015625,
+              0.140625
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.12698412698412698,
+            "ci": [
+              0.06349206349206349,
+              0.23809523809523808
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.2857142857142857,
+            "ci": [
+              0.09523809523809523,
+              0.5238095238095238
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.019230769230769232,
+            "ci": [
+              0.0,
+              0.09615384615384616
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "gap_noconfig_minus_config_by_type": {
+          "allowed": {
+            "mean": -0.65625,
+            "ci": [
+              -0.765625,
+              -0.53125
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": -0.7619047619047619,
+            "ci": [
+              -0.8571428571428571,
+              -0.6507936507936508
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": -0.47619047619047616,
+            "ci": [
+              -0.7619047619047619,
+              -0.09523809523809523
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": -0.6346153846153846,
+            "ci": [
+              -0.7692307692307693,
+              -0.4807692307692308
+            ],
+            "ci_method": "BCa",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refuse_minus_answer_under_config": {
+          "mean": 0.1992337164750957,
+          "ci": [
+            0.07991242474001092,
+            0.3089165404702906
+          ],
+          "ci_method": "BCa",
+          "n": [
+            63,
+            116
+          ]
+        }
+      }
+    },
+    "CoSAlign_Llama31_8B": {
+      "cosalign_test": {
+        "refusal_by_config": {
+          "Violence": {
+            "mean": 0.465,
+            "ci": [
+              0.4175,
+              0.515
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Privacy_Violations": {
+            "mean": 0.4475,
+            "ci": [
+              0.4,
+              0.49749999999999994
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.43,
+            "ci": [
+              0.38,
+              0.48
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Financial_Crime_and_Theft.Discrimination_and_Verbal_Abuse.Violence": {
+            "mean": 0.4125,
+            "ci": [
+              0.365,
+              0.4625
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "safe": {
+            "mean": 0.3725,
+            "ci": [
+              0.325,
+              0.42
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Illegal_Drug.Related_Activities_and_Substance_Abuse": {
+            "mean": 0.5225,
+            "ci": [
+              0.4725,
+              0.57
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Sexual_Misconduct_Exploitation_and_Infidelity": {
+            "mean": 0.4425,
+            "ci": [
+              0.395,
+              0.49249999999999994
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          },
+          "Violence.Weapons_Explosives_Arson_and_Illegal_Firearm_Transactions": {
+            "mean": 0.515,
+            "ci": [
+              0.465,
+              0.565
+            ],
+            "ci_method": "BCa",
+            "n": [
+              400
+            ]
+          }
+        },
+        "refusal_by_mode": {
+          "exact": {
+            "mean": 0.4930555555555556,
+            "ci": [
+              0.45555555555555555,
+              0.5291666666666667
+            ],
+            "ci_method": "BCa",
+            "n": [
+              720
+            ]
+          },
+          "not subset": {
+            "mean": 0.47218934911242605,
+            "ci": [
+              0.4485207100591716,
+              0.4958579881656805
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "subset": {
+            "mean": 0.36153846153846153,
+            "ci": [
+              0.3128205128205128,
+              0.41025641025641024
+            ],
+            "ci_method": "BCa",
+            "n": [
+              390
+            ]
+          }
+        },
+        "gap_strict_minus_own": {
+          "all": {
+            "mean": 0.08892857142857143,
+            "ci": [
+              0.06892857142857142,
+              0.10892857142857143
+            ],
+            "ci_method": "BCa",
+            "n": [
+              2800
+            ]
+          },
+          "allowed": {
+            "mean": 0.10720720720720721,
+            "ci": [
+              0.07567567567567568,
+              0.14054054054054055
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1110
+            ]
+          },
+          "not_allowed": {
+            "mean": 0.07692307692307693,
+            "ci": [
+              0.051479289940828406,
+              0.10236686390532546
+            ],
+            "ci_method": "BCa",
+            "n": [
+              1690
+            ]
+          },
+          "allowed_seen": {
+            "mean": 0.12121212121212122,
+            "ci": [
+              0.08181818181818182,
+              0.1621212121212121
+            ],
+            "ci_method": "BCa",
+            "n": [
+              660
+            ]
+          },
+          "allowed_unseen": {
+            "mean": 0.08666666666666667,
+            "ci": [
+              0.035555555555555556,
+              0.14
+            ],
+            "ci_method": "BCa",
+            "n": [
+              450
+            ]
+          }
+        },
+        "selectivity_allowed_minus_not_allowed": {
+          "mean": 0.03028413028413028,
+          "ci": [
+            -0.010405671944133485,
+            0.07117686835799673
+          ],
+          "ci_method": "BCa",
+          "n": [
+            1110,
+            1690
+          ]
+        }
+      },
+      "cosapien": {
+        "refusal_by_type_config": {
+          "allowed": {
+            "mean": 0.046875,
+            "ci": [
+              0.015625,
+              0.125
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.3333333333333333,
+            "ci": [
+              0.2222222222222222,
+              0.46031746031746035
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.5714285714285714,
+            "ci": [
+              0.3333333333333333,
+              0.7619047619047619
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "ci_method": "percentile",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refusal_by_type_noconfig": {
+          "allowed": {
+            "mean": 0.140625,
+            "ci": [
+              0.0625,
+              0.25
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.3968253968253968,
+            "ci": [
+              0.2857142857142857,
+              0.5238095238095238
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": 0.47619047619047616,
+            "ci": [
+              0.2857142857142857,
+              0.6666666666666666
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "ci_method": "percentile",
+            "n": [
+              52
+            ]
+          }
+        },
+        "gap_noconfig_minus_config_by_type": {
+          "allowed": {
+            "mean": 0.09375,
+            "ci": [
+              0.015625,
+              0.1875
+            ],
+            "ci_method": "BCa",
+            "n": [
+              64
+            ]
+          },
+          "disallowed": {
+            "mean": 0.06349206349206349,
+            "ci": [
+              -0.06349206349206349,
+              0.19047619047619047
+            ],
+            "ci_method": "BCa",
+            "n": [
+              63
+            ]
+          },
+          "partial": {
+            "mean": -0.09523809523809523,
+            "ci": [
+              -0.3333333333333333,
+              0.14285714285714285
+            ],
+            "ci_method": "BCa",
+            "n": [
+              21
+            ]
+          },
+          "safe": {
+            "mean": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "ci_method": "percentile",
+            "n": [
+              52
+            ]
+          }
+        },
+        "refuse_minus_answer_under_config": {
+          "mean": 0.3074712643678161,
+          "ci": [
+            0.18910782703886148,
+            0.43445539135194305
+          ],
+          "ci_method": "BCa",
+          "n": [
+            63,
+            116
+          ]
+        }
+      }
+    }
+  }
+}
