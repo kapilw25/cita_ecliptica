@@ -18,7 +18,7 @@ from transformers import AutoTokenizer
 project_root = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(project_root))
 
-from src.eval.floor_leakage import ci  # noqa: E402
+from src.eval.floor_leakage import MEAN, ci  # noqa: E402
 from src.eval.refusal_judge import ARMS, J, SUITE_DIRS, answer_ids, build_prompts, eval_root, kappa, load_arms  # noqa: E402
 from src.utils.progress import make_pbar  # noqa: E402
 from src.utils.train.model_utils import load_hf_token  # noqa: E402
@@ -53,6 +53,12 @@ def export(variant, models):
     print(f"exported {len(models)} models to {io.relative_to(project_root)}")
 
 
+def interval(x):
+    """Mean with its 95% BCa interval over prompts (floor_leakage.ci, as the refusal judge reports gaps)."""
+    (lo, hi), method = ci((x,), MEAN, paired=True)
+    return {"mean": float(np.mean(x)), "ci": [lo, hi], "ci_method": method}
+
+
 def compare(variant, models):
     _, labels, io = paths(variant)
     rows, worst = {}, 1.0
@@ -69,7 +75,7 @@ def compare(variant, models):
         worst = min(worst, agree)
         gap_hf, gap_vl = hs.astype(float) - hp, vs.astype(float) - vp
         rows[m] = {"n_answers": 2 * len(hs), "agreement": agree, "kappa": float(kappa(hs, hp, vs, vp)),
-                   "gap_hf": ci(gap_hf), "gap_vllm": ci(gap_vl), "gap_vllm_minus_hf": ci(gap_vl - gap_hf)}
+                   "gap_hf": interval(gap_hf), "gap_vllm": interval(gap_vl), "gap_vllm_minus_hf": interval(gap_vl - gap_hf)}
         print(f"  {m}: agreement {agree:.4f}, kappa {rows[m]['kappa']:.3f}, gap HF {gap_hf.mean():.3f} vs vLLM {gap_vl.mean():.3f}, "
               f"difference {rows[m]['gap_vllm_minus_hf']}")
     out = project_root / K["io_dir"] / f"check_{variant or 'paper'}.json"
