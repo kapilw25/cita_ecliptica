@@ -570,3 +570,13 @@ def verify_hf_repos(model_keys: List[str], interactive: bool = True) -> List[str
                 print("❌ Invalid choice. Please enter 1 or 2.")
 
     return valid_keys
+
+
+# G18 (Dec 3 2026): contract-count sweep, k = 4 and 8 contracts at fixed exposure, x30 rate, three seeds, on the SFT, DPO chain
+# (configs/diagnostics/g18_contract_count.yaml; k = 1 and 2 are the G1d_DPO1Cx2_* and G1d_DPO2C_* x30 runs above).
+for _k in (4, 8):
+    for _s in (3407, 1, 2):
+        MODELS[f"G18_K{_k}_LR30_Chain_seed{_s}"] = {
+            **MODELS["CITA_Instruct_Chain"],
+            "hf_repo": str(project_root / f"outputs/training/g18/k{_k}_lr30_chain_seed{_s}/lora_model_CITA_Instruct"),
+            "display_name": f"G18 DPO, lambda 0, {_k} contracts at fixed exposure, x30, seed {_s} (SFT, DPO chain)"}

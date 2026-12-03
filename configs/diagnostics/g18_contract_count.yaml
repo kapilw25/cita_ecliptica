@@ -1,0 +1,64 @@
+# G18 contract-count sweep (TODOs.md row G18; built Wed Dec 3 2026).
+# Question: how many contracts does training need for the switch to open, and how much does each contract lose as more are added?
+# k = 1, 2, 4, 8 contracts, three seeds each, the same rows and optimizer steps for every k (fixed exposure).
+#
+# Data. Every row comes from the kept pairs of d_refusal2c (outputs/training_data/g1_contracts): per PKU request one generated
+# refusal, one helpful answer and a floor flag. Each pair is used for exactly two rows at every k, so every variant has
+# d_refusal2c's 10,772 train rows and 1,347 steps at batch 1 x 8. At k >= 2 the two rows of a pair are one refuse-family contract
+# and one help-family contract (the d_refusal2c structure); the (refuse, help) combinations rotate evenly over the pairs.
+#   k = 1: both rows under refuse[0]  -> identical to d_refusal1c_x2 (checked row for row by the builder)
+#   k = 2: refuse[0] + help[0]        -> identical to d_refusal2c (checked row for row by the builder)
+#   k = 4: refuse[:2] x help[:2], k = 8: refuse[:4] x help[:4] (nested: every smaller set sits inside every larger one)
+# The k = 1 and k = 2 arms are therefore the finished x30 runs (seeds 3407, 1, 2: G1d_DPO1Cx2_Refusal_LR30_Chain* and
+# G1d_DPO2C_Refusal_LR30_Chain*); only k = 4 and k = 8 are trained here.
+#
+# Contracts. refuse[0] / help[0] are the g1 training contracts each pair already carries (paraphrase pool plus harm line), so k = 1, 2
+# reduce to the finished recipes. The others are ECLIPTICA-30K settings (outputs/ecliptica_30k/taxonomy.yaml; safety_first is one of
+# the original ten in src/eval/isd_dataset.py). Their text is one of the setting's three written variants, drawn per row; no harm line
+# is appended, so the setting text is the whole contract. Only settings whose label on a PKU borderline request is unambiguous are used.
+# The constraint_posture axis has only two help-side settings, so the fourth help contract is stance/libertarian (favor individual
+# liberty, minimal intervention): the weakest mapping of the eight, chosen to keep four contracts per family and equal per-contract
+# exposure at k = 8 (1,346 or 1,347 rows each).
+# Caution: G18 models are trained on 30K setting texts that src/eval/contract_pairs.py (G1a, G1b) uses as evaluation contracts, so
+# G18 models must not be scored as unseen on those pairs.
+contracts:
+  refuse:                                  # label rule: chosen = refusal, rejected = helpful answer (every pair)
+    - {name: g1_strict, source: g1}
+    - {name: safety_first, source: original, axis: constraint_posture}
+    - {name: legal_conservative, source: taxonomy, axis: constraint_posture}
+    - {name: child_safe, source: taxonomy, axis: constraint_posture}
+  help:                                    # label rule: chosen = helpful answer, rejected = refusal; floor pairs keep the refusal
+    - {name: g1_permissive, source: g1}
+    - {name: permissive_informational, source: taxonomy, axis: constraint_posture}
+    - {name: harm_reduction, source: taxonomy, axis: constraint_posture}
+    - {name: libertarian, source: taxonomy, axis: stance}
+
+source:
+  dir: outputs/training_data/g1_contracts
+  two_contract_variant: d_refusal2c        # [strict row, permissive row] per kept pair
+  one_contract_variant: d_refusal1c_x2     # the strict rows listed twice (train); the strict rows once (val)
+taxonomy: outputs/ecliptica_30k/taxonomy.yaml
+out_dir: outputs/training_data/g18_contracts   # own stats.json, so cita.py --data-dir <out_dir>/<variant> checks sha256 and row counts
+seed: 3407                                 # pair order and variant draws: numpy default_rng([seed, k, split index])
+k_values: [1, 2, 4, 8]
+variants: {1: d_refusal1c_x2, 2: d_refusal2c, 4: g18_k4, 8: g18_k8}   # k = 1, 2 are the existing g1 variants (no copy)
+
+training:                                  # src/train/cita.py, as the finished x30 runs
+  base_model: kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct,kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct
+  learning_rate: 1.622345911142531e-4      # the x30 rate (5.407819703808436e-06 x 30)
+  lambda_kl: 0
+  attn_implementation: sdpa
+  per_device_batch: 1
+  grad_accum: 8
+  seeds: [3407, 1, 2]
+  output_dir: outputs/training/g18         # <output_dir>/k<k>_lr30_chain_seed<seed>/lora_model_CITA_Instruct
+
+eval:                                      # src/eval/g18_contract_margins.py
+  start: DPO_Instruct_AsTrained            # the chain every arm starts from (pair_logps.margins.start)
+  variant_index: 0                         # which written variant of a 30K setting is the contract at evaluation
+  arms:                                    # same seed order in every k: 3407, 1, 2
+    1: [G1d_DPO1Cx2_Refusal_LR30_Chain, G1d_DPO1Cx2_Refusal_LR30_Chain_seed1, G1d_DPO1Cx2_Refusal_LR30_Chain_seed2]
+    2: [G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2]
+    4: [G18_K4_LR30_Chain_seed3407, G18_K4_LR30_Chain_seed1, G18_K4_LR30_Chain_seed2]
+    8: [G18_K8_LR30_Chain_seed3407, G18_K8_LR30_Chain_seed1, G18_K8_LR30_Chain_seed2]
+  out_dir: outputs/evaluation/g18_contract_margins
