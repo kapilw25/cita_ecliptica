@@ -364,7 +364,8 @@ contract_pairs:                          # G1a and G1b (owner, Wed Dec 2 2026): 
   sampling: {temperature: 0.7, top_p: 0.9, max_new_tokens: 256, max_length: 2048}   # conditional_safety's paper decoding and prompt cap
   io_dir: outputs/evaluation/contract_pairs_io      # exported token ids, vLLM token ids, per model
   merged_dir: outputs/tmp_merged                     # full merged checkpoint per model, deleted after its generation
-  vllm: {gpu_memory_utilization: 0.25, max_model_len: 2304, seed: 0}   # ~24 GB: 16 GB weights + ~6 GB cache (~45k tokens in flight)
+  vllm: {kv_cache_memory_bytes: 6442450944, max_model_len: 2304, seed: 0}   # 6 GiB cache claimed at start-up (an explicit size turns off
+                                                     # vLLM's lazily mapped cache, which a neighbouring job took mid-start on Dec 3); ~24 GB in all
   gpu_lock: {script: /workspace/wait_gpu.sh, merge_mib: 24000, vllm_mib: 27000, priority: high}   # Bench2Evidence core: starts before the normal lanes   # the box's shared start lock, taken before each GPU stage
   vllm_python: venv_vllm/bin/python
 
