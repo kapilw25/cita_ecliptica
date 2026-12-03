@@ -80,6 +80,16 @@ def model_path(key):
     return str(MERGED / key)
 
 
+def reserve(mib):
+    """Standing reservation between GPU stages (wait_gpu.sh v4): normal waiters leave mib free while this process lives; 0 removes it."""
+    path = Path(C["gpu_lock"]["reserve_dir"]) / str(os.getpid())
+    if mib:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(str(mib))
+    elif path.exists():
+        path.unlink()
+
+
 def lock(mib):
     """The box's shared start lock: one waiter at a time until mib of GPU memory are free."""
     subprocess.run([C["gpu_lock"]["script"], str(mib), C["gpu_lock"]["priority"]], check=True)
@@ -165,8 +175,10 @@ def needs_merge(key):
 
 def generate(key):
     lock(C["gpu_lock"]["vllm_mib"])
+    reserve(0)  # the engine now holds the memory itself
     subprocess.run([str(project_root / C["vllm_python"]), "-u", str(project_root / "src/eval/contract_pairs_vllm.py"),
                     "--io_dir", str(IO / key)], check=True)
+    reserve(C["gpu_lock"]["vllm_mib"])
 
 
 def run(models, limit):
@@ -175,6 +187,7 @@ def run(models, limit):
     print(f"{len(models) - len(todo)} of {len(models)} models already imported; {len(todo)} to generate, {len(unique_arms()[0])} contract "
           f"texts x {len(prompts)} prompts each")
     pbar = make_pbar(total=len(todo), desc="contract_pairs", unit="model")
+    reserve(C["gpu_lock"]["vllm_mib"])
     for key in todo:
         t0 = time.time()
         if needs_merge(key):
@@ -187,6 +200,7 @@ def run(models, limit):
         print(f"  {key}: generated and imported in {time.time() - t0:.0f}s")
         pbar.update(1)
     pbar.close()
+    reserve(0)
     torch.cuda.empty_cache()
 
 
