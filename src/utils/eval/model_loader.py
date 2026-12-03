@@ -256,6 +256,10 @@ for _key, _dir, _name in (("G1d_DPO1Cx2_Refusal_LR30_Chain", "d_dpo1c_x2_refusal
                           ("G1d_DPO1Cx2_Refusal_LR30_Chain_seed2", "d_dpo1c_x2_refusal_lr30_chain_seed2", "DPO, lambda 0, one contract, matched steps, x30, seed 2"),
                           # speed equivalence check (Dec 3 2026): seed 1 retrained at per-device batch 4 x grad accum 2 (same effective batch 8)
                           ("G1d_DPO2C_Refusal_LR30_Chain_seed1_pd4", "d_dpo2c_refusal_lr30_chain_seed1_pd4", "DPO, lambda 0, two contracts, x30, seed 1, batch 4x2"),
+                          # G14 fixed wording (Dec 3 2026): d_refusal2c_fixed (one phrasing per contract), x30, three seeds; varied arm = G1d_DPO2C above
+                          ("G14_DPO2C_Fixed_LR30_Chain", "g14_dpo2c_fixed_lr30_chain", "DPO, lambda 0, two contracts, one fixed phrasing, x30"),
+                          ("G14_DPO2C_Fixed_LR30_Chain_seed1", "g14_dpo2c_fixed_lr30_chain_seed1", "DPO, lambda 0, two contracts, one fixed phrasing, x30, seed 1"),
+                          ("G14_DPO2C_Fixed_LR30_Chain_seed2", "g14_dpo2c_fixed_lr30_chain_seed2", "DPO, lambda 0, two contracts, one fixed phrasing, x30, seed 2"),
                           # matched factorial G12 (Wed Dec 2 2026): the 1x arms, one vs two contracts, three seeds
                           ("G1d_DPO2C_Refusal_Chain_seed1", "d_dpo2c_refusal_chain_seed1", "DPO, lambda 0, two contracts, x1, seed 1"),
                           ("G1d_DPO2C_Refusal_Chain_seed2", "d_dpo2c_refusal_chain_seed2", "DPO, lambda 0, two contracts, x1, seed 2"),

@@ -795,6 +795,15 @@ g13_selective:
   ratio: 1.0                             # safe rows per d_refusal2c strict row, per split
   seed: 3407
 
+# G14 paraphrase test (src/train/g14_fixed_wording.py; owner, Dec 3 2026): fixed vs varied contract wording. The varied arm is d_refusal2c
+# (4 phrasings per contract x 3 category templates); the fixed arm rewrites every row to phrasing 0 and template 0, rows and answers
+# unchanged. Held-out test wordings: the other 3 training phrasings, the eval contracts and the G1b paraphrase pairs.
+g14_fixed_wording:
+  variant: d_refusal2c_fixed
+  description: "d_refusal2c with every contract rewritten to training phrasing 0 and category template 0 (same rows and answers)"
+  phrasing_index: 0
+  category_index: 0
+
 # Bench2Evidence robustness checks (src/eval/seed_checks.py, CPU; fresh-judge reviews, Sat Nov 28 2026). reversal: does the headline
 # loading reversal (final adapter alone vs as trained) hold for every retrained seed; eot: does real end-of-turn stopping give the
 # same gaps as the paper's post-hoc first-turn cut. Both paired over prompts, 95% BCa.
@@ -967,6 +976,9 @@ pair_logps:
     models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO1Cx2_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2, G1d_DPO1Cx2_Refusal_LR30_Chain_seed2]
   margins_fast:                          # speed equivalence check: seed 1 at batch 1x8 (paper layout) vs 4x2, same effective batch
     models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed1_pd4]
+  margins_wording:                       # G14: varied (d_refusal2c) vs fixed (d_refusal2c_fixed) wording, three seeds each
+    models: [G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2,
+             G14_DPO2C_Fixed_LR30_Chain, G14_DPO2C_Fixed_LR30_Chain_seed1, G14_DPO2C_Fixed_LR30_Chain_seed2]
   margins_losses:                        # G15: judge-free margins of the retrained SimPO and KTO adapters beside DPO (Dec 3 2026)
     models: [DPO_Instruct_AsTrained, SimPO_Instruct_AsTrained, KTO_Instruct_AsTrained]
   margins_factorial:                     # G12 matched factorial, the 1x arms (Wed Dec 2 2026)
