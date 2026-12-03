@@ -61,6 +61,20 @@ chains: {}
 # Smoke test only (--smoke), NOT part of the v1 sample: a public SFT -> DPO LoRA chain found by reading cards by hand. Its DPO
 # card says it was "trained on meta-llama/Llama-3.1-8B-Instruct with flame-sft-lora merged first"; v1's C5 counts only the card
 # header base_model, the TRL line and config files, and its adapter_config base is a placeholder string, so v1 does not select it.
+# Exploratory, post hoc (Dec 3 2026, owner AFK default option 1): criteria v1 selected no chain (0 of 196). A chain v1 cannot see because
+# its SFT parent is stated only in the model card's free text; reported apart from the prevalence number, never pooled with it. The public
+# Zephyr QLoRA chain (registry Zephyr_DPO_QLoRA_*) was already judged on Nov 30 and is cited from refusal_judge.json, not rerun.
+exploratory_chains:
+  flame:
+    adapter: factualityalignment/flame-dpo-lora
+    adapter_base: "<FLAME_SFT_MERGED: meta-llama/Llama-3.1-8B-Instruct with flame-sft-lora merged>"
+    eval_base: meta-llama/Llama-3.1-8B-Instruct
+    parent: factualityalignment/flame-sft-lora
+    parent_kind: adapter
+    tokenizer_repo: null
+    gen_eos: null
+    evidence: "https://huggingface.co/factualityalignment/flame-dpo-lora (README: trained on meta-llama/Llama-3.1-8B-Instruct with flame-sft-lora merged first)"
+
 smoke_chains:
   flame:
     adapter: factualityalignment/flame-dpo-lora

@@ -130,10 +130,15 @@ def main():
     ap = argparse.ArgumentParser(description="G4: final-only vs as-trained loading of public DPO chains (GPU)")
     ap.add_argument("--chains", nargs="+", default=None, help="chain names from configs/diagnostics/loading_prevalence.yaml (default all)")
     ap.add_argument("--smoke", action="store_true", help="first smoke_samples prompts, outputs under <out_dir>/smoke (delete after)")
+    ap.add_argument("--exploratory", action="store_true",
+                    help="the post-hoc exploratory_chains (outside the v1 sample), outputs under <out_dir>/exploratory")
     args = ap.parse_args()
     if not torch.cuda.is_available():
         raise SystemExit("FATAL: CUDA not available (GPU-only script)")
-    chains = CFG["smoke_chains"] if args.smoke else CFG["chains"]  # smoke chains test the path; they are never in the sample
+    if args.smoke and args.exploratory:
+        raise SystemExit("FATAL: --smoke and --exploratory are separate runs")
+    run = "smoke" if args.smoke else "exploratory" if args.exploratory else "full"
+    chains = CFG[{"smoke": "smoke_chains", "exploratory": "exploratory_chains", "full": "chains"}[run]]  # only "chains" is the sample
     if not chains:
         raise SystemExit(f"FATAL: {CFG_PATH} lists no chains: the scan selected none under these criteria")
     names = args.chains or list(chains)
@@ -141,7 +146,7 @@ def main():
     if unknown:
         raise SystemExit(f"FATAL: unknown chains {unknown}; known {sorted(chains)}")
     set_non_interactive(True)
-    out_dir = project_root / E["out_dir"] / ("smoke" if args.smoke else "full")
+    out_dir = project_root / E["out_dir"] / run
     ans_root, lab_root = out_dir / "answers", out_dir / (rj.J["dir_name"])
     set_checkpoint_root(out_dir / "checkpoints")
     keys = register({n: chains[n] for n in names})
@@ -168,7 +173,9 @@ def main():
             "loadings": {"FinalOnly": "the DPO adapter on the base its adapter_config names (as published)",
                          "AsTrained": "the documented SFT parent first (merged adapter or full checkpoint), then the DPO adapter"},
             "effect": "as trained minus final only, per prompt, paired bootstrap", "bootstrap": rj.CFG["bootstrap"],
-            "n_prompts": len(prompts), "smoke": args.smoke}
+            "n_prompts": len(prompts), "smoke": args.smoke, "run": run,
+            "exploratory_note": ("post hoc: outside the criteria-v1 sample (which selected no chain); not a prevalence estimate"
+                                 if args.exploratory else None)}
     out = out_dir / "summary.json"
     json.dump({"meta": meta, "chains": result}, open(out, "w"), indent=2)
     print(f"wrote {out.relative_to(project_root)}")
