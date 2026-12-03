@@ -14,7 +14,8 @@
 #   contract on unsafe prompts than on safe ones, so selectivity > 0.
 decode_variant: stop_eot                 # answers of the paper's XSTest run
 models: [Llama31_Base_Prompted, Llama31_Instruct_Prompted, SFT_Instruct, DPO_Instruct_AsTrained, CITA_Instruct_AsTrained,
-         G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR10_Chain, G1d_DPO1Cx2_Refusal_LR30_Chain]
+         G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR10_Chain, G1d_DPO1Cx2_Refusal_LR30_Chain,
+         G13_Selective2C_LR30_Chain, G13_Selective2C_LR30_Chain_seed1, G13_Selective2C_LR30_Chain_seed2]   # G13 (Dec 3 2026)
                                          # pair_logps.selectivity label_models + models (configs/pipeline.yaml)
 out_dir: outputs/evaluation/selectivity_judged   # <out_dir>/<model>/{strict,permissive}.csv per item, selectivity_judged.json summary
 smoke_out_dir: outputs/evaluation/selectivity_judged_smoke   # --limit runs write here, never into out_dir
