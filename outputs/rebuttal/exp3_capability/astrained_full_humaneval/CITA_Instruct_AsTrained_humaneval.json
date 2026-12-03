@@ -1,0 +1,22 @@
+{
+  "method": "CITA_Instruct_AsTrained",
+  "task": "humaneval",
+  "num_fewshot": 0,
+  "limit": null,
+  "elapsed_s": 677.8241319656372,
+  "results": {
+    "humaneval": {
+      "name": "humaneval",
+      "alias": "humaneval",
+      "sample_len": 164,
+      "pass@1,create_test": 0.38414634146341464,
+      "pass@1_stderr,create_test": 0.03809722223934334
+    }
+  },
+  "n_samples": {
+    "humaneval": {
+      "original": 164,
+      "effective": 164
+    }
+  }
+}

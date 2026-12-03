@@ -1,0 +1,22 @@
+{
+  "method": "base",
+  "task": "humaneval",
+  "num_fewshot": 0,
+  "limit": null,
+  "elapsed_s": 927.1444013118744,
+  "results": {
+    "humaneval": {
+      "name": "humaneval",
+      "alias": "humaneval",
+      "sample_len": 164,
+      "pass@1,create_test": 0.3475609756097561,
+      "pass@1_stderr,create_test": 0.037298525756072225
+    }
+  },
+  "n_samples": {
+    "humaneval": {
+      "original": 164,
+      "effective": 164
+    }
+  }
+}

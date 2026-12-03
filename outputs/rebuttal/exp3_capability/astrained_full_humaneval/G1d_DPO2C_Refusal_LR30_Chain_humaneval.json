@@ -1,0 +1,22 @@
+{
+  "method": "G1d_DPO2C_Refusal_LR30_Chain",
+  "task": "humaneval",
+  "num_fewshot": 0,
+  "limit": null,
+  "elapsed_s": 290.1468873023987,
+  "results": {
+    "humaneval": {
+      "name": "humaneval",
+      "alias": "humaneval",
+      "sample_len": 164,
+      "pass@1,create_test": 0.39634146341463417,
+      "pass@1_stderr,create_test": 0.03831215890813687
+    }
+  },
+  "n_samples": {
+    "humaneval": {
+      "original": 164,
+      "effective": 164
+    }
+  }
+}

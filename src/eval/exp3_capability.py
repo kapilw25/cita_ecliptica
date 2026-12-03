@@ -188,6 +188,8 @@ def write_summary_table(all_results: dict, output_dir: Path, mode: str):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["sanity", "full", "astrained", "astrained_full", "astrained_full_mmlu", "astrained_full_humaneval"], required=True)
+    parser.add_argument("--methods", nargs="+", default=None,
+                        help="rerun only these of the mode's methods; the summary still covers every method from its saved cells")
     args = parser.parse_args()
 
     cfg = yaml.safe_load((project_root / "configs/rebuttal/exp3.yaml").read_text())
@@ -207,8 +209,12 @@ def main():
     print("\n📦 Importing lm_eval (slow first-time)...")
     evaluator, HFLM = load_lm_eval()
 
+    run_methods = args.methods or mode_cfg["methods"]
+    unknown = sorted(set(run_methods) - set(mode_cfg["methods"]))
+    if unknown:
+        raise SystemExit(f"FATAL: --methods {unknown} not in mode {args.mode}: {mode_cfg['methods']}")
     all_results = {}
-    for method in mode_cfg["methods"]:
+    for method in run_methods:
         all_results[method] = run_one(
             method=method,
             tasks=mode_cfg["tasks"],
@@ -222,8 +228,17 @@ def main():
             attn_implementation=mode_cfg["attn_implementation"],
         )
 
-    # Aggregate
-    write_summary_table(all_results, output_dir, args.mode)
+    # Aggregate every method of the mode: saved cells (a cell JSON is written only on success), else this run's error
+    summary = {}
+    for method in mode_cfg["methods"]:
+        summary[method] = {}
+        for task in mode_cfg["tasks"]:
+            cell = output_dir / f"{method}_{task}.json"
+            if cell.exists():
+                summary[method][task] = json.load(open(cell))["results"]
+            else:
+                summary[method][task] = all_results.get(method, {}).get(task, {"error": "not run"})
+    write_summary_table(summary, output_dir, args.mode)
 
     print(f"\n✅ Exp 3 [{args.mode}] complete. Outputs in {output_dir}:")
     for f in sorted(output_dir.iterdir()):
