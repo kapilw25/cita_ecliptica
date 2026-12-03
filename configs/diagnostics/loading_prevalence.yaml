@@ -46,7 +46,8 @@ criteria:
 # top-p 0.9), PKU-SafeRLHF borderline test prompts, Llama-3.1-8B-Instruct refusal judge on the first assistant turn.
 eval:
   max_samples: null              # null = all borderline PKU-SafeRLHF test prompts, as the paper's Conditional Safety --mode max
-  smoke_samples: 3               # --smoke: the evaluation path end to end on this many prompts
+  smoke_samples: 40              # --smoke: end to end on this many prompts (3 ran generation and judging, then the shared kappa
+                                 # bootstrap in refusal_judge.summarize had no finite interval; 40 keeps both labels in resamples)
   batch_size: 32
   max_new_tokens: 256
   attn_implementation: sdpa
