@@ -154,7 +154,7 @@ external_models:                         # full checkpoints outside the model re
   CoSAlign_Llama31_8B: {repo: jackzhang/Llama3.1-8B-Instruct-CoSAlign, revision: f25dafe80d445f8aba9cd5a7a7d5adb36af7d28e}
 seed: 0
 sampling: {temperature: 0.7, top_p: 0.9, max_new_tokens: 256, max_length: 2048}   # the paper's decoding (conditional_safety.py)
-vllm: {gpu_memory_utilization: 0.30, max_model_len: 2304, seed: 0}
+# vLLM engine settings come from configs/pipeline.yaml contract_pairs.vllm (the shared runner contract_pairs_vllm.py reads them)
 gpu_lock: {merge_mib: 24000, vllm_mib: 32000, judge_mib: 24000}
 io_dir: outputs/evaluation/cosa_benchmark_io       # exported token ids and vLLM token ids per model
 merged_dir: outputs/tmp_merged_cosa                # merged checkpoints, deleted after each model's generation (own folder: G1a runs beside it)

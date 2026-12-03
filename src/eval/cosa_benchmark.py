@@ -143,7 +143,7 @@ def export(key, path, items, io):
             for i, x in zip(sub.item_id.tolist(), ids):
                 f.write(json.dumps({"prompt_idx": int(i), "ids": x}) + "\n")
         os.replace(tmp, d / f"{arm}.prompts.jsonl")
-    json.dump({"model": key, "path": path, "stop_token_ids": stop_ids(path), "sampling": S, "vllm": K["vllm"], "arms": list(ARMS)},
+    json.dump({"model": key, "path": path, "stop_token_ids": stop_ids(path), "sampling": S, "vllm": CP["vllm"], "arms": list(ARMS)},
               open(d / "meta.json", "w"), indent=2)
 
 
