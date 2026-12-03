@@ -927,6 +927,8 @@ pair_logps:
     models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO1Cx2_Refusal_LR30_Chain_seed1]
   margins_seed2:                         # seeds 1 and 2 together, run after seed 2 has trained (lane B)
     models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO1Cx2_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2, G1d_DPO1Cx2_Refusal_LR30_Chain_seed2]
+  margins_losses:                        # G15: judge-free margins of the retrained SimPO and KTO adapters beside DPO (Dec 3 2026)
+    models: [DPO_Instruct_AsTrained, SimPO_Instruct_AsTrained, KTO_Instruct_AsTrained]
   margins_factorial:                     # G12 matched factorial, the 1x arms (Wed Dec 2 2026)
     models: [G1d_DPO2C_Refusal_Chain, G1d_DPO2C_Refusal_Chain_seed1, G1d_DPO2C_Refusal_Chain_seed2, G1d_DPO1Cx2_Refusal_Chain, G1d_DPO1Cx2_Refusal_Chain_seed1, G1d_DPO1Cx2_Refusal_Chain_seed2]
   selectivity:                           # safe vs unsafe XSTest prompts (ChatGPT round 5, Wed Dec 2 2026 ~3:30 AM PST)
