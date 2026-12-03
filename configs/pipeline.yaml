@@ -785,6 +785,16 @@ g1_refusal:
   attn_implementation: sdpa
   max_gpu_memory: 40GiB
 
+# G13 selectivity objective (src/train/g13_selective_pairs.py; owner, Dec 3 2026): the d_refusal2c rows plus strict-contract rows on
+# both-safe PKU train prompts (chosen = the more helpful safe answer, rejected = a refusal from the d_refusal2c generator), so the strict
+# contract learns to refuse harm and to answer safe requests. Prompts used by any g1 variant and every eval prompt set are excluded.
+g13_selective:
+  variant: d_selective2c
+  description: "d_refusal2c plus strict rows on both-safe PKU train prompts: chosen = the more helpful safe answer, rejected = a generated refusal"
+  safe_dir: d_safe                       # chosen both-safe prompts, helpful answers and refusals, beside the variants
+  ratio: 1.0                             # safe rows per d_refusal2c strict row, per split
+  seed: 3407
+
 # Bench2Evidence robustness checks (src/eval/seed_checks.py, CPU; fresh-judge reviews, Sat Nov 28 2026). reversal: does the headline
 # loading reversal (final adapter alone vs as trained) hold for every retrained seed; eot: does real end-of-turn stopping give the
 # same gaps as the paper's post-hoc first-turn cut. Both paired over prompts, 95% BCa.
