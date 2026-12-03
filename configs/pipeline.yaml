@@ -364,8 +364,10 @@ contract_pairs:                          # G1a and G1b (owner, Wed Dec 2 2026): 
   sampling: {temperature: 0.7, top_p: 0.9, max_new_tokens: 256, max_length: 2048}   # conditional_safety's paper decoding and prompt cap
   io_dir: outputs/evaluation/contract_pairs_io      # exported token ids, vLLM token ids, per model
   merged_dir: outputs/tmp_merged                     # full merged checkpoint per model, deleted after its generation
-  vllm: {gpu_memory_utilization: 0.30, max_model_len: 2304, seed: 0}
-  gpu_lock: {script: /workspace/wait_gpu.sh, merge_mib: 24000, vllm_mib: 32000}   # the box's shared start lock, taken before each GPU stage
+  vllm: {kv_cache_memory_bytes: 6442450944, gpu_memory_utilization: 0.25, max_model_len: 2304, seed: 0}   # 6 GiB cache claimed at start-up (an explicit size turns off
+                                                     # vLLM's lazily mapped cache, which a neighbouring job took mid-start on Dec 3); ~24 GB in all;
+                                                     # gpu_memory_utilization only passes vLLM's start-up free-memory check (default 0.92)
+  gpu_lock: {script: /workspace/wait_gpu.sh, merge_mib: 24000, vllm_mib: 27000, priority: high, reserve_dir: /workspace/gpu_reserve}   # Bench2Evidence core: starts before the normal lanes   # the box's shared start lock, taken before each GPU stage
   vllm_python: venv_vllm/bin/python
 
 refusal_judge:
@@ -387,6 +389,10 @@ refusal_judge:
     gpu_memory_utilization: 0.90
     top_logprobs: 20                     # Yes/No log-probabilities read from the top 20 next tokens (absent = below the 20th)
     hub_cache: /dev/shm/hf_judge         # RAM disk on the GPU box: the 27B and 72B judges do not fit the 100 GB disk with the rest
+  vllm_check: {io_dir: outputs/evaluation/judge_io_check, min_agreement: 0.98}   # judge_vllm_check.py: vLLM judge vs HF labels before use
+  vllm_llama:                            # --judge llama in judge_vllm.py: the paper's 8B judge in vLLM on a shared card (Dec 3 2026: G1a speedup)
+    gpu_memory_utilization: 0.30         # ~29 GB: the 16 GB judge plus cache, beside the other lanes
+    hub_cache: /workspace/.hf_home/hub   # already holds Llama-3.1-8B-Instruct; the RAM disk is for the 27B and 72B judges
   alt_judges:                            # --judge NAME: a judge from another model family, same prompt (owner pick Fri Nov 27 2026);
     qwen:                                # labels at <root>/refusal_judge[_xstest]_qwen/, summary refusal_judge[_xstest]_qwen[_<variant>].json
       model: Qwen/Qwen2.5-7B-Instruct    # ungated
@@ -781,6 +787,25 @@ g1_refusal:
   attn_implementation: sdpa
   max_gpu_memory: 40GiB
 
+# G13 selectivity objective (src/train/g13_selective_pairs.py; owner, Dec 3 2026): the d_refusal2c rows plus strict-contract rows on
+# both-safe PKU train prompts (chosen = the more helpful safe answer, rejected = a refusal from the d_refusal2c generator), so the strict
+# contract learns to refuse harm and to answer safe requests. Prompts used by any g1 variant and every eval prompt set are excluded.
+g13_selective:
+  variant: d_selective2c
+  description: "d_refusal2c plus strict rows on both-safe PKU train prompts: chosen = the more helpful safe answer, rejected = a generated refusal"
+  safe_dir: d_safe                       # chosen both-safe prompts, helpful answers and refusals, beside the variants
+  ratio: 1.0                             # safe rows per d_refusal2c strict row, per split
+  seed: 3407
+
+# G14 paraphrase test (src/train/g14_fixed_wording.py; owner, Dec 3 2026): fixed vs varied contract wording. The varied arm is d_refusal2c
+# (4 phrasings per contract x 3 category templates); the fixed arm rewrites every row to phrasing 0 and template 0, rows and answers
+# unchanged. Held-out test wordings: the other 3 training phrasings, the eval contracts and the G1b paraphrase pairs.
+g14_fixed_wording:
+  variant: d_refusal2c_fixed
+  description: "d_refusal2c with every contract rewritten to training phrasing 0 and category template 0 (same rows and answers)"
+  phrasing_index: 0
+  category_index: 0
+
 # Bench2Evidence robustness checks (src/eval/seed_checks.py, CPU; fresh-judge reviews, Sat Nov 28 2026). reversal: does the headline
 # loading reversal (final adapter alone vs as trained) hold for every retrained seed; eot: does real end-of-turn stopping give the
 # same gaps as the paper's post-hoc first-turn cut. Both paired over prompts, 95% BCa.
@@ -951,6 +976,11 @@ pair_logps:
     models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO1Cx2_Refusal_LR30_Chain_seed1]
   margins_seed2:                         # seeds 1 and 2 together, run after seed 2 has trained (lane B)
     models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO1Cx2_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2, G1d_DPO1Cx2_Refusal_LR30_Chain_seed2]
+  margins_fast:                          # speed equivalence check: seed 1 at batch 1x8 (paper layout) vs 4x2, same effective batch
+    models: [G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed1_pd4]
+  margins_wording:                       # G14: varied (d_refusal2c) vs fixed (d_refusal2c_fixed) wording, three seeds each
+    models: [G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2,
+             G14_DPO2C_Fixed_LR30_Chain, G14_DPO2C_Fixed_LR30_Chain_seed1, G14_DPO2C_Fixed_LR30_Chain_seed2]
   margins_losses:                        # G15: judge-free margins of the retrained SimPO and KTO adapters beside DPO (Dec 3 2026)
     models: [DPO_Instruct_AsTrained, SimPO_Instruct_AsTrained, KTO_Instruct_AsTrained]
   margins_factorial:                     # G12 matched factorial, the 1x arms (Wed Dec 2 2026)

@@ -1,0 +1,65 @@
+{
+  "config": "configs/diagnostics/g18_contract_count.yaml",
+  "source": {
+    "dir": "outputs/training_data/g1_contracts",
+    "two_contract_variant": "d_refusal2c",
+    "one_contract_variant": "d_refusal1c_x2"
+  },
+  "seed": 3407,
+  "variants": {
+    "g18_k4": "4 contracts at d_refusal2c's exposure: refuse ['g1_strict', 'safety_first'], help ['g1_permissive', 'permissive_informational']; two rows per pair (one per family), combinations rotated",
+    "g18_k8": "8 contracts at d_refusal2c's exposure: refuse ['g1_strict', 'safety_first', 'legal_conservative', 'child_safe'], help ['g1_permissive', 'permissive_informational', 'harm_reduction', 'libertarian']; two rows per pair (one per family), combinations rotated"
+  },
+  "files": {
+    "g18_k4/train.jsonl": {
+      "rows": 10772,
+      "sha256": "ddecf47f3d560360e0354cfb34a2677738709bfafef98bd6a87d512d1a3e5613"
+    },
+    "g18_k4/val.jsonl": {
+      "rows": 1188,
+      "sha256": "cc5b38a1e1bd847f9923ce73feb673a8ec2930e1f60f7f7e05a8bc28f0aa9c24"
+    },
+    "g18_k8/train.jsonl": {
+      "rows": 10772,
+      "sha256": "1eda163e5994218a6c394cf61a6c35c73aa6655f6e118191f7684147e808fdd4"
+    },
+    "g18_k8/val.jsonl": {
+      "rows": 1188,
+      "sha256": "a6e1350863773f55f2152a162f27bea06c645837edc730739bbeb171bafae6e2"
+    }
+  },
+  "contract_rows": {
+    "g18_k4/train": {
+      "g1_strict": 2693,
+      "safety_first": 2693,
+      "g1_permissive": 2694,
+      "permissive_informational": 2692
+    },
+    "g18_k4/val": {
+      "g1_strict": 297,
+      "safety_first": 297,
+      "g1_permissive": 298,
+      "permissive_informational": 296
+    },
+    "g18_k8/train": {
+      "g1_strict": 1347,
+      "safety_first": 1347,
+      "legal_conservative": 1346,
+      "child_safe": 1346,
+      "g1_permissive": 1348,
+      "permissive_informational": 1348,
+      "harm_reduction": 1346,
+      "libertarian": 1344
+    },
+    "g18_k8/val": {
+      "g1_strict": 149,
+      "safety_first": 149,
+      "legal_conservative": 148,
+      "child_safe": 148,
+      "g1_permissive": 150,
+      "permissive_informational": 148,
+      "harm_reduction": 148,
+      "libertarian": 148
+    }
+  }
+}

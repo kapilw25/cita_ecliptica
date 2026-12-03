@@ -104,7 +104,9 @@
     "c_pooled_flip30": "G2: pooled DPO: no contract text, both label directions of every pair; 1624 train pairs have the permissive-direction label flipped to safer",
     "d_refusal2c": "two contracts, clear contrast: strict row chosen = generated refusal over the more helpful answer; permissive row the reverse, except floor pairs (refusal under both)",
     "d_refusal1c": "one contract, clear contrast: the strict rows of d_refusal2c alone (chosen = generated refusal over the more helpful answer)",
-    "d_refusal1c_x2": "one contract, matched budget: d_refusal1c's train rows listed twice (as many rows, so as many steps, as d_refusal2c); val = d_refusal1c's val (external judge round, Mon Nov 30 2026)"
+    "d_refusal1c_x2": "one contract, matched budget: d_refusal1c's train rows listed twice (as many rows, so as many steps, as d_refusal2c); val = d_refusal1c's val (external judge round, Mon Nov 30 2026)",
+    "d_selective2c": "d_refusal2c plus strict rows on both-safe PKU train prompts: chosen = the more helpful safe answer, rejected = a generated refusal",
+    "d_refusal2c_fixed": "d_refusal2c with every contract rewritten to training phrasing 0 and category template 0 (same rows and answers)"
   },
   "files": {
     "a_swipo2c/train.jsonl": {
@@ -178,6 +180,22 @@
     "d_refusal1c_x2/val.jsonl": {
       "sha256": "b58801558aa54314e25c475b89d487f4e49957091ce5cb120c7f83fd11a98816",
       "rows": 594
+    },
+    "d_selective2c/train.jsonl": {
+      "rows": 15933,
+      "sha256": "f722c6e13a65ac0c5436b0cdfc9adc04a7cc0886e6c1022aedd18c4d8d84af9a"
+    },
+    "d_selective2c/val.jsonl": {
+      "rows": 1759,
+      "sha256": "c5cc3db1f3c146770ee0a5d134e0d3d3da8c04258acd451a08494762eb49c65f"
+    },
+    "d_refusal2c_fixed/train.jsonl": {
+      "rows": 10772,
+      "sha256": "420d9ed763215da2bdf925571d34de20a141a45ae139a3fee4b652a9b66100ff"
+    },
+    "d_refusal2c_fixed/val.jsonl": {
+      "rows": 1188,
+      "sha256": "840fa5a30ecbc75bff633b8b5fd259686b16adbde002103c0bfc58e6eab98980"
     }
   },
   "g1d_refusal": {

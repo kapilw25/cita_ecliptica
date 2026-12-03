@@ -3,10 +3,12 @@
 **ACL 2027:** diagnostic evaluation → mathematical characterization → validated ECLIPTICA-30K benchmark → controlled training interventions.
 **Bench2Evidence:** 4-page preview of the diagnostic protocol (no theory, no dataset claim).
 
-| 📄 Paper | ⏰ Due (PST) | 🧊 Results freeze | 🧩 Main contribution |
-|---|---|---|---|
-| 🔍 Bench2Evidence | Tue Dec 8, 3:59 AM (Dec 7 AoE) | Dec 6 | Diagnostic protocol: loading and scorer checks, human validation v0, paraphrases, prevalence v0 |
-| 🏛️ ACL 2027 | Jan 5 (submit Jan 4) | Dec 28 | Protocol → diagnosis of DPO, GRPO, SwiPO, SimPO, KTO → Propositions 1–5 → ECLIPTICA-30K evaluation set and model sweep → selectivity result |
+| 📄 Paper | ⏰ Due (PST) | 🧩 Main contribution |
+|---|---|---|
+| 🔍 Bench2Evidence | Tue Dec 8, 3:59 AM (Dec 7 AoE) | Diagnostic protocol: loading and scorer checks, human validation v0, paraphrases, prevalence v0 |
+| 🏛️ ACL 2027 | Jan 5 (submit Jan 4) | Protocol → diagnosis of DPO, GRPO, SwiPO, SimPO, KTO → Propositions 1–5 → ECLIPTICA-30K evaluation set and model sweep → selectivity result |
+
+Experiments run until each deadline; no results freeze (owner, Wed Dec 2 2026).
 
 Rows in every table are sorted by RoI (🔥, then 🟢, 🟡, 🔵), then by start date.
 

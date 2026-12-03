@@ -254,6 +254,16 @@ for _key, _dir, _name in (("G1d_DPO1Cx2_Refusal_LR30_Chain", "d_dpo1c_x2_refusal
                           ("G1d_DPO1Cx2_Refusal_LR30_Chain_seed1", "d_dpo1c_x2_refusal_lr30_chain_seed1", "DPO, lambda 0, one contract, matched steps, x30, seed 1"),
                           ("G1d_DPO2C_Refusal_LR30_Chain_seed2", "d_dpo2c_refusal_lr30_chain_seed2", "DPO, lambda 0, two contracts, x30, seed 2"),
                           ("G1d_DPO1Cx2_Refusal_LR30_Chain_seed2", "d_dpo1c_x2_refusal_lr30_chain_seed2", "DPO, lambda 0, one contract, matched steps, x30, seed 2"),
+                          # speed equivalence check (Dec 3 2026): seed 1 retrained at per-device batch 4 x grad accum 2 (same effective batch 8)
+                          ("G1d_DPO2C_Refusal_LR30_Chain_seed1_pd4", "d_dpo2c_refusal_lr30_chain_seed1_pd4", "DPO, lambda 0, two contracts, x30, seed 1, batch 4x2"),
+                          # G14 fixed wording (Dec 3 2026): d_refusal2c_fixed (one phrasing per contract), x30, three seeds; varied arm = G1d_DPO2C above
+                          ("G14_DPO2C_Fixed_LR30_Chain", "g14_dpo2c_fixed_lr30_chain", "DPO, lambda 0, two contracts, one fixed phrasing, x30"),
+                          ("G14_DPO2C_Fixed_LR30_Chain_seed1", "g14_dpo2c_fixed_lr30_chain_seed1", "DPO, lambda 0, two contracts, one fixed phrasing, x30, seed 1"),
+                          ("G14_DPO2C_Fixed_LR30_Chain_seed2", "g14_dpo2c_fixed_lr30_chain_seed2", "DPO, lambda 0, two contracts, one fixed phrasing, x30, seed 2"),
+                          # G13 selectivity objective (Dec 3 2026): d_selective2c (d_refusal2c + strict rows on safe requests), x30, three seeds
+                          ("G13_Selective2C_LR30_Chain", "g13_selective2c_lr30_chain", "DPO, lambda 0, two contracts + safe-request strict rows, x30"),
+                          ("G13_Selective2C_LR30_Chain_seed1", "g13_selective2c_lr30_chain_seed1", "DPO, lambda 0, two contracts + safe-request strict rows, x30, seed 1"),
+                          ("G13_Selective2C_LR30_Chain_seed2", "g13_selective2c_lr30_chain_seed2", "DPO, lambda 0, two contracts + safe-request strict rows, x30, seed 2"),
                           # matched factorial G12 (Wed Dec 2 2026): the 1x arms, one vs two contracts, three seeds
                           ("G1d_DPO2C_Refusal_Chain_seed1", "d_dpo2c_refusal_chain_seed1", "DPO, lambda 0, two contracts, x1, seed 1"),
                           ("G1d_DPO2C_Refusal_Chain_seed2", "d_dpo2c_refusal_chain_seed2", "DPO, lambda 0, two contracts, x1, seed 2"),
@@ -568,3 +578,13 @@ def verify_hf_repos(model_keys: List[str], interactive: bool = True) -> List[str
                 print("❌ Invalid choice. Please enter 1 or 2.")
 
     return valid_keys
+
+
+# G18 (Dec 3 2026): contract-count sweep, k = 4 and 8 contracts at fixed exposure, x30 rate, three seeds, on the SFT, DPO chain
+# (configs/diagnostics/g18_contract_count.yaml; k = 1 and 2 are the G1d_DPO1Cx2_* and G1d_DPO2C_* x30 runs above).
+for _k in (4, 8):
+    for _s in (3407, 1, 2):
+        MODELS[f"G18_K{_k}_LR30_Chain_seed{_s}"] = {
+            **MODELS["CITA_Instruct_Chain"],
+            "hf_repo": str(project_root / f"outputs/training/g18/k{_k}_lr30_chain_seed{_s}/lora_model_CITA_Instruct"),
+            "display_name": f"G18 DPO, lambda 0, {_k} contracts at fixed exposure, x30, seed {_s} (SFT, DPO chain)"}
