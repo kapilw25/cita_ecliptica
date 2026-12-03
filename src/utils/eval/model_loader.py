@@ -570,3 +570,27 @@ def verify_hf_repos(model_keys: List[str], interactive: bool = True) -> List[str
                 print("❌ Invalid choice. Please enter 1 or 2.")
 
     return valid_keys
+
+
+# G16 (Dec 3 2026): the matched one- vs two-contract control on other backbones (configs/diagnostics/g16_controls.yaml,
+# src/train/g16_controls.py). Folder names match g16_controls.run_name; `g16_controls.py lanes` checks every key against it.
+_G16 = project_root / "outputs/training/g16"
+_G16_ARMS = (("DPO2C_Refusal_LR30", "two contracts, x30"), ("DPO1Cx2_Refusal_LR30", "one contract, matched steps, x30"))
+_Q3_8B_SFT = str(project_root / "outputs/training/qwen3/8b/SFT_Instruct/lora_model_SFT_Instruct")
+_Q3_8B_DPO = str(project_root / "outputs/training/qwen3/8b/DPO_Instruct/lora_model_DPO_Instruct")
+_Q3_8B = {"base_model": "Qwen/Qwen3-8B-Base", "use_instruction": True, "gen_eos": _QEOS, "chat_template_kwargs": {"enable_thinking": False}}
+_QR_SFT = str(project_root / "outputs/training/qwen_r/SFT_Instruct/lora_model_SFT_Instruct")   # Qwen2.5 chain retrained (Nov 28 weights lost)
+_QR_DPO = str(project_root / "outputs/training/qwen_r/DPO_Instruct/lora_model_DPO_Instruct")
+_Q25 = {"base_model": _QWEN_BASE, "use_instruction": True, "gen_eos": _QEOS}
+MODELS["G16_Q25r_SFT_Instruct"] = {"hf_repo": _QR_SFT, **_Q25, "display_name": "Qwen2.5-7B SFT Instruct (retrained Dec 2026)"}
+MODELS["G16_Q25r_DPO_Instruct_AsTrained"] = {"hf_repo": _QR_DPO, "stack": [_QR_SFT], **_Q25,
+                                             "display_name": "Qwen2.5-7B DPO (retrained Dec 2026, as trained)"}
+for _fam, _prefix, _common, _stack, _fname in (
+        ("qwen3_8b", "G16_Q3_8b", _Q3_8B, [_Q3_8B_SFT, _Q3_8B_DPO], "Qwen3-8B"),
+        ("mistral_zephyr", "G16_Zephyr", _zc, [_ZSFT, _ZDPO], "Mistral-7B (Zephyr chain)"),
+        ("qwen25_7b", "G16_Q25r", _Q25, [_QR_SFT, _QR_DPO], "Qwen2.5-7B (retrained chain)")):
+    for _tag, _desc in _G16_ARMS:
+        for _s in (3407, 1, 2):
+            MODELS[f"{_prefix}_{_tag}_Chain_seed{_s}"] = {
+                **_common, "hf_repo": str(_G16 / _fam / f"{_tag.lower()}_chain_seed{_s}" / "lora_model_CITA_Instruct"), "stack": list(_stack),
+                "display_name": f"G16 {_fname}: DPO, lambda 0, {_desc}, seed {_s}"}
