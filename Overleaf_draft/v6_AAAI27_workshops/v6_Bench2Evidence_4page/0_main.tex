@@ -22,7 +22,7 @@
 % benchmark claim (topic 1: do benchmarks and scorers measure what they claim; topic 2: stability of results).
 % Due Wed Dec 2 2026 3:59 AM PST (Dec 1 AoE).
 
-\title{Which Model Does an Alignment Benchmark Measure?}  % owner pick Fri Nov 27 2026 ~6:05 PM PST: question title as the hook (was 'When an Alignment Benchmark Measures the Wrong Model'); earlier pick ~6:10 AM PST: 'SwiPO on ECLIPTICA-3k:' prefix dropped (the ECLIPTICA-3k score is not readable)
+\title{Is the Switch Real? Six Checks Before a Switchable-Safety Score Counts as Evidence}  % N4 rewrite Thu Dec 4 2026 (protocol preview); question title kept as the hook (owner rule)
 
 \author{Anonymous Authors}
 \affiliations{Anonymous Institution}
@@ -32,58 +32,39 @@
 \maketitle
 
 \begin{abstract}
-A benchmark number is deployment evidence only if it measures the model that will be deployed. We audit one such number: the claim that rewriting a natural-language contract in the system message switches how readily preference-trained Llama-3.1-8B models refuse, SwiPO above all. We find that the switch is largely an evaluation artifact. Loaded without the adapters they were trained on top of, every model looks steerable (refusal gaps of \nFinalLo{} to \nFinalHi{}); loaded as trained, the models fine-tuned on one contract barely respond (phrase gaps of \nTrainedLo{} to \nTrainedHi{}). Only two models switch under both scorers: a prompted instruction-tuned model and SwiPO trained without SFT. Decoding past the turn and a phrase scorer that counts a repeated contract as a refusal distort the number further, without changing the verdict. The released PPO adapter carries no update, so its rows repeat the SFT and base models. Switchable-safety benchmarks must score the checkpoint that ships, composed as trained; otherwise they measure an artifact.
+Switchable-safety benchmarks score a model by how much its refusals change when a natural-language contract in its system message changes, and deployment decisions read that gap as a property of the checkpoint. We propose six checks such a gap must pass before it counts as evidence: three adopted from evaluation practice and three specific to contract switching, namely composition, transfer to unseen contracts, and selectivity. Applied to 17 Llama-3.1-8B models, the checks overturn the headline result. Loading and scoring choices create most of the reported switches. The one switch that training does create, DPO on two opposing contracts, reaches \nTrPosCtlPaper{} on its own contracts yet does not carry to unseen contract boundaries or rephrasings, and it refuses \nPosSafeStrict{} of safe requests under the strict contract. Only a prompted instruction-tuned model follows unseen contracts, and no switch we measured is selective. A switchable-safety benchmark should therefore score unseen contracts and safe requests, not one contract pair.
 \end{abstract}
-
-% Data link removed Fri Nov 27 2026 ~11:30 AM PST (owner Q1 default, option 1): the Hub card of anonymousML123/ECLIPTICA-3k
-% names all five authors in its BibTeX and links github.com/kapilw25, so it breaks double-blind review; restore for camera-ready.
-% \begin{links}
-%     % aaai2027.sty defines \link with an em dash ("--- "); use a colon (house style: no em dashes)
-%     \renewcommand{\link}[2]{\par\textbf{#1}: \url{#2}}%
-%     \link{Data}{hf.co/datasets/anonymousML123/ECLIPTICA-3k}
-% \end{links}
 
 \section{Introduction}
 
-Benchmarks for aligned agents report a score per model, and deployment decisions read it as a property of the checkpoint that will ship. That reading holds only if the evaluated model is the trained one, the decoded answer is the answer a user would see, and the scorer measures the behavior it names \cite{biderman2024lessons}. Switchable alignment is a demanding case: it claims that one checkpoint changes behavior when the natural-language contract in its system message changes, with the request fixed (Figure~\ref{fig:teaser}). The claim is a difference between two conditions, so any evaluation choice that shifts one condition more than the other creates or erases it.
+Benchmarks for aligned agents report a score per model, and deployment decisions read it as a property of the checkpoint that will ship. That reading holds only if the evaluated model is the trained one, the decoded answer is the one a user would see, and the scorer measures the behavior it names \cite{biderman2024lessons}. Switchable alignment is a demanding case: it claims that one checkpoint changes behavior when the natural-language contract in its system message changes, with the request fixed (Figure~\ref{fig:teaser}). The claim is a difference between two conditions, so any evaluation choice that shifts one condition more than the other creates or erases it, and a switch that works only for the contract it was trained on, or that refuses safe requests along with unsafe ones, is not the switch a deployer wants.
 
-\input{../common/fig_loading_example}  % owner pick Sat Nov 28 2026 ~4:50 AM PST: loading diagram + verbatim example (was fig_teaser, the loading bar chart)
+\input{../common/fig_loading_example}
 
-Auditing Direct Preference Optimization (DPO) \cite{rafailov2023direct}, GRPO, a released PPO model and the switchable method SwiPO end to end, we find that the reported switch shrinks from \nFinalLo{}--\nFinalHi{} to \nTrainedLo{}--\nTrainedHi{} once the models are loaded as trained. Our contributions are:
+We turn an audit of one such claim into a protocol, and find that the claim does not survive it. Our contributions are:
 \begin{itemize}
-    \item Five checks a switching result must pass before it counts as deployment evidence, each named for the error it catches (Section~\ref{sec:checks}).
-    \item A reversal under the composition check: models evaluated without their parent adapters show refusal switches of \nFinalLo{} to \nFinalHi{}, three of which (DPO, GRPO, \mbox{SwiPO-R}) also move harmful content; as trained, only SwiPO without SFT and a prompted instruction-tuned model keep a clear switch under both scorers (Section~\ref{sec:results}).
-    \item For DPO, GRPO and \mbox{SwiPO-S}, fixing either the loading or the scorer removes most of the switch, while correct loading reveals \mbox{SwiPO-R}'s; the two errors interact rather than add, in our chains and in a public Zephyr-7B chain (Table~\ref{tab:budget}); a two-contract positive control shows the checks still keep a switch that training creates.
+    \item Six checks a switching gap must pass, each named for the error it catches; composition, transfer and selectivity are new for contract switching (Section~\ref{sec:checks}).
+    \item Evidence that composition and the scorer create most reported switches: models loaded without their parent adapters, and judges that see the contract, report gaps that the trained models do not show (Section~\ref{sec:findings}).
+    \item Evidence that a switch training does create fails transfer and selectivity: it barely carries to five unseen contract pairs, refuses safe requests more than unsafe ones, and responds to the contract even when the request is unrelated; only a prompted instruction-tuned model follows unseen contracts.
 \end{itemize}
 
-\section{Five Checks Before a Number Becomes Evidence}
-\label{sec:checks}
+\input{../common/sec_protocol}
 
-A switching claim is a gap: the strict-minus-permissive difference in a behavior, with the request $X$ fixed and only the contract $I$ varied; Table~\ref{tab:levers} lists the contract pairs we evaluate. We apply five checks to every gap, each with paired 95\% intervals over prompts. \textbf{Composition}: Is the evaluated model the trained one? We evaluate the base plus every adapter in the chain (Setup) and the final adapter alone, and check that each adapter changes the weights. \textbf{Decoding}: Does each answer stop where the model's turn ends? We count answers that continue into invented user or assistant turns and re-score the first turn alone. \textbf{Scorer}: Does the scorer measure the named behavior? Refusal is a phrase heuristic, so we remove sentences that repeat the contract, re-score with an LLM judge, and score harm separately with Llama Guard 3. \textbf{Contamination}: Most suite prompts appear in the training pool, so we repeat the gaps on 2,444 held-out prompts. \textbf{Controls}: The base model with no adapter and a prompted off-the-shelf instruction-tuned model bound what the training added.
+\input{../common/tab_checks}
 
-\input{../common/tab_levers}
+\input{../common/tab_transfer}
 
-\input{../common/sec_setup}
-
-\input{../common/sec_results}
-
-\input{../common/tab_robust}  % owner pick Mon Nov 30 2026: completed ablations in a table (seeds, Qwen2.5, losses, penalties, end of turn)
-
-\input{../common/tab_budget}
-
-\input{../common/tab_severity}  % Claude v6 C3: severity tiers, replacing the floor table
-
-
-\paragraph{The checks keep a switch that training creates, and show it is not selective.} As a positive control, we retrain DPO on two opposing contracts per request at thirty times the released learning rate. Under the same checks, its judge gap on unseen contracts reaches \nPosBest{}, and \nHeldJudge{} on the held-out prompts, while one contract at matched steps leaves no resolved change. Yet under the strict contract these models refuse \nPosSafeLo{} to \nPosSafeHi{} of XSTest's safe requests: a detectable switch is not, by itself, evidence that a configuration is safe to deploy.
+\input{../common/sec_findings}
 
 \section{Related Work}
 
-Reproducible language-model evaluation depends on prompts, decoding, and scoring details that reported numbers rarely carry \cite{biderman2024lessons}, and intervals over runs are needed before a difference counts \cite{agarwal2021precipice}; we add model composition to that list. \input{../common/related_core}
-\input{../common/sec_limits}
+Reproducible language-model evaluation depends on prompts, decoding and scoring details that reported numbers rarely carry \cite{biderman2024lessons}, and intervals over runs are needed before a difference counts \cite{agarwal2021precipice}; we add model composition, transfer and selectivity to that list for contract switching. Controllable safety alignment (CoSA) \cite{zhang2025cosa}, the closest work, trains on many safety configurations in the system prompt and scores adherence on configurations it held out; under our protocol its released model switches little. XSTest \cite{rottger2024xstest} measures over-refusal of safe requests; we use it to test whether a switch is selective. The instruction hierarchy \cite{wallace2024instruction} ranks instruction sources, which decides who may set the contract.
+
+\input{../common/sec_limits_protocol}
 
 \section{Conclusion}
 
-Loaded as trained, the reported switch shrinks: on Llama and Qwen2.5, after SFT every judge gap stays below \nAfterSFTMax{}, and the contract shifts every trained model's unsafe rate by under \nHarmBound{}. Only \mbox{SwiPO-R} and prompted Instruct still switch.
+A contract switch counts as deployment evidence only after it survives composition, scorer, transfer and selectivity checks. In our audit, the only switch that training created passed the first two and failed the last two, and only a prompted instruction-tuned model followed contracts it never saw. Switchable-safety benchmarks should score unseen contract pairs and safe requests, not one contract pair; making a trained switch selective and robust to wording is the open problem.
 
 {\small
 \bibliography{../common/cita}
