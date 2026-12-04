@@ -5,7 +5,7 @@
 | Venue | Decision | Reviews (.md) | Paper as submitted (.pdf) |
 |---|---|---|---|
 | ACL ARR 2026 March, submission 500 | Resubmit next cycle (meta-review 2; reviewers gMno 2, KpHA 3.5, shuX 2) | [ACL_ARR_2026_March.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/official_review/ACL_ARR_2026_March.md) | [ACL_ARR_2026_March.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/official_review/ACL_ARR_2026_March.pdf) |
-| AAAI 2027 Workshop SC4AI, submission 1 | Accept (Talk); 0 official reviews, program chairs' decision comment only | [AAAI_2027_Workshop_SC4AI.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/official_review/%20AAAI_2027_Workshop_SC4AI.md) | [AAAI_2027_Workshop_SC4AI.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/official_review/%20AAAI_2027_Workshop_SC4AI.pdf) |
+| AAAI 2027 Workshop SC4AI, submission 1 | Accept (Talk); 0 official reviews, program chairs' decision comment only | [AAAI_2027_Workshop_SC4AI.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/official_review/AAAI_2027_Workshop_SC4AI.md) | [AAAI_2027_Workshop_SC4AI.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/official_review/AAAI_2027_Workshop_SC4AI.pdf) |
 
 ## How to run
 
