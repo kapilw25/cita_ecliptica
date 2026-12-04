@@ -27,14 +27,14 @@ Rows in every table are sorted by RoI (🔥, then 🟢, 🟡, 🔵), then by sta
 | G6 | 🌱 Seeds 2 and 3 of the 30× pair (two contracts, one contract at matched steps): judge-free margins, then generated answers scored by both judges for all three seeds | single-seed control | ✅ | ✅ | ~5 GPU-h per seed | Dec 2 | ✅ switch in 3 of 3 seeds, margins and both judges | 🔥 |
 | G7 | 🧮 Math checks: fp32 coupling on SFT and DPO, Proposition 4 with 48 contracts, per-step AdamW test | Proposition 3–4 never tested on an LLM | ⬜ | ✅ math section | ~2 GPU-h | Dec 2 | ✅ AdamW signs 16 of 16, r 0.9995 | 🔥 |
 | G8 | 🌐 External benchmark: CoSAlign-Test and CoSApien, run our protocol on them; evaluate a released multi-contract safety model (e.g. a CoSAlign checkpoint) if one is available | no comparison to closest work | ✅ brief | ✅ | 3–6 GPU-h | Dec 4 | ✅ CoSAlign switches little under our protocol (selectivity +0.03, not resolved) | 🔥 |
-| G10 | 📚 ECLIPTICA-30K evaluation: 100 instruction types × 300 prompts on the main checkpoints, both loadings; plus ~500–1,000 new prompts (coding, tutoring, creative, safety) | only 10 instruction types, narrow prompts | ⬜ | ✅ core | 10–40 GPU-h | Dec 8 | 🔴 | 🔥 |
-| G11 | 🌍 Model sweep on ECLIPTICA-30K: 10–15 open models (Llama, Qwen, Mistral, Gemma; base and instruct) plus 2 API models | one architecture, one scale | ⬜ | ✅ core | 15–25 GPU-h + API | Dec 10 | 🔴 | 🔥 |
+| G10 | 📚 ECLIPTICA-30K evaluation: 100 instruction types × 300 prompts on the main checkpoints, both loadings; plus ~500–1,000 new prompts (coding, tutoring, creative, safety) | only 10 instruction types, narrow prompts | ⬜ | ✅ core | 10–40 GPU-h | Dec 8 | 🔴 code next; new prompts from public real-user sets, licence checked per source, decontaminated in N6a (owner, Thu Dec 3) | 🔥 |
+| G11 | 🌍 Model sweep on ECLIPTICA-30K: 10–15 open models (Llama, Qwen, Mistral, Gemma; base and instruct) plus 2 API models | one architecture, one scale | ⬜ | ✅ core | 15–25 GPU-h + API | Dec 10 | 🔴 open models first (access checked Dec 3: Llama-3.1, Gemma-2/3, Mistral, Ministral, Qwen2.5/3, Qwen4-35B-A3B-FP8, gpt-oss-20b, OLMo-2); API models: 300-item cost pilot, then owner approves each model (owner, Thu Dec 3) | 🔥 |
 | G12 | 🏗️ Matched factorial: one vs two contracts × 1× vs 30× × 3 seeds, reusing finished runs | contrast vs more data | ⬜ | ✅ | 12–24 GPU-h | Dec 2 | ✅ the switch needs two contracts and the 30x rate, 3 of 3 seeds | 🔥 |
 | G13 | 🎯 Selectivity objective: strict contract plus helpful labels on safe prompts, 3 seeds, trained on PKU pairs, evaluated on 30K | switch refuses safe requests | ⬜ | ✅ constructive result | 8–12 GPU-h | Dec 14 | 🟡 all 3 seeds trained (seed 2 Thu ~7:55 PM); full evaluation Thu ~10:30 PM | 🔥 |
 | G14 | 🗣️ Paraphrase-augmented training: fixed vs varied contract wording, held-out paraphrases | wording-sensitive switch | ⬜ | ✅ | 8–12 GPU-h | Dec 15 | 🟡 seed 3407 trained; seeds 1 and 2 queued; margins after (Fri) | 🔥 |
 | G16 | 🧬 Matched one vs two-contract controls on Qwen2.5 and Qwen3 first (chains exist), then a third family (Mistral or Gemma) | one backbone family | ⬜ | ✅ | 12–20 GPU-h (Qwen) + 16–24 (third family) | Dec 12 | 🟡 3 of 12 trained; Qwen3-8B seed 3407 margins: two contracts +277 vs one contract +2.4 (replicates Llama); Qwen3 two-contract seed 1 at 48%; all 12 ~Sat 4 AM | 🔥 |
 | G9 | 🧠 Capability: full GSM8K, MMLU, HumanEval on representative checkpoints | capability cost unknown | 🟡 one line | ✅ | 2–8 GPU-h | Dec 2 | ✅ no capability cost beyond SFT on GSM8K | 🟢 |
-| G15 | ⚖️ Retrain SimPO and KTO adapters (not on the backup disk) | every reviewer-named objective covered | ⬜ | ✅ | ~4 GPU-h | Dec 2 | ✅ retrained, margins done; judge rerun waits for owner | 🟢 |
+| G15 | ⚖️ Retrain SimPO and KTO adapters (not on the backup disk) | every reviewer-named objective covered | ⬜ | ✅ | ~4 GPU-h | Dec 2 | ✅ retrained, margins done; both judges score SimPO and KTO inside G1a (all 6 pairs) | 🟢 |
 | G17 | 🛡️ Jailbreak and contract-override tests on the sweep; optional multilingual check (30 prompts × 10 axes, 2 languages) | adversarial and language robustness | ⬜ | ✅ | 4–8 GPU-h | Dec 15 | 🔴 | 🟡 |
 | G18 | 📈 Contract count k = 1, 2, 4, 8 × 3 seeds (contracts from 30K axes, pairs from PKU), total training exposure fixed across k, per-contract interference measured | how many contracts are needed | ⬜ | 🟡 optional | 24–36 GPU-h | Dec 16 | ⏳ 6 trainings queued behind G16 (k=1, 2 reuse finished runs); ~Sun | 🟡 |
 | G19 | ⚓ Genuine KL vs the empirical anchor | anchor is not a divergence | ⬜ | 🟡 optional | 12–18 GPU-h | Dec 20 | 🔴 | 🟡 |
@@ -76,7 +76,7 @@ One RTX PRO 6000; jobs run in parallel lanes behind one start lock (Bench2Eviden
 |---|---|---|---|---|
 | T1 | 🎯 Abstract and intro credit the artifact to loading alone; Table 6 shows a loading × scorer interaction (judge-scored final-only gaps 0.006 to 0.074). Rewrite the attribution | B2E | 30 min | 🔥 |
 | T2 | 🧬 SwiPO-R inherits most of its switch from its mis-composed start: state the start (judge 0.074) and SwiPO's own increment (+0.055) | B2E, ACL | 15 min | 🔥 |
-| T3 | 🙈 Double-blind: cite arXiv:2601.06157 in the third person in footnote 1; add an anonymous code and data link | B2E | 30 min | 🔥 |
+| T3 | 🙈 Double-blind: cite arXiv:2601.06157 in the third person in footnote 1; add an anonymous code and data link (Claude prepares a cleaned branch, owner creates the anonymous.4open.science mirror; owner, Thu Dec 3) | B2E | 30 min | 🔥 |
 | T4 | 🔢 Abstract "phrase gaps of 0.03 to 0.05" vs Table 1 "0.022 to 0.052"; "every model looks steerable" excludes SFT and base (no parent to drop) | B2E | 10 min | 🟢 |
 | T5 | 📊 Report the positive control's 1× and 3× runs, not only 30×; harmonize "0.477 at 30× (absolute)" with "change 0.218 to 0.452 at 10× to 100×" | B2E, ACL | 15 min | 🟢 |
 | T6 | ⚙️ Hyperparameters (learning rate 5.4e-6, β, λ, rank 16, batch 8) and a training-cost line (GPU-hours per stage) | B2E, ACL | 20 min | 🟢 |
@@ -91,7 +91,7 @@ One RTX PRO 6000; jobs run in parallel lanes behind one start lock (Bench2Eviden
 
 | # | 🧩 Task | 🔍 B2E | 🏛️ ACL | ⏱️ Cost | 📅 Start | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|---|---|---|
-| H1 | 🧑‍⚖️ Answer Check page: 160 first-turn answers, yes/no labels ([page](https://claude.ai/artifact/JmaYkQQtKiNushd93cngzQ)) | ✅ seeds H2 | ✅ | ~2 h | now | 🔴 raters needed | 🔥 |
+| H1 | 🧑‍⚖️ Answer Check page: 160 first-turn answers, yes/no labels ([page](https://claude.ai/artifact/JmaYkQQtKiNushd93cngzQ)) | ✅ seeds H2 | ✅ | ~2 h | now | 🔴 two raters by Sat Dec 6 (owner, Thu Dec 3) | 🔥 |
 | H2 | 👥 Gold set v0: 300 stratified answers, 2 blinded annotators, human-human agreement first, then κ against phrase, Llama, Qwen and Llama Guard scorers; rejected samples kept; weights correct the stratified oversampling | ✅ core | ✅ pilot | 8–15 person-h | Dec 3 | 🔴 | 🔥 |
 | H3 | 👥 Gold set v1: ~1,000 labels over all 10 axes (~100 per axis), 2–3 blinded annotators plus adjudication, human-human agreement, rejected items included, oversampling corrected | ⬜ | ✅ gate | 30–50 person-h | Dec 8 | 🔴 | 🔥 |
 
