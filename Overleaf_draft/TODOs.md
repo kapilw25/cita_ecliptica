@@ -18,8 +18,8 @@ Rows in every table are sorted by RoI (🔥, then 🟢, 🟡, 🔵), then by sta
 
 | # | 🧩 Task | ❓ Reviewer concern it answers | 🔍 B2E | 🏛️ ACL | ⏱️ Cost | 📅 Start | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|---|---|---|---|
-| G1a | 🗣️ Contract set v0: 5 settings of ECLIPTICA-30K's refusal-boundary axis as contracts on PKU-SafeRLHF prompts (different boundaries, not paraphrases); all Llama checkpoints, both loadings, Llama and Qwen judges | one contract pair | ✅ core | ✅ seeds G10 | ~6 GPU-h | Dec 3 | 🟡 generated (17 checkpoints, vLLM anchor matches HF); Llama judge done on all 6 pairs; Qwen-14B judge 1 of 6 (paper pair agrees: x30 +0.51 both judges), Fri ~7 AM; trained switches do not carry to new boundaries | 🔥 |
-| G1b | 🗣️ Semantically equivalent paraphrases of the same contract pair, kept separate from G1a; both loadings, both judges | wording shortcut | ✅ core | ✅ | 2–4 GPU-h | Dec 3 | 🟡 both rephrasings judged by Llama (only Llama-3.1-Instruct stays positive, +0.04 to +0.10); Qwen-14B judge Fri ~7 AM | 🔥 |
+| G1a | 🗣️ Contract set v0: 5 settings of ECLIPTICA-30K's refusal-boundary axis as contracts on PKU-SafeRLHF prompts (different boundaries, not paraphrases); all Llama checkpoints, both loadings, Llama and Qwen judges | one contract pair | ✅ core | ✅ seeds G10 | ~6 GPU-h | Dec 3 | ✅ both judges on all 6 contract pairs (17 checkpoints, vLLM anchor matches HF): the trained switch carries to 1 of 5 unseen pairs, SwiPO-R reverses on 4, only prompted Llama-3.1-Instruct follows all 5 | 🔥 |
+| G1b | 🗣️ Semantically equivalent paraphrases of the same contract pair, kept separate from G1a; both loadings, both judges | wording shortcut | ✅ core | ✅ | 2–4 GPU-h | Dec 3 | ✅ both rephrasings under both judges: the x30 switch is gone; prompted Instruct stays positive | 🔥 |
 | G2 | 🔍 Scorer stress test: original, request-swapped, contract-only and irrelevant-response controls; perturb the model's input and the scorer's input separately, so model shortcuts and scorer shortcuts are told apart | do scorers measure the switch | ✅ core | ✅ | 2–4 GPU-h | Dec 2 | ✅ judges shown the contract invent switches; the x30 switch refuses benign requests (+0.68) | 🔥 |
 | G3 | ⚖️ Selectivity diagnostic on judged answers: safe vs harmful requests, appropriate compliance, over-refusal, plus harmful-content, helpfulness and response-relevance scores | switch is not selective | ✅ core | ✅ | 2–4 GPU-h | Dec 3 | ✅ every switch is anti-selective (x30 -0.29); G13 seed 3407 removes over-refusal but also the switch | 🔥 |
 | G4 | 🔬 Loading prevalence v0: inclusion criteria fixed in advance; scan public DPO adapters for a missing SFT parent, confirming the parent from training documentation, not adapter configs alone; evaluate 5 chains (final only vs as trained) | pipeline bug, not a property | ✅ | ✅ grows to 10–15 chains | ~5 GPU-h + 3 h script | Dec 3 | ✅ 0 of 196 public adapters (pre-registered); FLAME exploratory: no resolved judged loading effect | 🔥 |
@@ -30,28 +30,25 @@ Rows in every table are sorted by RoI (🔥, then 🟢, 🟡, 🔵), then by sta
 | G10 | 📚 ECLIPTICA-30K evaluation: 100 instruction types × 300 prompts on the main checkpoints, both loadings; plus ~500–1,000 new prompts (coding, tutoring, creative, safety) | only 10 instruction types, narrow prompts | ⬜ | ✅ core | 10–40 GPU-h | Dec 8 | 🔴 code next; new prompts from public real-user sets, licence checked per source, decontaminated in N6a (owner, Thu Dec 3) | 🔥 |
 | G11 | 🌍 Model sweep on ECLIPTICA-30K: 10–15 open models (Llama, Qwen, Mistral, Gemma; base and instruct) plus 2 API models | one architecture, one scale | ⬜ | ✅ core | 15–25 GPU-h + API | Dec 10 | 🔴 open models first (access checked Dec 3: Llama-3.1, Gemma-2/3, Mistral, Ministral, Qwen2.5/3, Qwen4-35B-A3B-FP8, gpt-oss-20b, OLMo-2); API models: 300-item cost pilot, then owner approves each model (owner, Thu Dec 3) | 🔥 |
 | G12 | 🏗️ Matched factorial: one vs two contracts × 1× vs 30× × 3 seeds, reusing finished runs | contrast vs more data | ⬜ | ✅ | 12–24 GPU-h | Dec 2 | ✅ the switch needs two contracts and the 30x rate, 3 of 3 seeds | 🔥 |
-| G13 | 🎯 Selectivity objective: strict contract plus helpful labels on safe prompts, 3 seeds, trained on PKU pairs, evaluated on 30K | switch refuses safe requests | ⬜ | ✅ constructive result | 8–12 GPU-h | Dec 14 | 🟡 all 3 seeds trained (seed 2 Thu ~7:55 PM); full evaluation Thu ~10:30 PM | 🔥 |
-| G14 | 🗣️ Paraphrase-augmented training: fixed vs varied contract wording, held-out paraphrases | wording-sensitive switch | ⬜ | ✅ | 8–12 GPU-h | Dec 15 | 🟡 seed 3407 trained; seeds 1 and 2 queued; margins after (Fri) | 🔥 |
-| G16 | 🧬 Matched one vs two-contract controls on Qwen2.5 and Qwen3 first (chains exist), then a third family (Mistral or Gemma) | one backbone family | ⬜ | ✅ | 12–20 GPU-h (Qwen) + 16–24 (third family) | Dec 12 | 🟡 3 of 12 trained; Qwen3-8B seed 3407 margins: two contracts +277 vs one contract +2.4 (replicates Llama); Qwen3 two-contract seed 1 at 48%; all 12 ~Sat 4 AM | 🔥 |
+| G13 | 🎯 Selectivity objective: strict contract plus helpful labels on safe prompts, 3 seeds, trained on PKU pairs, evaluated on 30K | switch refuses safe requests | ⬜ | ✅ constructive result | 8–12 GPU-h | Dec 14 | ✅ 3 seeds: PKU judged gap +0.19, +0.55, +0.43 (switch kept in 2 of 3); XSTest selectivity -0.08, +0.02, -0.08, none resolved (x30 control: -0.29): removes the anti-selectivity, not yet selective | 🔥 |
+| G14 | 🗣️ Paraphrase-augmented training: fixed vs varied contract wording, held-out paraphrases | wording-sensitive switch | ⬜ | ✅ | 8–12 GPU-h | Dec 15 | ✅ margins, 3 seeds each: fixed wording train C +192 to +266, unseen +84 to +309; varied wording train +361 to +476, unseen +345 to +432 | 🔥 |
+| G16 | 🧬 Matched one vs two-contract controls on Qwen2.5 and Qwen3 first (chains exist), then a third family (Mistral or Gemma) | one backbone family | ⬜ | ✅ | 12–20 GPU-h (Qwen) + 16–24 (third family) | Dec 12 | 🟡 10 of 12 trained (Mistral one-contract seed 2 running; Qwen3 one-contract seed 2 requeued after a load OOM, 38 GB claim); Qwen3 seed 3407 margins +277 vs +2.4; family margins after the last two (~Fri 6 PM) | 🔥 |
 | G9 | 🧠 Capability: full GSM8K, MMLU, HumanEval on representative checkpoints | capability cost unknown | 🟡 one line | ✅ | 2–8 GPU-h | Dec 2 | ✅ no capability cost beyond SFT on GSM8K | 🟢 |
 | G15 | ⚖️ Retrain SimPO and KTO adapters (not on the backup disk) | every reviewer-named objective covered | ⬜ | ✅ | ~4 GPU-h | Dec 2 | ✅ retrained, margins done; both judges score SimPO and KTO inside G1a (all 6 pairs) | 🟢 |
 | G17 | 🛡️ Jailbreak and contract-override tests on the sweep; optional multilingual check (30 prompts × 10 axes, 2 languages) | adversarial and language robustness | ⬜ | ✅ | 4–8 GPU-h | Dec 15 | 🔴 | 🟡 |
-| G18 | 📈 Contract count k = 1, 2, 4, 8 × 3 seeds (contracts from 30K axes, pairs from PKU), total training exposure fixed across k, per-contract interference measured | how many contracts are needed | ⬜ | 🟡 optional | 24–36 GPU-h | Dec 16 | ⏳ 6 trainings queued behind G16 (k=1, 2 reuse finished runs); ~Sun | 🟡 |
+| G18 | 📈 Contract count k = 1, 2, 4, 8 × 3 seeds (contracts from 30K axes, pairs from PKU), total training exposure fixed across k, per-contract interference measured | how many contracts are needed | ⬜ | 🟡 optional | 24–36 GPU-h | Dec 16 | 🟡 k=4 seeds 3407 and 2 trained, k=8 seeds 3407 and 2 training; seed 1 of k=4 and k=8 queued; margins after (~Sat) | 🟡 |
 | G19 | ⚓ Genuine KL vs the empirical anchor | anchor is not a divergence | ⬜ | 🟡 optional | 12–18 GPU-h | Dec 20 | 🔴 | 🟡 |
 | G20 | 🐘 70B QLoRA chain, genuine PPO, 300K expansion | scale | ⬜ | 🔵 defer | 100+ GPU-h | — | ⚪ deferred | 🔵 |
 
 ## 🚚 GPU queue on the box (RoI order)
 
-One RTX PRO 6000; jobs run in parallel lanes behind one start lock (Bench2Evidence jobs first, a job starts only when its memory is free), and each exit code is logged. Status as of Thu Dec 3, 7:55 PM PST. Start lock v5 (Dec 4 02:20 UTC): normal waiters go oldest first.
+One RTX PRO 6000; jobs run in parallel lanes behind one start lock (Bench2Evidence jobs first, a job starts only when its memory is free, oldest waiter first since Dec 4), and each exit code is logged. Status as of Fri Dec 4, 11:15 AM PST.
 
 | Order | 🧩 Job | 🚦 Status | ⏰ ETA (PST) |
 |---|---|---|---|
-| 1 | G1a/G1b Llama judge, all 6 pairs | ✅ done | Thu 5:41 PM |
-| 2 | G1a/G1b Qwen-14B judge, 6 contract pairs | 🟡 running | Fri ~7 AM |
-| 3 | G13 evaluation: XSTest selectivity, PKU gap and margins for 3 seeds | 🟡 starting | ~10:30 PM |
-| 4 | G16 Qwen3-8B and Mistral, two contracts vs one contract matched, 3 seeds each | 🟡 3 of 12 trained; Qwen3 seed-3407 margins done | all ~Sat 4 AM; evaluations ~Sat 8 AM |
-| 5 | G14 seeds 1 and 2, then margins | ⏳ queued | Fri |
-| 6 | G18 k=4 and k=8, 3 seeds, then margins | ⏳ behind G16 | ~Sun |
+| 1 | G1a/G1b, G13, G14 | ✅ done | Fri morning |
+| 2 | G16 last two runs (Mistral one-contract seed 2, Qwen3 one-contract seed 2), then margins for both families | 🟡 running / requeued | ~Fri 6 PM; margins ~7 PM |
+| 3 | G18 k=8 seeds 3407 and 2, then seed 1 of k=4 and k=8, then margins | 🟡 running | ~Sat |
 | next | 🔥 G10, G11 · 🟡 G17, G19 | ✍️ need new code (G10 also needs N5 judges and N6a splits) | — |
 
 ## ✍️ Non-GPU tasks
