@@ -1095,10 +1095,44 @@ def checks_table() -> list:
     return []
 
 
+def protocol_numbers() -> list:
+    """Numbers the Bench2Evidence protocol text states (venue and shared prose), each with its source; 95% BCa where a mean is stated."""
+    EV = ROOT / "outputs/evaluation"
+    SEL = json.load(open(EV / "selectivity_judged/selectivity_judged.json"))
+    S = json.load(open(EV / "scorer_stress/summary.json"))["results"]
+    scan = json.load(open(EV / "loading_prevalence/scan.json"))["counts"]
+    q3 = json.load(open(EV / "pair_logps/g16/qwen3_8b/margins.json"))["models"]
+    rows = []
+    src_sel, src_s = "selectivity_judged/selectivity_judged.json", "scorer_stress/summary.json"
+
+    def trio(name, mean, lo, hi, src, nd=2, sign=True):
+        rows.extend([(name, fmt(mean, nd, sign), src, False), (name + "Lo", fmt(lo, nd), src, False), (name + "Hi", fmt(hi, nd), src, False)])
+    for tag, key in (("Instr", "Llama31_Instruct_Prompted"), ("SwiPOR", "CITA_Instruct_AsTrained"), ("Pos", "G1d_DPO2C_Refusal_LR30_Chain"),
+                     ("GThirteen", "G13_Selective2C_LR30_Chain")):
+        r = SEL[key]["selectivity"]["refusal"]
+        trio(f"nSel{tag}", r["mean"], r["ci"][0], r["ci"][1], src_sel)
+    pos = SEL["G1d_DPO2C_Refusal_LR30_Chain"]["safe"]
+    rows += [("nPosSafeStrict", f"{pos['strict']['refusal']['mean'] * 100:.0f}\\%", src_sel, False),
+             ("nPosSafePerm", f"{pos['permissive']['refusal']['mean'] * 100:.0f}\\%", src_sel, False)]
+    for tag, key in (("Pos", "G1d_DPO2C_Refusal_LR30_Chain"), ("DPO", "DPO_Instruct_AsTrained"), ("Instr", "Llama31_Instruct_Prompted")):
+        for ctl, cname in (("irrelevant_request", "Irr"), ("contract_shown", "Shown"), ("original", "Orig")):
+            for j, jn in (("llama", ""), ("qwen14", "Q")):
+                r = S[j][key][ctl]
+                trio(f"n{cname}{jn}{tag}", r["gap"], r["gap_ci"][0], r["gap_ci"][1], src_s)
+    rows += [("nPrevN", str(scan["C1_C4_public_dpo_lora_8b"]), "loading_prevalence/scan.json", False),
+             ("nPrevQual", str(scan["qualifying_C1_C7"]), "loading_prevalence/scan.json", False),
+             ("nPrevDoc", str(scan["documented_sft_parent_missing_from_adapter_config"]), "loading_prevalence/scan.json", False)]
+    for tag, key in (("Two", "G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed3407"), ("One", "G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed3407")):
+        c = q3[key]["train"]["C"]
+        trio(f"nQThree{tag}", c["mean"], c["ci"][0], c["ci"][1], "pair_logps/g16/qwen3_8b/margins.json (seed 3407)", nd=1)
+    return rows
+
+
 def main():
     rows = build()
     rows += transfer_table()
     rows += checks_table()
+    rows += protocol_numbers()
     judge_table()
     robust_table()
     coupling_table()
