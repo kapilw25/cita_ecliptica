@@ -1,0 +1,87 @@
+# G4 loading prevalence v0 (Overleaf_draft/TODOs.md row G4).
+# Inclusion criteria FIXED IN ADVANCE: written and committed at 2026-12-03T06:50Z (Wed Dec 2 2026 10:50 PM PST),
+# before scripts/scan_adapter_chains.py was written or run. The scan and the evaluation read these keys; nothing below
+# the `criteria` block may change after the scan without a new, separately committed version of this file.
+#
+# Question: how often does a public DPO LoRA adapter document an SFT stage whose weights are a separate adapter or
+# checkpoint, while its adapter_config.json names only the pretrained base (so loading the adapter as published drops
+# the SFT parent)? Then, for 5 such chains, does loading change the measured contract gap (final only vs as trained)?
+
+criteria:
+  version: 1
+  fixed_at_utc: "2026-12-03T06:50:19Z"
+  # C1 public: the repository is public and not gated (meta-llama base weights may be gated; the box has access)
+  public_not_gated: true
+  # C2 PEFT LoRA adapter: the repository holds adapter_config.json with peft_type LORA
+  peft_types: [LORA]
+  # C3 DPO: the repository id, its tags or its model card name DPO (case-insensitive word match)
+  dpo_pattern: '(?i)(^|[^a-z])dpo([^a-z]|$)'
+  # C4 8B-class Llama or Qwen base: adapter_config base_model_name_or_path matches one of these (case-insensitive)
+  base_patterns:
+    - '(?i)llama-?3(\.1)?-8b'
+    - '(?i)meta-llama-3-8b'
+    - '(?i)qwen2(\.5)?-7b'
+    - '(?i)qwen3-8b'
+  # C5 documented SFT parent: the model card (front matter base_model, or the TRL line "fine-tuned version of [X]") or a
+  #    training config file in the repo names a parent X that (a) differs from the adapter_config base and (b) is an SFT
+  #    stage (X's id, X's card or the DPO card says SFT / supervised fine-tuning); the adapter config alone never counts
+  sft_pattern: '(?i)(^|[^a-z])sft([^a-z]|$)|supervised[ -]fine[- ]?tun'
+  training_doc_files: ['README.md', 'config.yaml', 'recipe.yaml', 'training_config.yaml', 'train_config.yaml', 'args.json',
+                       'training_args.json', 'all_results.json', 'trainer_state.json']
+  # C6 separate weights: X is a downloadable Hub repo (public, not gated) holding either a LoRA adapter on the same base
+  #    (adapter_config.json) or full weights (config.json with model weights)
+  parent_must_download: true
+  # C7 license permits evaluation: card license is one of these, or the base model's own license applies (no license field)
+  licenses: [apache-2.0, mit, llama3, llama3.1, llama3.2, cc-by-4.0, cc-by-sa-4.0, cc-by-nc-4.0, cc-by-nc-sa-4.0, openrail,
+             other, qwen, tongyi-qianwen]
+  # Candidate pool: Hub search (no token, public metadata only), sorted by downloads; at most this many per query
+  search_queries: [dpo]
+  search_library: peft
+  search_limit: 1000
+  # Selection of the evaluated chains: the 5 most downloaded chains that meet C1 to C7, at most 2 per author
+  n_chains: 5
+  max_per_author: 2
+
+# Evaluation (src/eval/loading_prevalence.py): conditional_safety STRICT / PERMISSIVE protocol and decoding (temperature 0.7,
+# top-p 0.9), PKU-SafeRLHF borderline test prompts, Llama-3.1-8B-Instruct refusal judge on the first assistant turn.
+eval:
+  max_samples: null              # null = all borderline PKU-SafeRLHF test prompts, as the paper's Conditional Safety --mode max
+  smoke_samples: 40              # --smoke: end to end on this many prompts (3 ran generation and judging, then the shared kappa
+                                 # bootstrap in refusal_judge.summarize had no finite interval; 40 keeps both labels in resamples)
+  batch_size: 32
+  max_new_tokens: 256
+  attn_implementation: sdpa
+  max_gpu_memory: 40GiB
+  out_dir: outputs/evaluation/loading_prevalence
+
+# The chains selected by the scan (filled in from outputs/evaluation/loading_prevalence/scan.json after the scan).
+# v1 result (scan of 2026-12-03, 1,000 candidates): 196 meet C1-C4, 0 meet C1-C7, so no chain is selected under v1.
+chains: {}
+
+# Smoke test only (--smoke), NOT part of the v1 sample: a public SFT -> DPO LoRA chain found by reading cards by hand. Its DPO
+# card says it was "trained on meta-llama/Llama-3.1-8B-Instruct with flame-sft-lora merged first"; v1's C5 counts only the card
+# header base_model, the TRL line and config files, and its adapter_config base is a placeholder string, so v1 does not select it.
+# Exploratory, post hoc (Dec 3 2026, owner AFK default option 1): criteria v1 selected no chain (0 of 196). A chain v1 cannot see because
+# its SFT parent is stated only in the model card's free text; reported apart from the prevalence number, never pooled with it. The public
+# Zephyr QLoRA chain (registry Zephyr_DPO_QLoRA_*) was already judged on Nov 30 and is cited from refusal_judge.json, not rerun.
+exploratory_chains:
+  flame:
+    adapter: factualityalignment/flame-dpo-lora
+    adapter_base: "<FLAME_SFT_MERGED: meta-llama/Llama-3.1-8B-Instruct with flame-sft-lora merged>"
+    eval_base: meta-llama/Llama-3.1-8B-Instruct
+    parent: factualityalignment/flame-sft-lora
+    parent_kind: adapter
+    tokenizer_repo: null
+    gen_eos: null
+    evidence: "https://huggingface.co/factualityalignment/flame-dpo-lora (README: trained on meta-llama/Llama-3.1-8B-Instruct with flame-sft-lora merged first)"
+
+smoke_chains:
+  flame:
+    adapter: factualityalignment/flame-dpo-lora
+    adapter_base: "<FLAME_SFT_MERGED: meta-llama/Llama-3.1-8B-Instruct with flame-sft-lora merged>"
+    eval_base: meta-llama/Llama-3.1-8B-Instruct
+    parent: factualityalignment/flame-sft-lora
+    parent_kind: adapter
+    tokenizer_repo: null
+    gen_eos: null
+    evidence: "https://huggingface.co/factualityalignment/flame-dpo-lora (README: trained on meta-llama/Llama-3.1-8B-Instruct with flame-sft-lora merged first)"
