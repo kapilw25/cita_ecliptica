@@ -1125,6 +1125,11 @@ def protocol_numbers() -> list:
     for tag, key in (("Two", "G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed3407"), ("One", "G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed3407")):
         c = q3[key]["train"]["C"]
         trio(f"nQThree{tag}", c["mean"], c["ci"][0], c["ci"][1], "pair_logps/g16/qwen3_8b/margins.json (seed 3407)", nd=1)
+    J = json.load(open(CG / "refusal_judge.json"))["models"]
+    G = json.load(open(CG / "refusal_judge_greedy.json"))["models"]
+    T = json.load(open(CG / "refusal_judge_temp_0.3.json"))["models"]
+    spread = max(max(d[k]["gap_judge"] for d in (G, T, J)) - min(d[k]["gap_judge"] for d in (G, T, J)) for k in G if k in T and k in J)
+    rows.append(("nStabMax", fmt(spread, 2), "refusal_judge_{greedy,temp_0.3}.json and refusal_judge.json (largest range over models)", False))
     return rows
 
 
