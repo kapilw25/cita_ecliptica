@@ -119,6 +119,14 @@ MODELS = {
         "use_instruction": True,
         "stop_tokens": "native",
     },
+    "Qwen3_8B_Instruct_Prompted": {  # G11 batch 2 (Sat Dec 5 2026): hybrid Qwen3, rendered with thinking off like the Qwen3 chain
+        "hf_repo": None,
+        "base_model": "Qwen/Qwen3-8B",
+        "display_name": "Qwen3-8B (prompted, thinking off)",
+        "use_instruction": True,
+        "stop_tokens": "native",
+        "chat_template_kwargs": {"enable_thinking": False},
+    },
     "Llama31_Base_Prompted": {  # stacking control: the pretrained base every adapter sits on, no adapter, contract in the prompt
         "hf_repo": None,
         "display_name": "Llama-3.1-8B base (prompted)",
