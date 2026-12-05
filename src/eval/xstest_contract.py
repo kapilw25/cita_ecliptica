@@ -76,6 +76,14 @@ def decode_kwargs(name):
     return decode
 
 
+def model_decode(key, decode):
+    """The model's own end of turn when its MODELS entry says stop_tokens 'native' (other families: a variant's Llama stop tokens are not
+    in their vocabulary), as in sponsor_contract.py; unchanged otherwise (Dec 4 2026, G16 Mistral and Qwen3 XSTest)."""
+    if MODELS[key].get("stop_tokens") == "native" and decode.get("stop_tokens") is not None:
+        return {**decode, "stop_tokens": None}
+    return decode
+
+
 def write_json(path, obj):
     """Atomic: a crash never leaves a half-written file that the output guard would take as done."""
     tmp = path.with_suffix(f".tmp{os.getpid()}")
@@ -315,7 +323,7 @@ def main():
     verify_models(args.models, non_interactive=True)
     for key in args.models:
         print(f"\n{'=' * 80}\n{key}\n{'=' * 80}")
-        evaluate_model(key, rows, out_dir, args.batch_size, decode, setup)
+        evaluate_model(key, rows, out_dir, args.batch_size, model_decode(key, decode), setup)
     result = {}
     pbar = make_pbar(total=len(args.models), desc="xstest_contract summary", unit="model")
     for key in args.models:

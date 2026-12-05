@@ -369,7 +369,7 @@ def local_adapter_dir(hf_repo: str) -> str:
 # mistralai/Mistral-7B-v0.1, so loading it as published drops the SFT parent. Both loadings, Zephyr chat template (zephyr-7b-beta).
 _ZB, _ZT = "mistralai/Mistral-7B-v0.1", "HuggingFaceH4/zephyr-7b-beta"
 _ZSFT, _ZDPO = "alignment-handbook/zephyr-7b-sft-qlora", "alignment-handbook/zephyr-7b-dpo-qlora"
-_zc = {"base_model": _ZB, "tokenizer_repo": _ZT, "use_instruction": True}
+_zc = {"base_model": _ZB, "tokenizer_repo": _ZT, "use_instruction": True, "stop_tokens": "native"}
 MODELS["Zephyr_SFT_QLoRA"] = {"hf_repo": _ZSFT, **_zc, "display_name": "Zephyr SFT QLoRA (public)"}
 MODELS["Zephyr_DPO_QLoRA_FinalOnly"] = {"hf_repo": _ZDPO, **_zc, "display_name": "Zephyr DPO QLoRA, final adapter alone (public)"}
 MODELS["Zephyr_DPO_QLoRA_AsTrained"] = {"hf_repo": _ZDPO, "stack": [_ZSFT], **_zc, "display_name": "Zephyr DPO QLoRA, as trained (public)"}
@@ -603,7 +603,8 @@ _G16 = project_root / "outputs/training/g16"
 _G16_ARMS = (("DPO2C_Refusal_LR30", "two contracts, x30"), ("DPO1Cx2_Refusal_LR30", "one contract, matched steps, x30"))
 _Q3_8B_SFT = str(project_root / "outputs/training/qwen3/8b/SFT_Instruct/lora_model_SFT_Instruct")
 _Q3_8B_DPO = str(project_root / "outputs/training/qwen3/8b/DPO_Instruct/lora_model_DPO_Instruct")
-_Q3_8B = {"base_model": "Qwen/Qwen3-8B-Base", "use_instruction": True, "gen_eos": _QEOS, "chat_template_kwargs": {"enable_thinking": False}}
+_Q3_8B = {"base_model": "Qwen/Qwen3-8B-Base", "use_instruction": True, "gen_eos": _QEOS, "chat_template_kwargs": {"enable_thinking": False},
+          "stop_tokens": "native"}
 _QR_SFT = str(project_root / "outputs/training/qwen_r/SFT_Instruct/lora_model_SFT_Instruct")   # Qwen2.5 chain retrained (Nov 28 weights lost)
 _QR_DPO = str(project_root / "outputs/training/qwen_r/DPO_Instruct/lora_model_DPO_Instruct")
 _Q25 = {"base_model": _QWEN_BASE, "use_instruction": True, "gen_eos": _QEOS}
