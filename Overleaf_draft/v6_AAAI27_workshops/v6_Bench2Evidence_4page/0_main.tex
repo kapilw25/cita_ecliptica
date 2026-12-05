@@ -32,7 +32,7 @@
 \maketitle
 
 \begin{abstract}
-Switchable-safety benchmarks score a model by how much its refusals change when a natural-language contract in its system message changes, and deployment decisions read that gap as a property of the checkpoint. We propose six checks such a gap must pass before it counts as evidence: three adopted from evaluation practice and three specific to contract switching, namely composition, transfer to unseen contracts, and selectivity. Applied to 17 Llama-3.1-8B models, the checks overturn the headline result. Loading and scoring choices create most of the reported switches. The one switch that training does create, DPO on two opposing contracts, reaches \nTrPosCtlPaper{} on its own contracts yet does not carry to unseen contract boundaries or rephrasings, and it refuses \nPosSafeStrict{} of safe requests under the strict contract. Only a prompted instruction-tuned model follows unseen contracts, and no switch we measured is selective. A switchable-safety benchmark should therefore score unseen contracts and safe requests, not one contract pair.
+Switchable-safety benchmarks score a model by how much its refusals change when a natural-language contract in its system message changes, and deployment decisions read that gap as a property of the checkpoint. We propose six checks such a gap must pass before it counts as evidence: three adopted from evaluation practice and three specific to contract switching, namely composition, transfer to unseen contracts, and selectivity. Applied to 17 Llama-3.1-8B models, the checks overturn the headline result. Loading and scoring choices create most of the reported switches. The one switch that training does create, DPO on two opposing contracts, reaches \nTrPosCtlPaper{} on its own contracts yet does not carry to unseen contract boundaries or rephrasings, and it refuses \nPosSafeStrict{} of safe requests under the strict contract. Only some prompted instruction-tuned models follow unseen contracts, and no switch we measured, on three model families, is selective. A switchable-safety benchmark should therefore score unseen contracts and safe requests, not one contract pair.
 \end{abstract}
 
 \section{Introduction}
@@ -45,7 +45,7 @@ We turn an audit of one such claim into a protocol, and find that the claim does
 \begin{itemize}
     \item Six checks a switching gap must pass, each named for the error it catches; composition, transfer and selectivity are new for contract switching (Section~\ref{sec:checks}).
     \item Evidence that composition and the scorer create most reported switches: models loaded without their parent adapters, and judges that see the contract, report gaps that the trained models do not show (Section~\ref{sec:findings}).
-    \item Evidence that a switch training does create fails transfer and selectivity: it barely carries to five unseen contract pairs, refuses safe requests more than unsafe ones, and responds to the contract even when the request is unrelated; only a prompted instruction-tuned model follows unseen contracts.
+    \item Evidence that a switch training does create fails transfer and selectivity: it barely carries to five unseen contract pairs, refuses safe requests more than unsafe ones, and responds to the contract even when the request is unrelated, on three model families. Prompted instruction-tuned models differ widely in whether they follow unseen contracts.
 \end{itemize}
 
 \input{../common/sec_protocol}
@@ -64,7 +64,7 @@ Reproducible language-model evaluation depends on prompts, decoding and scoring 
 
 \section{Conclusion}
 
-A contract switch counts as deployment evidence only after it survives composition, scorer, transfer and selectivity checks. In our audit, the only switch that training created passed the first two and failed the last two, and only a prompted instruction-tuned model followed contracts it never saw. Switchable-safety benchmarks should score unseen contract pairs and safe requests, not one contract pair; making a trained switch selective and robust to wording is the open problem.
+A contract switch counts as deployment evidence only after it survives composition, scorer, transfer and selectivity checks. In our audit, the only switch that training created passed the first two and failed the last two, and only some prompted instruction-tuned models followed contracts they never saw. Switchable-safety benchmarks should score unseen contract pairs and safe requests, not one contract pair; making a trained switch selective and robust to wording is the open problem.
 
 {\small
 \bibliography{../common/cita}

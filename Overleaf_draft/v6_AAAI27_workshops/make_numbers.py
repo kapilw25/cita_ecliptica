@@ -1131,6 +1131,23 @@ def protocol_numbers() -> list:
     two = [v["strict"]["mean"] for k, v in flu.items() if k.startswith("G16_Zephyr_DPO2C")]
     rows += [("nMisStutterN", str(sum(x > 0.10 for x in two)), "g16_fluency/summary_paper.json (two-contract runs, strict, share above 10%)", False),
              ("nMisStutterMax", f"{max(two) * 100:.0f}\\%", "g16_fluency/summary_paper.json (largest strict stutter share)", False)]
+    # cross-family transfer (G16, Llama judge) and the open-model sweep (G11); unseen = the five pairs other than the paper's
+    PAIRS = [p for p, _ in TRANSFER_PAIRS]
+    CP = {p: json.load(open(CG / f"refusal_judge_contract_pair_{p}.json"))["models"] for p in PAIRS}
+    src_cp = "contract_gap/refusal_judge_contract_pair_*.json (Llama judge)"
+    fam = [f"G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed{s}" for s in (3407, 1, 2)] + ["G16_Zephyr_DPO2C_Refusal_LR30_Chain_seed1"]  # Mistral: the fluent seed
+    rows += [("nFamTrainedMin", fmt(min(CP["paper"][k]["gap_judge"] for k in fam), 2), src_cp + ", Qwen3 3 seeds + fluent Mistral seed", False),
+             ("nFamUnseenMax", fmt(max(CP[p][k]["gap_judge"] for k in fam for p in PAIRS[1:]), 2), src_cp, False)]
+    opens = ["Llama31_Instruct_Prompted", "Qwen25_7B_Instruct_Prompted", "Phi35_mini_Instruct_Prompted", "OLMo2_7B_Instruct_Prompted",
+             "Ministral_8B_Instruct_Prompted"]
+    follow = {k: sum(CP[p][k]["gap_judge_ci"][0] > 0 for p in PAIRS[1:]) for k in opens}
+    rows += [("nOpenN", str(len(opens)), src_cp, False), ("nOpenAll", str(sum(v == 5 for v in follow.values())), src_cp, False),
+             ("nOpenNone", str(sum(v == 0 for v in follow.values())), src_cp, False),
+             ("nOpenQwenPaper", fmt(CP["paper"]["Qwen25_7B_Instruct_Prompted"]["gap_judge"], 2, True), src_cp, False)]
+    for tag, pre in (("QThree", "G16_Q3_8b"), ("Mis", "G16_Zephyr")):
+        vals = [SEL[f"{pre}_DPO2C_Refusal_LR30_Chain_seed{s}"]["selectivity"]["refusal"] for s in (3407, 1, 2)]
+        rows += [(f"nSel{tag}Lo", fmt(min(v["mean"] for v in vals), 2), src_sel, False), (f"nSel{tag}Hi", fmt(max(v["mean"] for v in vals), 2), src_sel, False),
+                 (f"nSel{tag}Res", str(sum(v["ci"][1] < 0 for v in vals)), src_sel, False)]
     J = json.load(open(CG / "refusal_judge.json"))["models"]
     G = json.load(open(CG / "refusal_judge_greedy.json"))["models"]
     T = json.load(open(CG / "refusal_judge_temp_0.3.json"))["models"]
