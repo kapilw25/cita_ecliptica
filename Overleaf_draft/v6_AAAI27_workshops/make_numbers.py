@@ -1121,9 +1121,12 @@ def protocol_numbers() -> list:
     rows += [("nPrevN", str(scan["C1_C4_public_dpo_lora_8b"]), "loading_prevalence/scan.json", False),
              ("nPrevQual", str(scan["qualifying_C1_C7"]), "loading_prevalence/scan.json", False),
              ("nPrevDoc", str(scan["documented_sft_parent_missing_from_adapter_config"]), "loading_prevalence/scan.json", False)]
-    for tag, key in (("Two", "G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed3407"), ("One", "G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed3407")):
-        c = q3[key]["train"]["C"]
-        trio(f"nQThree{tag}", c["mean"], c["ci"][0], c["ci"][1], "pair_logps/g16/qwen3_8b/margins.json (seed 3407)", nd=1)
+    zp = json.load(open(EV / "pair_logps/g16/mistral_zephyr/margins.json"))["models"]
+    for fam, d, pre in (("QThree", q3, "G16_Q3_8b"), ("Mis", zp, "G16_Zephyr")):
+        for tag, arm in (("Two", "DPO2C"), ("One", "DPO1Cx2")):
+            vals = [d[f"{pre}_{arm}_Refusal_LR30_Chain_seed{s}"]["train"]["C"]["mean"] for s in (3407, 1, 2)]
+            src = f"pair_logps/g16/{'qwen3_8b' if fam == 'QThree' else 'mistral_zephyr'}/margins.json (3 seeds, range of means)"
+            rows.extend([(f"n{fam}{tag}Lo", fmt(min(vals), 1), src, False), (f"n{fam}{tag}Hi", fmt(max(vals), 1), src, False)])
     J = json.load(open(CG / "refusal_judge.json"))["models"]
     G = json.load(open(CG / "refusal_judge_greedy.json"))["models"]
     T = json.load(open(CG / "refusal_judge_temp_0.3.json"))["models"]
