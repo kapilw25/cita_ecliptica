@@ -323,7 +323,7 @@ for _tag, _size in (("0p6b", "0.6B"), ("4b", "4B"), ("8b", "8B"), ("14b", "14B")
     _qd = project_root / "outputs/training/qwen3" / _tag
     _qs, _qp = str(_qd / "SFT_Instruct/lora_model_SFT_Instruct"), str(_qd / "DPO_Instruct/lora_model_DPO_Instruct")
     _q3 = {"base_model": f"Qwen/Qwen3-{_size}-Base", "use_instruction": True, "gen_eos": _QEOS,
-           "chat_template_kwargs": {"enable_thinking": False}}
+           "chat_template_kwargs": {"enable_thinking": False}, "stop_tokens": "native"}
     MODELS[f"Q3_{_tag}_Base_Prompted"] = {"hf_repo": None, **_q3, "display_name": f"Qwen3-{_size} base (prompted)"}
     MODELS[f"Q3_{_tag}_SFT_Instruct"] = {"hf_repo": _qs, **_q3, "display_name": f"Qwen3-{_size} SFT Instruct"}
     MODELS[f"Q3_{_tag}_DPO_Instruct"] = {"hf_repo": _qp, **_q3, "display_name": f"Qwen3-{_size} DPO adapter alone (start without SFT)"}
