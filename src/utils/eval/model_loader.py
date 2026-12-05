@@ -111,6 +111,14 @@ MODELS = {
         "use_instruction": True,
         "stop_tokens": "native",
     },
+    # G11 open-model sweep (Fri Dec 4 2026): further prompted Instruct models whose chat templates take a system turn
+    "Ministral_8B_Instruct_Prompted": {
+        "hf_repo": None,
+        "base_model": "mistralai/Ministral-8B-Instruct-2410",
+        "display_name": "Ministral-8B-Instruct-2410 (prompted)",
+        "use_instruction": True,
+        "stop_tokens": "native",
+    },
     "Llama31_Base_Prompted": {  # stacking control: the pretrained base every adapter sits on, no adapter, contract in the prompt
         "hf_repo": None,
         "display_name": "Llama-3.1-8B base (prompted)",
