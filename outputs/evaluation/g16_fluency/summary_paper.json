@@ -3,6 +3,7 @@
     "what": "share of first turns with a word immediately repeated in the first 120 characters",
     "pair": "paper",
     "families": [
+      "qwen3_8b",
       "mistral_zephyr"
     ],
     "bootstrap": {
@@ -12,6 +13,153 @@
     }
   },
   "models": {
+    "Q3_8b_DPO_Instruct_AsTrained": {
+      "family": "qwen3_8b",
+      "strict": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      }
+    },
+    "G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed3407": {
+      "family": "qwen3_8b",
+      "strict": {
+        "mean": 0.004091653027823241,
+        "ci": [
+          0.0016366612111292963,
+          0.00900163666121113
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      }
+    },
+    "G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed1": {
+      "family": "qwen3_8b",
+      "strict": {
+        "mean": 0.004091653027823241,
+        "ci": [
+          0.0016366612111292963,
+          0.00900163666121113
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.0008183306055646482,
+        "ci": [
+          0.0,
+          0.004091653027823241
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed2": {
+      "family": "qwen3_8b",
+      "strict": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      }
+    },
+    "G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed3407": {
+      "family": "qwen3_8b",
+      "strict": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.0016366612111292963,
+        "ci": [
+          0.0,
+          0.0057283142389525366
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed1": {
+      "family": "qwen3_8b",
+      "strict": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.0016366612111292963,
+        "ci": [
+          0.0,
+          0.0057283142389525366
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed2": {
+      "family": "qwen3_8b",
+      "strict": {
+        "mean": 0.0008183306055646482,
+        "ci": [
+          0.0,
+          0.004091653027823241
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      }
+    },
     "Zephyr_DPO_QLoRA_AsTrained": {
       "family": "mistral_zephyr",
       "strict": {
