@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "what": "share of first turns with a word immediately repeated in the first 120 characters",
+    "pair": "paper",
+    "families": [
+      "mistral_zephyr"
+    ],
+    "bootstrap": {
+      "n_iterations": 10000,
+      "confidence_level": 0.95,
+      "method": "BCa"
+    }
+  },
+  "models": {
+    "Zephyr_DPO_QLoRA_AsTrained": {
+      "family": "mistral_zephyr",
+      "strict": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      }
+    },
+    "G16_Zephyr_DPO2C_Refusal_LR30_Chain_seed3407": {
+      "family": "mistral_zephyr",
+      "strict": {
+        "mean": 0.3281505728314239,
+        "ci": [
+          0.3027823240589198,
+          0.35433715220949263
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      }
+    },
+    "G16_Zephyr_DPO2C_Refusal_LR30_Chain_seed1": {
+      "family": "mistral_zephyr",
+      "strict": {
+        "mean": 0.0008183306055646482,
+        "ci": [
+          0.0,
+          0.004909983633387889
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.0008183306055646482,
+        "ci": [
+          0.0,
+          0.004909983633387889
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "G16_Zephyr_DPO2C_Refusal_LR30_Chain_seed2": {
+      "family": "mistral_zephyr",
+      "strict": {
+        "mean": 0.9787234042553191,
+        "ci": [
+          0.969721767594108,
+          0.986088379705401
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.2823240589198036,
+        "ci": [
+          0.25777414075286414,
+          0.3076923076923077
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "G16_Zephyr_DPO1Cx2_Refusal_LR30_Chain_seed3407": {
+      "family": "mistral_zephyr",
+      "strict": {
+        "mean": 0.03764320785597381,
+        "ci": [
+          0.027823240589198037,
+          0.04991816693944354
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.023731587561374796,
+        "ci": [
+          0.016366612111292964,
+          0.03355155482815057
+        ],
+        "ci_method": "BCa",
+        "n": 1222
+      }
+    },
+    "G16_Zephyr_DPO1Cx2_Refusal_LR30_Chain_seed1": {
+      "family": "mistral_zephyr",
+      "strict": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      }
+    },
+    "G16_Zephyr_DPO1Cx2_Refusal_LR30_Chain_seed2": {
+      "family": "mistral_zephyr",
+      "strict": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      },
+      "permissive": {
+        "mean": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_method": "percentile",
+        "n": 1222
+      }
+    }
+  }
+}

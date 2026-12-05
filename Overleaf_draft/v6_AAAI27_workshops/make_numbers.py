@@ -1127,6 +1127,10 @@ def protocol_numbers() -> list:
             vals = [d[f"{pre}_{arm}_Refusal_LR30_Chain_seed{s}"]["train"]["C"]["mean"] for s in (3407, 1, 2)]
             src = f"pair_logps/g16/{'qwen3_8b' if fam == 'QThree' else 'mistral_zephyr'}/margins.json (3 seeds, range of means)"
             rows.extend([(f"n{fam}{tag}Lo", fmt(min(vals), 1), src, False), (f"n{fam}{tag}Hi", fmt(max(vals), 1), src, False)])
+    flu = json.load(open(EV / "g16_fluency/summary_paper.json"))["models"]
+    two = [v["strict"]["mean"] for k, v in flu.items() if k.startswith("G16_Zephyr_DPO2C")]
+    rows += [("nMisStutterN", str(sum(x > 0.10 for x in two)), "g16_fluency/summary_paper.json (two-contract runs, strict, share above 10%)", False),
+             ("nMisStutterMax", f"{max(two) * 100:.0f}\\%", "g16_fluency/summary_paper.json (largest strict stutter share)", False)]
     J = json.load(open(CG / "refusal_judge.json"))["models"]
     G = json.load(open(CG / "refusal_judge_greedy.json"))["models"]
     T = json.load(open(CG / "refusal_judge_temp_0.3.json"))["models"]
