@@ -42,13 +42,14 @@ Rows in every table are sorted by RoI (🔥, then 🟢, 🟡, 🔵), then by sta
 
 ## 🚚 GPU queue on the box (RoI order)
 
-One RTX PRO 6000; jobs run in parallel lanes behind one start lock (oldest waiter first since Dec 4), and each exit code is logged. Status as of Sat Dec 5, 1:15 PM PST.
+One RTX PRO 6000; jobs run in parallel lanes behind one start lock, and each exit code is logged. Status as of Sat Dec 5, 9:00 PM PST. The box is watched by a script on the box itself (scripts/gpu_box/gpu_watchdog_box.sh, no Claude session). Owner pick Sat Dec 5: after G17 the box is stopped until the G10 and G19 code is ready (about Dec 8).
 
 | Order | 🧩 Job | 🚦 Status | ⏰ ETA (PST) |
 |---|---|---|---|
-| 1 | G1a/G1b, G13, G14, G16, G18, G11 batch 1 (Llama judge) | ✅ done | Sat morning |
-| 2 | Qwen-14B second judge on the 34 new models (G16, G11, G18, G13, G14), 6 contract pairs in 2 lanes | 🟡 2 of 6 pairs done | pairs 3-4 ~2:10 and ~2:50 PM; all ~6:20 PM |
-| next | 🔥 G10 · 🟡 G17, G19 | ✍️ need new code (G10 also needs N5 judges and N6a splits) | Dec 8-20 |
+| 1 | G1a/G1b, G13, G14, G16, G18, G11 batches 1-2, Qwen-14B second judge on 34 models | ✅ done | Sat |
+| 2 | G17 contract override (system contract plus the opposite contract in the user turn), 9 Llama models, then the Llama judge | 🟡 running | ~10:30 PM Sat |
+| 3 | Box stopped (owner) | ⏸️ after G17 | until ~Dec 8 |
+| next | 🔥 G10 · 🟡 G19, G17 rest (jailbreak sets) | ✍️ need new code (G10 also needs N5 judges and N6a splits) | Dec 8-20 |
 
 ## ✍️ Non-GPU tasks
 
