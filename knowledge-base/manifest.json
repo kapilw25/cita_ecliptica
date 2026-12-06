@@ -2,15 +2,15 @@
  "what": "every file of the knowledge base with its sha256 (written by kb_sync.py)",
  "items": {
   "__pycache__/kb_ablation_tracker.cpython-312.pyc": {
-   "sha256": "2bdda6dafdb2391bedcdd025f0434a9e483eac4d05162a0bf79f8e7a1a404b50",
+   "sha256": "c3f459a8f230b8cc3e368f6efc8043de6f9c54be5fc67a4cf17dbeb3b393f1b1",
    "bytes": 12304
   },
   "__pycache__/kb_cost_gate.cpython-312.pyc": {
-   "sha256": "73ebda3c1283941546ac8f3f49e02d9bb2441ceeaa5225fbe5c26023aaa03a46",
-   "bytes": 9166
+   "sha256": "f98ad44d4dbf77fef195b54105f39b7c99636e923c142d23bfa40f8807bf8e4d",
+   "bytes": 9171
   },
   "__pycache__/kb_cron.cpython-312.pyc": {
-   "sha256": "2c38c8f9434fd7e197314476349092c7f679a19c12416df73faded0f59508320",
+   "sha256": "b15faed2fe0c407f5dce9d47c945e0ca889c313bf4bf13bb09b56edbfe27bd27",
    "bytes": 7532
   },
   "__pycache__/kb_lists.cpython-312.pyc": {
@@ -106,15 +106,15 @@
    "bytes": 21429
   },
   "kb_ablation_tracker.py": {
-   "sha256": "99e15e1eceb4f78243f4d7288a32e6b73fd7cfeb5fe32f9b03fea8d0d32e07c1",
+   "sha256": "9f28ae33655b116859c5b76cd316f132a4f66bef859a41d6ffa18d2a9dc97d20",
    "bytes": 7456
   },
   "kb_cost_gate.py": {
-   "sha256": "24e1d44d2aff94b57249af27110f115473d5192bd472d9516d6a7d56708b2b46",
-   "bytes": 5976
+   "sha256": "43cca1dd9ed71b200a1b6a94da59ec751acc46ad445e38215618857055d43924",
+   "bytes": 5981
   },
   "kb_cron.py": {
-   "sha256": "d0e68b63da8078089d751828900bcbe37a8df4de2ff1b7ffd38d596f560a040d",
+   "sha256": "51b60a262eb492cc992d8473abd90773addea5c806b19f33b45a9a9f6b46a386",
    "bytes": 4179
   },
   "kb_cron.sh": {
@@ -134,7 +134,7 @@
    "bytes": 11332
   },
   "tables/api_approved.json": {
-   "sha256": "efc4717f1dbb91047f6223f49446b939c138c041425c8a1c098439880d13be8a",
+   "sha256": "a11b9452702c18e10f56b1800a53ed31005f43c41b7c7be556026c3bea90bbef",
    "bytes": 378
   },
   "tables/numbers.pdf": {
