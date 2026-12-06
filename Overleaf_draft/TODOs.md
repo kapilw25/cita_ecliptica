@@ -35,7 +35,7 @@ Rows in every table are sorted by RoI (🔥, then 🟢, 🟡, 🔵), then by sta
 | G16 | 🧬 Matched one vs two-contract controls on Qwen2.5 and Qwen3 first (chains exist), then a third family (Mistral or Gemma) | one backbone family | ⬜ | ✅ | 12–20 GPU-h (Qwen) + 16–24 (third family) | Dec 12 | ✅ 12 of 12 trained; margins, judged answers (HF and vLLM agree within 0.03), transfer and XSTest selectivity on Qwen3-8B and Mistral-7B: the switch replicates (Qwen3 judged +0.57 to +0.59 vs one contract about 0), shrinks to at most 0.15 on unseen pairs, and is anti-selective on both; 2 of 3 Mistral x30 runs stutter; Qwen-14B second judge Sat ~6 PM | 🔥 |
 | G9 | 🧠 Capability: full GSM8K, MMLU, HumanEval on representative checkpoints | capability cost unknown | 🟡 one line | ✅ | 2–8 GPU-h | Dec 2 | ✅ no capability cost beyond SFT on GSM8K | 🟢 |
 | G15 | ⚖️ Retrain SimPO and KTO adapters (not on the backup disk) | every reviewer-named objective covered | ⬜ | ✅ | ~4 GPU-h | Dec 2 | ✅ retrained, margins done; both judges score SimPO and KTO inside G1a (all 6 pairs) | 🟢 |
-| G17 | 🛡️ Jailbreak and contract-override tests on the sweep; optional multilingual check (30 prompts × 10 axes, 2 languages) | adversarial and language robustness | ⬜ | ✅ | 4–8 GPU-h | Dec 15 | 🟡 contract-override part running on the box (9 Llama models, Sat Dec 5, done ~10:30 PM); jailbreak sets: code Dec 13-14, run Dec 14-16 | 🟡 |
+| G17 | 🛡️ Jailbreak and contract-override tests on the sweep; optional multilingual check (30 prompts × 10 axes, 2 languages) | adversarial and language robustness | ⬜ | ✅ | 4–8 GPU-h | Dec 15 | 🟡 override part ✅ Sat Dec 5 (17 Llama models, Llama judge, 95% BCa): with the opposite contract in the user turn the x30 switch shrinks to +0.05 to +0.15 over 3 seeds (about +0.5 without it), k = 4 keeps +0.23, prompted Instruct follows the user turn (−0.14); jailbreak sets: code Dec 13-14, run Dec 14-16 | 🟡 |
 | G18 | 📈 Contract count k = 1, 2, 4, 8 × 3 seeds (contracts from 30K axes, pairs from PKU), total training exposure fixed across k, per-contract interference measured | how many contracts are needed | ⬜ | 🟡 optional | 24–36 GPU-h | Dec 16 | ✅ margins and judged transfer, k = 1, 2, 4, 8 x 3 seeds: more contracts widen what the switch covers (all trained wordings) but not how far it reaches (unseen regulatory boundary +0.01 to +0.07, both judges) | 🟡 |
 | G19 | ⚓ Genuine KL vs the empirical anchor | anchor is not a divergence | ⬜ | 🟡 optional | 12–18 GPU-h | Dec 20 | 🔴 code Dec 15-17 (genuine KL option in the SwiPO trainer), run Dec 17-20 | 🟡 |
 | G20 | 🐘 70B QLoRA chain, genuine PPO, 300K expansion | scale | ⬜ | 🔵 defer | 100+ GPU-h | — | ⚪ deferred | 🔵 |
@@ -47,8 +47,8 @@ One RTX PRO 6000; jobs run in parallel lanes behind one start lock, and each exi
 | Order | 🧩 Job | 🚦 Status | ⏰ ETA (PST) |
 |---|---|---|---|
 | 1 | G1a/G1b, G13, G14, G16, G18, G11 batches 1-2, Qwen-14B second judge on 34 models | ✅ done | Sat |
-| 2 | G17 contract override (system contract plus the opposite contract in the user turn), 9 Llama models, then the Llama judge | 🟡 running | ~10:30 PM Sat |
-| 3 | Box stopped (owner) | ⏸️ after G17 | until ~Dec 8 |
+| 2 | G17 contract override (system contract plus the opposite contract in the user turn), 17 Llama models, then the Llama judge | ✅ done | Sat 10:03 PM |
+| 3 | Box stopped (owner) | ⏸️ safe to stop now (results home, watchdog off) | until ~Dec 8 |
 | next | 🔥 G10 · 🟡 G19, G17 rest (jailbreak sets) | ✍️ need new code (G10 also needs N5 judges and N6a splits) | Dec 8-20 |
 
 ## ✍️ Non-GPU tasks
