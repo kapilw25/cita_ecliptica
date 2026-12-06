@@ -1,0 +1,22 @@
+{
+  "measured": "Fri Dec 5 2026, 8:40 PM PST, from the GPU box job logs /workspace/cita_ecliptica/logs/lane*_*.log (Dec 2 to Dec 6 2026): the final 100% progress bar of each run, one value per run; training uses one value per training log",
+  "note": "hours include sharing the one RTX PRO 6000 (300 W cap) with 2 to 6 other jobs, as the queue ran; medians and middle half (quartiles)",
+  "run_types": [
+    {"run": "Training, Llama/Qwen3/Mistral 8B LoRA, DPO-family loss (src/train/cita.py, x30), 1,347 steps", "median_h": 3.99, "q1_h": 3.44, "q3_h": 4.29, "n": 29, "unit": "1 training run"},
+    {"run": "Training, 8B LoRA (src/train/cita.py, x30), 1,992 steps (G13 selectivity data)", "median_h": 5.01, "q1_h": 4.83, "q3_h": 6.65, "n": 3, "unit": "1 training run"},
+    {"run": "vLLM generation, 1 model, 11 contract texts x 1,222 PKU prompts (13,442 answers)", "median_h": 0.367, "q1_h": 0.266, "q3_h": 0.397, "n": 51, "unit": "1 model (merge and export not included)"},
+    {"run": "HF generation (conditional_safety.py), 1 model, 1 contract arm, 1,222 prompts", "median_h": 0.497, "q1_h": 0.422, "q3_h": 0.624, "n": 66, "unit": "1 model x 1 arm"},
+    {"run": "Llama-3.1-8B judge, 1 model, 1 contract pair (2,444 answers)", "median_h": 0.065, "q1_h": 0.052, "q3_h": 0.073, "n": 681, "unit": "1 model x 1 pair"},
+    {"run": "Qwen2.5-14B judge, 1 model, 1 contract pair (2,444 answers)", "median_h": 0.091, "q1_h": 0.086, "q3_h": 0.096, "n": 362, "unit": "1 model x 1 pair"},
+    {"run": "Judge-free margins (pair_logps / g16_margins / g18 margins), 1 model, 64 batches", "median_h": 0.026, "q1_h": 0.024, "q3_h": 0.035, "n": 39, "unit": "1 model"}
+  ],
+  "box_concurrency": "not logged as a series; the 15-minute watchdog checks of Dec 3 to 5 showed 2 to 6 GPU jobs at once, about 3 typically",
+  "no_measurement": [
+    "CPU re-analysis of existing results (new tables, bootstrap intervals, scripted labels)",
+    "Writing, literature and release tasks (paper sections, novelty audit, datasheet, licence, anonymous mirror)",
+    "ECLIPTICA-30K build steps on CPU (audit, decontamination, splits) and per-axis judge construction",
+    "Closed API model runs (G11 API arm; needs a cost pilot first)",
+    "Human rating time (the Answer Check page has no timed session yet)",
+    "Merge and export time of the vLLM path per model (CPU and disk bound; only the generation is timed)"
+  ]
+}
