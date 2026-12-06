@@ -22,6 +22,7 @@ ROOT = os.path.dirname(HERE)
 OUT_JSON = os.path.join(ROOT, "logs", "ablation_cov.json")
 OPEN = [("Bench2Evidence", "Bench2Evidence"), ("ACL", "ACL 2027")]          # (profile draft name, column title)
 SUBMITTED = ["MATH4AI", "MultiRobust", "LoyalAgents", "SC4AI"]              # frozen: shown in one column, never rebuilt
+TIME = re.compile(r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) \w{3} \d{1,2} \d{4},? \d{1,2}:\d{2} [AP]M P[SD]T")
 ACL_TEX = os.path.join(ROOT, "Overleaf_draft", "v7_ACL_2027", "draft", "0_main.tex")
 SHOW = {"TABLE": "✅ table", "FIGURE": "✅ figure", "MENTION": "✅ text", "MISSED": "❌ missing", "PLACEHOLDER": "🟡 placeholder",
         "EARLY-T": "🟡 early (table)", "EARLY-F": "🟡 early (figure)", "EARLY-M": "🟡 early (text)", "SKIPPED": "⚪ left out",
@@ -100,7 +101,7 @@ def main():
         md += ["", f"## ❌ Finished, planned for ACL 2027, not in the ACL draft yet ({len(acl_miss)})", ""] + [f"- {m}" for m in acl_miss]
     path = os.path.join(HERE, "tracker_ablation.md")
     new = "\n".join(md) + "\n"
-    if (open(path).read() if os.path.exists(path) else "") != new:
+    if TIME.sub("", open(path).read() if os.path.exists(path) else "") != TIME.sub("", new):   # a new time stamp alone is no change
         open(path, "w").write(new)
     print(f"ablation tracker: {len(rows)} ablations, {done} done, {shown['Bench2Evidence']} in Bench2Evidence, {shown['ACL']} in ACL, "
           f"{len(b2e_miss)} missing from Bench2Evidence, {len(acl_miss)} not yet in ACL")

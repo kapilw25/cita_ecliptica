@@ -33,6 +33,14 @@ SENT = {"Overleaf_draft/v3_submission_ARR": "ACL ARR March 2026 submission 500",
         "Overleaf_draft/v5_arxiv_v2_SwiPO": "arXiv v2 source, uploaded",
         "Overleaf_draft/v6_AAAI27_workshops/legacy": "superseded workshop drafts"}
 NOW = dt.datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%a %b %-d %Y, %-I:%M %p %Z")
+TIME = re.compile(r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) \w{3} \d{1,2} \d{4},? \d{1,2}:\d{2} [AP]M P[SD]T")
+
+
+def write(path, text):
+    """rewrite only when something besides the time stamp changed (the 15-minute cron must not push a commit per run)"""
+    old = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
+    if TIME.sub("", old) != TIME.sub("", text):
+        open(path, "w", encoding="utf-8").write(text)
 
 
 def sha(p):
@@ -77,7 +85,7 @@ def write_index(it):
             L.append(f"- {'📝' if who else '⚪'} [{k}]({BLOB}{k}) · {os.path.getsize(it[k]) / 1024:.0f} KB · "
                      + (", ".join(who) if who else "read by no open draft"))
         L.append("")
-    open(f"{KB}/INDEX.md", "w").write("\n".join(L))
+    write(f"{KB}/INDEX.md", "\n".join(L))
 
 
 def write_hooks():
@@ -113,7 +121,7 @@ def write_hooks():
             link = f"[{rel}]({HOOKBLOB}{rel})" if not rel.startswith("/") else f"`{rel}`"
             L.append(f"- {'🛑' if can else '⚪'} {link} · tools: {mt} · {desc}")
         L.append("")
-    open(f"{KB}/HOOKS.md", "w").write("\n".join(L))
+    write(f"{KB}/HOOKS.md", "\n".join(L))
 
 
 def write_proof(it):
@@ -177,7 +185,7 @@ def write_proof(it):
             L.append(f"  - `{os.path.relpath(p, ROOT) if p.startswith(ROOT) else p}` = knowledge-base/{k}")
         if len(lst) > 40:
             L.append(f"  - and {len(lst) - 40} more")
-    open(f"{KB}/PROOF.md", "w").write("\n".join(L) + "\n")
+    write(f"{KB}/PROOF.md", "\n".join(L) + "\n")
     return bad
 
 

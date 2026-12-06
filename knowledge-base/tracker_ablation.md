@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Sat Dec 5 2026 8:38 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~9:30 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Sat Dec 5 2026 8:44 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~9:30 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -66,7 +66,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G13 Selectivity objective | ✅ done | ⚪ left out | ❌ missing | ⚪ none |
 | G14 Fixed vs varied contract wording | ✅ done | ⚪ left out | ❌ missing | ⚪ none |
 | G16 Replication on Qwen3-8B and Mistral-7B | ✅ done | ✅ text | ❌ missing | ⚪ none |
-| G17 Contract override and jailbreaks | ⏳ not started | ⚪ left out | 🟡 early (text) | ✅ MultiRobust (early text), LoyalAgents (early text) |
+| G17 Contract override and jailbreaks | 🔧 running | ⚪ left out | 🟡 early (text) | ✅ MultiRobust (early text), LoyalAgents (early text) |
 | G18 Contract count k = 1, 2, 4, 8 | ✅ done | ⚪ left out | ❌ missing | ⚪ none |
 | G19 Genuine KL vs empirical anchor | ⏳ not started | ⚪ left out | ⏳ not yet | ⚪ none |
 | G20 70B chain, genuine PPO (deferred) | ⚪ closed | ⚪ left out | ⚪ left out | ⚪ none |

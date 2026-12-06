@@ -14,7 +14,7 @@ You should see: a JUDGE line per paper; each venue box names its deadline in PST
 1. open https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/README.md and https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/INDEX.md
 2. open https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf and compare it with the copy you last read
 
-You should see: INDEX lists 70 files with the open draft that reads each; Bench2Evidence looks exactly as before the move (0 changed text lines, 4 pages)
+You should see: INDEX lists every file (71 on Sat Dec 5) with the open draft that reads each; Bench2Evidence looks exactly as before the move (0 changed text lines, 4 pages)
 
 ## ⬜ V3: Ablation tracker: every SwiPO ablation and where Bench2Evidence, ACL and the submitted drafts show it
 
