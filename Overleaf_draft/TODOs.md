@@ -42,7 +42,7 @@ Rows in every table are sorted by RoI (🔥, then 🟢, 🟡, 🔵), then by sta
 
 ## 🚚 GPU queue on the box (RoI order)
 
-One RTX PRO 6000; jobs run in parallel lanes behind one start lock, and each exit code is logged. Status as of Sat Dec 5, 9:00 PM PST. The box is watched by a script on the box itself (scripts/gpu_box/gpu_watchdog_box.sh, no Claude session). Owner pick Sat Dec 5: after G17 the box is stopped until the G10 and G19 code is ready (about Dec 8).
+One RTX PRO 6000; jobs run in parallel lanes behind one start lock, and each exit code is logged. Status as of Sat Dec 5, 8:20 PM PST. The box is watched by a script on the box itself (scripts/gpu_box/gpu_watchdog_box.sh, no Claude session). Owner pick Sat Dec 5: after G17 the box is stopped until the G10 and G19 code is ready (about Dec 8).
 
 | Order | 🧩 Job | 🚦 Status | ⏰ ETA (PST) |
 |---|---|---|---|

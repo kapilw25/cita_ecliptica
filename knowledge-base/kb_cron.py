@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """kb_cron.py: the 15-minute knowledge-base sync, run by the devbox crontab through kb_cron.sh, never by a Claude session (owner Sat Dec 5
-2026 ~9:30 PM PST, button "System cron, no Claude": no Claude credits for watching).
+2026 ~8:25 PM PST, button "System cron, no Claude": no Claude credits for watching).
 
 One run: git pull (merge, never rebase) -> the profile's update commands (numbers, ACL tables, table pictures, lists) -> kb_sync.py
 --check-only (one copy, drafts read only from the folder; no draft build, so it never races a session's latexmk) -> kb_tracker.py (TRACKER.md

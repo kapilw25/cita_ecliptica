@@ -1,6 +1,6 @@
 # 🗂️ Plan details cut from Overleaf_draft/TODOs.md
 
-Moved here Sat Dec 5 2026 ~10:00 PM PST (owner, button "plan_details.md (trim TODOs)": the long plan text leaves TODOs.md so it stays short for the owner; the HospitalBench owner rule of Fri Dec 4 2026: "TODOs.md is for only me, [new research direction, GPU, non-GPU, human-label] as human to read"). Moved sections: the text fixes T1 to T12, the ACL dataset gate, the GPU budget and the sources line. Below them, TODOs.md as it was before the cut, word for word.
+Moved here Sat Dec 5 2026 ~8:40 PM PST (owner, button "plan_details.md (trim TODOs)": the long plan text leaves TODOs.md so it stays short for the owner; the HospitalBench owner rule of Fri Dec 4 2026: "TODOs.md is for only me, [new research direction, GPU, non-GPU, human-label] as human to read"). Moved sections: the text fixes T1 to T12, the ACL dataset gate, the GPU budget and the sources line. Below them, TODOs.md as it was before the cut, word for word.
 
 **Legend:** 🔴 open · ✅ done · ⬜ not yet · 🔥 high RoI · 🟢 medium · 🟡 optional
 
@@ -46,7 +46,7 @@ Use 30K, not 300K: reviewers asked for diversity and validity, not size.
 
 Sources: the ChatGPT and Claude plans and their coverage reviews (Wed Dec 2 2026). Workshop drafts: [v6_AAAI27_workshops/TODOs.md](v6_AAAI27_workshops/TODOs.md).
 
-## 📜 TODOs.md before the cut (Sat Dec 5 2026, 10:00 PM PST version)
+## 📜 TODOs.md before the cut (Sat Dec 5 2026, ~8:40 PM PST version)
 
 ````markdown
 # 🧭 SwiPO / ECLIPTICA TODOs (new direction)

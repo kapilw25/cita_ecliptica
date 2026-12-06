@@ -1,6 +1,6 @@
 # Judge prompt: SwiPO, one file for every open submission
 
-Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https://github.com/kapilw25/dataset-bench-lab/blob/main/papers/p03-spatial-agent-bench/overleaf/prompt.md)) and filled with SwiPO's papers, reviews and run times (owner, Fri Dec 5 2026). Venue facts: [venues_all.json](https://github.com/kapilw25/dataset-bench-lab/blob/main/deadlines/venues_all.json) read Sat Dec 05 2026, 05:59 AM PST, [venues.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/venues.md). Task list: [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/TODOs.md). Measured run times: [run_times.json](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/run_times.json), read from the GPU box job logs.
+Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https://github.com/kapilw25/dataset-bench-lab/blob/main/papers/p03-spatial-agent-bench/overleaf/prompt.md)) and filled with SwiPO's papers, reviews and run times (owner, Sat Dec 5 2026). Venue facts: [venues_all.json](https://github.com/kapilw25/dataset-bench-lab/blob/main/deadlines/venues_all.json) read Sat Dec 05 2026, 05:59 AM PST, [venues.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/venues.md). Task list: [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/TODOs.md). Measured run times: [run_times.json](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/run_times.json), read from the GPU box job logs.
 
 ## Open papers
 
@@ -114,7 +114,7 @@ VENUE BOX: ICML 2027   (applies when the JUDGE line says "ICML 2027")
 - Deadline as listed (all times PST): abstract Fri Jan 15, 3:59 AM; full paper Sat Jan 23, 3:59 AM (Jan 14 and Jan 22 AoE, strict, no extensions)
 - Deadline used in Step 4 (PST): Sat Jan 23 2027, 3:59 AM PST   [abstract: Fri Jan 15 2027, 3:59 AM PST]
 - Pages and track or contribution type: main track, contribution type Datasets, Evaluations and Benchmarks, 8 p (dates)
-- Fit: not yet assessed in the repo sources (added by the owner Fri Dec 5 2026; the study has an evaluation, a theory and a benchmark part)
+- Fit: not yet assessed in the repo sources (added by the owner Sat Dec 5 2026; the study has an evaluation, a theory and a benchmark part)
 - Results out: Mon May 3, 2027 (first-stage rejections Tue Feb 23)
 - Rating scale: not in the repo sources: use the scale of the attached official reviews
 - Review mode: not stated in the repo sources: read it from the call

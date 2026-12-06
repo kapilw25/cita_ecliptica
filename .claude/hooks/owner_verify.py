@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""owner_verify.py: nothing I build counts as done until the owner has tried it and said so. SwiPO copy (owner Sat Dec 5 2026 ~9:30 PM PST,
+"""owner_verify.py: nothing I build counts as done until the owner has tried it and said so. SwiPO copy (owner Sat Dec 5 2026 ~8:25 PM PST,
 button "Owner-check list") of the HospitalBench hook g90_owner_verify.py (owner pick there Tue Dec 1 2026,
 'Block until you verify', after: "isnt there any HARDCODE FIX, where you WAIT and GUIDE me till I manually verify the thing you
 built and updated ?" and "how can you hardcode it NOT to miss my manual verification of each new skill you build in future? and NOT

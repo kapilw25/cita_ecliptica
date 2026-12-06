@@ -1,5 +1,5 @@
 {
-  "measured": "Fri Dec 5 2026, 8:40 PM PST, from the GPU box job logs /workspace/cita_ecliptica/logs/lane*_*.log (Dec 2 to Dec 6 2026): the final 100% progress bar of each run, one value per run; training uses one value per training log",
+  "measured": "Sat Dec 5 2026, ~8:15 PM PST, from the GPU box job logs /workspace/cita_ecliptica/logs/lane*_*.log (Dec 2 to Dec 6 2026): the final 100% progress bar of each run, one value per run; training uses one value per training log",
   "note": "hours include sharing the one RTX PRO 6000 (300 W cap) with 2 to 6 other jobs, as the queue ran; medians and middle half (quartiles)",
   "run_types": [
     {"run": "Training, Llama/Qwen3/Mistral 8B LoRA, DPO-family loss (src/train/cita.py, x30), 1,347 steps", "median_h": 3.99, "q1_h": 3.44, "q3_h": 4.29, "n": 29, "unit": "1 training run"},

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """kb_cost_gate.py: refuses a paid closed-API model run unless it is the cost pilot or the owner approved that model.
 
-Owner Thu Dec 3 2026 (G11 API models): "a 300-item cost pilot, then ask me per model"; Sat Dec 5 2026 ~9:30 PM PST, button "Yes, per-model
+Owner Thu Dec 3 2026 (G11 API models): a 300-item cost pilot, then ask the owner per model; Sat Dec 5 2026 ~8:25 PM PST, button "Yes, per-model
 API gate" (the SwiPO copy of the HospitalBench cost gate, which refuses runs over a per-chore dollar cap). The approved models and the pilot
 size live in knowledge-base/tables/api_approved.json. A command is checked when it runs Python and names a closed-API model (OpenAI,
 Anthropic or Google ids, or a litellm provider prefix); git and git_push.sh commands are never checked (commit messages may name models).

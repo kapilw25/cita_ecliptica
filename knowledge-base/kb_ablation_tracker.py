@@ -2,7 +2,7 @@
 """kb_ablation_tracker.py: writes tracker_ablation.md, the one file that lists every SwiPO ablation and check, its status, and how each
 open draft (Bench2Evidence, ACL 2027) and the submitted drafts show it (table, figure, text mention, placeholder, or missing).
 
-Owner Sat Dec 5 2026 ~9:30 PM PST: "similar to dataset-bench-lab/.../p03-spatial-agent-bench/knowledge-base/tracker_ablation.md ... create
+Owner Sat Dec 5 2026 ~8:25 PM PST: "similar to dataset-bench-lab/.../p03-spatial-agent-bench/knowledge-base/tracker_ablation.md ... create
 cita_ecliptica/knowledge-base/tracker_ablation.md". Ported from the HospitalBench kb_ablation_tracker.py; kb_tracker.py calls it on every
 15-minute sync (kb_cron.sh). Source of truth: the audit-ablation-coverage profile (.claude/skill-profiles/audit-ablation-coverage.md:
 experiments from Overleaf_draft/TODOs.md and the workshop Done table) read by research-skills check_coverage.py against every draft PDF.
@@ -85,7 +85,7 @@ def main():
     acl_miss = [m for m, t in missing if t == "ACL 2027"]
     md = ["# Ablation tracker: every ablation and check, and where each draft shows it", "",
           f"Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run {pst()}. Do not edit by "
-          "hand. Owner Sat Dec 5 2026 ~9:30 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.", "",
+          "hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.", "",
           "**Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out", "",
           "| 🧪 Ablation | 📍 Status | " + " | ".join(f"📄 {t}" for _, t in OPEN) + " | 🔒 Submitted drafts |",
           "|---|---|" + "---|" * len(OPEN) + "---|"] + rows + [

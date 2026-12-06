@@ -1,6 +1,6 @@
 # knowledge-base profile: SwiPO (cita_ecliptica)
 
-Owner Sat Dec 5 2026 ~9:30 PM PST: "similar to dataset-bench-lab/papers/p03-spatial-agent-bench/knowledge-base/tracker_ablation.md and all
+Owner Sat Dec 5 2026 ~8:25 PM PST: "similar to dataset-bench-lab/papers/p03-spatial-agent-bench/knowledge-base/tracker_ablation.md and all
 other files in knowledge-base/ create cita_ecliptica/knowledge-base/tracker_ablation.md and all other files in knowledge-base/"; button
 picks the same night: "Full move now", "System cron, no Claude", "Yes, per-model API gate", "Owner-check list", "plan_details.md (trim TODOs)".
 

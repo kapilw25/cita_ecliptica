@@ -2,7 +2,7 @@
 
 One row per decision: what was decided, when (California time), the owner's words where they were recorded word for word (otherwise the
 record that holds the decision), and the hook or script that refuses anything against it. A decision with no code yet says so.
-Hand-written (Sat Dec 5 2026 ~10:00 PM PST, the SwiPO copy of the HospitalBench decisions.md); add a row whenever the owner decides.
+Hand-written (Sat Dec 5 2026 ~8:40 PM PST, the SwiPO copy of the HospitalBench decisions.md); add a row whenever the owner decides.
 
 **Legend:** 💵 money · 📄 paper text · ✅ checking · 🏗️ build · ⚙️ code that enforces it · ⬜ no code yet
 
@@ -10,10 +10,10 @@ Hand-written (Sat Dec 5 2026 ~10:00 PM PST, the SwiPO copy of the HospitalBench 
 
 | 🧩 Decision | 📅 When | 🗣️ Owner's words or record | ⚙️ Held by |
 |---|---|---|---|
-| Paid API runs: closed-API models (G11 API arm) get a 300-item cost pilot, then the owner approves each model before a full run | Thu Dec 3 2026; gate picked Sat Dec 5 ~9:30 PM | memory project_acl_owner_decisions_dec3.md; button "Yes, per-model API gate" | ⚙️ [kb_cost_gate.py](kb_cost_gate.py) (PreToolUse Bash hook), approvals in [tables/api_approved.json](tables/api_approved.json) |
+| Paid API runs: closed-API models (G11 API arm) get a 300-item cost pilot, then the owner approves each model before a full run | Thu Dec 3 2026; gate picked Sat Dec 5 ~8:25 PM | memory project_acl_owner_decisions_dec3.md; button "Yes, per-model API gate" | ⚙️ [kb_cost_gate.py](kb_cost_gate.py) (PreToolUse Bash hook), approvals in [tables/api_approved.json](tables/api_approved.json) |
 | No Claude credits for watching the GPU: a hardcoded watchdog on the box pushes to the phone only on real trouble | Sat Dec 5 2026 ~7:30 PM | "I can NOT afford claude credits being burnt for this ... can you build an HARD CODED watchdog" | ⚙️ [scripts/gpu_box/gpu_watchdog_box.sh](../scripts/gpu_box/gpu_watchdog_box.sh) (tmux on the box) |
-| Knowledge-base sync runs from the devbox crontab, never from a Claude session | Sat Dec 5 2026 ~9:30 PM | button "System cron, no Claude" | ⚙️ [kb_cron.sh](kb_cron.sh), [kb_cron.py](kb_cron.py) |
-| The GPU box stops after the G17 override test until the G10 and G19 code is ready (about Dec 8) | Sat Dec 5 2026 ~9:00 PM | button "Stop the box until Dec 8" | ⬜ the owner stops the instance (stop, never destroy: the adapters live only on its disk) |
+| Knowledge-base sync runs from the devbox crontab, never from a Claude session | Sat Dec 5 2026 ~8:25 PM | button "System cron, no Claude" | ⚙️ [kb_cron.sh](kb_cron.sh), [kb_cron.py](kb_cron.py) |
+| The GPU box stops after the G17 override test until the G10 and G19 code is ready (about Dec 8) | Sat Dec 5 2026 ~8:20 PM | button "Stop the box until Dec 8" | ⬜ the owner stops the instance (stop, never destroy: the adapters live only on its disk) |
 | Spending, keeping or stopping the box, posting, credentials and submitting belong to the owner | standing | session rules | ⬜ asked on buttons each time |
 
 🧒 ELI5: money moves only after the owner says yes; a guard refuses a paid model run that nobody approved.
@@ -37,7 +37,7 @@ Hand-written (Sat Dec 5 2026 ~10:00 PM PST, the SwiPO copy of the HospitalBench 
 
 | 🧩 Decision | 📅 When | 🗣️ Owner's words or record | ⚙️ Held by |
 |---|---|---|---|
-| One copy of every table, figure and number file; the drafts read only from knowledge-base/ | Sat Dec 5 2026 ~9:30 PM | "create ... all other files in knowledge-base/"; button "Full move now" | ⚙️ research-skills kb_sync.py (profile .claude/skill-profiles/knowledge-base.md), [kb_tracker.py](kb_tracker.py) |
+| One copy of every table, figure and number file; the drafts read only from knowledge-base/ | Sat Dec 5 2026 ~8:25 PM | "create ... all other files in knowledge-base/"; button "Full move now" | ⚙️ research-skills kb_sync.py (profile .claude/skill-profiles/knowledge-base.md), [kb_tracker.py](kb_tracker.py) |
 | Submitted drafts are frozen and never rebuilt by a shared edit | Fri Nov 27 2026 | paper-variants skill | ⚙️ build_all.py and kb_sync.py skip folders with a FROZEN file |
 | One TRL stack per training method, at the versions that trained the released checkpoints | Thu Nov 26 2026 | CLAUDE.md rule 5 | ⚙️ setup_env_uv.sh --gpu --method grpo or ppo |
 | Install with uv only; Python only from a venv | standing | CLAUDE.md rules 5 and 6 | ⚙️ .claude/hooks/enforce-dev-rules.sh |
@@ -49,7 +49,7 @@ Hand-written (Sat Dec 5 2026 ~10:00 PM PST, the SwiPO copy of the HospitalBench 
 
 | 🧩 Decision | 📅 When | 🗣️ Owner's words or record | ⚙️ Held by |
 |---|---|---|---|
-| A new build counts as done only after the owner checked it | Sat Dec 5 2026 ~9:30 PM | button "Owner-check list" | ⚙️ [.claude/hooks/owner_verify.py](../.claude/hooks/owner_verify.py) (reminder line on every reply, [un_verified_builds.md](un_verified_builds.md)); the edit refusal of the HospitalBench copy is not installed: the owner decides whether to turn it on |
+| A new build counts as done only after the owner checked it | Sat Dec 5 2026 ~8:25 PM | button "Owner-check list" | ⚙️ [.claude/hooks/owner_verify.py](../.claude/hooks/owner_verify.py) (reminder line on every reply, [un_verified_builds.md](un_verified_builds.md)); the edit refusal of the HospitalBench copy is not installed: the owner decides whether to turn it on |
 | Questions while the owner is away go out as numbered text with a timer, not buttons | Thu Nov 26 2026 | memory feedback_afk_text_questions.md | ⚙️ ~/.claude/skills/ask-user-question/afk_buttons_gate.py (PreToolUse AskUserQuestion) |
 | Commit and push every changed file right away, by name, never secrets, never force-push | Thu Nov 26 2026 | memory feedback_always_push.md | ⬜ session rule (git_push.sh stages the whole tree, so the session checks git status first) |
 | Commit messages are plain text (no backticks, $(), $VAR) | 2026-06 | memory feedback_commit_msg_no_shell_chars.md | ⬜ session rule |

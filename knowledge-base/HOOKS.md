@@ -1,6 +1,6 @@
 # Hooks that can stop or refuse work
 
-From `.claude/settings.json`: 12 hooks, 9 of them can block (refuse a tool call, refuse to stop, or refuse a prompt). Written by knowledge-base/kb_lists.py, Sat Dec 5 2026, 8:43 PM PST.
+From `.claude/settings.json`: 12 hooks, 9 of them can block (refuse a tool call, refuse to stop, or refuse a prompt). Written by knowledge-base/kb_lists.py, Sat Dec 5 2026, 8:45 PM PST.
 
 **Legend:** 🛑 can block · ⚪ reports only
 
@@ -31,8 +31,8 @@ From `.claude/settings.json`: 12 hooks, 9 of them can block (refuse a tool call,
 
 ## Stop
 
-- 🛑 [.claude/hooks/owner_verify.py](https://github.com/kapilw25/cita_ecliptica/blob/main/.claude/hooks/owner_verify.py) · tools: all · owner_verify.py: nothing I build counts as done until the owner has tried it and said so. SwiPO copy (owner Sat Dec 5 2026 ~9:30 PM PST,
+- 🛑 [.claude/hooks/owner_verify.py](https://github.com/kapilw25/cita_ecliptica/blob/main/.claude/hooks/owner_verify.py) · tools: all · owner_verify.py: nothing I build counts as done until the owner has tried it and said so. SwiPO copy (owner Sat Dec 5 2026 ~8:25 PM PST,
 
 ## UserPromptSubmit
 
-- 🛑 [.claude/hooks/owner_verify.py](https://github.com/kapilw25/cita_ecliptica/blob/main/.claude/hooks/owner_verify.py) · tools: all · owner_verify.py: nothing I build counts as done until the owner has tried it and said so. SwiPO copy (owner Sat Dec 5 2026 ~9:30 PM PST,
+- 🛑 [.claude/hooks/owner_verify.py](https://github.com/kapilw25/cita_ecliptica/blob/main/.claude/hooks/owner_verify.py) · tools: all · owner_verify.py: nothing I build counts as done until the owner has tried it and said so. SwiPO copy (owner Sat Dec 5 2026 ~8:25 PM PST,
