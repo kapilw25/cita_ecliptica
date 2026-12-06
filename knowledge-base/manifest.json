@@ -1,9 +1,29 @@
 {
  "what": "every file of the knowledge base with its sha256 (written by kb_sync.py)",
  "items": {
+  "__pycache__/kb_ablation_tracker.cpython-312.pyc": {
+   "sha256": "2bdda6dafdb2391bedcdd025f0434a9e483eac4d05162a0bf79f8e7a1a404b50",
+   "bytes": 12304
+  },
+  "__pycache__/kb_cost_gate.cpython-312.pyc": {
+   "sha256": "73ebda3c1283941546ac8f3f49e02d9bb2441ceeaa5225fbe5c26023aaa03a46",
+   "bytes": 9166
+  },
+  "__pycache__/kb_cron.cpython-312.pyc": {
+   "sha256": "2c38c8f9434fd7e197314476349092c7f679a19c12416df73faded0f59508320",
+   "bytes": 7532
+  },
+  "__pycache__/kb_lists.cpython-312.pyc": {
+   "sha256": "763bf4610eb0def0ebeeb36baf5bbde51755f73694932f8029d3ea39e2947c65",
+   "bytes": 20668
+  },
   "__pycache__/kb_tex_pdf.cpython-312.pyc": {
-   "sha256": "e46d619d452d48d5116c4ac6808c090b853218d92ffecad621d1d3d429678b15",
-   "bytes": 17173
+   "sha256": "cf11d4b0dcd42d5969f6f0a057d4a0591050f770eb9be30a1cded528e9e0ea8c",
+   "bytes": 17147
+  },
+  "__pycache__/kb_tracker.cpython-312.pyc": {
+   "sha256": "6de8cebebb75b007c06e9b1203211b8420073e66b42cd4fe7d5c9a20d5aea49b",
+   "bytes": 20819
   },
   "figures/fig_loading_example.tex": {
    "sha256": "e4810577904ed2f1aeac7e7d22dc83f3c3f03568bd04b5b33bbff3be98be92a3",
@@ -86,12 +106,24 @@
    "bytes": 21429
   },
   "kb_ablation_tracker.py": {
-   "sha256": "5ce666f08981f137a330696b4d2caae104af7a0e2eff31febeebc1b667e8045c",
-   "bytes": 7287
+   "sha256": "99e15e1eceb4f78243f4d7288a32e6b73fd7cfeb5fe32f9b03fea8d0d32e07c1",
+   "bytes": 7456
+  },
+  "kb_cost_gate.py": {
+   "sha256": "24e1d44d2aff94b57249af27110f115473d5192bd472d9516d6a7d56708b2b46",
+   "bytes": 5976
+  },
+  "kb_cron.py": {
+   "sha256": "d0e68b63da8078089d751828900bcbe37a8df4de2ff1b7ffd38d596f560a040d",
+   "bytes": 4179
+  },
+  "kb_cron.sh": {
+   "sha256": "b4ec69de16928ea6b104b63cf66788a3585aa24da0dc93410f081d3564ecd650",
+   "bytes": 618
   },
   "kb_lists.py": {
-   "sha256": "2756407dcce686d3c868ba5071ae694c7ecfbc2ffa9d1271aec979123dc98d3a",
-   "bytes": 10743
+   "sha256": "77a8dab7b29535cfe12a6b61dbaca74deda8d73370d55d9c5ed229e647441bad",
+   "bytes": 11142
   },
   "kb_tex_pdf.py": {
    "sha256": "a7ad0692785953dcc010da8b626cffe623fedb7405fc39c5fd572602e0a4e1b3",
@@ -100,6 +132,10 @@
   "kb_tracker.py": {
    "sha256": "cdade22f1240af9c29085226ae02a6c9cd89c8b98ede093d5f6c57498d763f5d",
    "bytes": 11332
+  },
+  "tables/api_approved.json": {
+   "sha256": "efc4717f1dbb91047f6223f49446b939c138c041425c8a1c098439880d13be8a",
+   "bytes": 378
   },
   "tables/numbers.pdf": {
    "sha256": "3a0f822225f782aff38c00ccd618d9d60dbd6a775782e3b27c3f757458a085a6",
