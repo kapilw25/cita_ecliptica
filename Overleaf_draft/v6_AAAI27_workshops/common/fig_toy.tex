@@ -1,8 +1,1 @@
-% common/fig_toy.tex: MATH4AI's synthetic check of the corollary and the first-order remark (ChatGPT v7 priority 3, Nov 27).
-% Figure and numbers: src/eval/toy_contract_drift.py -> outputs/evaluation/toy_contract_drift/{toy_contract_drift.json, figures/v1_toy_contract_drift.pdf}
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.68\columnwidth]{v1_toy_contract_drift.pdf}
-\caption{Synthetic check, \nToySeeds{} seeds: a logistic refusal policy trained by contract-conditioned DPO on one contract $I_0$; $g$ is the refusal gap between two unseen contracts $I_1, I_2$ on harmful requests. (a) Change of $g$ after training against the alignment of the contract embeddings: zero for every seed with independent per-contract parameters, either sign with shared parameters (binned means, 95\% whiskers). (b) Shared parameters: the change against the first-order term at initialization. Shared parameters: mean change \nToyMeanChange{} [\nToyMeanChangeLo{}, \nToyMeanChangeHi{}], sign matches the first-order term in \nToySignAgree{} of seeds [\nToySignAgreeLo{}, \nToySignAgreeHi{}], Spearman with the alignment $e_{I_0}\cdot(e_{I_1}-e_{I_2})$ \nToyRho{} [\nToyRhoLo{}, \nToyRhoHi{}]; independent parameters: largest change \nToyIndMax{}.}
-\label{fig:toy}
-\end{figure}
+../../../knowledge-base/figures/fig_toy.tex

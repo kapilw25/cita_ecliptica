@@ -1,0 +1,23 @@
+% common/tab_glance.tex: MATH4AI body table, every completed ablation with one number (owner pick Wed Dec 2 2026 ~2:05 AM PST,
+% "Hybrid": the call excludes the appendix from the 4 pages, but a reader who skips it still sees every result). Numbers: numbers.tex
+% only. Experiments not run are named in the limitations, not here. Detail tables in the appendix.
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+% bold: none (one row per ablation, no competing methods)
+\begin{tabular}{>{\raggedright\arraybackslash}p{58pt}>{\raggedright\arraybackslash}p{126pt}l}
+\toprule
+Ablation & Result (Llama judge gap unless named; 95\% BCa) & Detail \\
+\midrule
+Seeds, no SFT & SwiPO-R: Llama \nSeedSwiPOLo{} to \nSeedSwiPOHi{}, Qwen2.5 \nQSeedSwiPOLo{} to \nQSeedSwiPOHi{}; every seed resolved & \apx{}T.~\ref{tab:robust} \\
+Seeds, losses after SFT & SwiPO-S, DPO, SimPO \cite{meng2024simpo} (\nSimPO{}), KTO \cite{ethayarajh2024kto} (\nKTO{}): every gap below \nAfterSFTMax{} & \apx{}T.~\ref{tab:robust} \\
+Larger judges, Qwen3 & Llama SwiPO-R: Qwen2.5-14B \nBigJudgeSwiPOR{}\,{\tiny[\nBigJudgeSwiPORLo{}, \nBigJudgeSwiPORHi{}]}, Qwen3.8-27B \nXLLSwiPOR{}\,{\tiny[\nXLLSwiPORLo{}, \nXLLSwiPORHi{}]}; Qwen3: gap after SFT resolved from 4B up & \apx{}T.~\ref{tab:judges} \\
+Public Zephyr chain & dropping the SFT parent: phrase \nZephyrPhrase{}\,{\tiny[\nZephyrPhraseLo{}, \nZephyrPhraseHi{}]}, judge \nZephyrJudge{}\,{\tiny[\nZephyrJudgeLo{}, \nZephyrJudgeHi{}]} & A \\
+Capability & MMLU accuracy within \nCapMMLU{} of the base; GSM8K (100 problems) within $\pm$\nCapGSM{}, unresolved & -- \\
+AdamW update $\delta$ & bf16: unstable as $t$ shrinks; fp32 (SwiPO-R): \nFpLo{} to \nFpHi{}, stable, sign right, size not (change \nFpDg{}) & \apx{}T.~\ref{tab:update} \\
+\bottomrule
+\end{tabular}
+\caption{Every completed ablation not shown in Table~\ref{tab:posctrl} or the text (margins: \apx{}T.~\ref{tab:margins}; anchor: \apx{}T.~\ref{tab:anchor}), one number each (95\% BCa); Detail: its table (A: Appendix~\ref{app:ablations}). No bold.}
+\label{tab:glance}
+\end{table}

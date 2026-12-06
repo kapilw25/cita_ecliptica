@@ -1,0 +1,78 @@
+{
+ "items": [
+  {
+   "id": "V1",
+   "what": "SwiPO judge prompt for every open submission (Bench2Evidence, ACL 2027, ICML 2027), copied from the HospitalBench prompt",
+   "steps": [
+    "open https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/prompt.md",
+    "read the 3 venue boxes in Step 2 and the measured run-time table in Step 4"
+   ],
+   "expect": "a JUDGE line per paper; each venue box names its deadline in PST and its draft PDF (ACL: v7_ACL_2027/draft/0_main.pdf; ICML: none yet); Step 4 hours come only from run_times.json",
+   "files": [
+    "Overleaf_draft/prompt.md",
+    "Overleaf_draft/run_times.json"
+   ],
+   "status": "waiting",
+   "added": "2026-12-06T04:39:46Z"
+  },
+  {
+   "id": "V2",
+   "what": "knowledge-base/: one copy of every SwiPO table, figure and number file; the drafts read only from it",
+   "steps": [
+    "open https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/README.md and https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/INDEX.md",
+    "open https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf and compare it with the copy you last read"
+   ],
+   "expect": "INDEX lists 70 files with the open draft that reads each; Bench2Evidence looks exactly as before the move (0 changed text lines, 4 pages)",
+   "files": [
+    "knowledge-base",
+    ".claude/skill-profiles/knowledge-base.md"
+   ],
+   "status": "waiting",
+   "added": "2026-12-06T04:39:46Z"
+  },
+  {
+   "id": "V3",
+   "what": "Ablation tracker: every SwiPO ablation and where Bench2Evidence, ACL and the submitted drafts show it",
+   "steps": [
+    "open https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tracker_ablation.md"
+   ],
+   "expect": "65 rows; 4 finished results planned for Bench2Evidence but missing (severity tiers, error budget, G8 CoSAlign, G9 capability); 15 December results not yet in the Nov 30 ACL draft",
+   "files": [
+    "knowledge-base/kb_ablation_tracker.py",
+    ".claude/skill-profiles/audit-ablation-coverage.md"
+   ],
+   "status": "waiting",
+   "added": "2026-12-06T04:39:46Z"
+  },
+  {
+   "id": "V4",
+   "what": "API cost gate: a closed-API model run (G11 API arm) is refused unless it is the 300-item pilot or you approved that model",
+   "steps": [
+    "open https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/decisions.md, section 'Paid API runs'",
+    "open https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/api_approved.json"
+   ],
+   "expect": "no model is approved yet; the gate's selftest lists a refused full run, an allowed pilot and an allowed approved model",
+   "files": [
+    "knowledge-base/kb_cost_gate.py",
+    "knowledge-base/tables/api_approved.json"
+   ],
+   "status": "waiting",
+   "added": "2026-12-06T04:39:46Z"
+  },
+  {
+   "id": "V5",
+   "what": "15-minute knowledge-base sync from the devbox crontab (no Claude session, no Claude credits)",
+   "steps": [
+    "run: crontab -l | grep kb_cron",
+    "after 15 minutes, open logs/kb_cron.log in the repo on the devbox"
+   ],
+   "expect": "one crontab line; each run ends with 'knowledge base PASS' or the FAIL rows, and pushes only knowledge-base/ files when they changed",
+   "files": [
+    "knowledge-base/kb_cron.sh"
+   ],
+   "status": "waiting",
+   "added": "2026-12-06T04:39:46Z"
+  }
+ ],
+ "owner_orders": []
+}

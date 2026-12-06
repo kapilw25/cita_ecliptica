@@ -13,6 +13,11 @@
             "type": "command",
             "command": ".claude/hooks/protect-checkpoints.sh",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/knowledge-base/kb_cost_gate.py\" --hook",
+            "timeout": 10
           }
         ]
       },
@@ -74,6 +79,28 @@
           {
             "type": "command",
             "command": ".claude/hooks/post-edit-lint.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/owner_verify.py\" --prompt",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/owner_verify.py\" --stop",
             "timeout": 10
           }
         ]

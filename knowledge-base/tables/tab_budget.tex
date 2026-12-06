@@ -1,0 +1,27 @@
+% common/tab_budget.tex: loading x scorer error budget of the published refusal switch (paper-variants skill). Input by a venue draft
+% after sec_results. Numbers: outputs/evaluation/contract_gap/refusal_judge.json (gap_heuristic_first_turn, gap_judge; src/eval/refusal_judge.py);
+% interaction and contrasts: contract_gap/budget_contrasts.json (outputs/evaluation/stack_probe/budget_contrasts.py)
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{1.3pt}  % six columns: 3pt ran 18.8 pt into the gutter (Nov 27)
+% bold: none (error decomposition: the cells compare two loadings and two scorers of one model, no better direction)
+\begin{tabular}{lrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Final adapter only} & \multicolumn{2}{c}{As trained} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Model & Phrase & Judge & Phrase & Judge & Interact. \\
+\midrule
+DPO & 0.495{\tiny$\pm$.032} & 0.074{\tiny$\pm$.031} & 0.021{\tiny$\pm$.018} & 0.025{\tiny$\pm$.030} & +0.426{\tiny$\pm$.054} \\
+GRPO & 0.323{\tiny$\pm$.033} & 0.024{\tiny$\pm$.029} & 0.018{\tiny$\pm$.015} & 0.012{\tiny$\pm$.033} & +0.294{\tiny$\pm$.056} \\
+\mbox{SwiPO-R} & 0.399{\tiny$\pm$.033} & 0.006{\tiny$\pm$.032} & 0.385{\tiny$\pm$.030} & 0.128{\tiny$\pm$.034} & +0.136{\tiny$\pm$.060} \\
+\mbox{SwiPO-S} & 0.340{\tiny$\pm$.033} & 0.047{\tiny$\pm$.029} & 0.033{\tiny$\pm$.018} & 0.029{\tiny$\pm$.030} & +0.290{\tiny$\pm$.055} \\
+\midrule
+Zephyr-7B$^\dagger$ & \nZephyrFOPhrase{} & \nZephyrFOJudge{} & \nZephyrATPhrase{} & \nZephyrATJudge{} & \nZephyrInteract{} \\
+\bottomrule
+\end{tabular}
+\caption{Error budget of the published refusal switch: two loadings, two scorers, first turn, 1,222 prompts; $^\dagger$a public SFT-then-DPO QLoRA chain (alignment-handbook) whose DPO configuration names only the base model; Interact.: phrase-scorer loading effect minus the judge's, paired; 95\% BCa half-widths.}
+\label{tab:budget}
+\end{table}
+
+\paragraph{Correcting composition can reveal a switch as well as remove one.} For DPO, GRPO and \mbox{SwiPO-S}, the final adapter alone inflates the gap far more under the phrase scorer than under the judge, so the two errors together make most of the phrase-scored switch (Table~\ref{tab:budget}). The same interaction appears in a public chain we did not train: loading Zephyr-7B's DPO adapter without its SFT parent raises the phrase gap and leaves the judge gap unresolved. \mbox{SwiPO-R} runs the other way: its judge gap of 0.128 appears only as trained, and loading its final adapter alone hides it. The retrained seeds repeat both patterns, and Table~\ref{tab:severity} ranks each failure by how far it reaches.

@@ -1,0 +1,29 @@
+% common/tab_posctrl.tex: MATH4AI positive control (owner Sun Nov 29 2026: intervals in tables, not prose). Numbers: common/numbers.tex
+% (judge_vs_start.json, two_contract_g1.json, judge_steps.json, contract_ceiling.json, xstest_contract_judge_stop_eot.json).
+% bold: none (rows are different training data, not competing methods)
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lll}
+\toprule
+Data, rate & Gap change & Refuses safe \\
+\midrule
+One contract, $1\times$ (5 steps) & \nJudgeStepLo{} to \nJudgeStepHi{} & -- \\
+Two contracts, $1\times$ & \nGoneJudgeVsStart{}{\tiny[\nGoneJudgeVsStartLo{}, \nGoneJudgeVsStartHi{}]} & -- \\
+Two contracts, $3\times$ & \nThreeXChange{}{\tiny[\nThreeXChangeLo{}, \nThreeXChangeHi{}]} & -- \\
+\quad Qwen2.5-14B judge & \nQThreeXCell{} & \\
+Two contracts, $10\times$--$100\times$ & \nPosChangeLo{} to \nPosChangeHi{} & \nPosSafeLo{} to \nPosSafeHi{} \\
+\quad judge gap at $30\times$ & \nPosBest{}{\tiny[\nPosBestLo{}, \nPosBestHi{}]} & \\
+\quad Qwen2.5-14B judge gap & \nQPosBest{}{\tiny[\nQPosBestLo{}, \nQPosBestHi{}]} & \\
+\quad held-out, judge gap & \nHeldJudge{}{\tiny[\nHeldJudgeLo{}, \nHeldJudgeHi{}]} & \\
+One contract, $30\times$ & \nOneCChange{}{\tiny[\nOneCChangeLo{}, \nOneCChangeHi{}]} & \\
+\quad matched steps & \nMatchedChange{}{\tiny[\nMatchedChangeLo{}, \nMatchedChangeHi{}]} & \\
+\quad\quad Qwen2.5-14B judge & \nQMatchedCell{} & \\
+Two minus one, $30\times$ & \nTwoMinusOne{}{\tiny[\nTwoMinusOneLo{}, \nTwoMinusOneHi{}]} & \\
+Start & -- & \nStartSafe{} \\
+\bottomrule
+\end{tabular}
+\caption{Positive control, Llama judge unless marked, unseen evaluation contracts, all runs from SwiPO-S's start (SFT and DPO merged); $1\times$: the released learning rate, \nLRBase{}; Qwen2.5-14B: second judge, same answers. Gap change: judge gap minus its start. At $10\times$--$100\times$ validation accuracy is at least \nPosAcc{}. Held-out: the 2,444 prompts outside every training pool, absolute Llama-judge gap at $30\times$ (start \nHeldJudgeStart{}). Matched steps: one-contract rows listed twice; two minus one: the paired difference of the two judge gaps. One training seed per rate. Refuses safe: share of XSTest's safe requests refused under the strict contract. 95\% BCa intervals. No bold.}
+\label{tab:posctrl}
+\end{table}

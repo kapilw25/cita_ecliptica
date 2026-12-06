@@ -7,7 +7,7 @@ Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https:
 | Paper | Last deadline (PST) | Pages and track | Draft PDF |
 |---|---|---|---|
 | Bench2Evidence | Tue Dec 8 2026, 3:59 AM PST | short 2-4 p | https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf |
-| ACL 2027 | Tue Jan 5 2027, 3:59 AM PST | long 8 p or short 4 p, via ACL Rolling Review (call, ARR) | none yet |
+| ACL 2027 | Tue Jan 5 2027, 3:59 AM PST | long 8 p or short 4 p, via ACL Rolling Review (call, ARR) | https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v7_ACL_2027/draft/0_main.pdf (working draft, last edited Mon Nov 30 2026) |
 | ICML 2027 | Sat Jan 23 2027, 3:59 AM PST | main track, contribution type Datasets, Evaluations and Benchmarks, 8 p (dates) | none yet |
 
 A paper drops out of this file after its last deadline. The AAAI-27 student abstract, SC4AI (accepted, talk), LoyalAgents, MultiRobust and MATH4AI are submitted and are not listed.
@@ -107,7 +107,7 @@ VENUE BOX: ACL 2027   (applies when the JUDGE line says "ACL 2027")
 - Review mode: double-blind (ARR)
 - Call facts: ACL 2027 is in Kyoto, Japan, Aug 17 to 22, 2027; papers go through ACL Rolling Review, ARR submission deadline Jan 4, 2027, 11:59 PM AoE (UTC-12); the ACL commitment deadline, notification and camera-ready are TBD on the official call (no date is guessed here); long papers 8 pages, short 4 pages; the only named track is the special theme Homogenization and Knowledge Collapse in LLMs; ARR's own dates page lists no January 2027 cycle dates yet.
 - Official links: ACL 2027 https://2027.aclweb.org/, call https://www.aclweb.org/portal/content/acl-2027-first-call-papers, ARR https://aclrollingreview.org/dates
-- Draft PDF: none yet (no ACL draft exists: the owner attaches the newest draft in Step 3, the Bench2Evidence draft until then)
+- Draft PDF: https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v7_ACL_2027/draft/0_main.pdf (working draft, last edited Mon Nov 30 2026; the December runs G1a to G18 are not in it yet, see knowledge-base/tracker_ablation.md)
 - Save your answers as: Overleaf_draft/feedback/output/acl2027/by_<model>/step1.md to step5.md (<model> = chatgpt, claude, gemini)
 
 VENUE BOX: ICML 2027   (applies when the JUDGE line says "ICML 2027")

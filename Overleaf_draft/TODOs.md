@@ -35,7 +35,7 @@ Rows in every table are sorted by RoI (🔥, then 🟢, 🟡, 🔵), then by sta
 | G16 | 🧬 Matched one vs two-contract controls on Qwen2.5 and Qwen3 first (chains exist), then a third family (Mistral or Gemma) | one backbone family | ⬜ | ✅ | 12–20 GPU-h (Qwen) + 16–24 (third family) | Dec 12 | ✅ 12 of 12 trained; margins, judged answers (HF and vLLM agree within 0.03), transfer and XSTest selectivity on Qwen3-8B and Mistral-7B: the switch replicates (Qwen3 judged +0.57 to +0.59 vs one contract about 0), shrinks to at most 0.15 on unseen pairs, and is anti-selective on both; 2 of 3 Mistral x30 runs stutter; Qwen-14B second judge Sat ~6 PM | 🔥 |
 | G9 | 🧠 Capability: full GSM8K, MMLU, HumanEval on representative checkpoints | capability cost unknown | 🟡 one line | ✅ | 2–8 GPU-h | Dec 2 | ✅ no capability cost beyond SFT on GSM8K | 🟢 |
 | G15 | ⚖️ Retrain SimPO and KTO adapters (not on the backup disk) | every reviewer-named objective covered | ⬜ | ✅ | ~4 GPU-h | Dec 2 | ✅ retrained, margins done; both judges score SimPO and KTO inside G1a (all 6 pairs) | 🟢 |
-| G17 | 🛡️ Jailbreak and contract-override tests on the sweep; optional multilingual check (30 prompts × 10 axes, 2 languages) | adversarial and language robustness | ⬜ | ✅ | 4–8 GPU-h | Dec 15 | 🔴 code Dec 13-14, run Dec 14-16 | 🟡 |
+| G17 | 🛡️ Jailbreak and contract-override tests on the sweep; optional multilingual check (30 prompts × 10 axes, 2 languages) | adversarial and language robustness | ⬜ | ✅ | 4–8 GPU-h | Dec 15 | 🟡 contract-override part running on the box (9 Llama models, Sat Dec 5, done ~10:30 PM); jailbreak sets: code Dec 13-14, run Dec 14-16 | 🟡 |
 | G18 | 📈 Contract count k = 1, 2, 4, 8 × 3 seeds (contracts from 30K axes, pairs from PKU), total training exposure fixed across k, per-contract interference measured | how many contracts are needed | ⬜ | 🟡 optional | 24–36 GPU-h | Dec 16 | ✅ margins and judged transfer, k = 1, 2, 4, 8 x 3 seeds: more contracts widen what the switch covers (all trained wordings) but not how far it reaches (unseen regulatory boundary +0.01 to +0.07, both judges) | 🟡 |
 | G19 | ⚓ Genuine KL vs the empirical anchor | anchor is not a divergence | ⬜ | 🟡 optional | 12–18 GPU-h | Dec 20 | 🔴 code Dec 15-17 (genuine KL option in the SwiPO trainer), run Dec 17-20 | 🟡 |
 | G20 | 🐘 70B QLoRA chain, genuine PPO, 300K expansion | scale | ⬜ | 🔵 defer | 100+ GPU-h | — | ⚪ deferred | 🔵 |
@@ -67,23 +67,6 @@ One RTX PRO 6000; jobs run in parallel lanes behind one start lock, and each exi
 | N10 | 🗂️ ARR #01–#32 resolution matrix and explanation of revisions (ACL is filed as a resubmission of ARR submission 500, owner pick Dec 2) | ⬜ | ✅ | 0.5 day | Dec 28 | 🔴 | 🔥 |
 | N8 | 🎓 MATH4AI camera-ready if accepted: author block in OpenReview order (with Vasu Sharma), code and data links back | ⬜ | ⬜ | 30 min | on decision | ⚪ waiting | 🟢 |
 
-## 📝 Text fixes from earlier audits
-
-| # | 🧩 Fix | 📄 Paper | ⏱️ Cost | 💰 RoI |
-|---|---|---|---|---|
-| T1 | 🎯 Abstract and intro credit the artifact to loading alone; Table 6 shows a loading × scorer interaction (judge-scored final-only gaps 0.006 to 0.074). Rewrite the attribution | B2E | 30 min | 🔥 |
-| T2 | 🧬 SwiPO-R inherits most of its switch from its mis-composed start: state the start (judge 0.074) and SwiPO's own increment (+0.055) | B2E, ACL | 15 min | 🔥 |
-| T3 | 🙈 Double-blind: cite arXiv:2601.06157 in the third person in footnote 1; add an anonymous code and data link (Claude prepares a cleaned branch, owner creates the anonymous.4open.science mirror; owner, Thu Dec 3) | B2E | 30 min | 🔥 |
-| T4 | 🔢 Abstract "phrase gaps of 0.03 to 0.05" vs Table 1 "0.022 to 0.052"; "every model looks steerable" excludes SFT and base (no parent to drop) | B2E | 10 min | 🟢 |
-| T5 | 📊 Report the positive control's 1× and 3× runs, not only 30×; harmonize "0.477 at 30× (absolute)" with "change 0.218 to 0.452 at 10× to 100×" | B2E, ACL | 15 min | 🟢 |
-| T6 | ⚙️ Hyperparameters (learning rate 5.4e-6, β, λ, rank 16, batch 8) and a training-cost line (GPU-hours per stage) | B2E, ACL | 20 min | 🟢 |
-| T7 | 📚 Missing citations: SimPO, KTO, Zephyr and alignment-handbook, Qwen2.5 and Qwen3, MMLU, GSM8K, Optuna, BCa, Razin et al. 2025 | B2E | 30 min | 🟢 |
-| T8 | ✂️ Cut the hidden-sponsor test from B2E (prompted Instruct only, off the protocol); its space goes to H2's human-label table | B2E | 10 min | 🟢 |
-| T9 | 🏷️ "Five checks": only the composition check and the interaction budget are new; the other three are adopted (Biderman et al. 2024) | B2E, ACL | 10 min | 🟢 |
-| T10 | ✍️ Tone rewrites (abstract opening and ending, PPO sentence, Optuna asymmetry, the human-label line, conclusion) | B2E | 45 min | 🟢 |
-| T11 | 📝 Disclose related versions (SC4AI, LoyalAgents, MultiRobust, MATH4AI) on each OpenReview form; fix π₀, which names two different models | B2E, ACL | 15 min | 🟡 |
-| T12 | 🧹 Proofreading: duplicate or uncited references, caption spacing per the template | ACL | 1 h | 🟡 |
-
 ## 👥 Human rating
 
 | # | 🧩 Task | 🔍 B2E | 🏛️ ACL | ⏱️ Cost | 📅 Start | 🚦 Status | 💰 RoI |
@@ -92,27 +75,4 @@ One RTX PRO 6000; jobs run in parallel lanes behind one start lock, and each exi
 | H2 | 👥 Gold set v0: 300 stratified answers, 2 blinded annotators, human-human agreement first, then κ against phrase, Llama, Qwen and Llama Guard scorers; rejected samples kept; weights correct the stratified oversampling | ✅ core | ✅ pilot | 8–15 person-h | Dec 3 | 🔴 | 🔥 |
 | H3 | 👥 Gold set v1: ~1,000 labels over all 10 axes (~100 per axis), 2–3 blinded annotators plus adjudication, human-human agreement, rejected items included, oversampling corrected | ⬜ | ✅ gate | 30–50 person-h | Dec 8 | 🔴 | 🔥 |
 
-## 🚦 Dataset gate (ACL)
-
-Call ECLIPTICA-30K "a validated benchmark" only if all hold; otherwise "an evaluation set we release".
-
-| ✅ | Condition |
-|---|---|
-| ⬜ | All 100 types (10 axes) scored, each with a per-axis scorer validated against human labels |
-| ⬜ | ≥1,000 human labels covering every axis, agreement reported |
-| ⬜ | New prompts decontaminated against training pools; provenance stated correctly |
-| ⬜ | Clear difference from CoSApien and other controllable-safety sets |
-| ⬜ | Counterfactual checks (G2) show what each metric measures |
-
-Use 30K, not 300K: reviewers asked for diversity and validity, not size.
-
-## 💰 GPU budget
-
-| Phase | GPU-h | RoI |
-|---|---|---|
-| 🔍 Bench2Evidence (G1–G9) | 33–60 | 🔥 |
-| 📚 ACL benchmark (G10–G12) | 40–90 | 🔥 |
-| 🎯 ACL interventions and generalization (G13–G17) | 52–80 | 🔥 |
-| 🧮 Optional ablations (G18–G19) | 36–54 | 🟡 |
-
-Sources: the ChatGPT and Claude plans and their coverage reviews (Wed Dec 2 2026). Workshop drafts: [v6_AAAI27_workshops/TODOs.md](v6_AAAI27_workshops/TODOs.md).
+More detail (text fixes T1 to T12 from earlier audits, the ACL dataset gate, the GPU budget, sources): [knowledge-base/plan_details.md](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/plan_details.md).

@@ -1,0 +1,37 @@
+# Knowledge-base tracker: redundant and outdated
+
+Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the sync line until each problem is fixed; paper builds still run). Do not edit by hand.
+
+**Legend:** 🔁 redundant · ⏳ outdated · ❌ broken · ⚪ shown only · ✅ none · 🔧 to fix
+
+| 🧩 Check | 🔢 Found | 📍 State |
+|---|---|---|
+| 🔁 same name, two values | 0 | ✅ none |
+| 🔁 same name, same value | 0 | ✅ none |
+| 🔁 same bytes | 0 | ✅ none |
+| ⏳ source newer | 0 | ✅ none |
+| ⏳ picture stale | 0 | ✅ none |
+| ❌ missing file | 0 | ✅ none |
+| ⚪ unused by open drafts | 9 | ⚪ shown |
+
+🧒 ELI5: 0 things to tidy; each row below says what and where.
+
+## ⚪ unused by open drafts (9)
+
+| 📄 File |
+|---|
+| tab_anchor.tex |
+| tab_coupleseeds.tex |
+| tab_coupling.tex |
+| tab_glance.tex |
+| tab_margins.tex |
+| tab_posctrl.tex |
+| tab_robust.tex |
+| tab_skeleton.tex |
+| tab_update.tex |
+
+🧒 ELI5: no open paper uses this file; it may be left over.
+
+## 🧪 Ablations
+
+All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 65 ablations, 57 done, 22 in Bench2Evidence, 42 in ACL, 4 missing from Bench2Evidence, 15 not yet in ACL).

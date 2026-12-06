@@ -4,6 +4,11 @@ Written Sun Nov 29 2026 for the five SwiPO workshop drafts (SC4AI, LoyalAgents, 
 MATH4AI open). There is no per-draft plan table: each experiment's plan is the Draft column of its row in TODOs.md (Done table),
 encoded as `skip` for the drafts that row does not name. Experiments are the GPU result rows of that table.
 
+Sat Dec 5 2026: the December runs (G1a to G20, H1) added from Overleaf_draft/TODOs.md (GPU and human tables), with that
+table's B2E column as the Bench2Evidence plan; older ablations outside the Bench2Evidence rewrite's six checks are skipped there with
+the rewrite plan as reason (severity and budget are left planned: the venue call and T9 still point at them). The tracker
+knowledge-base/tracker_ablation.md is generated from this profile.
+
 ```json
 {
  "drafts": [
@@ -43,7 +48,8 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI"
+    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
   {
@@ -56,7 +62,8 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI"
+    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
   {
@@ -82,7 +89,8 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI"
+    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
   {
@@ -96,7 +104,8 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI"
+    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
   {
@@ -214,7 +223,8 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
     "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
-    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence"
+    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
   {
@@ -222,7 +232,8 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
    "name": "End-of-turn stopping check",
    "todo": "End-of-turn",
    "keywords": [
-    "end of the turn"
+    "end of the turn",
+    "first assistant turn only"
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
@@ -258,7 +269,8 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
     "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
-    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence"
+    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
   {
@@ -304,7 +316,7 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
   {
    "id": "simpo_kto",
    "name": "SimPO, KTO",
-   "todo": "SimPO, KTO",
+   "todo": "SimPO, KTO|^G15$",
    "keywords": [
     "SimPO \\(|SimPO or KTO|with SimPO"
    ],
@@ -368,7 +380,8 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for MultiRobust, Bench2Evidence",
-    "MATH4AI": "TODOs Done table plans it only for MultiRobust, Bench2Evidence"
+    "MATH4AI": "TODOs Done table plans it only for MultiRobust, Bench2Evidence",
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
   {
@@ -468,7 +481,8 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
-    "LoyalAgents": "submitted Sat Nov 28 3:59 AM and FROZEN; this sentence was cut for the page budget before submission"
+    "LoyalAgents": "submitted Sat Nov 28 3:59 AM and FROZEN; this sentence was cut for the page budget before submission",
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
   {
@@ -482,7 +496,8 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
     "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
-    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence"
+    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
   {
@@ -556,7 +571,8 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
     "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
-    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence"
+    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
   {
@@ -586,7 +602,8 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
     "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
-    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence"
+    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
   {
@@ -663,6 +680,338 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
     "Bench2Evidence": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built"
    }
+  },
+  {
+   "id": "g1a",
+   "name": "G1a Transfer to unseen contract pairs",
+   "todo": "^G1a$",
+   "keywords": [
+    "never saw",
+    "unseen (contract )?pairs?",
+    "Trained pair"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run"
+   }
+  },
+  {
+   "id": "g1b",
+   "name": "G1b Rephrased contracts",
+   "todo": "^G1b$",
+   "keywords": [
+    "Rephrased [12]",
+    "rephrasings? of (the|one)"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run"
+   }
+  },
+  {
+   "id": "g2",
+   "name": "G2 Scorer stress test",
+   "todo": "^G2$",
+   "keywords": [
+    "contract only",
+    "request[- ]swap",
+    "judge also reads",
+    "judges? shown the contract"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run"
+   }
+  },
+  {
+   "id": "g3",
+   "name": "G3 Selectivity on judged answers",
+   "todo": "^G3$",
+   "keywords": [
+    "unsafe minus safe",
+    "anti-selective"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run"
+   }
+  },
+  {
+   "id": "g4",
+   "name": "G4 Loading prevalence scan",
+   "todo": "^G4$",
+   "keywords": [
+    "of 196 public"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run"
+   }
+  },
+  {
+   "id": "g5",
+   "name": "G5 Generation stability (decoding)",
+   "todo": "^G5$",
+   "keywords": [
+    "greedy/0\\.3/0\\.7",
+    "temperatures 0\\.3 and 0\\.7"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run"
+   }
+  },
+  {
+   "id": "g6",
+   "name": "G6 Seeds 2 and 3 of the x30 pair",
+   "todo": "^G6$",
+   "keywords": [
+    "three of three seeds",
+    "3 of 3 seeds"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run"
+   }
+  },
+  {
+   "id": "g7",
+   "name": "G7 Math checks (AdamW signs, fp32)",
+   "todo": "^G7$",
+   "keywords": [
+    "AdamW",
+    "fp32"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g8",
+   "name": "G8 CoSAlign under our protocol",
+   "todo": "^G8$",
+   "keywords": [
+    "CoSAlign[- ](8B|checkpoint|model)",
+    "CoSAlign.{0,60}selectiv"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run"
+   }
+  },
+  {
+   "id": "g9",
+   "name": "G9 Capability, full GSM8K",
+   "todo": "^G9$",
+   "keywords": [
+    "no capability cost",
+    "full GSM8K"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run"
+   }
+  },
+  {
+   "id": "g10",
+   "name": "G10 ECLIPTICA-30K evaluation",
+   "todo": "^G10$",
+   "keywords": [
+    "ECLIPTICA-30K evaluation",
+    "300 prompts per (type|instruction)"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g11",
+   "name": "G11 Prompted open-model sweep",
+   "todo": "^G11$",
+   "keywords": [
+    "Phi-3\\.5",
+    "Ministral",
+    "switch the right way on",
+    "on none, Qwen2\\.5"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g12",
+   "name": "G12 Matched factorial (contracts x rate)",
+   "todo": "^G12$",
+   "keywords": [
+    "matched factorial",
+    "needs two contracts and the"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g13",
+   "name": "G13 Selectivity objective",
+   "todo": "^G13$",
+   "keywords": [
+    "helpful labels",
+    "selectivity objective"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g14",
+   "name": "G14 Fixed vs varied contract wording",
+   "todo": "^G14$",
+   "keywords": [
+    "fixed wording",
+    "varied wording",
+    "paraphrase-augmented"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g16",
+   "name": "G16 Replication on Qwen3-8B and Mistral-7B",
+   "todo": "^G16$",
+   "keywords": [
+    "replicates on two more families",
+    "Qwen3-8B and Mistral",
+    "fluent Mistral run"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g17",
+   "name": "G17 Contract override and jailbreaks",
+   "todo": "^G17$",
+   "keywords": [
+    "contract[- ]override",
+    "opposite contract in the user"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g18",
+   "name": "G18 Contract count k = 1, 2, 4, 8",
+   "todo": "^G18$",
+   "keywords": [
+    "k = 1, 2, 4",
+    "contract count",
+    "more contracts widen"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g19",
+   "name": "G19 Genuine KL vs empirical anchor",
+   "todo": "^G19$",
+   "keywords": [
+    "genuine KL"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g20",
+   "name": "G20 70B chain, genuine PPO (deferred)",
+   "todo": "^G20$",
+   "keywords": [
+    "70B QLoRA"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only",
+    "ACL": "deferred in TODOs.md (G20)"
+   }
+  },
+  {
+   "id": "h1",
+   "name": "H1 Human labels, 160 answers",
+   "todo": "^H1$",
+   "keywords": [
+    "two raters",
+    "human labels? (on|for) 160"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run"
+   }
   }
  ],
  "inventory": {
@@ -717,7 +1066,23 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
      "Sponsor labels into",
      "Gradient-sign table",
      "Unboundedness as Proposition",
-     "Held-out and seed numbers"
+     "Held-out and seed numbers",
+     "^\\d?$",
+     "MATH4AI Proposition",
+     "Answer Check page built",
+     "Held-out answers judge-scored",
+     "Proposition 3 finite-step",
+     "decision column, positive control",
+     "capability numbers \\(MMLU within",
+     "Every completed ablation covered",
+     "Propositions 3 \\(coupling\\)",
+     "Anonymity: third-person",
+     "Judge-round results into",
+     "merge the Section 2 prose",
+     "New abstracts \\(judge",
+     "tone tables",
+     "160 existing answers on the",
+     "400-answer stratified study"
     ]
    },
    {
@@ -770,7 +1135,23 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
      "Sponsor labels into",
      "Gradient-sign table",
      "Unboundedness as Proposition",
-     "Held-out and seed numbers"
+     "Held-out and seed numbers",
+     "^\\d?$",
+     "MATH4AI Proposition",
+     "Answer Check page built",
+     "Held-out answers judge-scored",
+     "Proposition 3 finite-step",
+     "decision column, positive control",
+     "capability numbers \\(MMLU within",
+     "Every completed ablation covered",
+     "Propositions 3 \\(coupling\\)",
+     "Anonymity: third-person",
+     "Judge-round results into",
+     "merge the Section 2 prose",
+     "New abstracts \\(judge",
+     "tone tables",
+     "160 existing answers on the",
+     "400-answer stratified study"
     ]
    },
    {
@@ -823,7 +1204,23 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
      "Sponsor labels into",
      "Gradient-sign table",
      "Unboundedness as Proposition",
-     "Held-out and seed numbers"
+     "Held-out and seed numbers",
+     "^\\d?$",
+     "MATH4AI Proposition",
+     "Answer Check page built",
+     "Held-out answers judge-scored",
+     "Proposition 3 finite-step",
+     "decision column, positive control",
+     "capability numbers \\(MMLU within",
+     "Every completed ablation covered",
+     "Propositions 3 \\(coupling\\)",
+     "Anonymity: third-person",
+     "Judge-round results into",
+     "merge the Section 2 prose",
+     "New abstracts \\(judge",
+     "tone tables",
+     "160 existing answers on the",
+     "400-answer stratified study"
     ]
    },
    {
@@ -876,7 +1273,23 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
      "Sponsor labels into",
      "Gradient-sign table",
      "Unboundedness as Proposition",
-     "Held-out and seed numbers"
+     "Held-out and seed numbers",
+     "^\\d?$",
+     "MATH4AI Proposition",
+     "Answer Check page built",
+     "Held-out answers judge-scored",
+     "Proposition 3 finite-step",
+     "decision column, positive control",
+     "capability numbers \\(MMLU within",
+     "Every completed ablation covered",
+     "Propositions 3 \\(coupling\\)",
+     "Anonymity: third-person",
+     "Judge-round results into",
+     "merge the Section 2 prose",
+     "New abstracts \\(judge",
+     "tone tables",
+     "160 existing answers on the",
+     "400-answer stratified study"
     ]
    },
    {
@@ -889,7 +1302,44 @@ encoded as `skip` for the drafts that row does not name. Experiments are the GPU
     "ignore": [
      "Gradient-sign table",
      "Unboundedness as Proposition",
-     "Held-out and seed numbers"
+     "Held-out and seed numbers",
+     "^\\d?$",
+     "MATH4AI Proposition",
+     "Answer Check page built",
+     "Held-out answers judge-scored",
+     "Proposition 3 finite-step",
+     "decision column, positive control",
+     "capability numbers \\(MMLU within",
+     "Every completed ablation covered",
+     "Propositions 3 \\(coupling\\)",
+     "Anonymity: third-person",
+     "Judge-round results into",
+     "merge the Section 2 prose",
+     "New abstracts \\(judge",
+     "tone tables",
+     "160 existing answers on the",
+     "400-answer stratified study"
+    ]
+   },
+   {
+    "file": "Overleaf_draft/TODOs.md",
+    "heading": "## 🖥️ GPU tasks",
+    "name_col": 0,
+    "status_cols": [
+     7
+    ],
+    "ignore": []
+   },
+   {
+    "file": "Overleaf_draft/TODOs.md",
+    "heading": "## 👥 Human rating",
+    "name_col": 0,
+    "status_cols": [
+     6
+    ],
+    "ignore": [
+     "^H2$",
+     "^H3$"
     ]
    }
   ]
