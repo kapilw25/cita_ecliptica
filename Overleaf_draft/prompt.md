@@ -12,6 +12,8 @@ Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https:
 
 A paper drops out of this file after its last deadline. The AAAI-27 student abstract, SC4AI (accepted, talk), LoyalAgents, MultiRobust and MATH4AI are submitted and are not listed.
 
+**Assumption (owner, Sat Dec 5 2026): SwiPO is submitted to both ACL 2027 and ICML 2027.** Both venues forbid the same paper under review at the other at the same time: ARR does not consider a paper under review at another conference or journal and forbids submitting it elsewhere during the ARR review period ([ARR policies](https://aclrollingreview.org/about/policies)); ICML bars parallel submission of identical or substantially similar papers (2026 call; the 2027 wording is in the dual-submission section of the [call](https://icml.cc/Conferences/2027/CallForPapers)). The ARR January cycle and ICML reviewing overlap (January to March 2027), so ACL and ICML get two different papers from one line of work. Step 4 asks the judge to propose that split and to price every TODO for each paper.
+
 ## How to run
 
 Use a fresh chat in each of ChatGPT, Claude and Gemini, once per paper. The FIRST line of your Step 1 message is the JUDGE line, so the judge knows which venue box applies:
@@ -29,7 +31,7 @@ Send each step as its own message and wait for each answer. Step 4 goes only AFT
 | 1 | the JUDGE line, then the Step 1 text | the official-review files below |
 | 2 | the Step 2 text (it holds every venue box) | nothing |
 | 3 | the Step 3 text | the draft PDF named in the venue box of your JUDGE paper |
-| 4 | the Step 4 text, after the Step 3 verdict, with the NOW line filled in | [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/TODOs.md) |
+| 4 | the Step 4 text, after the Step 3 verdict, with the NOW line filled in (it prices TODOs.md for both ACL 2027 and ICML 2027, whichever JUDGE paper the chat started with) | [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/TODOs.md) |
 | 5 (optional, lowest priority, Bench2Evidence only) | the Step 5 text | `aaai_ws_00_combined_5papers_swipo_1.pdf` and `_2.pdf`: Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b) page, SwiPO card |
 
 Official reviews of earlier versions (attach in Step 1):
@@ -105,7 +107,7 @@ VENUE BOX: ACL 2027   (applies when the JUDGE line says "ACL 2027")
 - Results out: TBA (commitment and notification TBD)
 - Rating scale: the ARR scale of the attached official reviews (Overall Assessment, Soundness, Excitement, Confidence)
 - Review mode: double-blind (ARR)
-- Call facts: ACL 2027 is in Kyoto, Japan, Aug 17 to 22, 2027; papers go through ACL Rolling Review, ARR submission deadline Jan 4, 2027, 11:59 PM AoE (UTC-12); the ACL commitment deadline, notification and camera-ready are TBD on the official call (no date is guessed here); long papers 8 pages, short 4 pages; the only named track is the special theme Homogenization and Knowledge Collapse in LLMs; ARR's own dates page lists no January 2027 cycle dates yet.
+- Call facts: ACL 2027 is in Kyoto, Japan, Aug 17 to 22, 2027; papers go through ACL Rolling Review, ARR submission deadline Jan 4, 2027, 11:59 PM AoE (UTC-12); the ACL commitment deadline, notification and camera-ready are TBD on the official call (no date is guessed here); long papers 8 pages, short 4 pages; the only named track is the special theme Homogenization and Knowledge Collapse in LLMs; ARR's own dates page lists no January 2027 cycle dates yet. Multiple submissions (ARR policies page): ARR does not consider a paper that is under review at a journal or another conference at submission time, a paper submitted to ARR must not be submitted elsewhere during the ARR review period, and concurrent submissions are uploaded anonymized in the "concurrent submissions" field.
 - Official links: ACL 2027 https://2027.aclweb.org/, call https://www.aclweb.org/portal/content/acl-2027-first-call-papers, ARR https://aclrollingreview.org/dates
 - Draft PDF: https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v7_ACL_2027/draft/0_main.pdf (working draft, last edited Mon Nov 30 2026; the December runs G1a to G18 are not in it yet, see knowledge-base/tracker_ablation.md)
 - Save your answers as: Overleaf_draft/feedback/output/acl2027/by_<model>/step1.md to step5.md (<model> = chatgpt, claude, gemini)
@@ -118,7 +120,7 @@ VENUE BOX: ICML 2027   (applies when the JUDGE line says "ICML 2027")
 - Results out: Mon May 3, 2027 (first-stage rejections Tue Feb 23)
 - Rating scale: not in the repo sources: use the scale of the attached official reviews
 - Review mode: not stated in the repo sources: read it from the call
-- Call facts: ICML 2027 is in Riocentro, Rio de Janeiro, Brazil, Jul 31 to Aug 6, 2027; abstract Jan 14 and full paper Jan 22, 2027, both 11:59 PM AoE (official call and dates pages); first-stage rejections Feb 23 and final decisions May 3, 2027 (time zone not stated); 8 pages of main text; the call has no separate datasets track, only the contribution type Datasets, Evaluations and Benchmarks inside the main track; work shown at a workshop without published proceedings does not break the dual-submission rule.
+- Call facts: ICML 2027 is in Riocentro, Rio de Janeiro, Brazil, Jul 31 to Aug 6, 2027; abstract Jan 14 and full paper Jan 22, 2027, both 11:59 PM AoE (official call and dates pages); first-stage rejections Feb 23 and final decisions May 3, 2027 (time zone not stated); 8 pages of main text; the call has no separate datasets track, only the contribution type Datasets, Evaluations and Benchmarks inside the main track; work shown at a workshop without published proceedings does not break the dual-submission rule. Dual submissions: the ICML 2026 call barred papers identical or substantially similar to papers submitted in parallel to other conferences or journals; the 2027 wording is in the call's dual-submission section (read it on the call page before submitting). SwiPO's ACL paper is under ARR review during ICML reviewing, so the ICML paper must differ from it in its central claim and main results.
 - Official links: ICML 2027 https://icml.cc/Conferences/2027/CallForPapers, dates https://icml.cc/Conferences/2027/Dates
 - Draft PDF: none yet (no ICML draft exists: the owner attaches the newest draft in Step 3)
 - Save your answers as: Overleaf_draft/feedback/output/icml2027/by_<model>/step1.md to step5.md (<model> = chatgpt, claude, gemini)
@@ -235,7 +237,11 @@ PART 7. Plan
 NOW: <the owner types the current California date and time here, for example Sat Dec 5 2026, 9:00 PM PST>
 
 This is a separate task, sent after your Step 3 verdict. Your Step 3 verdict and scores stay exactly as they are; do not revise them.
-Attached is TODOs.md, the one list of open work for SwiPO. Price every open row of it for the paper on the JUDGE line and rank the rows.
+Attached is TODOs.md, the one list of open work for SwiPO. SwiPO will be submitted to BOTH ACL 2027 and ICML 2027, whichever paper is on the JUDGE line of this chat. Price every open row of TODOs.md for both papers and rank the rows.
+
+First, the split. ARR does not consider a paper under review elsewhere and forbids submitting it elsewhere during its review; ICML bars parallel submission of identical or substantially similar papers; the ARR January cycle and ICML reviewing overlap. So the ACL paper and the ICML paper must differ in their central claim and their main results. Propose the split as one table:
+  paper | central claim (one sentence) | main results (TODO ids) | what it must not reuse from the other paper as a main result | what goes in the ARR "concurrent submissions" field
+Build it from the research direction at the top of TODOs.md (diagnostic evaluation, mathematical characterization, validated ECLIPTICA-30K benchmark, controlled training interventions) and from ICML's contribution type Datasets, Evaluations and Benchmarks. Say which split gives each paper the higher acceptance chance at its own venue, and which reviewer concern from Step 1 each paper must answer on its own.
 
 Open papers and the deadline each is judged against (PST):
 - Bench2Evidence: Tue Dec 8 2026, 3:59 AM PST
@@ -266,19 +272,20 @@ Run types with no measurement (write "no measurement" for hours and finish time;
 - Merge and export time of the vLLM path per model (CPU and disk bound; only the generation is timed)
 
 Rows to price: every row of TODOs.md whose status is not fully done (partly done counts for its open part; a blocked row counts and is flagged blocked; a row locked until the end counts as locked). One output row each, with these columns:
-  # (the TODO id) | type (GPU run, CPU re-analysis, human rating or writing) | papers it helps (from the list above; the JUDGE paper first) |
-  expected gain in acceptance points (the change in YOUR acceptance probability for the JUDGE paper, in percentage points, if the result comes out as the draft needs it; one clause naming the Step 3 weakness it addresses; 0 if it does not help the JUDGE paper) |
+  # (the TODO id) | type (GPU run, CPU re-analysis, human rating or writing) | paper it belongs to under your split (ACL, ICML, Bench2Evidence, or both as supporting evidence only) |
+  expected gain in acceptance points, ACL and ICML separately (the change in YOUR acceptance probability for each paper, in percentage points, if the result comes out as that paper needs it; one clause naming the weakness it addresses; 0 for a paper it does not help) |
   hours (runs or questions the row names x measured hours per unit from the table, divided by the box concurrency for GPU runs; show the arithmetic; "no count in the row" or "no measurement" when either is missing) |
-  finish time (see lanes below) and "fits" or "late" against the deadline of the JUDGE paper, and the same for any other paper it helps |
-  gain per hour (gain divided by hours; "n/a" when hours are not measured) |
-  at risk / unverified (one reason: late, blocked, locked, no measurement, no run count, gain under 0.5 point, or needs the owner; and the one step that keeps the task from slipping)
+  finish time (see lanes below) and "fits" or "late" against ACL (Tue Jan 5 2027, 3:59 AM PST) and ICML (abstract Fri Jan 15, paper Sat Jan 23 2027, 3:59 AM PST), and against Bench2Evidence if it helps that draft |
+  gain per hour (ACL gain plus ICML gain, divided by hours; "n/a" when hours are not measured) |
+  at risk / unverified (one reason: late, blocked, locked, no measurement, no run count, gain under 0.5 point, needs the owner, or overlap (its result would be a main result of both papers); and the one step that keeps the task from slipping)
 
 Lanes for finish times: GPU runs share one box and run one task after another in the order of your ranking, so a GPU task finishes at NOW plus the hours of every higher-ranked GPU task plus its own. Human rating runs in its own lane, in parallel with the GPU. CPU and writing tasks with no measurement have finish time "unknown".
 
 Then give:
-1. The top 5 rows, ranked by gain per hour among rows that fit before the JUDGE paper's deadline and have measured hours; break ties by the larger gain. For each: the first action to take now.
-2. "At risk / unverified": every row that is not in the top 5, one line each with its reason and the owner step that keeps it from slipping silently.
-3. One line naming any row where your gain estimate depends on a result you cannot know (so the owner treats it as unverified).
+1. The top 5 rows for ACL and the top 5 for ICML, each ranked by gain per hour among rows that fit before that paper's deadline and have measured hours; break ties by the larger gain. For each: the first action to take now.
+2. "At risk / unverified": every row that is in neither top 5, one line each with its reason and the owner step that keeps it from slipping silently.
+3. Overlap: every row whose result both papers would want as a main result, and which paper should own it under your split.
+4. One line naming any row where your gain estimate depends on a result you cannot know (so the owner treats it as unverified).
 ```
 
 ## STEP 5 (optional, lowest priority, Bench2Evidence only: attach the 2 calibration PDFs)
@@ -318,6 +325,7 @@ Venue calls come from [venues_all.json](https://github.com/kapilw25/dataset-benc
 | ACL 2027: ARR | [official](https://aclrollingreview.org/dates) | venue rules |
 | ICML 2027: ICML 2027 | [official](https://icml.cc/Conferences/2027/CallForPapers) | venue rules |
 | ICML 2027: dates | [official](https://icml.cc/Conferences/2027/Dates) | venue rules |
+| ARR multiple-submission policy | [official](https://aclrollingreview.org/about/policies) | ACL and ICML get two different papers (read Sat Dec 5 2026) |
 | Accepted-paper lists for Step 5 | [TrustAgent AAAI-26](https://trustagenticai.github.io/AAAI2026/paper.html), [AIR-FM AAAI-26](https://llmrel.github.io/accepted-papers/), [FAST AAAI-26](https://fast-workshop.github.io/aaai2026/) | the only lists the 10 papers come from |
 | (1) The Trust Paradox | [list](https://trustagenticai.github.io/AAAI2026/paper.html) | over-alignment and trust in agents |
 | (2) When Refusals Fail | [list](https://trustagenticai.github.io/AAAI2026/paper.html) | unstable refusal behavior |
