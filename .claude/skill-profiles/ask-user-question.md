@@ -18,7 +18,7 @@ ELI5: what "best option" means here, and how long a question waits.
  "option_lenses": [],
  "timeout_minutes": 5,
  "presence_minutes": 15,
- "away_mode": "text",
+ "away_mode": "buttons",
  "never_ask": []
 }
 ```
