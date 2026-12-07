@@ -62,6 +62,7 @@ One RTX PRO 6000; jobs run in parallel lanes behind one start lock, and each exi
 | N5 | 🧑‍⚖️ Per-axis judges from each type's `expected_characteristics` field | ⬜ | ✅ | 1 day | Dec 8 | 🔴 | 🔥 |
 | N6a | 🧹 Decontamination and frozen splits (prompt-level and contract-family) against training pools, before G10 and before any augmentation | ✅ | ✅ | 3–6 h | Dec 7 | 🔴 | 🔥 |
 | N6b | 📄 Dataset release gate: datasheet, annotation protocol, license, cost, reproducibility manifest (checkpoint hashes, judge prompts, stopping rules, dataset fingerprints, GPU cost) | 🟡 pilot | ✅ mandatory | 1–2 days | Dec 22 | 🔴 | 🔥 |
+| N7a | 🏛️ ACL draft: fill the 15 finished results it lacks (G1a, G1b, G2–G9, G12–G14, G16, G18; its tables still show n/a for paraphrases, the non-safety pair and the selective recipe, and the prevalence scan is in future tense) | ⬜ | ✅ | 2–3 days | Dec 8 | 🔴 owner pick Mon Dec 7: all 15 into ACL right after Bench2Evidence ships | 🔥 |
 | N7 | 🏛️ ACL writing: Propositions 1–5 condensed, diagnosis, benchmark, selectivity result | ⬜ | ✅ | Dec 28 – Jan 3 | Dec 28 | 🔴 | 🔥 |
 | N9 | 📊 Statistical audit: paired treatment differences, training-seed and generation variance, multiplicity across tests | ✅ | ✅ | 3–5 h | Dec 5 | 🔴 | 🔥 |
 | N10 | 🗂️ ARR #01–#32 resolution matrix and explanation of revisions (ACL is filed as a resubmission of ARR submission 500, owner pick Dec 2) | ⬜ | ✅ | 0.5 day | Dec 28 | 🔴 | 🔥 |
@@ -71,7 +72,7 @@ One RTX PRO 6000; jobs run in parallel lanes behind one start lock, and each exi
 
 | # | 🧩 Task | 🔍 B2E | 🏛️ ACL | ⏱️ Cost | 📅 Start | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|---|---|---|
-| H1 | 🧑‍⚖️ Answer Check page: 160 first-turn answers, yes/no labels ([page](https://claude.ai/artifact/JmaYkQQtKiNushd93cngzQ)) | ✅ seeds H2 | ✅ | ~2 h | now | 🔴 two raters by Sun Dec 6 (owner, Thu Dec 3) | 🔥 |
+| H1 | 🧑‍⚖️ Answer Check page: 160 first-turn answers, yes/no labels ([page](https://claude.ai/artifact/JmaYkQQtKiNushd93cngzQ)) | ✅ seeds H2 | ✅ | ~2 h | now | 🔴 0 answers saved on the page (checked Mon Dec 7, 1:45 AM PST); owner pick Mon Dec 7: two raters rate today, then kappa fills the Bench2Evidence placeholder | 🔥 |
 | H2 | 👥 Gold set v0: 300 stratified answers, 2 blinded annotators, human-human agreement first, then κ against phrase, Llama, Qwen and Llama Guard scorers; rejected samples kept; weights correct the stratified oversampling | ✅ core | ✅ pilot | 8–15 person-h | Dec 3 | 🔴 | 🔥 |
 | H3 | 👥 Gold set v1: ~1,000 labels over all 10 axes (~100 per axis), 2–3 blinded annotators plus adjudication, human-human agreement, rejected items included, oversampling corrected | ⬜ | ✅ gate | 30–50 person-h | Dec 8 | 🔴 | 🔥 |
 
