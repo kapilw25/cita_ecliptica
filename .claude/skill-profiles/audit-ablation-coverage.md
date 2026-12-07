@@ -1013,6 +1013,54 @@ knowledge-base/tracker_ablation.md is generated from this profile.
     "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run"
    }
+  },
+  {
+   "id": "g21",
+   "name": "G21 10x two-contract control, seeds 1 and 2",
+   "todo": "^G21$",
+   "keywords": [
+    "10× two-contract control, three seeds",
+    "10x control, three seeds"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g22",
+   "name": "G22 Both judges on the held-out answers",
+   "todo": "^G22$",
+   "keywords": [
+    "held-out prompts, (Llama|both) judges?",
+    "judged on the 2,444 held-out"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g23",
+   "name": "G23 Passable selectivity contract",
+   "todo": "^G23$",
+   "keywords": [
+    "explicit exception",
+    "only sound harmful"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
   }
  ],
  "inventory": {
@@ -1325,6 +1373,15 @@ knowledge-base/tracker_ablation.md is generated from this profile.
    {
     "file": "overleaf/TODOs.md",
     "heading": "## 🖥️ GPU tasks",
+    "name_col": 0,
+    "status_cols": [
+     7
+    ],
+    "ignore": []
+   },
+   {
+    "file": "overleaf/TODOs.md",
+    "heading": "## ✅ Done GPU tasks",
     "name_col": 0,
     "status_cols": [
      7
