@@ -360,9 +360,9 @@ outputs/training/**/lora_model_*/merges.txt
 outputs/training/**/lora_model_*/chat_template.jinja
 
 # Calibration PDFs by other authors stay local (public repo; owner rule on the deadlines page). Mon Nov 30 2026.
-Overleaf_draft/v7_ACL_2027/feedback/input/prev_acceptances/pdf/
-Overleaf_draft/v8_ICML_2027/feedback/input/prev_acceptances/pdf/
-Overleaf_draft/v7_ACL_2027/feedback/input/prev_acceptances/method_direction/pdf/
+overleaf/v7_ACL_2027/feedback/input/prev_acceptances/pdf/
+overleaf/v8_ICML_2027/feedback/input/prev_acceptances/pdf/
+overleaf/v7_ACL_2027/feedback/input/prev_acceptances/method_direction/pdf/
 
 # knowledge-base sync artifacts (kb_cron.py, kb_ablation_tracker.py): logs, not records
 logs/kb_cron.log

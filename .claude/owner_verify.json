@@ -4,13 +4,13 @@
    "id": "V1",
    "what": "SwiPO judge prompt for every open submission (Bench2Evidence, ACL 2027, ICML 2027), copied from the HospitalBench prompt",
    "steps": [
-    "open https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/prompt.md",
+    "open https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/prompt.md",
     "read the 3 venue boxes in Step 2 and the measured run-time table in Step 4"
    ],
    "expect": "a JUDGE line per paper; each venue box names its deadline in PST and its draft PDF (ACL: v7_ACL_2027/draft/0_main.pdf; ICML: none yet); Step 4 hours come only from run_times.json",
    "files": [
-    "Overleaf_draft/prompt.md",
-    "Overleaf_draft/run_times.json"
+    "overleaf/prompt.md",
+    "overleaf/run_times.json"
    ],
    "status": "verified",
    "added": "2026-12-06T04:39:46Z",
@@ -22,7 +22,7 @@
    "what": "knowledge-base/: one copy of every SwiPO table, figure and number file; the drafts read only from it",
    "steps": [
     "open https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/README.md and https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/INDEX.md",
-    "open https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf and compare it with the copy you last read"
+    "open https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf and compare it with the copy you last read"
    ],
    "expect": "INDEX lists every file (71 on Sat Dec 5) with the open draft that reads each; Bench2Evidence looks exactly as before the move (0 changed text lines, 4 pages)",
    "files": [

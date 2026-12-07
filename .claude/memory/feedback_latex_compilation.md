@@ -4,7 +4,7 @@ description: Always run full pdflatex+bibtex cycle when compiling LaTeX papers, 
 type: feedback
 ---
 
-When compiling LaTeX papers (especially in Overleaf_draft/), ALWAYS run the full compilation cycle:
+When compiling LaTeX papers (especially in overleaf/), ALWAYS run the full compilation cycle:
 
 ```
 pdflatex -interaction=nonstopmode 0_main.tex && bibtex 0_main && pdflatex -interaction=nonstopmode 0_main.tex && pdflatex -interaction=nonstopmode 0_main.tex

@@ -88,7 +88,7 @@ A FAIL is fixed in the venue folder (cut venue words) or with a switch in `commo
 | 🗂️ Project | 📁 Workshop folder | 📋 Venues | 🔧 Builder today |
 |---|---|---|---|
 | 🏥 Hospital-Bench | [v3 workshop](https://github.com/kapilw25/dataset-bench-lab/tree/main/papers/p03-spatial-agent-bench/overleaf/v3_AAAI_workshop) | [venues](https://github.com/kapilw25/dataset-bench-lab/blob/main/papers/p03-spatial-agent-bench/overleaf/v3_AAAI_workshop/venues.md) | 🟡 one builder per draft, gates shared (note a) |
-| 🤝 SwiPO (prev CiTA) | [v6 workshops](https://github.com/kapilw25/cita_ecliptica/tree/main/Overleaf_draft/v6_AAAI27_workshops) | [venues](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/venues.md) | 🟢 [build_all.py](https://github.com/kapilw25/cita_ecliptica/blob/main/Overleaf_draft/v6_AAAI27_workshops/build_all.py) + make_numbers.py (note b) |
+| 🤝 SwiPO (prev CiTA) | [v6 workshops](https://github.com/kapilw25/cita_ecliptica/tree/main/overleaf/v6_AAAI27_workshops) | [venues](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/venues.md) | 🟢 [build_all.py](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/build_all.py) + make_numbers.py (note b) |
 | 🧠 FactorJEPA | [v4 workshop](https://github.com/kapilw25/factorjepa/tree/main/overleaf/v4_AAAI_workshop) | [venues](https://github.com/kapilw25/factorjepa/blob/main/overleaf/v4_AAAI_workshop/venues.md) | 🟡 each draft folder builds alone (note c) |
 
 - Note a (Hospital-Bench): `variants/build_variant.sh <name>` plus `variants/_vdir.py`, which finds `vN_<Venue>_4page/0_main.tex`; the gates are in `variants/_gates/`.

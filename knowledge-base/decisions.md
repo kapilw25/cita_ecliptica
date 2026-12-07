@@ -22,7 +22,7 @@ Hand-written (Sat Dec 5 2026 ~8:40 PM PST, the SwiPO copy of the HospitalBench d
 
 | 🧩 Decision | 📅 When | 🗣️ Owner's words or record | ⚙️ Held by |
 |---|---|---|---|
-| Every number in a draft comes from a generated macro file, never typed | Fri Nov 27 2026 | paper-variants skill | ⚙️ Overleaf_draft/v6_AAAI27_workshops/build_all.py (typed-decimal gate), make_numbers.py |
+| Every number in a draft comes from a generated macro file, never typed | Fri Nov 27 2026 | paper-variants skill | ⚙️ overleaf/v6_AAAI27_workshops/build_all.py (typed-decimal gate), make_numbers.py |
 | Every metric has a 95% BCa interval | standing | CLAUDE.md rule 7.4 | ⚙️ .claude/skills/audit-paper-e2e-draft/check_draft.py (interval check per table cell) |
 | Every numeric table declares a bold rule; bold = best point estimate | Tue Oct 20 2026 | "that mistake is continuously increasing" | ⚙️ check_draft.py (`% bold:` rule per tabular) |
 | No em dashes or machine-written tells in paper prose | 2026-07 | "why is your AUDIT agent unable to catch em dashes?" | ⚙️ check_draft.py (PDF em-dash glyphs FAIL), audit-ai-signatures |

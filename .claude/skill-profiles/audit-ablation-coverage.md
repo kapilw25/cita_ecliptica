@@ -4,7 +4,7 @@ Written Sun Nov 29 2026 for the five SwiPO workshop drafts (SC4AI, LoyalAgents, 
 MATH4AI open). There is no per-draft plan table: each experiment's plan is the Draft column of its row in TODOs.md (Done table),
 encoded as `skip` for the drafts that row does not name. Experiments are the GPU result rows of that table.
 
-Sat Dec 5 2026: the December runs (G1a to G20, H1) added from Overleaf_draft/TODOs.md (GPU and human tables), with that
+Sat Dec 5 2026: the December runs (G1a to G20, H1) added from overleaf/TODOs.md (GPU and human tables), with that
 table's B2E column as the Bench2Evidence plan; older ablations outside the Bench2Evidence rewrite's six checks are skipped there with
 the rewrite plan as reason (severity and budget are left planned: the venue call and T9 still point at them). The tracker
 knowledge-base/tracker_ablation.md is generated from this profile.
@@ -14,27 +14,27 @@ knowledge-base/tracker_ablation.md is generated from this profile.
  "drafts": [
   {
    "name": "SC4AI",
-   "pdf": "Overleaf_draft/v6_AAAI27_workshops/v1_SC4AI/0_main.pdf"
+   "pdf": "overleaf/v6_AAAI27_workshops/v1_SC4AI/0_main.pdf"
   },
   {
    "name": "LoyalAgents",
-   "pdf": "Overleaf_draft/v6_AAAI27_workshops/v4_LoyalAgents_4page_astrained/0_main.pdf"
+   "pdf": "overleaf/v6_AAAI27_workshops/v4_LoyalAgents_4page_astrained/0_main.pdf"
   },
   {
    "name": "MultiRobust",
-   "pdf": "Overleaf_draft/v6_AAAI27_workshops/v5_MultiRobust_4page/0_main.pdf"
+   "pdf": "overleaf/v6_AAAI27_workshops/v5_MultiRobust_4page/0_main.pdf"
   },
   {
    "name": "Bench2Evidence",
-   "pdf": "Overleaf_draft/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf"
+   "pdf": "overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf"
   },
   {
    "name": "MATH4AI",
-   "pdf": "Overleaf_draft/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.pdf"
+   "pdf": "overleaf/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.pdf"
   },
   {
    "name": "ACL",
-   "pdf": "Overleaf_draft/v7_ACL_2027/draft/0_main.pdf"
+   "pdf": "overleaf/v7_ACL_2027/draft/0_main.pdf"
   }
  ],
  "experiments": [
@@ -1017,7 +1017,7 @@ knowledge-base/tracker_ablation.md is generated from this profile.
  "inventory": {
   "todo_tables": [
    {
-    "file": "Overleaf_draft/v6_AAAI27_workshops/TODOs.md",
+    "file": "overleaf/v6_AAAI27_workshops/TODOs.md",
     "heading": "## ✅ Done",
     "name_col": 0,
     "status_cols": [
@@ -1086,7 +1086,7 @@ knowledge-base/tracker_ablation.md is generated from this profile.
     ]
    },
    {
-    "file": "Overleaf_draft/v6_AAAI27_workshops/TODOs.md",
+    "file": "overleaf/v6_AAAI27_workshops/TODOs.md",
     "heading": "## 🖥️ GPU tasks",
     "name_col": 0,
     "status_cols": [
@@ -1155,7 +1155,7 @@ knowledge-base/tracker_ablation.md is generated from this profile.
     ]
    },
    {
-    "file": "Overleaf_draft/v6_AAAI27_workshops/TODOs.md",
+    "file": "overleaf/v6_AAAI27_workshops/TODOs.md",
     "heading": "## 💻 Non-GPU tasks",
     "name_col": 0,
     "status_cols": [
@@ -1224,7 +1224,7 @@ knowledge-base/tracker_ablation.md is generated from this profile.
     ]
    },
    {
-    "file": "Overleaf_draft/v6_AAAI27_workshops/TODOs.md",
+    "file": "overleaf/v6_AAAI27_workshops/TODOs.md",
     "heading": "## 🧑‍⚖️ Human-annotation tasks",
     "name_col": 0,
     "status_cols": [
@@ -1293,7 +1293,7 @@ knowledge-base/tracker_ablation.md is generated from this profile.
     ]
    },
    {
-    "file": "Overleaf_draft/v6_AAAI27_workshops/TODOs.md",
+    "file": "overleaf/v6_AAAI27_workshops/TODOs.md",
     "heading": "## 🆕 New GPU tasks (external judge round, Mon Nov 30)",
     "name_col": 1,
     "status_cols": [
@@ -1322,7 +1322,7 @@ knowledge-base/tracker_ablation.md is generated from this profile.
     ]
    },
    {
-    "file": "Overleaf_draft/TODOs.md",
+    "file": "overleaf/TODOs.md",
     "heading": "## 🖥️ GPU tasks",
     "name_col": 0,
     "status_cols": [
@@ -1331,7 +1331,7 @@ knowledge-base/tracker_ablation.md is generated from this profile.
     "ignore": []
    },
    {
-    "file": "Overleaf_draft/TODOs.md",
+    "file": "overleaf/TODOs.md",
     "heading": "## 👥 Human rating",
     "name_col": 0,
     "status_cols": [

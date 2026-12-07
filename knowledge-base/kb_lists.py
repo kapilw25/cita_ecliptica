@@ -28,10 +28,10 @@ MEMORY = "/root/.claude/projects/-workspace-cita-ecliptica/memory"
 SCAN = [ROOT, MEMORY]
 SKIP_DIRS = {".git", "__pycache__", "node_modules", "venv_CITA", "venv_walkindia", "worktrees", "wandb"}
 # drafts sent before their folders got a FROZEN file: kept exactly as submitted or uploaded
-SENT = {"Overleaf_draft/v3_submission_ARR": "ACL ARR March 2026 submission 500",
-        "Overleaf_draft/v4_AAAI27_student_abstract": "AAAI-27 student abstract, submitted",
-        "Overleaf_draft/v5_arxiv_v2_SwiPO": "arXiv v2 source, uploaded",
-        "Overleaf_draft/v6_AAAI27_workshops/legacy": "superseded workshop drafts"}
+SENT = {"overleaf/v3_submission_ARR": "ACL ARR March 2026 submission 500",
+        "overleaf/v4_AAAI27_student_abstract": "AAAI-27 student abstract, submitted",
+        "overleaf/v5_arxiv_v2_SwiPO": "arXiv v2 source, uploaded",
+        "overleaf/v6_AAAI27_workshops/legacy": "superseded workshop drafts"}
 NOW = dt.datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%a %b %-d %Y, %-I:%M %p %Z")
 TIME = re.compile(r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) \w{3} \d{1,2} \d{4},? \d{1,2}:\d{2} [AP]M P[SD]T")
 
@@ -128,7 +128,7 @@ def write_proof(it):
     prof = json.loads(re.search(r"```json\n(.*?)```", open(f"{ROOT}/.claude/skill-profiles/knowledge-base.md").read(), re.S).group(1))
     allow = {os.path.join(ROOT, a["path"]): a["why"] for a in prof.get("allow", [])}
     frozen = [os.path.join(ROOT, d["folder"]) for d in prof["drafts"] if os.path.exists(os.path.join(ROOT, d["folder"], d.get("frozen_file", "FROZEN")))]
-    frozen += [os.path.dirname(p) for p in glob.glob(f"{ROOT}/Overleaf_draft/**/FROZEN", recursive=True)]
+    frozen += [os.path.dirname(p) for p in glob.glob(f"{ROOT}/overleaf/**/FROZEN", recursive=True)]
     by_size = {}
     for k, p in it.items():
         by_size.setdefault(os.path.getsize(p), []).append(k)
@@ -156,6 +156,8 @@ def write_proof(it):
             return "VIOLATION: in Claude's memory folder"
         if p in allow:
             return "allowed: " + allow[p]
+        if p.startswith(f"{ROOT}/box_back_up/"):
+            return "dated GPU box backup (box_back_up/<date>/: a snapshot of the box's outputs, read by no draft; owner Sat Dec 5 2026)"
         if any(p.startswith(f + os.sep) for f in frozen):
             return "frozen draft (submitted or superseded; kept as sent, never rebuilt)"
         for d, why in SENT.items():

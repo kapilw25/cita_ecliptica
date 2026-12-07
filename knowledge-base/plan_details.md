@@ -1,4 +1,4 @@
-# 🗂️ Plan details cut from Overleaf_draft/TODOs.md
+# 🗂️ Plan details cut from overleaf/TODOs.md
 
 Moved here Sat Dec 5 2026 ~8:40 PM PST (owner, button "plan_details.md (trim TODOs)": the long plan text leaves TODOs.md so it stays short for the owner; the HospitalBench owner rule of Fri Dec 4 2026: "TODOs.md is for only me, [new research direction, GPU, non-GPU, human-label] as human to read"). Moved sections: the text fixes T1 to T12, the ACL dataset gate, the GPU budget and the sources line. Below them, TODOs.md as it was before the cut, word for word.
 

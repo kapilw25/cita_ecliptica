@@ -5,7 +5,7 @@ open draft (Bench2Evidence, ACL 2027) and the submitted drafts show it (table, f
 Owner Sat Dec 5 2026 ~8:25 PM PST: "similar to dataset-bench-lab/.../p03-spatial-agent-bench/knowledge-base/tracker_ablation.md ... create
 cita_ecliptica/knowledge-base/tracker_ablation.md". Ported from the HospitalBench kb_ablation_tracker.py; kb_tracker.py calls it on every
 15-minute sync (kb_cron.sh). Source of truth: the audit-ablation-coverage profile (.claude/skill-profiles/audit-ablation-coverage.md:
-experiments from Overleaf_draft/TODOs.md and the workshop Done table) read by research-skills check_coverage.py against every draft PDF.
+experiments from overleaf/TODOs.md and the workshop Done table) read by research-skills check_coverage.py against every draft PDF.
     python3 kb_ablation_tracker.py      write tracker_ablation.md, print one line
 """
 import datetime as dt
@@ -23,7 +23,7 @@ OUT_JSON = os.path.join(ROOT, "logs", "ablation_cov.json")
 OPEN = [("Bench2Evidence", "Bench2Evidence"), ("ACL", "ACL 2027")]          # (profile draft name, column title)
 SUBMITTED = ["MATH4AI", "MultiRobust", "LoyalAgents", "SC4AI"]              # frozen: shown in one column, never rebuilt
 TIME = re.compile(r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) \w{3} \d{1,2} \d{4},? \d{1,2}:\d{2} [AP]M P[SD]T")
-ACL_TEX = os.path.join(ROOT, "Overleaf_draft", "v7_ACL_2027", "draft", "0_main.tex")
+ACL_TEX = os.path.join(ROOT, "overleaf", "v7_ACL_2027", "draft", "0_main.tex")
 SHOW = {"TABLE": "✅ table", "FIGURE": "✅ figure", "MENTION": "✅ text", "MISSED": "❌ missing", "PLACEHOLDER": "🟡 placeholder",
         "EARLY-T": "🟡 early (table)", "EARLY-F": "🟡 early (figure)", "EARLY-M": "🟡 early (text)", "SKIPPED": "⚪ left out",
         "NOT-YET": "⏳ not yet", "UNVERIFIED": "❓ unverified"}

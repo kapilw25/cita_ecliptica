@@ -26,7 +26,7 @@ other files in knowledge-base/ create cita_ecliptica/knowledge-base/tracker_abla
 | [un_verified_builds.md](un_verified_builds.md) | builds waiting for the owner's check | .claude/hooks/owner_verify.py |
 
 Hand-written: [decisions.md](decisions.md) (owner decisions and the code that holds each one) and [plan_details.md](plan_details.md) (the
-plan text cut from Overleaf_draft/TODOs.md, plus TODOs.md as it was before the cut).
+plan text cut from overleaf/TODOs.md, plus TODOs.md as it was before the cut).
 
 ## Who reads what
 

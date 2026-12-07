@@ -17,9 +17,9 @@ import concurrent.futures as cf, os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 TAB = os.path.join(HERE, "tables")
 ROOT = os.path.dirname(HERE)
-WS = os.path.join(ROOT, "Overleaf_draft", "v6_AAAI27_workshops")
+WS = os.path.join(ROOT, "overleaf", "v6_AAAI27_workshops")
 TEXDIRS = [TAB, HERE, os.path.join(HERE, "figures"), os.path.join(WS, "v6_Bench2Evidence_4page"), os.path.join(WS, "common"), WS,
-           os.path.join(ROOT, "Overleaf_draft", "v7_ACL_2027", "draft")]
+           os.path.join(ROOT, "overleaf", "v7_ACL_2027", "draft")]
 DEF = re.compile(r"\\(?:re|provide)?newcommand\*?\s*\{?\\([A-Za-z@]+)\}?\s*(\[\d\])?|\\[gex]?def\s*\\([A-Za-z@]+)\s*(#\d)?")
 TABLE = re.compile(r"\\begin\{(tabular\*?|tabularx|longtable|table\*?)\}")
 PREAMBLE = re.compile(r"\\(usepackage|documentclass|RequirePackage)\b")

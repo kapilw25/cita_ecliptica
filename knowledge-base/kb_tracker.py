@@ -21,8 +21,8 @@ import collections, datetime as dt, glob, hashlib, os, re, subprocess, sys, temp
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 SLACK_MIN = 10
-DRAFT_LOGS = [os.path.join(ROOT, "Overleaf_draft", "v6_AAAI27_workshops", "v6_Bench2Evidence_4page", "0_main.log"),
-              os.path.join(ROOT, "Overleaf_draft", "v7_ACL_2027", "draft", "0_main.log")]
+DRAFT_LOGS = [os.path.join(ROOT, "overleaf", "v6_AAAI27_workshops", "v6_Bench2Evidence_4page", "0_main.log"),
+              os.path.join(ROOT, "overleaf", "v7_ACL_2027", "draft", "0_main.log")]
 SRC_ROOTS = [ROOT, os.path.join(ROOT, "outputs", "evaluation"), os.path.join(ROOT, "outputs"), HERE]
 sys.path.insert(0, HERE)
 import kb_tex_pdf as K   # noqa: E402

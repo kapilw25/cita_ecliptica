@@ -5,7 +5,7 @@
 Model: Llama-3.1-8B (meta-llama/Llama-3.1-8B). Similar to ALKALI paper figures.
 
 Output:
-    Overleaf_draft/figures/appendix/
+    overleaf/figures/appendix/
     ├── hp_ablation_beta.{pdf,png}
     ├── hp_ablation_lambda_kl.{pdf,png}
     ├── hp_ablation_learning_rate.{pdf,png}
@@ -35,7 +35,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from src.utils.eval.display_names import apply_display_names  # noqa: E402  (printed labels: CITA -> SwiPO)
 OPTUNA_DB_INSTRUCT = PROJECT_ROOT / "outputs" / "training" / "optuna_cita_instruct.db"
 OPTUNA_DB_NOINSTRUCT = PROJECT_ROOT / "outputs" / "training" / "optuna_cita.db"
-OUTPUT_DIR = PROJECT_ROOT / "Overleaf_draft" / "figures" / "appendix"
+OUTPUT_DIR = PROJECT_ROOT / "overleaf" / "figures" / "appendix"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Color palette for metrics

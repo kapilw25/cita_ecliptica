@@ -7,7 +7,7 @@ Model: Llama-3.1-8B. Generates dual versions:
 - Secondary (_withSFT): Includes SFT for completeness
 
 Output:
-    Overleaf_draft/figures/training/
+    overleaf/figures/training/
     ├── combined_eval_loss.{pdf,png}        # DPO, CITA, GRPO (no SFT)
     ├── combined_eval_loss_withSFT.{pdf,png} # includes SFT
     ├── combined_accuracy.{pdf,png}          # DPO/CITA only
@@ -38,7 +38,7 @@ PROJECT_ROOT = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 from src.utils.eval.display_names import apply_display_names  # noqa: E402  (printed labels: CITA -> SwiPO)
 TB_LOGS = PROJECT_ROOT / "tensorboard_logs"
-OUTPUT_DIR = PROJECT_ROOT / "Overleaf_draft" / "figures" / "training"
+OUTPUT_DIR = PROJECT_ROOT / "overleaf" / "figures" / "training"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # Color palette (publication friendly)
