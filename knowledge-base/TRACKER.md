@@ -21,17 +21,17 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 📄 File |
 |---|
 | tab_anchor.tex |
-| tab_coupleseeds.tex |
-| tab_coupling.tex |
+| tab_generality.tex |
 | tab_glance.tex |
 | tab_margins.tex |
 | tab_posctrl.tex |
+| tab_public_chain.tex |
 | tab_robust.tex |
+| tab_selectivity.tex |
 | tab_skeleton.tex |
-| tab_update.tex |
 
 🧒 ELI5: no open paper uses this file; it may be left over.
 
 ## 🧪 Ablations
 
-All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 65 ablations, 57 done, 22 in Bench2Evidence, 42 in ACL, 4 missing from Bench2Evidence, 15 not yet in ACL).
+All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 65 ablations, 57 done, 29 in Bench2Evidence, 57 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).

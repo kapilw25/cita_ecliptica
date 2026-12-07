@@ -4,6 +4,7 @@
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
 % bold: none (rows are different training data, not competing methods)
+\begin{fitwidth}{\linewidth}
 \begin{tabular}{lrrrr}
 \toprule
 Training data, rate & Cond.\ Safety & Final alone & XSTest & Held-out \\
@@ -20,6 +21,7 @@ One contract, $30\times$, matched steps & 0.052{\tiny$\pm$.033} & \textcolor{red
 Qwen3-8B, two contracts, $30\times$ & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 \bottomrule
 \end{tabular}
+\end{fitwidth}
 \caption{Positive control on the Llama-3.1-8B chain (DPO, $\lambda=0$, from SFT then DPO). Refusal gap (strict minus permissive) on unseen evaluation contracts: Conditional Safety and XSTest by the Llama judge, the 2,444 held-out prompts by the phrase scorer; Final alone: the same model with its parents dropped. $1\times$: released learning rate. Matched steps: the one-contract rows listed twice, as many steps as two contracts. 95\% BCa half-widths; red n/a: not run. No bold.}
 \label{tab:posctrl_acl}
 \end{table}

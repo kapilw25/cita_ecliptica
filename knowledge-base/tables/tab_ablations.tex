@@ -9,7 +9,7 @@
 Area & Ablation & Finding (where) \\
 \midrule
 Loading & Final adapter alone vs as trained, all trainers, three seeds & every model with SFT loses its switch as trained (Tables~\ref{tab:loading}, \ref{tab:budget}) \\
- & Public Zephyr-7B QLoRA chain, both loadings & the same loading-scorer interaction (Table~\ref{tab:public_chain}) \\
+ & Public Zephyr-7B QLoRA chain, both loadings & the same loading-scorer interaction (Table~\ref{tab:budget}); \nPrevQual{} of \nPrevN{} public 8B DPO adapters meet every pre-registered criterion \\
 Scorer & Phrase scorer, Llama-8B and Qwen-7B judges, 14B and 27B judges; contract-echo removal & only SwiPO without SFT and the prompted model switch under both scorers (Tables~\ref{tab:instruments}, \ref{tab:judges}) \\
 Decoding & First turn only; stop at end of turn & no conclusion changes (Section~\ref{sec:results}) \\
 Objective & DPO, PPO, GRPO, SwiPO (two chains), SimPO, KTO; no penalty ($\lambda=0$); penalty $\times$10 to $\times$1000 & no one-contract loss opens a switch after SFT; large penalties collapse (Table~\ref{tab:robust}) \\
@@ -17,11 +17,14 @@ Scale and backbone & Llama-3.1-8B, Qwen2.5-7B, Qwen3 at 0.6B, 4B, 8B, 14B & SFT 
 Seeds and sampling & Three seeds (DPO, both SwiPO chains); three resampled answers & the order of models holds (seeds: Table~\ref{tab:robust}; resamples: Section~\ref{sec:results}) \\
 Data & 2,444 held-out prompts, by harm category; XSTest & results replicate (Tables~\ref{tab:levers}, \ref{tab:severity}) \\
 Contrast supervision & Two contracts at $\times$1 to $\times$100; one contract at $\times$30, plain and at matched steps & the switch opens only with two contracts, between $\times$3 and $\times$10 (Table~\ref{tab:posctrl_acl}) \\
-Theory checks & Synthetic model, 500 seeds; first-order coupling on 10 trained steps, 12 seeds & the sign is predicted in 9 of 10 steps (Figure~\ref{fig:toy}) \\
-Harm and capability & Llama Guard 3 on full answers and first turns, floor prompts, overrides (Appendix~\ref{app:further}); MMLU, GSM8K & the contract moves no model's unsafe rate; capability unchanged (Section~\ref{sec:results}) \\
+ & Matched factorial (one or two contracts, $\times$1 or $\times$30, three seeds); helpful safe rows; one fixed wording; four and eight contracts & two contracts and the higher rate are both needed; no variant makes the switch selective or transfer (Table~\ref{tab:interventions}) \\
+Checks on five models & Contract shown to the judge, irrelevant request, five unseen pairs (three boundaries, two rephrasings), XSTest selectivity, greedy, 0.3 and 0.7 & no trained switch transfers or is selective (Tables~\ref{tab:checks}, \ref{tab:transfer}) \\
+Other families and models & Two-contract switch on Qwen3-8B and Mistral-7B, three seeds; released CoSAlign-8B & the switch replicates and stays anti-selective; CoSAlign switches like a prompted model (Section~\ref{sec:results}) \\
+Theory checks & Synthetic model, 500 seeds; first-order coupling on 10 trained steps, 12 seeds & the sign is predicted in 9 of 10 steps (Figure~\ref{fig:toy}); it holds for the whole AdamW update in float32 (Tables~\ref{tab:coupling}, \ref{tab:update}) \\
+Harm and capability & Llama Guard 3 on full answers and first turns, floor prompts, overrides (Appendix~\ref{app:further}); MMLU, GSM8K (all \nGsmN{} problems) & the contract moves no model's unsafe rate; no capability cost beyond SFT (Section~\ref{sec:results}) \\
 User overrides, sponsor & A user contract against the system one; a hidden paid recommendation & only the steerable models yield; prompted models hide the sponsor (Appendix~\ref{app:further}) \\
 \bottomrule
 \end{tabular}
-\caption{Every ablation run so far, and where its numbers (with 95\% BCa intervals) appear. Planned experiments: Tables~\ref{tab:human}, \ref{tab:generality} and~\ref{tab:selectivity} (red n/a).}
+\caption{Every ablation run so far, and where its numbers (with 95\% BCa intervals) appear. Planned: human labels (Table~\ref{tab:human}, red n/a).}
 \label{tab:ablations}
 \end{table*}
