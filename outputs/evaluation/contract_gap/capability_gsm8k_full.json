@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "source": "outputs/rebuttal/exp3_capability/astrained_full",
+    "gsm8k": "5-shot, all 1,319 test problems, strict-match",
+    "pairing": "same problems, model minus base and model minus SFT",
+    "labels": {
+      "CITA_Instruct_AsTrained": "SwiPO-R",
+      "CITA_Instruct_Chain": "SwiPO-S",
+      "G1d_DPO2C_Refusal_LR30_Chain": "positive control (two contracts, x30)"
+    },
+    "ci": "95% BCa, 10,000 resamples over problems"
+  },
+  "models": {
+    "base": {
+      "acc": {
+        "value": 0.5079605761940864,
+        "ci": [
+          0.48142532221379836,
+          0.535253980288097
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      },
+      "minus_SFT_Instruct": {
+        "value": 0.047763457164518575,
+        "ci": [
+          0.02122820318423048,
+          0.07429871114480667
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      }
+    },
+    "SFT_Instruct": {
+      "acc": {
+        "value": 0.46019711902956784,
+        "ci": [
+          0.43290371493555724,
+          0.48673237300985595
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      },
+      "minus_base": {
+        "value": -0.047763457164518575,
+        "ci": [
+          -0.07429871114480667,
+          -0.02122820318423048
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      }
+    },
+    "DPO_Instruct_AsTrained": {
+      "acc": {
+        "value": 0.4973464746019712,
+        "ci": [
+          0.470811220621683,
+          0.5246398786959818
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      },
+      "minus_base": {
+        "value": -0.01061410159211524,
+        "ci": [
+          -0.03866565579984837,
+          0.017378143859978087
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      },
+      "minus_SFT_Instruct": {
+        "value": 0.037149355572403335,
+        "ci": [
+          0.013646702047005308,
+          0.05989385898407885
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      }
+    },
+    "CITA_Instruct_AsTrained": {
+      "acc": {
+        "value": 0.5314632297194845,
+        "ci": [
+          0.5056861258529188,
+          0.558756633813495
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      },
+      "minus_base": {
+        "value": 0.02350265352539803,
+        "ci": [
+          0.0037907505686125853,
+          0.04397270659590599
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      },
+      "minus_SFT_Instruct": {
+        "value": 0.0712661106899166,
+        "ci": [
+          0.04473085670962851,
+          0.09931766489764973
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      }
+    },
+    "CITA_Instruct_Chain": {
+      "acc": {
+        "value": 0.49128127369219105,
+        "ci": [
+          0.46474601971190294,
+          0.5178165276724791
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      },
+      "minus_base": {
+        "value": -0.016679302501895376,
+        "ci": [
+          -0.045489006823351025,
+          0.012130401819560273
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      },
+      "minus_SFT_Instruct": {
+        "value": 0.0310841546626232,
+        "ci": [
+          0.006065200909780136,
+          0.05609684495661988
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      }
+    },
+    "G1d_DPO2C_Refusal_LR30_Chain": {
+      "acc": {
+        "value": 0.5018953752843063,
+        "ci": [
+          0.4746019711902957,
+          0.5276724791508719
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      },
+      "minus_base": {
+        "value": -0.006065200909780136,
+        "ci": [
+          -0.03184230477634572,
+          0.019711902956785442
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      },
+      "minus_SFT_Instruct": {
+        "value": 0.04169825625473844,
+        "ci": [
+          0.02047005307050796,
+          0.06292645943896892
+        ],
+        "ci_method": "BCa",
+        "n": 1319
+      }
+    }
+  }
+}

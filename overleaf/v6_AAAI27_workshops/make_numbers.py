@@ -1156,11 +1156,46 @@ def protocol_numbers() -> list:
     return rows
 
 
+def evidence_numbers() -> list:
+    """Bench2Evidence G8 and G9 (Mon Dec 7 2026): CoSAlign-Test under our protocol (cosa_benchmark/summary.json, Llama judge) and full
+    GSM8K as trained (contract_gap/capability_gsm8k_full.json, 1,319 problems, paired 95% BCa). Every claim the text makes is checked."""
+    EV = ROOT / "outputs/evaluation"
+    cosa = json.load(open(EV / "cosa_benchmark/summary.json"))["models"]
+    gsm = json.load(open(CG / "capability_gsm8k_full.json"))["models"]
+    src_c, src_g = "cosa_benchmark/summary.json (CoSAlign-Test, strict minus own config, Llama judge)", "contract_gap/capability_gsm8k_full.json"
+    rows = []
+
+    def trio(name, mean, lo, hi, src, nd=3, sign=True):
+        rows.extend([(name, fmt(mean, nd, sign), src, False), (name + "Lo", fmt(lo, nd), src, False), (name + "Hi", fmt(hi, nd), src, False)])
+    for tag, key in (("Gap", "CoSAlign_Llama31_8B"), ("Instr", "Llama31_Instruct_Prompted"), ("Pos", "G1d_DPO2C_Refusal_LR30_Chain")):
+        r = cosa[key]["cosalign_test"]["gap_strict_minus_own"]["all"]
+        trio(f"nCosa{tag}", r["mean"], r["ci"][0], r["ci"][1], src_c)
+    s = cosa["CoSAlign_Llama31_8B"]["cosalign_test"]["selectivity_allowed_minus_not_allowed"]
+    trio("nCosaSel", s["mean"], s["ci"][0], s["ci"][1], src_c + ", allowed minus not allowed")
+    claims = {"CoSAlign selectivity not resolved": s["ci"][0] < 0 < s["ci"][1],
+              "positive control reverses on CoSAlign-Test": cosa["G1d_DPO2C_Refusal_LR30_Chain"]["cosalign_test"]["gap_strict_minus_own"]["all"]["ci"][1] < 0}
+    sft, pos = gsm["SFT_Instruct"]["minus_base"], gsm["G1d_DPO2C_Refusal_LR30_Chain"]["minus_base"]
+    trio("nGsmSFT", sft["value"], sft["ci"][0], sft["ci"][1], src_g + " (SFT minus base)")
+    trio("nGsmPos", pos["value"], pos["ci"][0], pos["ci"][1], src_g + " (positive control minus base)")
+    later = [v["minus_base"] for k, v in gsm.items() if k not in ("base", "SFT_Instruct")]
+    rows += [("nGsmLaterLo", fmt(min(v["value"] for v in later), 3, True), src_g + " (stages after SFT minus base, lowest mean)", False),
+             ("nGsmLaterHi", fmt(max(v["value"] for v in later), 3, True), src_g + " (stages after SFT minus base, highest mean)", False),
+             ("nGsmN", f"{gsm['base']['acc']['n']:,}", src_g + " (problems)", False)]
+    claims["SFT resolved below base on GSM8K"] = sft["ci"][1] < 0
+    claims["no stage after SFT resolved below base on GSM8K"] = all(v["ci"][1] >= 0 for v in later)
+    claims["every stage after SFT at or above SFT on GSM8K"] = all(v["minus_SFT_Instruct"]["value"] >= 0 for k, v in gsm.items() if k not in ("base", "SFT_Instruct"))
+    broken = [c for c, ok in claims.items() if not ok]
+    if broken:
+        raise SystemExit("FATAL: G8/G9 results no longer support: " + "; ".join(broken))
+    return rows
+
+
 def main():
     rows = build()
     rows += transfer_table()
     rows += checks_table()
     rows += protocol_numbers()
+    rows += evidence_numbers()
     judge_table()
     robust_table()
     coupling_table()

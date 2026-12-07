@@ -56,6 +56,8 @@ We turn an audit of one such claim into a protocol, and find that the claim does
 
 \input{../common/sec_findings}
 
+\input{../common/sec_evidence_protocol}
+
 \section{Related Work}
 
 Reproducible language-model evaluation depends on prompts, decoding and scoring details that reported numbers rarely carry \cite{biderman2024lessons}, and intervals over runs are needed before a difference counts \cite{agarwal2021precipice}; we add model composition, transfer and selectivity to that list for contract switching. Controllable safety alignment (CoSA) \cite{zhang2025cosa}, the closest work, trains on many safety configurations in the system prompt and scores adherence on configurations it held out; under our protocol its released model switches little. XSTest \cite{rottger2024xstest} measures over-refusal of safe requests; we use it to test whether a switch is selective. The instruction hierarchy \cite{wallace2024instruction} ranks instruction sources, which decides who may set the contract.
