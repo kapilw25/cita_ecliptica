@@ -18,11 +18,5 @@
     "Closed API model runs (G11 API arm; needs a cost pilot first)",
     "Human rating time (the Answer Check page has no timed session yet)",
     "Merge and export time of the vLLM path per model (CPU and disk bound; only the generation is timed)"
-  ],
-  "deadlines_pst": {
-    "Bench2Evidence": "2026-12-08 03:59",
-    "ACL": "2027-01-05 03:59",
-    "ICML": "2027-01-23 03:59"
-  },
-  "deadlines_note": "Paper deadlines used by price_step4.py (ICML: full paper; its abstract is due Fri Jan 15 2027, 3:59 AM PST). The key is the run type name a judge writes in the Step 4 cost column of prompt.md."
+  ]
 }

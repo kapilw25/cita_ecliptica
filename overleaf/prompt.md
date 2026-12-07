@@ -12,7 +12,7 @@ Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https:
 
 A paper drops out of this file after its last deadline. The AAAI-27 student abstract, SC4AI (accepted, talk), LoyalAgents, MultiRobust and MATH4AI are submitted and are not listed.
 
-**Assumption (owner, Sat Dec 5 2026): SwiPO is submitted to both ACL 2027 and ICML 2027.** Both venues forbid the same paper under review at the other at the same time: ARR does not consider a paper under review at another conference or journal and forbids submitting it elsewhere during the ARR review period ([ARR policies](https://aclrollingreview.org/about/policies)); ICML bars parallel submission of identical or substantially similar papers (2026 call; the 2027 wording is in the dual-submission section of the [call](https://icml.cc/Conferences/2027/CallForPapers)). The ARR January cycle and ICML reviewing overlap (January to March 2027), so ACL and ICML get two different papers from one line of work. Step 4 asks the judge for each paper's central claim and gives every TODO to one paper only.
+**Assumption (owner, Sat Dec 5 2026): SwiPO is submitted to both ACL 2027 and ICML 2027.** Both venues forbid the same paper under review at the other at the same time: ARR does not consider a paper under review at another conference or journal and forbids submitting it elsewhere during the ARR review period ([ARR policies](https://aclrollingreview.org/about/policies)); ICML bars parallel submission of identical or substantially similar papers (2026 call; the 2027 wording is in the dual-submission section of the [call](https://icml.cc/Conferences/2027/CallForPapers)). The ARR January cycle and ICML reviewing overlap (January to March 2027), so ACL and ICML get two different papers from one line of work. Step 3 ranks the fixes for the JUDGE paper of each chat, and Step 4 re-orders TODOs.md by them.
 
 ## How to run
 
@@ -31,7 +31,7 @@ Send each step as its own message and wait for each answer. Step 4 goes only AFT
 | 1 | the JUDGE line, then the Step 1 text | the official-review files below |
 | 2 | the Step 2 text (it holds every venue box) | nothing |
 | 3 | the Step 3 text | the draft PDF named in the venue box of your JUDGE paper |
-| 4 | the Step 4 text, after the Step 3 verdict (it re-organizes TODOs.md for all three papers, whichever JUDGE paper the chat started with) | [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/TODOs.md) |
+| 4 | the Step 4 text, after the Step 3 verdict (it re-orders TODOs.md by the fixes Step 3 ranked, and returns TODOs_by_<model>.md) | [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/TODOs.md) |
 | 5 (optional, lowest priority, Bench2Evidence only) | the Step 5 text | the two calibration PDFs (names below): Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b) page, SwiPO card |
 
 Step 5 files: `aaai_ws_00_combined_5papers_swipo_1.pdf` and `aaai_ws_00_combined_5papers_swipo_2.pdf`.
@@ -43,7 +43,7 @@ Official reviews of earlier versions (attach in Step 1):
 | ACL ARR 2026 March, submission 500 (meta-review and reviewers gMno, KpHA, shuX) | Resubmit next cycle (meta-review 2; reviewers 2, 3.5, 2) | [ARR reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March.md) | [ARR paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March.pdf) |
 | AAAI-27 workshop SC4AI, submission 1: program chairs' decision comment (0 official reviews) | Accept (Talk) | [SC4AI decision](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI.md) | [SC4AI paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI.pdf) |
 
-Each venue box names where to save the answers (step1.md to step5.md). After Step 4, run `python3 overleaf/price_step4.py <that step4.md>`: it adds GPU hours, finish times and fits or late per paper from the measured runs, as step4_priced.md next to it.
+Each venue box names where to save the answers (step1.md to step5.md).
 
 ## STEP 1 (attach the official-review files)
 
@@ -89,7 +89,6 @@ current drafts correct.
 
 VENUE BOX: Bench2Evidence   (applies when the JUDGE line says "Bench2Evidence")
 - Deadline as listed (all times PST): Tue Dec 8, 3:59 AM (Dec 7 AoE, extended from Dec 1; site read Tue Dec 1 2026)
-- Deadline used in Step 4 (PST): Tue Dec 8 2026, 3:59 AM PST
 - Pages and track or contribution type: short 2-4 p
 - Fit: protocol preview of the diagnostic evaluation (strong: "whether benchmarks and scorers measure what they claim")
 - Results out: Sun Dec 13
@@ -102,7 +101,6 @@ VENUE BOX: Bench2Evidence   (applies when the JUDGE line says "Bench2Evidence")
 
 VENUE BOX: ACL 2027   (applies when the JUDGE line says "ACL 2027")
 - Deadline as listed (all times PST): ARR Tue Jan 5, 3:59 AM (Jan 4 AoE); commitment TBA
-- Deadline used in Step 4 (PST): Tue Jan 5 2027, 3:59 AM PST
 - Pages and track or contribution type: long 8 p or short 4 p, via ACL Rolling Review (call, ARR)
 - Fit: the study's home venue, filed as a resubmission of ARR submission 500 (strong; owner pick Dec 2 2026)
 - Results out: TBA (commitment and notification TBD)
@@ -115,7 +113,6 @@ VENUE BOX: ACL 2027   (applies when the JUDGE line says "ACL 2027")
 
 VENUE BOX: ICML 2027   (applies when the JUDGE line says "ICML 2027")
 - Deadline as listed (all times PST): abstract Fri Jan 15, 3:59 AM; full paper Sat Jan 23, 3:59 AM (Jan 14 and Jan 22 AoE, strict, no extensions)
-- Deadline used in Step 4 (PST): Sat Jan 23 2027, 3:59 AM PST   [abstract: Fri Jan 15 2027, 3:59 AM PST]
 - Pages and track or contribution type: main track, contribution type Datasets, Evaluations and Benchmarks, 8 p (dates)
 - Fit: not yet assessed in the repo sources (added by the owner Sat Dec 5 2026; the study has an evaluation, a theory and a benchmark part)
 - Results out: Mon May 3, 2027 (first-stage rejections Tue Feb 23)
@@ -235,39 +232,20 @@ PART 7. Plan
 
 ```text
 [explain answers with colorful emojis (though not official)]
-A separate task after your Step 3 verdict; do not revise Step 3. Attached is TODOs.md, the one list of open SwiPO work.
-Re-organize it by return on investment for the three open papers:
-  Bench2Evidence: due Tue Dec 8 2026, 3:59 AM PST
-  ACL 2027: due Tue Jan 5 2027, 3:59 AM PST
-  ICML 2027: abstract Fri Jan 15, paper Sat Jan 23 2027, 3:59 AM PST
+Keep your Step 3 verdict as it is. Attached is TODOs.md, the open work for SwiPO.
 
-1. One line per paper: its central claim. ACL 2027 and ICML 2027 are two different papers (ARR and ICML both forbid the
-   same paper under review at both), so their central claims and main results must differ.
-2. One table, best row first, with these columns:
-   # | action | paper | gain | weakness it fixes | cost
-   - #: the TODOs.md id, or NEW1 to NEW5 for a task you add
-   - action: KEEP, MODIFY (write the new task), MERGE (into which #), DELETE (why) or ADD
-   - paper: Bench2Evidence, ACL or ICML, one paper only
-   - gain: high, medium or low, for that paper
-   - cost: count and run type from the table below, joined by +, for example "3 train + 6 llama-judge";
-     "none" when no run type fits (CPU re-analysis, writing, human rating, API models)
-   Cover every TODOs.md row that is not fully done, and add up to 5 new tasks the Step 1 reviews call for.
+1. Take the changes you ranked in Step 3 Part 7A and the experiments in Part 7B. They decide the return on
+   investment (ROI) of every task; a task's cost is its Cost column in TODOs.md.
+2. In each bucket (GPU tasks, non-GPU tasks, human rating):
+   - DELETE a task that serves none of them (say why)
+   - MODIFY a task that only half serves one (say how)
+   - ORDER the rest, highest ROI first
+3. ADD a task only if a high-ROI Part 7A or 7B item has no task in TODOs.md yet (ids NEW1, NEW2, ...).
+4. Order the three buckets: the bucket that holds the highest-ROI task goes first.
 
-Rules:
-- Never write hours or dates: a script prices your table from the measured runs below.
-- A result is a main result of one paper only.
-- A task that cannot finish before its paper's deadline is DELETE, or moves to a later paper.
-
-Measured runs (median hours per unit on the one shared GPU; name them in the cost column):
-| run type | unit | hours |
-|---|---|---|
-| train | 1 training run, 8B LoRA, 1,347 steps | 3.99 |
-| train-g13 | 1 training run, 8B LoRA, 1,992 steps | 5.01 |
-| vllm-gen | 1 model, 11 contracts x 1,222 prompts | 0.367 |
-| hf-gen | 1 model, 1 contract arm, 1,222 prompts | 0.497 |
-| llama-judge | 1 model, 1 contract pair | 0.065 |
-| qwen-judge | 1 model, 1 contract pair | 0.091 |
-| margins | 1 model, judge-free margins | 0.026 |
+Rank by the Step 3 fixes for your JUDGE paper. Tasks that serve only another paper stay as they are, marked
+"other paper". Keep the columns and ids of TODOs.md.
+Output: one file, TODOs_by_<your model: chatgpt, claude or gemini>.md
 ```
 
 ## STEP 5 (optional, lowest priority, Bench2Evidence only: attach the 2 calibration PDFs)
