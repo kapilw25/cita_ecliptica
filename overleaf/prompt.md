@@ -110,7 +110,7 @@ VENUE BOX: ACL 2027   (applies when the JUDGE line says "ACL 2027")
 - Review mode: double-blind (ARR)
 - Call facts: ACL 2027 is in Kyoto, Japan, Aug 17 to 22, 2027; papers go through ACL Rolling Review, ARR submission deadline Jan 4, 2027, 11:59 PM AoE (UTC-12); the ACL commitment deadline, notification and camera-ready are TBD on the official call (no date is guessed here); long papers 8 pages, short 4 pages; the only named track is the special theme Homogenization and Knowledge Collapse in LLMs; ARR's own dates page lists no January 2027 cycle dates yet. Multiple submissions (ARR policies page): ARR does not consider a paper that is under review at a journal or another conference at submission time, a paper submitted to ARR must not be submitted elsewhere during the ARR review period, and concurrent submissions are uploaded anonymized in the "concurrent submissions" field.
 - Official links: ACL 2027 https://2027.aclweb.org/, call https://www.aclweb.org/portal/content/acl-2027-first-call-papers, ARR https://aclrollingreview.org/dates
-- Draft PDF: https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf (working draft, last edited Mon Nov 30 2026; the December runs G1a to G18 are not in it yet, see knowledge-base/tracker_ablation.md)
+- Draft PDF: https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf (working draft, last edited Mon Dec 7 2026; it holds every finished December run, G1a to G18, see knowledge-base/tracker_ablation.md)
 - Save your answers as: overleaf/feedback/output/acl2027/by_<model>/step1.md to step5.md (<model> = chatgpt, claude, gemini)
 
 VENUE BOX: ICML 2027   (applies when the JUDGE line says "ICML 2027")
