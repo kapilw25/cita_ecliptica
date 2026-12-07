@@ -7,7 +7,7 @@ Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https:
 | Paper | Last deadline (PST) | Pages and track | Draft PDF |
 |---|---|---|---|
 | Bench2Evidence | Tue Dec 8 2026, 3:59 AM PST | short 2-4 p | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf) |
-| ACL 2027 | Tue Jan 5 2027, 3:59 AM PST | long 8 p or short 4 p, via ACL Rolling Review (call, ARR) | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf) (working draft, last edited Mon Nov 30 2026) |
+| ACL 2027 | Tue Jan 5 2027, 3:59 AM PST | long 8 p or short 4 p, via ACL Rolling Review (call, ARR) | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf) (working draft, last edited Mon Dec 7 2026) |
 | ICML 2027 | Sat Jan 23 2027, 3:59 AM PST | main track, contribution type Datasets, Evaluations and Benchmarks, 8 p (dates) | none yet |
 
 A paper drops out of this file after its last deadline. The AAAI-27 student abstract, SC4AI (accepted, talk), LoyalAgents, MultiRobust and MATH4AI are submitted and are not listed.
