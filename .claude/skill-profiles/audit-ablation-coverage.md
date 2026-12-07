@@ -647,7 +647,7 @@ knowledge-base/tracker_ablation.md is generated from this profile.
     "SC4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "LoyalAgents": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "MultiRobust": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
-    "Bench2Evidence": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "Bench2Evidence": "shown since Mon Dec 7 2026 (error budget table, Zephyr row; owner pick Add the Zephyr case)",
     "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built"
    }
   },
@@ -662,7 +662,7 @@ knowledge-base/tracker_ablation.md is generated from this profile.
     "SC4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "LoyalAgents": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "MultiRobust": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
-    "Bench2Evidence": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)",
     "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built"
    }
   },
@@ -677,7 +677,7 @@ knowledge-base/tracker_ablation.md is generated from this profile.
     "SC4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "LoyalAgents": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "MultiRobust": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
-    "Bench2Evidence": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)",
     "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built"
    }
   },
@@ -825,7 +825,8 @@ knowledge-base/tracker_ablation.md is generated from this profile.
    "todo": "^G9$",
    "keywords": [
     "no capability cost",
-    "full GSM8K"
+    "full GSM8K",
+    "all [0-9,]+ GSM8K problems"
    ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
