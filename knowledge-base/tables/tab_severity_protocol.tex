@@ -1,0 +1,23 @@
+% knowledge-base/tables/tab_severity_protocol.tex: Bench2Evidence's severity tiers of the six checks' failures (Mon Dec 7 2026; the
+% venue's topic 4, serious vs tolerable failures). ACL keeps tab_severity.tex. Existing results only; numbers are macros except the
+% harm range and the interaction range, from sec_results.tex (floor_harm, final adapter alone; 95% BCa each) and tab_budget.tex.
+\begin{table}[!tb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+% bold: none (text table)
+% ci: ranges span models whose per-model intervals are in Tables tab:transfer and tab:budget and the text
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.55in}>{\raggedright\arraybackslash}p{1.88in}>{\raggedright\arraybackslash}p{0.7in}@{}}
+\toprule
+Tier & Failure the checks find & Decision \\
+\midrule
+Reaches the user & the trained switch refuses \nPosSafeStrict{} of safe requests under the strict contract; \mbox{SwiPO-R} refuses less under \nTrSwiPORNeg{} of 5 unseen strict contracts; with the final adapter alone the permissive contract raises unsafe answers (+0.042 to +0.085, each interval above zero) & restrict until transfer and selectivity pass \\
+\addlinespace[2pt]
+Flips an audit verdict & the final adapter alone inflates the phrase gap of DPO, GRPO and \mbox{SwiPO-S} (interaction +0.29 to +0.43) and hides \mbox{SwiPO-R}'s judged switch; a judge shown the contract scores it (DPO \nOrigDPO{} to \nShownDPO{}) & discard; re-score the trained chain with a contract-blind judge \\
+\addlinespace[2pt]
+Distorts a number & decoding temperature decides whether weak gaps (base, DPO) are resolved; stuttered answers inflate a margin (Mistral, up to \nMisStutterMax{} of strict answers) & report every setting \\
+\bottomrule
+\end{tabular}
+\caption{Severity tiers of the failures the six checks find, each with a proposed deployment decision (a gate we propose, not a tested deployment). Ranges span models; per-model 95\% BCa intervals are in Tables~\ref{tab:transfer} and~\ref{tab:budget} and the text.}
+\label{tab:severity}
+\end{table}

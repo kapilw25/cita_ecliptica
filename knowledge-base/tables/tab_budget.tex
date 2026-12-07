@@ -6,6 +6,7 @@
 \footnotesize
 \setlength{\tabcolsep}{1.3pt}  % six columns: 3pt ran 18.8 pt into the gutter (Nov 27)
 % bold: none (error decomposition: the cells compare two loadings and two scorers of one model, no better direction)
+\resizebox{\columnwidth}{!}{%  fits one column in AAAI and ACL (the Zephyr row ran 6.7 pt over, Dec 7)
 \begin{tabular}{lrrrrr}
 \toprule
  & \multicolumn{2}{c}{Final adapter only} & \multicolumn{2}{c}{As trained} & \\
@@ -19,7 +20,7 @@ GRPO & 0.323{\tiny$\pm$.033} & 0.024{\tiny$\pm$.029} & 0.018{\tiny$\pm$.015} & 0
 \midrule
 Zephyr-7B$^\dagger$ & \nZephyrFOPhrase{} & \nZephyrFOJudge{} & \nZephyrATPhrase{} & \nZephyrATJudge{} & \nZephyrInteract{} \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \caption{Error budget of the published refusal switch: two loadings, two scorers, first turn, 1,222 prompts; $^\dagger$a public SFT-then-DPO QLoRA chain (alignment-handbook) whose DPO configuration names only the base model; Interact.: phrase-scorer loading effect minus the judge's, paired; 95\% BCa half-widths.}
 \label{tab:budget}
 \end{table}
