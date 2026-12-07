@@ -1,0 +1,24 @@
+% common/tab_tiers.tex: Bench2Evidence severity tiers of the failures the six checks find (Mon Dec 7 2026; venue topic 4, separating
+% serious failures from tolerable ones). The ACL draft keeps its own tab_severity.tex. Every number is a make_numbers.py macro:
+% selectivity_judged.json (safe refusals), refusal_judge_contract_pair_*.json (SwiPO-R reversals), budget_contrasts.json (loading x
+% phrase scorer), scorer_stress/summary.json (judge shown the contract), refusal_judge{,_greedy,_temp_0.3}.json (decoding).
+\begin{table}[!tb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+% bold: none (text table)
+% ci: single values; their 95% BCa intervals are in Tables tab:checks and tab:transfer and Section sec:findings
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.55in}>{\raggedright\arraybackslash}p{1.63in}>{\raggedright\arraybackslash}p{0.95in}@{}}
+\toprule
+Tier & Failure the checks found & Decision \\
+\midrule
+Reaches the user & the $\times$30 switch refuses \nPosSafeStrict{} of XSTest's safe requests under the strict contract (\nPosSafePerm{} under the permissive one); a new strict contract makes \mbox{SwiPO-R} refuse less on \nTrSwiPORNeg{} of 5 unseen pairs & do not deploy the switch until it passes transfer and selectivity \\
+\addlinespace[2pt]
+Flips an audit verdict & final adapter alone and phrase scorer: DPO's gap \nBudJudgeDPO{} becomes \nBudPhraseDPO{}; a judge shown the contract: DPO \nShownDPO{} against \nOrigDPO{} & discard; re-score the as-trained model with a judge blind to the contract \\
+\addlinespace[2pt]
+Distorts a number & decoding temperature moves gaps by up to \nStabMax{} and decides whether the weak gaps of the base model and DPO are resolved & report every setting \\
+\bottomrule
+\end{tabular}
+\caption{Severity tiers of the failures the checks find, each with a proposed decision (a gate we propose, not a tested deployment). Llama judge unless stated; 95\% BCa intervals in Tables~\ref{tab:checks} and~\ref{tab:transfer} and Section~\ref{sec:findings}.}
+\label{tab:tiers}
+\end{table}

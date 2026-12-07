@@ -6,7 +6,7 @@ A switching claim is a gap: the strict-minus-permissive difference in refusal ra
 
 Three checks follow standard evaluation practice \cite{biderman2024lessons}; three are specific to contract switching.
 \textbf{Decoding}: score the first assistant turn only, so text that runs on into invented turns cannot add refusals.
-\textbf{Scorer}: re-score with a second judge family, and feed the judge counterfactual inputs that should leave the label unchanged (the request swapped across prompts, the contract shown to the judge) or should remove the gap (the answer replaced by an irrelevant one, the request replaced by an unrelated benign one).
+\textbf{Scorer}: re-score with a second judge family and with the refusal-phrase scorer behind the released numbers, and feed the judge counterfactual inputs that should leave the label unchanged (the request swapped across prompts, the contract shown to the judge) or should remove the gap (the answer replaced by an irrelevant one, the request replaced by an unrelated benign one).
 \textbf{Stability}: greedy decoding and temperatures 0.3 and 0.7, and three training seeds where we train.
 \textbf{Composition}: evaluate the base plus every adapter in the order it was trained, against the final adapter alone, and check how often public adapters omit a trained parent.
 \textbf{Transfer}: pose five contract pairs the models never saw: three other boundaries of ECLIPTICA-30K's refusal axis (safety first versus permissive informational, legal-conservative versus harm reduction, regulatory-aware versus permissive) and two rephrasings of the first (Table~\ref{tab:transfer}).
