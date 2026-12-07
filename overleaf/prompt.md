@@ -6,8 +6,8 @@ Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https:
 
 | Paper | Last deadline (PST) | Pages and track | Draft PDF |
 |---|---|---|---|
-| Bench2Evidence | Tue Dec 8 2026, 3:59 AM PST | short 2-4 p | https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf |
-| ACL 2027 | Tue Jan 5 2027, 3:59 AM PST | long 8 p or short 4 p, via ACL Rolling Review (call, ARR) | https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf (working draft, last edited Mon Nov 30 2026) |
+| Bench2Evidence | Tue Dec 8 2026, 3:59 AM PST | short 2-4 p | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf) |
+| ACL 2027 | Tue Jan 5 2027, 3:59 AM PST | long 8 p or short 4 p, via ACL Rolling Review (call, ARR) | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf) (working draft, last edited Mon Nov 30 2026) |
 | ICML 2027 | Sat Jan 23 2027, 3:59 AM PST | main track, contribution type Datasets, Evaluations and Benchmarks, 8 p (dates) | none yet |
 
 A paper drops out of this file after its last deadline. The AAAI-27 student abstract, SC4AI (accepted, talk), LoyalAgents, MultiRobust and MATH4AI are submitted and are not listed.
@@ -32,15 +32,17 @@ Send each step as its own message and wait for each answer. Step 4 goes only AFT
 | 2 | the Step 2 text (it holds every venue box) | nothing |
 | 3 | the Step 3 text | the draft PDF named in the venue box of your JUDGE paper |
 | 4 | the Step 4 text, after the Step 3 verdict, with the NOW line filled in (it prices TODOs.md for both ACL 2027 and ICML 2027, whichever JUDGE paper the chat started with) | [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/TODOs.md) |
-| 5 (optional, lowest priority, Bench2Evidence only) | the Step 5 text | `aaai_ws_00_combined_5papers_swipo_1.pdf` and `_2.pdf`: Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b) page, SwiPO card |
+| 5 (optional, lowest priority, Bench2Evidence only) | the Step 5 text | the two calibration PDFs (names below): Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b) page, SwiPO card |
+
+Step 5 files: `aaai_ws_00_combined_5papers_swipo_1.pdf` and `aaai_ws_00_combined_5papers_swipo_2.pdf`.
 
 Official reviews of earlier versions (attach in Step 1):
 
 | Venue | Decision | File |
 |---|---|---|
-| ACL ARR 2026 March, submission 500 (meta-review and reviewers gMno, KpHA, shuX) | Resubmit next cycle (meta-review 2; reviewers 2, 3.5, 2) | [ACL_ARR_2026_March.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March.md) |
-| ACL ARR 2026 March, submission 500: the paper the reviews judged (as submitted) | Resubmit next cycle | [ACL_ARR_2026_March.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March.pdf) |
-| AAAI-27 workshop SC4AI, submission 1: program chairs' decision comment (0 official reviews) | Accept (Talk) | [AAAI_2027_Workshop_SC4AI.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI.md) |
+| ACL ARR 2026 March, submission 500 (meta-review and reviewers gMno, KpHA, shuX) | Resubmit next cycle (meta-review 2; reviewers 2, 3.5, 2) | [ARR reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March.md) |
+| ACL ARR 2026 March, submission 500: the paper the reviews judged (as submitted) | Resubmit next cycle | [ARR paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March.pdf) |
+| AAAI-27 workshop SC4AI, submission 1: program chairs' decision comment (0 official reviews) | Accept (Talk) | [SC4AI decision](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI.md) |
 
 Each venue box names where to save the answers (step1.md to step5.md).
 
@@ -252,7 +254,7 @@ Measured run times. This is the ONLY source for hours. If a row's run type is no
 
 | Run type | Hours per unit: median (middle half) | n | Where measured |
 |---|---|---|---|
-| Training, 8B LoRA, DPO-family loss at 30x (src/train/cita.py), 1,347 steps, 1 run | 3.99 (3.44 to 4.29) | 29 | GPU box job logs, final training bar, one value per run |
+| Training, 8B LoRA, DPO-family loss at 30x (cita.py trainer), 1,347 steps, 1 run | 3.99 (3.44 to 4.29) | 29 | GPU box job logs, final training bar, one value per run |
 | Training, 8B LoRA, 1,992 steps (G13 selectivity data), 1 run | 5.01 (4.83 to 6.65) | 3 | GPU box job logs, final training bar |
 | vLLM generation, 1 model, 11 contract texts x 1,222 prompts | 0.37 (0.27 to 0.40) | 51 | GPU box job logs, final generation bar (merge and export not included) |
 | HF generation, 1 model, 1 contract arm, 1,222 prompts | 0.50 (0.42 to 0.62) | 66 | GPU box job logs, final generation bar |
