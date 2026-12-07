@@ -12,7 +12,7 @@ Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https:
 
 A paper drops out of this file after its last deadline. The AAAI-27 student abstract, SC4AI (accepted, talk), LoyalAgents, MultiRobust and MATH4AI are submitted and are not listed.
 
-**Assumption (owner, Sat Dec 5 2026): SwiPO is submitted to both ACL 2027 and ICML 2027.** Both venues forbid the same paper under review at the other at the same time: ARR does not consider a paper under review at another conference or journal and forbids submitting it elsewhere during the ARR review period ([ARR policies](https://aclrollingreview.org/about/policies)); ICML bars parallel submission of identical or substantially similar papers (2026 call; the 2027 wording is in the dual-submission section of the [call](https://icml.cc/Conferences/2027/CallForPapers)). The ARR January cycle and ICML reviewing overlap (January to March 2027), so ACL and ICML get two different papers from one line of work. Step 4 asks the judge to propose that split and to price every TODO for each paper.
+**Assumption (owner, Sat Dec 5 2026): SwiPO is submitted to both ACL 2027 and ICML 2027.** Both venues forbid the same paper under review at the other at the same time: ARR does not consider a paper under review at another conference or journal and forbids submitting it elsewhere during the ARR review period ([ARR policies](https://aclrollingreview.org/about/policies)); ICML bars parallel submission of identical or substantially similar papers (2026 call; the 2027 wording is in the dual-submission section of the [call](https://icml.cc/Conferences/2027/CallForPapers)). The ARR January cycle and ICML reviewing overlap (January to March 2027), so ACL and ICML get two different papers from one line of work. Step 4 asks the judge for each paper's central claim and gives every TODO to one paper only.
 
 ## How to run
 
@@ -31,7 +31,7 @@ Send each step as its own message and wait for each answer. Step 4 goes only AFT
 | 1 | the JUDGE line, then the Step 1 text | the official-review files below |
 | 2 | the Step 2 text (it holds every venue box) | nothing |
 | 3 | the Step 3 text | the draft PDF named in the venue box of your JUDGE paper |
-| 4 | the Step 4 text, after the Step 3 verdict, with the NOW line filled in (it prices TODOs.md for both ACL 2027 and ICML 2027, whichever JUDGE paper the chat started with) | [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/TODOs.md) |
+| 4 | the Step 4 text, after the Step 3 verdict (it re-organizes TODOs.md for all three papers, whichever JUDGE paper the chat started with) | [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/TODOs.md) |
 | 5 (optional, lowest priority, Bench2Evidence only) | the Step 5 text | the two calibration PDFs (names below): Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b) page, SwiPO card |
 
 Step 5 files: `aaai_ws_00_combined_5papers_swipo_1.pdf` and `aaai_ws_00_combined_5papers_swipo_2.pdf`.
@@ -44,7 +44,7 @@ Official reviews of earlier versions (attach in Step 1):
 | ACL ARR 2026 March, submission 500: the paper the reviews judged (as submitted) | Resubmit next cycle | [ARR paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March.pdf) |
 | AAAI-27 workshop SC4AI, submission 1: program chairs' decision comment (0 official reviews) | Accept (Talk) | [SC4AI decision](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI.md) |
 
-Each venue box names where to save the answers (step1.md to step5.md).
+Each venue box names where to save the answers (step1.md to step5.md). After Step 4, run `python3 overleaf/price_step4.py <that step4.md>`: it adds GPU hours, finish times and fits or late per paper from the measured runs, as step4_priced.md next to it.
 
 ## STEP 1 (attach the official-review files)
 
@@ -236,58 +236,39 @@ PART 7. Plan
 
 ```text
 [explain answers with colorful emojis (though not official)]
-NOW: <the owner types the current California date and time here, for example Sat Dec 5 2026, 9:00 PM PST>
+A separate task after your Step 3 verdict; do not revise Step 3. Attached is TODOs.md, the one list of open SwiPO work.
+Re-organize it by return on investment for the three open papers:
+  Bench2Evidence: due Tue Dec 8 2026, 3:59 AM PST
+  ACL 2027: due Tue Jan 5 2027, 3:59 AM PST
+  ICML 2027: abstract Fri Jan 15, paper Sat Jan 23 2027, 3:59 AM PST
 
-This is a separate task, sent after your Step 3 verdict. Your Step 3 verdict and scores stay exactly as they are; do not revise them.
-Attached is TODOs.md, the one list of open work for SwiPO. SwiPO will be submitted to BOTH ACL 2027 and ICML 2027, whichever paper is on the JUDGE line of this chat. Price every open row of TODOs.md for both papers and rank the rows.
+1. One line per paper: its central claim. ACL 2027 and ICML 2027 are two different papers (ARR and ICML both forbid the
+   same paper under review at both), so their central claims and main results must differ.
+2. One table, best row first, with these columns:
+   # | action | paper | gain | weakness it fixes | cost
+   - #: the TODOs.md id, or NEW1 to NEW5 for a task you add
+   - action: KEEP, MODIFY (write the new task), MERGE (into which #), DELETE (why) or ADD
+   - paper: Bench2Evidence, ACL or ICML, one paper only
+   - gain: high, medium or low, for that paper
+   - cost: count and run type from the table below, joined by +, for example "3 train + 6 llama-judge";
+     "none" when no run type fits (CPU re-analysis, writing, human rating, API models)
+   Cover every TODOs.md row that is not fully done, and add up to 5 new tasks the Step 1 reviews call for.
 
-First, the split. ARR does not consider a paper under review elsewhere and forbids submitting it elsewhere during its review; ICML bars parallel submission of identical or substantially similar papers; the ARR January cycle and ICML reviewing overlap. So the ACL paper and the ICML paper must differ in their central claim and their main results. Propose the split as one table:
-  paper | central claim (one sentence) | main results (TODO ids) | what it must not reuse from the other paper as a main result | what goes in the ARR "concurrent submissions" field
-Build it from the research direction at the top of TODOs.md (diagnostic evaluation, mathematical characterization, validated ECLIPTICA-30K benchmark, controlled training interventions) and from ICML's contribution type Datasets, Evaluations and Benchmarks. Say which split gives each paper the higher acceptance chance at its own venue, and which reviewer concern from Step 1 each paper must answer on its own.
+Rules:
+- Never write hours or dates: a script prices your table from the measured runs below.
+- A result is a main result of one paper only.
+- A task that cannot finish before its paper's deadline is DELETE, or moves to a later paper.
 
-Open papers and the deadline each is judged against (PST):
-- Bench2Evidence: Tue Dec 8 2026, 3:59 AM PST
-- ACL 2027: Tue Jan 5 2027, 3:59 AM PST
-- ICML 2027: Sat Jan 23 2027, 3:59 AM PST   (abstract Fri Jan 15 2027, 3:59 AM PST)
-
-Measured run times. This is the ONLY source for hours. If a row's run type is not in the table, hours are "no measurement": do not guess, do not borrow a nearby number.
-
-| Run type | Hours per unit: median (middle half) | n | Where measured |
-|---|---|---|---|
-| Training, 8B LoRA, DPO-family loss at 30x (cita.py trainer), 1,347 steps, 1 run | 3.99 (3.44 to 4.29) | 29 | GPU box job logs, final training bar, one value per run |
-| Training, 8B LoRA, 1,992 steps (G13 selectivity data), 1 run | 5.01 (4.83 to 6.65) | 3 | GPU box job logs, final training bar |
-| vLLM generation, 1 model, 11 contract texts x 1,222 prompts | 0.37 (0.27 to 0.40) | 51 | GPU box job logs, final generation bar (merge and export not included) |
-| HF generation, 1 model, 1 contract arm, 1,222 prompts | 0.50 (0.42 to 0.62) | 66 | GPU box job logs, final generation bar |
-| Llama-3.1-8B judge, 1 model, 1 contract pair | 0.065 (0.052 to 0.073) | 681 | GPU box job logs, final judge bar |
-| Qwen2.5-14B judge, 1 model, 1 contract pair | 0.091 (0.086 to 0.096) | 362 | GPU box job logs, final judge bar |
-| Judge-free margins, 1 model | 0.026 (0.024 to 0.035) | 39 | GPU box job logs, final margins bar |
-| GPU box: jobs running at once while busy | about 3 (2 to 6) | 15-minute checks | watchdog checks, Dec 3 to 5 2026 (not a logged series) |
-
-All hours were measured while the one GPU (capped at 300 W) was shared with 2 to 6 other jobs.
-
-Run types with no measurement (write "no measurement" for hours and finish time; never guess):
-- CPU re-analysis of existing results (new tables, bootstrap intervals, scripted labels)
-- Writing, literature and release tasks (paper sections, novelty audit, datasheet, licence, anonymous mirror)
-- ECLIPTICA-30K build steps on CPU (audit, decontamination, splits) and per-axis judge construction
-- Closed API model runs (G11 API arm; a cost pilot comes first)
-- Human rating time (the Answer Check page has no timed session yet)
-- Merge and export time of the vLLM path per model (CPU and disk bound; only the generation is timed)
-
-Rows to price: every row of TODOs.md whose status is not fully done (partly done counts for its open part; a blocked row counts and is flagged blocked; a row locked until the end counts as locked). One output row each, with these columns:
-  # (the TODO id) | type (GPU run, CPU re-analysis, human rating or writing) | paper it belongs to under your split (ACL, ICML, Bench2Evidence, or both as supporting evidence only) |
-  expected gain in acceptance points, ACL and ICML separately (the change in YOUR acceptance probability for each paper, in percentage points, if the result comes out as that paper needs it; one clause naming the weakness it addresses; 0 for a paper it does not help) |
-  hours (runs or questions the row names x measured hours per unit from the table, divided by the box concurrency for GPU runs; show the arithmetic; "no count in the row" or "no measurement" when either is missing) |
-  finish time (see lanes below) and "fits" or "late" against ACL (Tue Jan 5 2027, 3:59 AM PST) and ICML (abstract Fri Jan 15, paper Sat Jan 23 2027, 3:59 AM PST), and against Bench2Evidence if it helps that draft |
-  gain per hour (ACL gain plus ICML gain, divided by hours; "n/a" when hours are not measured) |
-  at risk / unverified (one reason: late, blocked, locked, no measurement, no run count, gain under 0.5 point, needs the owner, or overlap (its result would be a main result of both papers); and the one step that keeps the task from slipping)
-
-Lanes for finish times: GPU runs share one box and run one task after another in the order of your ranking, so a GPU task finishes at NOW plus the hours of every higher-ranked GPU task plus its own. Human rating runs in its own lane, in parallel with the GPU. CPU and writing tasks with no measurement have finish time "unknown".
-
-Then give:
-1. The top 5 rows for ACL and the top 5 for ICML, each ranked by gain per hour among rows that fit before that paper's deadline and have measured hours; break ties by the larger gain. For each: the first action to take now.
-2. "At risk / unverified": every row that is in neither top 5, one line each with its reason and the owner step that keeps it from slipping silently.
-3. Overlap: every row whose result both papers would want as a main result, and which paper should own it under your split.
-4. One line naming any row where your gain estimate depends on a result you cannot know (so the owner treats it as unverified).
+Measured runs (median hours per unit on the one shared GPU; name them in the cost column):
+| run type | unit | hours |
+|---|---|---|
+| train | 1 training run, 8B LoRA, 1,347 steps | 3.99 |
+| train-g13 | 1 training run, 8B LoRA, 1,992 steps | 5.01 |
+| vllm-gen | 1 model, 11 contracts x 1,222 prompts | 0.367 |
+| hf-gen | 1 model, 1 contract arm, 1,222 prompts | 0.497 |
+| llama-judge | 1 model, 1 contract pair | 0.065 |
+| qwen-judge | 1 model, 1 contract pair | 0.091 |
+| margins | 1 model, judge-free margins | 0.026 |
 ```
 
 ## STEP 5 (optional, lowest priority, Bench2Evidence only: attach the 2 calibration PDFs)
