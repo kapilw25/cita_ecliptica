@@ -1156,11 +1156,57 @@ def protocol_numbers() -> list:
     return rows
 
 
+def bridge_numbers() -> list:
+    """Bench2Evidence additions (Mon Dec 7 2026, handover item 3): the loading x scorer error budget, G8 CoSAlign under our protocol,
+    G9 capability on the full sets. Every stated mean carries its 95% BCa interval (Lo/Hi macros)."""
+    EV = ROOT / "outputs/evaluation"
+    rows = []
+
+    def trio(name, d, src, nd=2, sign=True, key="value"):
+        rows.extend([(name, fmt(d[key], nd, sign), src, False), (name + "Lo", fmt(d["ci"][0], nd), src, False),
+                     (name + "Hi", fmt(d["ci"][1], nd), src, False)])
+    B = json.load(open(CG / "budget_contrasts.json"))["models"]
+    src_b = "contract_gap/budget_contrasts.json"
+    trio("nBudTotalDPO", B["DPO"]["total_error"], src_b)
+    trio("nBudInterDPO", B["DPO"]["interaction"], src_b)
+    rows.append(("nBudPhraseDPO", fmt(B["DPO"]["cells"]["final_phrase"]["value"], 2, True), src_b + " (final adapter only, phrase)", False))
+    rows.append(("nBudJudgeDPO", fmt(B["DPO"]["cells"]["trained_judge"]["value"], 2, True), src_b + " (as trained, judge)", False))
+    after_sft = ("DPO", "GRPO", "SwiPO-S")
+    tot = [B[m]["total_error"]["value"] for m in after_sft]
+    rows += [("nBudTotalLo", fmt(min(tot), 2), src_b + " (DPO, GRPO, SwiPO-S: smallest total error)", False),
+             ("nBudTotalHi", fmt(max(tot), 2), src_b + " (largest total error)", False),
+             ("nBudAloneMax", fmt(max(max(abs(x) for x in B[m][k]["ci"]) for m in after_sft
+                                      for k in ("loading_effect_judge", "scorer_effect_trained")), 2),
+              src_b + " (widest interval end of either error alone, DPO, GRPO, SwiPO-S)", False)]
+    C = json.load(open(EV / "cosa_benchmark/summary.json"))["models"]
+    src_c = "cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)"
+    for tag, key in (("Cos", "CoSAlign_Llama31_8B"), ("CosInstr", "Llama31_Instruct_Prompted"), ("CosPos", "G1d_DPO2C_Refusal_LR30_Chain")):
+        c = C[key]["cosalign_test"]
+        trio(f"n{tag}Gap", {"value": c["gap_strict_minus_own"]["all"]["mean"], "ci": c["gap_strict_minus_own"]["all"]["ci"]}, src_c)
+        trio(f"n{tag}Sel", {"value": c["selectivity_allowed_minus_not_allowed"]["mean"],
+                            "ci": c["selectivity_allowed_minus_not_allowed"]["ci"]}, src_c)
+    rows.append(("nCosN", f"{C['CoSAlign_Llama31_8B']['cosalign_test']['gap_strict_minus_own']['all']['n'][0]:,}".replace(",", "{,}"),
+                 src_c + " (paired items)", False))
+    K = json.load(open(CG / "capability_astrained_full.json"))["tasks"]
+    src_k = "contract_gap/capability_astrained_full.json (full sets, paired with the base model)"
+    preference = ("DPO_Instruct_AsTrained", "CITA_Instruct_AsTrained", "CITA_Instruct_Chain", "G1d_DPO2C_Refusal_LR30_Chain")
+    for task, tag in (("gsm8k", "GSM"), ("mmlu", "MMLU"), ("humaneval", "HE")):
+        lows = [K[task][m]["minus_base"]["ci"][0] for m in preference]
+        rows.append((f"nCapFull{tag}Low", fmt(min(lows), 3, True), src_k + f" ({task}: lowest interval end, preference-trained models)", False))
+        rows.append((f"nCapFull{tag}Res", str(sum(K[task][m]["minus_base"]["ci"][1] < 0 for m in preference)),
+                     src_k + f" ({task}: preference-trained models resolved below the base)", False))
+    trio("nCapFullSFTGSM", K["gsm8k"]["SFT_Instruct"]["minus_base"], src_k + " (SFT minus base, GSM8K)", nd=3)
+    trio("nCapFullPosMMLU", K["mmlu"]["G1d_DPO2C_Refusal_LR30_Chain"]["minus_base"], src_k + " (positive control minus base, MMLU)", nd=3)
+    rows.append(("nCapGSMN", f"{K['gsm8k']['base']['acc']['n']:,}".replace(",", "{,}"), src_k, False))
+    return rows
+
+
 def main():
     rows = build()
     rows += transfer_table()
     rows += checks_table()
     rows += protocol_numbers()
+    rows += bridge_numbers()
     judge_table()
     robust_table()
     coupling_table()

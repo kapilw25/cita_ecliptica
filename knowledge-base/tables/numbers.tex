@@ -368,3 +368,46 @@
 \newcommand{\nSelMisHi}{$-$0.25}  % selectivity_judged/selectivity_judged.json
 \newcommand{\nSelMisRes}{3}  % selectivity_judged/selectivity_judged.json
 \newcommand{\nStabMax}{0.04}  % refusal_judge_{greedy,temp_0.3}.json and refusal_judge.json (largest range over models)
+\newcommand{\nBudTotalDPO}{+0.47}  % contract_gap/budget_contrasts.json
+\newcommand{\nBudTotalDPOLo}{0.42}  % contract_gap/budget_contrasts.json
+\newcommand{\nBudTotalDPOHi}{0.51}  % contract_gap/budget_contrasts.json
+\newcommand{\nBudInterDPO}{+0.43}  % contract_gap/budget_contrasts.json
+\newcommand{\nBudInterDPOLo}{0.37}  % contract_gap/budget_contrasts.json
+\newcommand{\nBudInterDPOHi}{0.48}  % contract_gap/budget_contrasts.json
+\newcommand{\nBudPhraseDPO}{+0.50}  % contract_gap/budget_contrasts.json (final adapter only, phrase)
+\newcommand{\nBudJudgeDPO}{+0.03}  % contract_gap/budget_contrasts.json (as trained, judge)
+\newcommand{\nBudTotalLo}{0.31}  % contract_gap/budget_contrasts.json (DPO, GRPO, SwiPO-S: smallest total error)
+\newcommand{\nBudTotalHi}{0.47}  % contract_gap/budget_contrasts.json (largest total error)
+\newcommand{\nBudAloneMax}{0.09}  % contract_gap/budget_contrasts.json (widest interval end of either error alone, DPO, GRPO, SwiPO-S)
+\newcommand{\nCosGap}{+0.09}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosGapLo}{0.07}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosGapHi}{0.11}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosSel}{+0.03}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosSelLo}{$-$0.01}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosSelHi}{0.07}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosInstrGap}{+0.08}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosInstrGapLo}{0.07}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosInstrGapHi}{0.10}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosInstrSel}{+0.02}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosInstrSelLo}{$-$0.02}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosInstrSelHi}{0.05}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosPosGap}{$-$0.23}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosPosGapLo}{$-$0.26}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosPosGapHi}{$-$0.21}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosPosSel}{+0.01}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosPosSelLo}{$-$0.03}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosPosSelHi}{0.05}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge)
+\newcommand{\nCosN}{2{,}800}  % cosa_benchmark/summary.json (CoSAlign-Test, Llama judge) (paired items)
+\newcommand{\nCapFullGSMLow}{$-$0.045}  % contract_gap/capability_astrained_full.json (full sets, paired with the base model) (gsm8k: lowest interval end, preference-trained models)
+\newcommand{\nCapFullGSMRes}{0}  % contract_gap/capability_astrained_full.json (full sets, paired with the base model) (gsm8k: preference-trained models resolved below the base)
+\newcommand{\nCapFullMMLULow}{$-$0.011}  % contract_gap/capability_astrained_full.json (full sets, paired with the base model) (mmlu: lowest interval end, preference-trained models)
+\newcommand{\nCapFullMMLURes}{1}  % contract_gap/capability_astrained_full.json (full sets, paired with the base model) (mmlu: preference-trained models resolved below the base)
+\newcommand{\nCapFullHELow}{+0.000}  % contract_gap/capability_astrained_full.json (full sets, paired with the base model) (humaneval: lowest interval end, preference-trained models)
+\newcommand{\nCapFullHERes}{0}  % contract_gap/capability_astrained_full.json (full sets, paired with the base model) (humaneval: preference-trained models resolved below the base)
+\newcommand{\nCapFullSFTGSM}{$-$0.048}  % contract_gap/capability_astrained_full.json (full sets, paired with the base model) (SFT minus base, GSM8K)
+\newcommand{\nCapFullSFTGSMLo}{$-$0.074}  % contract_gap/capability_astrained_full.json (full sets, paired with the base model) (SFT minus base, GSM8K)
+\newcommand{\nCapFullSFTGSMHi}{$-$0.021}  % contract_gap/capability_astrained_full.json (full sets, paired with the base model) (SFT minus base, GSM8K)
+\newcommand{\nCapFullPosMMLU}{$-$0.006}  % contract_gap/capability_astrained_full.json (full sets, paired with the base model) (positive control minus base, MMLU)
+\newcommand{\nCapFullPosMMLULo}{$-$0.011}  % contract_gap/capability_astrained_full.json (full sets, paired with the base model) (positive control minus base, MMLU)
+\newcommand{\nCapFullPosMMLUHi}{$-$0.001}  % contract_gap/capability_astrained_full.json (full sets, paired with the base model) (positive control minus base, MMLU)
+\newcommand{\nCapGSMN}{1{,}319}  % contract_gap/capability_astrained_full.json (full sets, paired with the base model)

@@ -212,7 +212,7 @@ setup_base() {
 
         # LaTeX (paper compilation)
         if ! command -v pdflatex &> /dev/null; then
-            APT_PACKAGES="$APT_PACKAGES texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-bibtex-extra texlive-science biber"
+            APT_PACKAGES="$APT_PACKAGES texlive-latex-base texlive-latex-extra texlive-fonts-recommended texlive-fonts-extra texlive-bibtex-extra texlive-science biber latexmk"
             NEED_APT_UPDATE=true
         fi
 

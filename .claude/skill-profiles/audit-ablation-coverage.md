@@ -550,7 +550,8 @@ knowledge-base/tracker_ablation.md is generated from this profile.
    "todo": "Loading-by-scorer",
    "keywords": [
     "Error budget",
-    "Interact\\."
+    "Interact\\.",
+    "error budget of"
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
@@ -825,7 +826,8 @@ knowledge-base/tracker_ablation.md is generated from this profile.
    "todo": "^G9$",
    "keywords": [
     "no capability cost",
-    "full GSM8K"
+    "full GSM8K",
+    "GSM8K problems only SFT"
    ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
