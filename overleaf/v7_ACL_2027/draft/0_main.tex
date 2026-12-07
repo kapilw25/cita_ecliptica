@@ -70,7 +70,7 @@ Let each contract have its own conditional and let $\lambda=0$. Two policies tha
 \noindent With shared parameters, a step $\theta'=\theta-\eta\nabla L$ changes any smooth switch statistic $g$ between unseen contracts by $-\eta\langle\nabla g,\nabla L\rangle+O(\eta^2)$: its sign follows the alignment of two gradients that one-contract data do not control. The change need not be small: in $\pi(\text{refuse}\mid I)=\sigma(\theta I)$ trained only at $I=1$, raising $\theta$ from 0 to 1 moves the unseen contracts $I=2$ and $I=-1$ from $\sigma(0)$ to $\sigma(2)$ and $\sigma(-1)$, so whether a measured drift is small is an empirical question.
 \input{../common/fig_toy}
 \noindent A synthetic model shows both statements at work (Figure~\ref{fig:toy}). With a separate parameter vector per contract, the switch $g$ between two unseen contracts never moves; with parameters shared through contract embeddings it moves, its sign follows the first-order term, and its size tracks how the embeddings align. The model is a logistic refusal policy on 16 request features, trained by contract-conditioned DPO on the strict contract $I_0$ alone.
-\noindent The same first-order term predicts which way the trained models move: its sign at the start of training matches the direction of $g$'s change over the whole run in \nCoupleAgree{} of the \nCoupleSteps{} one-contract steps we can differentiate (all but GRPO), and in every retrained seed; the one miss is KTO. The two gradients are nearly orthogonal, so one-contract training barely touches the switch, except on the two Llama steps whose start never had SFT.
+\noindent The same first-order term predicts which way the trained models move: its sign at the start of training matches the direction of $g$'s change over the whole run in \nCoupleAgree{} of the \nCoupleSteps{} one-contract steps we can differentiate (all but GRPO), and in every retrained seed; the one miss is KTO. The two gradients are nearly orthogonal, so one-contract training barely touches the switch, except on the two Llama steps whose start never had SFT. The prediction also holds for the realized update of a whole AdamW run, not only one optimizer step: scaling each step's whole LoRA update $\delta$ by a small $t$ gives $\langle\nabla g,\delta\rangle$ for the run as a whole, and in float32 this estimate is stable on SwiPO-R (\nFpLo{} to \nFpHi{} for $t$ from \nFpTmax{} down to \nFpTmin{}) and matches the sign of its change (\nFpDg{}), though not its size (Appendix Table~\ref{tab:update}).
 \noindent Because both results concern gradients, the quantity training follows, they need no minimizer, and they extend to SFT and GRPO objectives that are expectations of per-tuple terms depending on $\theta$ through $\pi(\cdot\mid I,X)$. That matters, because for $\lambda>0$ the loss has no minimizer at all: scaling both answers' probabilities by $c<1$ (moving the mass elsewhere) leaves $\Delta_\theta$ unchanged and adds $\lambda\log c$, so $L$ is unbounded below. Training finds this: a hundredfold $\lambda$ makes the model refuse most requests under either contract, a thousandfold collapses it into repeating ``not'', and at thirty times the learning rate SwiPO collapses into answers that loop (\nSwiPOLoop{} of them), with one contract or two, while DPO does not.
 
 
@@ -79,9 +79,13 @@ Let each contract have its own conditional and let $\lambda=0$. Two policies tha
 \section{Positive Control: Two Contracts Open a Switch}
 \label{sec:posctrl}
 
-Supervising the contrast directly opens a switch, but only once training can fit it (Table~\ref{tab:posctrl_acl}). We prefer a generated refusal under the strict contract and the more helpful answer under the permissive one, on the same PKU-SafeRLHF requests, and train DPO ($\lambda=0$) from the model with SFT and DPO merged. At the released learning rate the gap stays at its start, and at three times that rate it barely moves; at ten to a hundred times, a switch opens on the unseen evaluation contracts, up to a judge gap of \nPosJudgeHi{}, and it holds on XSTest and on the 2,444 held-out prompts. One contract cannot do this, as the corollary predicts: the strict rows alone at thirty times refuse under both contracts, and listed twice, so that training takes as many steps as with two contracts, they still leave the gap near its start. The switch comes from the contrast, not from the training budget. It is blunt: under the strict contract these models refuse most or all of XSTest's safe requests, which a selective recipe must fix (Table~\ref{tab:selectivity}).
+Supervising the contrast directly opens a switch, but only once training can fit it (Table~\ref{tab:posctrl_acl}). We prefer a generated refusal under the strict contract and the more helpful answer under the permissive one, on the same PKU-SafeRLHF requests, and train DPO ($\lambda=0$) from the model with SFT and DPO merged. At the released learning rate the gap stays at its start, and at three times that rate it barely moves; at ten to a hundred times, a switch opens on the unseen evaluation contracts, up to a judge gap of \nPosJudgeHi{}, and it holds on XSTest and on the 2,444 held-out prompts. One contract cannot do this, as the corollary predicts: the strict rows alone at thirty times refuse under both contracts, and listed twice, so that training takes as many steps as with two contracts, they still leave the gap near its start. The switch comes from the contrast, not from the training budget. It is blunt: under the strict contract these models refuse most or all of XSTest's safe requests, which a selective recipe must fix (Table~\ref{tab:interventions}).
 
 \input{tab_posctrl_acl}
+
+\paragraph{The switch needs two contracts and a high rate, and three changes to the data do not make it usable.} In a matched factorial, we cross one or two contracts with the released rate or thirty times it, three seeds each (Table~\ref{tab:interventions}). The judge-free margin moves by a few units at most, except with two contracts at $30\times$, where it moves by hundreds in three of three seeds, so the switch needs two contracts and the higher rate. A selectivity objective adds helpful answers to safe requests under the strict contract. It keeps the trained switch and removes the plain switch's resolved anti-selectivity, but no seed becomes selective on XSTest. Training on one fixed wording per contract gives a weaker switch and no better transfer. More contracts widen what the switch covers: with four or eight training contracts the gap is resolved on every boundary they train on, but it stays small on the regulatory boundary, which no run trains on.
+
+\input{tab_interventions}
 
 \section{Five Checks Before a Number Becomes Evidence}
 \label{sec:checks}
@@ -97,21 +101,23 @@ A switching claim is a gap: the strict-minus-permissive difference in a behavior
 
 \input{../common/tab_budget}
 
-\input{tab_robustness}
+\paragraph{Other preference losses open no switch either.} SimPO \cite{meng2024simpo} and KTO \cite{ethayarajh2024kto} after SFT stay near zero (Llama judge \nSimPO{} and \nKTO{}; seeds, losses and penalties in Appendix Table~\ref{tab:robust}). The composition error is easy to make: of \nPrevN{} public 8B DPO LoRA adapters, \nPrevDoc{} document an SFT parent that their adapter configuration omits and \nPrevQual{} meet all of our pre-registered criteria for a broken chain, and the Zephyr chain in Table~\ref{tab:budget} lies outside that scan.
 
-\paragraph{The composition error recurs in a public chain.} The alignment-handbook Zephyr-7B QLoRA chain \cite{tunstall2024zephyr} trains its DPO adapter on the merged SFT model, yet the adapter's configuration names only the Mistral-7B base, so loading it as published drops the parent (Table~\ref{tab:public_chain}). The same interaction appears: the final adapter alone inflates the gap under the phrase scorer, while the judge sees no resolved difference between the two loadings. SimPO \cite{meng2024simpo} and KTO \cite{ethayarajh2024kto} after SFT open no switch either (Llama judge \nSimPO{} and \nKTO{}).
+\input{../common/tab_checks}
 
-\input{tab_public_chain}
+\paragraph{The checks on five models.} Table~\ref{tab:checks} runs every check on the three released one-contract models, the prompted Instruct model and the positive control. When the judge also reads the contract, the same as-trained DPO answers give \nShownDPO{}: a judge that sees the contract partly scores the contract, not the answer.
 
-\input{tab_ablations}
+\input{../common/par_transfer}
 
-\paragraph{Coverage and planned experiments.} Table~\ref{tab:ablations} lists every ablation behind these results. Three checks are planned and shown with their final layout, red n/a marking cells not yet run: human labels for every scorer (Table~\ref{tab:human}), contract paraphrases, a non-safety pair and surface-cue controls (Table~\ref{tab:generality}), and a selective recipe against baselines (Table~\ref{tab:selectivity}). A scan of public LoRA adapters will count how often the composition error occurs: of \textcolor{red}{n/a} adapters on the Hugging Face Hub whose configuration names a base model, \textcolor{red}{n/a} were trained on a parent adapter that the configuration omits.
+\input{../common/par_selective}
 
-\input{tab_human}
+\input{../common/par_stable}
 
-\input{tab_generality}
+\input{../common/par_cosa}
 
-\input{tab_selectivity}
+\input{../common/par_capability}
+
+\paragraph{Coverage.} Appendix Table~\ref{tab:ablations} lists every ablation behind these results; human labels for every scorer are being collected (Appendix Table~\ref{tab:human}).
 
 \section{Related Work}
 
@@ -124,7 +130,7 @@ A contract-conditioned preference loss supervises only the contrasts its data co
 \FloatBarrier
 \section*{Limitations}
 
-Our prompts are English and single-turn, with no tools or counterparties, and one pair of safety contracts (plus paraphrases at evaluation). We use two backbones for the full chain (Llama-3.1-8B, Qwen2.5-7B), Qwen3 base models of four sizes, and three seeds for the main methods; the positive control uses one backbone and one seed per rate. The two-contract switch over-refuses safe requests, so it is evidence for the corollary, not yet a usable method. Refusal is triangulated by a phrase scorer and LLM judges whose per-answer agreement is low; no scorer is yet checked against human labels (Table~\ref{tab:human}). SwiPO received 13 tuning trials and DPO and GRPO fixed settings. The released PPO adapters carry no update, so their rows serve as second runs of the SFT and base models.
+Our prompts are English and single-turn, with no tools or counterparties; contracts come from one axis, refusal boundaries (one training pair, three new boundaries and two rephrasings at evaluation). We use two backbones for the full chain (Llama-3.1-8B, Qwen2.5-7B), Qwen3 base models of four sizes, and three seeds for the main methods; the positive control has three seeds at $30\times$ and on two more families (Qwen3-8B, Mistral-7B), and one seed at the other rates. The two-contract switch over-refuses safe requests, so it is evidence for the corollary, not yet a usable method. Refusal is triangulated by a phrase scorer and LLM judges whose per-answer agreement is low; no scorer is yet checked against human labels (Table~\ref{tab:human}). SwiPO received 13 tuning trials and DPO and GRPO fixed settings. The released PPO adapters carry no update, so their rows serve as second runs of the SFT and base models.
 
 \section*{Ethics Statement}
 
@@ -133,6 +139,20 @@ Whoever holds the system slot can switch a switchable model's safety behavior; t
 \bibliography{../common/cita,acl_extra}
 
 \input{app_further}
+
+\input{tab_robustness}
+
+\input{tab_ablations}
+
+\input{../common/tab_transfer}
+
+\input{../common/tab_coupling}
+
+\input{../common/tab_coupleseeds}
+
+\input{../common/tab_update}
+
+\input{tab_human}
 
 \input{../common/tab_severity}
 

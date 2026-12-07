@@ -1,0 +1,2 @@
+% One paragraph of the checks findings (G1a, G1b, G6, G16; G3; G5); shared by Bench2Evidence (sec_findings.tex) and the ACL draft. Numbers are macros from make_numbers.py.
+\paragraph{The large gaps are stable; the small ones are not.} Across greedy decoding and temperatures 0.3 and 0.7, no model's gap moves by more than \nStabMax{}. SwiPO-R and the prompted Instruct model switch at every temperature, while the small gaps of the base model and DPO are resolved at greedy decoding and 0.3 but not at 0.7, so a single decoding setting can decide whether a weak switch is reported.

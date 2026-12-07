@@ -2,8 +2,8 @@
 % Shared so the ACL draft can reuse it; numbers are macros (make_numbers.py evidence_numbers()), tables come from knowledge-base/tables.
 \input{../common/tab_severity_protocol}
 
-\paragraph{A released multi-contract model switches no better than prompting.} We run CoSAlign-8B \cite{zhang2025cosa}, trained on many safety configurations, through the same protocol on CoSAlign-Test: each request under its own configuration and under the strictest one, Llama judge. The strict configuration raises its refusals by \nCosaGap{} [\nCosaGapLo{}, \nCosaGapHi{}], close to its starting model prompted with the same configurations (\nCosaInstr{} [\nCosaInstrLo{}, \nCosaInstrHi{}]), and the rise on requests its own configuration allows is not resolved above the rise on those it already forbids (selectivity \nCosaSel{} [\nCosaSelLo{}, \nCosaSelHi{}]). Our positive control reverses on these unseen configurations, refusing less under the strictest one (\nCosaPos{} [\nCosaPosLo{}, \nCosaPosHi{}]).
+\input{../common/par_cosa}
 
-\paragraph{The trained switch costs no capability beyond SFT.} On all \nGsmN{} GSM8K problems (5-shot, paired over problems), SFT lowers accuracy by \nGsmSFT{} [\nGsmSFTLo{}, \nGsmSFTHi{}] against the base model; no later stage falls below SFT or is resolved below the base (\nGsmLaterLo{} to \nGsmLaterHi{}), the positive control included (\nGsmPos{} [\nGsmPosLo{}, \nGsmPosHi{}]).
+\input{../common/par_capability}
 
 \paragraph{Human labels.} \pending{two raters label 160 first-turn answers (Sun Dec 6); agreement with the phrase scorer and both judges goes here}
