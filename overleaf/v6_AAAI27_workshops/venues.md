@@ -162,7 +162,7 @@ Sources: [AAAI-27 workshop program](https://aaai.org/conference/aaai/aaai-27/wor
 
 ## 🎓 Main conference targets (added Mon Nov 30 2026, after the external judge round)
 
-| 🏛️ Venue | ⏰ Deadline | 🎯 Fit | 🧭 Verdict | 📁 Folder |
+| 🏛️ Venue | ⏰ Due (PST) | 🎯 Fit | 🧭 Verdict | 📁 Folder |
 |---|---|---|---|---|
-| 🥇 [ACL 2027](https://2027.aclweb.org/) via ARR | Mon Jan 4, 2027 (ARR; confirm the time) | LLM alignment evaluation; the ARR reviewers already asked for scale, and Qwen3 now covers four sizes | recommended: 5 weeks, the most natural home | [v7_ACL_2027/](../v7_ACL_2027/) |
-| 🥈 [ICML 2027](https://icml.cc/Conferences/2027/ReciprocalReviewingAndSubmissionQuotas) | Fri Jan 22, 2027 (abstract Thu Jan 14), AoE | the separability theory plus the positive control; the theory is still thin | only if Proposition 3 and a shared-parameter bound land | [v8_ICML_2027/](../v8_ICML_2027/) |
+| 🥇 [ACL 2027](https://2027.aclweb.org/) via ARR | ARR Tue Jan 5, 3:59 AM (Jan 4 AoE); commitment TBA | LLM alignment evaluation; the ARR reviewers already asked for scale, and Qwen3 now covers four sizes | submitting (owner, Dec 6 2026: SwiPO goes to both ACL and ICML, as two different papers, since ARR and ICML forbid the same paper under review at both) | [v7_ACL_2027/](../v7_ACL_2027/) |
+| 🥈 [ICML 2027](https://icml.cc/Conferences/2027/CallForPapers) | abstract Fri Jan 15, 3:59 AM; full paper Sat Jan 23, 3:59 AM (Jan 14 and Jan 22 AoE, strict, no extensions) | the separability theory plus the positive control; the theory is still thin | submitting (owner, Dec 6 2026), a different paper from the ACL one (contribution type Datasets, Evaluations and Benchmarks); split proposed by the prompt.md Step 4 judges | [v8_ICML_2027/](../v8_ICML_2027/) |
