@@ -38,11 +38,10 @@ Step 5 files: `aaai_ws_00_combined_5papers_swipo_1.pdf` and `aaai_ws_00_combined
 
 Official reviews of earlier versions (attach in Step 1):
 
-| Venue | Decision | File |
-|---|---|---|
-| ACL ARR 2026 March, submission 500 (meta-review and reviewers gMno, KpHA, shuX) | Resubmit next cycle (meta-review 2; reviewers 2, 3.5, 2) | [ARR reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March.md) |
-| ACL ARR 2026 March, submission 500: the paper the reviews judged (as submitted) | Resubmit next cycle | [ARR paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March.pdf) |
-| AAAI-27 workshop SC4AI, submission 1: program chairs' decision comment (0 official reviews) | Accept (Talk) | [SC4AI decision](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI.md) |
+| Venue | Decision | Official review | Submission |
+|---|---|---|---|
+| ACL ARR 2026 March, submission 500 (meta-review and reviewers gMno, KpHA, shuX) | Resubmit next cycle (meta-review 2; reviewers 2, 3.5, 2) | [ARR reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March.md) | [ARR paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March.pdf) |
+| AAAI-27 workshop SC4AI, submission 1: program chairs' decision comment (0 official reviews) | Accept (Talk) | [SC4AI decision](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI.md) | [SC4AI paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI.pdf) |
 
 Each venue box names where to save the answers (step1.md to step5.md). After Step 4, run `python3 overleaf/price_step4.py <that step4.md>`: it adds GPU hours, finish times and fits or late per paper from the measured runs, as step4_priced.md next to it.
 
