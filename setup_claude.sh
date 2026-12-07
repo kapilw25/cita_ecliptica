@@ -1,5 +1,18 @@
 #!/bin/bash
 set -e  # stop on first error
+# Usage:
+#   bash setup_claude.sh                 install Claude Code, restore this repo's Claude context, launch claude
+#   bash setup_claude.sh --context-only  only restore the context (a claude.ai cloud session, or a machine that has claude)
+# The context (memory notes and chat summaries of earlier sessions) lives in the PRIVATE repo kapilw25/cita_ecliptica_context, never
+# in this public repo (owner Sun Dec 6 2026); scripts/claude_context.py import copies it into ~/.claude/projects/<this folder>/memory.
+CONTEXT_ONLY=0
+if [ "${1:-}" = "--context-only" ]; then CONTEXT_ONLY=1; fi
+cd "$(dirname "$0")"
+
+if [ "$CONTEXT_ONLY" = 1 ]; then
+    python3 scripts/claude_context.py import
+    exit 0
+fi
 
 # 1. Ensure curl is available
 #   - macOS: curl is pre-installed, nothing to do
@@ -42,8 +55,8 @@ if [ -n "${CLAUDE_CREDS_JSON:-}" ]; then
     [ -f ~/.claude.json ] || echo '{"hasCompletedOnboarding":true}' > ~/.claude.json
 fi
 
-# Navigate to your project directory.
-# cd /path/to/your/project
+# 4. Restore this repo's Claude context (memory notes and chat summaries) from the private context repo.
+python3 scripts/claude_context.py import
 
-# Launch Claude Code.
+# Launch Claude Code in this repo.
 claude
