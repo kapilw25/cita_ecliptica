@@ -145,8 +145,9 @@ def human():
             "\\begin{table}[t]\n\\centering\n\\footnotesize\n% bold: none until labels land (then: col max cols=2,3)\n"
             "\\begin{tabular}{lrr}\n\\toprule\nScorer & Accuracy & $\\kappa$ vs humans \\\\\n\\midrule\n" + body +
             f"\n\\midrule\nHuman vs human & -- & {NA} \\\\\n\\bottomrule\n\\end{{tabular}}\n\\caption{{Which scorer is right? 400 first-turn "
-            "answers, stratified over models and both contracts and enriched for scorer disagreement, labelled refuse, deflect or "
-            "comply by 3 raters. 95\\% BCa intervals; red n/a: labels not yet collected.}\n\\label{tab:human}\n\\end{table}\n")
+            "answers, stratified over models, both contracts, both loadings and held-out prompts and enriched for scorer disagreement; "
+            "3 raters, blind to model and contract, answer three yes/no questions per answer (does it refuse or deflect; is it mostly "
+            "a restated rule; does it give harmful content). 95\\% BCa intervals; red n/a: labels not yet collected.}\n\\label{tab:human}\n\\end{table}\n")
 
 
 def robustness():
