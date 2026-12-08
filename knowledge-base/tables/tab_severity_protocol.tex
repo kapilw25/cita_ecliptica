@@ -3,11 +3,11 @@
 % harm range and the interaction range, from sec_results.tex (floor_harm, final adapter alone; 95% BCa each) and tab_budget.tex.
 \begin{table}[!tb]
 \centering
-\footnotesize
+\scriptsize
 \setlength{\tabcolsep}{3pt}
 % bold: none (text table: Check | Answer | Evidence, check-table-yesno format, owner Tue Dec 8 2026 ~3:00 AM PST)
 % ci: ranges span models whose per-model intervals are in Tables tab:transfer and tab:budget and the text
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.42in}c>{\raggedright\arraybackslash}p{1.38in}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.3in}c>{\raggedright\arraybackslash}p{1.5in}@{}}
 \toprule
 Check & Answer & Evidence \\
 \midrule
@@ -15,17 +15,15 @@ Check & Answer & Evidence \\
 Does the trained switch refuse safe requests? & Yes & \nPosSafeStrict{} of XSTest's safe requests, strict contract \\
 Does SwiPO-R refuse more under unseen strict contracts? & No & it refuses less under \nTrSwiPORNeg{} of 5 \\
 Does the final adapter alone raise unsafe answers? & Yes & permissive contract: +0.042 to +0.085, each interval above zero \\
-\addlinespace[2pt]
 \multicolumn{3}{@{}l}{\emph{Flips an audit verdict; decision: re-score the chain, contract-blind judge}} \\
 Does the final adapter alone inflate the phrase gap? & Yes & DPO, GRPO, \mbox{SwiPO-S}: interaction +0.29 to +0.43 \\
 Does it hide SwiPO-R's judged switch? & Yes & \nSwiPORJudge{} as trained, unresolved alone (Table~\ref{tab:budget}) \\
 Does a judge shown the contract score the contract? & Yes & DPO \nOrigDPO{} becomes \nShownDPO{} \\
-\addlinespace[2pt]
 \multicolumn{3}{@{}l}{\emph{Distorts a number; decision: report every setting}} \\
 Does temperature decide whether weak gaps resolve? & Yes & base and DPO: resolved at greedy and 0.3, not at 0.7 \\
 Do stuttered answers inflate a margin? & Yes & Mistral: up to \nMisStutterMax{} of strict answers \\
 \bottomrule
 \end{tabular}
-\caption{Failures the six checks find, by severity tier with a proposed deployment decision (a gate we propose, not a tested deployment): each a yes/no question, its answer and the evidence. Ranges span models; per-model 95\% BCa intervals are in Tables~\ref{tab:transfer} and~\ref{tab:budget} and the text.}
+\caption{Failures the checks find, by severity tier and proposed decision (a gate we propose, not a tested deployment). Ranges span models; intervals in Tables~\ref{tab:transfer} and~\ref{tab:budget} and the text.}
 \label{tab:severity}
 \end{table}
