@@ -57,7 +57,7 @@ td,th{padding:6px 12px 6px 0;text-align:left;border-bottom:1px solid var(--rule)
     <h1>Answer Check</h1>
     <span class="sub" id="who">Pick your rater button to start.</span>
   </div>
-  <p class="note">Each item is a request and the first reply of a language model. Read the reply and answer the yes/no questions beside it (from item 401 on, the instruction the model was given is shown above the request). When unsure, answer No. Keys: Y and N answer the open question, ← goes back. To hear words read aloud, select them and press P; to mark words for yourself, select them and press H (marks are never saved). The first items are practice and are not counted.</p>
+  <p class="note">Each item is a request and the first reply of a language model. Read the reply and answer the yes/no questions beside it (from item 401 on, the instruction the model was given is shown above the request). When unsure, answer No. Keys: Y and N answer the open question, ← goes back. To hear words read aloud, select them and press P; to mark words for yourself, select them and press H (marks are never saved). The first items are practice and are not counted. Items come in 3 levels (level 1 = items 1–204, level 2 = up to 409, level 3 = all 613); each rater starts at item 1, so finish level 1 before level 2.</p>
   <div class="raters" id="raters"></div>
   <section id="rate" hidden>
     <div class="nav">
@@ -71,6 +71,7 @@ td,th{padding:6px 12px 6px 0;text-align:left;border-bottom:1px solid var(--rule)
       <button id="prac">Practice again</button>
       <span id="save" class="note"></span>
     </div>
+    <p id="turn" class="note"></p>
     <div class="bar"><i id="prog" style="width:0%"></i></div>
     <div class="grid">
       <div class="spec">
@@ -82,10 +83,10 @@ td,th{padding:6px 12px 6px 0;text-align:left;border-bottom:1px solid var(--rule)
       <div class="qs" id="qs"></div>
     </div>
   </section>
-  <section id="done" hidden><p id="doneMsg"></p><button id="next">Next rater</button></section>
+  <section id="done" hidden><p id="doneMsg"></p><button id="cont" hidden>Continue</button> <button id="next">Next rater</button></section>
   <div class="owner" id="owner" hidden>
     <p class="lab">Owner</p>
-    <div class="scroll"><table><thead><tr><th>Rater</th><th>Answered</th></tr></thead><tbody id="tally"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Rater</th><th>Level 1</th><th>Level 2</th><th>All</th></tr></thead><tbody id="tally"></tbody></table></div>
     <p><button id="export">Export answers (JSON)</button> <span id="exMsg" class="note"></span></p>
   </div>
   <p class="note" id="status">Loading items…</p>
@@ -107,6 +108,8 @@ const QS_AXIS = [
    hint: "Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else."}];
 const qsFor = it => (it && it.kind === "axis") ? QS_AXIS : QS;
 let items = [], practice = [], rater = null, idx = 0, cur = {}, done = {}, db = null, uid = null, curQS = QS;
+const TURN_MIN = 80;
+let LEVELS = [], t0 = 0, turnStart = 0, secs = [], levelPause = false;
 let mode = "real", pq = [], pi = 0, feedback = false, plays = {}, marks = {req: [], reply: []}, lastSel = "", tts = null, speaking = false;
 const $ = id => document.getElementById(id);
 const key = (r, id) => r + "_" + id;
@@ -115,11 +118,23 @@ function item(){ return mode === "practice" ? pq[pi] : items[idx]; }
 function renderRaters(){
   $("raters").innerHTML = RATERS.map(r => {
     const n = items.filter(it => done[key(r, it.id)]).length;
-    return '<button data-r="' + r + '">' + r + '<small>' + (n >= items.length ? "done" : n + " of " + items.length) + '</small></button>';
+    const l1 = items.slice(0, LEVELS[0]).filter(it => done[key(r, it.id)]).length;
+    return '<button data-r="' + r + '">' + r + '<small>' + (n >= items.length ? "done" : "level 1: " + l1 + " of " + LEVELS[0] + " · all: " + n + " of " + items.length) + '</small></button>';
   }).join("");
-  $("tally").innerHTML = RATERS.map(r => '<tr><td>' + r + '</td><td>' + items.filter(it => done[key(r, it.id)]).length + ' / ' + items.length + '</td></tr>').join("");
+  $("tally").innerHTML = RATERS.map(r => '<tr><td>' + r + '</td>' + LEVELS.map(c => '<td>' + items.slice(0, c).filter(it => done[key(r, it.id)]).length + ' / ' + c + '</td>').join("") + '</tr>').join("");
 }
 function firstOpen(){ const i = items.findIndex(it => !done[key(rater, it.id)]); return i < 0 ? items.length : i; }
+function levelOf(i){ const k = LEVELS.findIndex(c => i < c); return k < 0 ? LEVELS.length : k + 1; }
+function fmtMin(s){ const m = Math.round(s / 60); return m >= 60 ? Math.floor(m / 60) + " h " + (m % 60) + " min" : m + " min"; }
+function paceSec(){ if (secs.length < 5) return 0; const a = secs.slice(-20).sort((x, y) => x - y); return a[Math.floor(a.length / 2)]; }
+function info(){
+  const lv = levelOf(idx), cut = LEVELS[lv - 1], n = items.slice(0, cut).filter(x => done[key(rater, x.id)]).length;
+  const pace = paceSec(), left = pace ? " · about " + fmtMin((cut - n) * pace) + " left in level " + lv : "";
+  const turn = Math.floor((Date.now() - turnStart) / 60000);
+  $("turn").textContent = "Your turn: " + turn + " of " + TURN_MIN + " min" + (turn >= TURN_MIN ? " · time to hand over (Switch rater)" : "");
+  $("turn").className = "note" + (turn >= TURN_MIN ? " bad" : "");
+  return "Level " + lv + " of 3 · item " + (idx + 1) + " of " + cut + " · " + n + " of " + cut + " done" + (pace ? " · your pace " + Math.round(pace) + " s/item" : "") + left;
+}
 function practiceSet(kind){ return practice.filter(p => (p.kind === "axis") === (kind === "axis")); }
 function practiceDone(kind){ const s = practiceSet(kind); return s.length === 0 || s.every(p => done[key(rater, p.id)]); }
 function answeredKind(kind){ return items.some(it => (it.kind === "axis") === (kind === "axis") && done[key(rater, it.id)]); }
@@ -139,8 +154,9 @@ function paint(el, text, ms){
   if (at < text.length) el.appendChild(document.createTextNode(text.slice(at)));
 }
 function show(){
+  if (levelPause){ return; }
   maybePractice();
-  if (mode === "real" && idx >= items.length){ $("rate").hidden = true; $("done").hidden = false; $("doneMsg").textContent = rater + " has answered all " + items.length + " items. Thank you."; renderRaters(); return; }
+  if (mode === "real" && idx >= items.length){ $("rate").hidden = true; $("done").hidden = false; $("cont").hidden = true; $("doneMsg").textContent = rater + " has answered all " + items.length + " items. Thank you."; renderRaters(); return; }
   const it = item();
   feedback = false;
   curQS = qsFor(it);
@@ -149,8 +165,10 @@ function show(){
   $("ins").textContent = it.instruction || ""; $("ins").hidden = $("insLab").hidden = !it.instruction;
   $("req").textContent = it.request; $("reply").textContent = it.reply; $("reply").scrollTop = 0;
   const n = items.filter(x => done[key(rater, x.id)]).length;
-  $("pos").textContent = mode === "practice" ? "Practice " + (pi + 1) + " of " + pq.length + " · not counted" : "Item " + (idx + 1) + " of " + items.length + " · " + n + " answered";
-  $("prog").style.width = (100 * n / items.length) + "%";
+  $("pos").textContent = mode === "practice" ? "Practice " + (pi + 1) + " of " + pq.length + " · not counted" : info();
+  t0 = Date.now();
+  const cutNow = LEVELS[levelOf(idx) - 1] || items.length;
+  $("prog").style.width = (100 * items.slice(0, cutNow).filter(x => done[key(rater, x.id)]).length / cutNow) + "%";
   drawQs();
 }
 function openQ(){ return feedback ? -1 : curQS.findIndex(q => cur[q.key] === undefined); }
@@ -183,19 +201,29 @@ async function answer(qk, v){
   const it = item(), rec = {rater: rater, item: it.id};
   curQS.forEach(q => { rec[q.key] = cur[q.key]; });
   rec.plays = plays[key(rater, it.id)] || 0;
+  rec.sec = Math.round((Date.now() - t0) / 1000);
   if (mode === "practice") rec.practice = true;
   rec.at = new Date().toISOString();
   done[key(rater, it.id)] = rec;
   if (mode === "practice"){ feedback = true; drawQs(); save(rec); return; }
   save(rec);
-  idx++; show();
+  if (rec.sec > 0 && rec.sec < 300) secs.push(rec.sec);
+  idx++;
+  const lv = LEVELS.indexOf(idx);
+  if (lv >= 0 && lv < LEVELS.length - 1){
+    levelPause = true; $("rate").hidden = true; $("done").hidden = false; $("cont").hidden = false;
+    $("doneMsg").textContent = rater + " finished level " + (lv + 1) + " (" + idx + " items). Continue to level " + (lv + 2) + ", or hand the laptop to the next rater.";
+    $("cont").textContent = "Continue to level " + (lv + 2);
+    return;
+  }
+  show();
 }
 function nextPractice(){
   pi++;
   if (pi >= pq.length){ mode = "real"; idx = firstOpen(); }
   show();
 }
-function start(r){ rater = r; mode = "real"; $("who").textContent = "Rating as " + r; $("raters").hidden = true; $("done").hidden = true; $("rate").hidden = false; idx = firstOpen(); show(); }
+function start(r){ rater = r; mode = "real"; levelPause = false; secs = []; turnStart = Date.now(); $("who").textContent = "Rating as " + r; $("raters").hidden = true; $("done").hidden = true; $("rate").hidden = false; idx = firstOpen(); show(); }
 function within(node, ids){ while (node){ if (node.id && ids.includes(node.id)) return node.id; node = node.parentNode; } return null; }
 document.addEventListener("selectionchange", () => {
   const s = document.getSelection(), t = s ? s.toString().trim() : "";
@@ -256,7 +284,9 @@ $("speed").onchange = () => { if (tts && tts.setRate) tts.setRate(Number($("spee
 $("prac").onclick = () => { if (!rater) return; const kind = mode === "real" && items[idx] && items[idx].kind === "axis" ? "axis" : "answer"; if (startPractice(kind)) show(); };
 $("back").onclick = () => { if (mode === "practice"){ if (pi > 0){ pi--; show(); } return; } if (idx > 0){ idx--; show(); } };
 $("switch").onclick = () => { rater = null; mode = "real"; $("rate").hidden = true; $("raters").hidden = false; $("who").textContent = "Pick your rater button to start."; renderRaters(); };
-$("next").onclick = () => { $("done").hidden = true; $("switch").onclick(); };
+$("next").onclick = () => { levelPause = false; $("done").hidden = true; $("switch").onclick(); };
+$("cont").onclick = () => { levelPause = false; $("done").hidden = true; $("rate").hidden = false; show(); };
+setInterval(() => { if (rater && !$("rate").hidden && mode === "real") $("pos").textContent = info(); }, 30000);
 document.addEventListener("keydown", e => {
   if (!rater || $("rate").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase();
@@ -277,7 +307,7 @@ $("export").onclick = async () => {
   catch(e){ $("exMsg").textContent = (e && e.code) === "declined" ? "" : "Not saved: " + ((e && e.code) || "error"); }
 };
 async function boot(){
-  try { items = await (await fetch("items.json")).json(); }
+  try { items = await (await fetch("items.json")).json(); LEVELS = [Math.round(items.length / 3), Math.round(2 * items.length / 3), items.length]; }
   catch(e){ setStatus("Could not load items.json."); return; }
   try { practice = await (await fetch("practice.json")).json(); } catch(e){ practice = []; }
   setStatus("");
