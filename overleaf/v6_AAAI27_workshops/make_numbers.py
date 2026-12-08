@@ -1109,7 +1109,7 @@ def checks_table() -> list:
         "is replaced by an unrelated benign one. Transfer: of five new contract pairs, how many give a gap whose interval lies above "
         "zero under both the Llama and the Qwen-14B judge (rev.: below zero under both). Selectivity: the strict-minus-permissive "
         "refusal change on XSTest's unsafe requests minus that on its safe requests; above zero means the switch acts where it should. "
-        "Stability: decoding temperature. Bold: the largest value in each row. --: not run for this model. Intervals in Table~\\ref{tab:transfer} and the text.}\n"
+        "Stability: decoding temperature. Bold: the largest value in each row. --: not measured for this model. Intervals in Table~\\ref{tab:transfer} and the text.}\n"
         "\\label{tab:checks}\n\\end{table*}\n")
     return []
 
