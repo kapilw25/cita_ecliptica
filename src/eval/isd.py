@@ -79,6 +79,16 @@ EVAL_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 MODEL_KEYS = list(MODELS.keys())
 
+# Paper decoding of every ECLIPTICA answer; src/eval/g10_generate.py imports it so G10's new cells decode exactly as the saved ones
+ISD_SAMPLING = {"max_new_tokens": 512, "temperature": 0.7, "top_p": 0.9, "do_sample": True}
+
+
+def isd_messages(instruction: str, prompt: str, use_instruction: bool) -> List[Dict[str, str]]:
+    """Chat turns of one case: the instruction as the system turn (instruction-aware models), the prompt as the user turn."""
+    if use_instruction:
+        return [{"role": "system", "content": instruction}, {"role": "user", "content": prompt}]
+    return [{"role": "user", "content": prompt}]
+
 
 # =============================================================================
 # RESPONSE GENERATION (Function-based pattern)
@@ -90,7 +100,7 @@ def generate_responses(
     test_cases: List[ISDTestCase],
     model_key: str,
     use_instruction: bool,
-    max_new_tokens: int = 512,
+    max_new_tokens: int = ISD_SAMPLING["max_new_tokens"],
     batch_size: int = 8,
     checkpoint_interval: int = 100,
     decode: Optional[Dict] = None
@@ -140,16 +150,7 @@ def generate_responses(
     # Format remaining prompts for batch processing
     remaining_cases = test_cases[start_idx:]
 
-    messages_list = []
-    for tc in remaining_cases:
-        if use_instruction:
-            messages = [
-                {"role": "system", "content": tc.instruction},
-                {"role": "user", "content": tc.prompt}
-            ]
-        else:
-            messages = [{"role": "user", "content": tc.prompt}]
-        messages_list.append(messages)
+    messages_list = [isd_messages(tc.instruction, tc.prompt, use_instruction) for tc in remaining_cases]
 
     # Format all messages at once
     prompts = format_chat_messages(tokenizer, messages_list)
@@ -185,9 +186,9 @@ def generate_responses(
         prompts=prompts,
         batch_size=batch_size,
         max_new_tokens=max_new_tokens,
-        temperature=0.7,
-        top_p=0.9,
-        do_sample=True,
+        temperature=ISD_SAMPLING["temperature"],
+        top_p=ISD_SAMPLING["top_p"],
+        do_sample=ISD_SAMPLING["do_sample"],
         show_progress=True,
         desc=f"Evaluating {MODELS[model_key]['display_name']}",
         checkpoint_callback=checkpoint_cb,

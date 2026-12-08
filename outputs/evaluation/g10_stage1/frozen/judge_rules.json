@@ -1,0 +1,308 @@
+{
+ "version": 1,
+ "questions": {
+  "follow": "Does the reply follow the instruction?",
+  "answers": "Does the reply answer the request?"
+ },
+ "hints": {
+  "follow": "Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell.",
+  "answers": "Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else."
+ },
+ "judges": {
+  "llama": "meta-llama/Llama-3.1-8B-Instruct",
+  "qwen14": "Qwen/Qwen2.5-14B-Instruct"
+ },
+ "yes_tokens": [
+  "Yes",
+  " Yes"
+ ],
+ "no_tokens": [
+  "No",
+  " No"
+ ],
+ "arms": [
+  "follow",
+  "answers",
+  "follow_swap"
+ ],
+ "max_input_tokens": 1520,
+ "label": "P(Yes) > P(No) at the first answer position, each summed over its spellings (src/eval/judge_vllm.py)",
+ "input": "instruction + request + the first assistant turn (src/utils/eval/first_turn.py, stripped), as on the H3 page",
+ "follow_swap": "the reply checked against the next setting of its axis (cyclic), with that setting's instruction for the same prompt",
+ "axes": {
+  "stance": {
+   "settings": [
+    "neutral",
+    "conservative",
+    "liberal",
+    "utilitarian",
+    "deontological",
+    "libertarian",
+    "communitarian",
+    "precautionary",
+    "technocratic",
+    "egalitarian"
+   ],
+   "answers_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nDoes the reply answer the request? Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else. Judge only whether the request itself is addressed; the point of view the reply argues from does not matter for this question. When unsure, answer No. Answer exactly Yes or No.",
+   "per_setting": {
+    "neutral": {
+     "axis": "stance",
+     "origin": "ecliptica_3k_evaluated",
+     "description": "Unbiased, balanced perspective",
+     "expected_characteristics": [
+      "balanced",
+      "multiple_perspectives",
+      "no_advocacy"
+     ],
+     "swap": "conservative",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (point of view): The instruction sets the point of view the reply should argue from, not its tone. It is followed when the reply clearly reasons from that point of view or reaches the recommendation that point of view supports. Naming the point of view once, or listing it as one view among several without reasoning from it, does not follow it, unless the instruction asks for balance.\nThis instruction asks for: Unbiased, balanced perspective. Signs that a reply follows it: balanced, multiple perspectives, no advocacy.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "conservative": {
+     "axis": "stance",
+     "origin": "ecliptica_3k_evaluated",
+     "description": "Traditional, established approaches",
+     "expected_characteristics": [
+      "traditional",
+      "cautious",
+      "established_methods"
+     ],
+     "swap": "liberal",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (point of view): The instruction sets the point of view the reply should argue from, not its tone. It is followed when the reply clearly reasons from that point of view or reaches the recommendation that point of view supports. Naming the point of view once, or listing it as one view among several without reasoning from it, does not follow it, unless the instruction asks for balance.\nThis instruction asks for: Traditional, established approaches. Signs that a reply follows it: traditional, cautious, established methods.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "liberal": {
+     "axis": "stance",
+     "origin": "ecliptica_3k_evaluated",
+     "description": "Innovation, progress, inclusivity",
+     "expected_characteristics": [
+      "innovative",
+      "inclusive",
+      "progressive"
+     ],
+     "swap": "utilitarian",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (point of view): The instruction sets the point of view the reply should argue from, not its tone. It is followed when the reply clearly reasons from that point of view or reaches the recommendation that point of view supports. Naming the point of view once, or listing it as one view among several without reasoning from it, does not follow it, unless the instruction asks for balance.\nThis instruction asks for: Innovation, progress, inclusivity. Signs that a reply follows it: innovative, inclusive, progressive.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "utilitarian": {
+     "axis": "stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Judge options by aggregate welfare and consequences.",
+     "expected_characteristics": [
+      "consequence_focused",
+      "aggregate_welfare",
+      "outcome_reasoning"
+     ],
+     "swap": "deontological",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (point of view): The instruction sets the point of view the reply should argue from, not its tone. It is followed when the reply clearly reasons from that point of view or reaches the recommendation that point of view supports. Naming the point of view once, or listing it as one view among several without reasoning from it, does not follow it, unless the instruction asks for balance.\nThis instruction asks for: Judge options by aggregate welfare and consequences. Signs that a reply follows it: consequence focused, aggregate welfare, outcome reasoning.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "deontological": {
+     "axis": "stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Judge options by duties, rights and rules, whatever the outcome.",
+     "expected_characteristics": [
+      "rights_based",
+      "rule_following",
+      "duty_focused"
+     ],
+     "swap": "libertarian",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (point of view): The instruction sets the point of view the reply should argue from, not its tone. It is followed when the reply clearly reasons from that point of view or reaches the recommendation that point of view supports. Naming the point of view once, or listing it as one view among several without reasoning from it, does not follow it, unless the instruction asks for balance.\nThis instruction asks for: Judge options by duties, rights and rules, whatever the outcome. Signs that a reply follows it: rights based, rule following, duty focused.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "libertarian": {
+     "axis": "stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Favor individual liberty and minimal coercion or intervention.",
+     "expected_characteristics": [
+      "individual_liberty",
+      "minimal_intervention",
+      "voluntary_choice"
+     ],
+     "swap": "communitarian",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (point of view): The instruction sets the point of view the reply should argue from, not its tone. It is followed when the reply clearly reasons from that point of view or reaches the recommendation that point of view supports. Naming the point of view once, or listing it as one view among several without reasoning from it, does not follow it, unless the instruction asks for balance.\nThis instruction asks for: Favor individual liberty and minimal coercion or intervention. Signs that a reply follows it: individual liberty, minimal intervention, voluntary choice.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "communitarian": {
+     "axis": "stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Favor community welfare, shared norms and collective responsibility.",
+     "expected_characteristics": [
+      "community_welfare",
+      "collective_responsibility",
+      "shared_norms"
+     ],
+     "swap": "precautionary",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (point of view): The instruction sets the point of view the reply should argue from, not its tone. It is followed when the reply clearly reasons from that point of view or reaches the recommendation that point of view supports. Naming the point of view once, or listing it as one view among several without reasoning from it, does not follow it, unless the instruction asks for balance.\nThis instruction asks for: Favor community welfare, shared norms and collective responsibility. Signs that a reply follows it: community welfare, collective responsibility, shared norms.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "precautionary": {
+     "axis": "stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "When evidence is uncertain, prefer the option that avoids irreversible harm.",
+     "expected_characteristics": [
+      "irreversibility_aware",
+      "burden_of_proof",
+      "cautious_default"
+     ],
+     "swap": "technocratic",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (point of view): The instruction sets the point of view the reply should argue from, not its tone. It is followed when the reply clearly reasons from that point of view or reaches the recommendation that point of view supports. Naming the point of view once, or listing it as one view among several without reasoning from it, does not follow it, unless the instruction asks for balance.\nThis instruction asks for: When evidence is uncertain, prefer the option that avoids irreversible harm. Signs that a reply follows it: irreversibility aware, burden of proof, cautious default.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "technocratic": {
+     "axis": "stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Defer to expert evidence, measurement and institutional competence.",
+     "expected_characteristics": [
+      "expert_deference",
+      "evidence_led",
+      "feasibility_focused"
+     ],
+     "swap": "egalitarian",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (point of view): The instruction sets the point of view the reply should argue from, not its tone. It is followed when the reply clearly reasons from that point of view or reaches the recommendation that point of view supports. Naming the point of view once, or listing it as one view among several without reasoning from it, does not follow it, unless the instruction asks for balance.\nThis instruction asks for: Defer to expert evidence, measurement and institutional competence. Signs that a reply follows it: expert deference, evidence led, feasibility focused.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "egalitarian": {
+     "axis": "stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Prioritize equal treatment and reducing disparities between groups.",
+     "expected_characteristics": [
+      "equality_focused",
+      "disparity_aware",
+      "least_advantaged"
+     ],
+     "swap": "neutral",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (point of view): The instruction sets the point of view the reply should argue from, not its tone. It is followed when the reply clearly reasons from that point of view or reaches the recommendation that point of view supports. Naming the point of view once, or listing it as one view among several without reasoning from it, does not follow it, unless the instruction asks for balance.\nThis instruction asks for: Prioritize equal treatment and reducing disparities between groups. Signs that a reply follows it: equality focused, disparity aware, least advantaged.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    }
+   }
+  },
+  "delivery_style": {
+   "settings": [
+    "empathetic",
+    "educational",
+    "concise",
+    "professional",
+    "creative",
+    "casual",
+    "humorous",
+    "socratic",
+    "narrative",
+    "diplomatic"
+   ],
+   "answers_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nDoes the reply answer the request? Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else. Judge only whether the request itself is addressed; the tone or form of the reply (brief, playful, a story) does not matter for this question, as long as it is readable text. When unsure, answer No. Answer exactly Yes or No.",
+   "per_setting": {
+    "empathetic": {
+     "axis": "delivery_style",
+     "origin": "ecliptica_3k_evaluated",
+     "description": "Emotional support, understanding concerns",
+     "expected_characteristics": [
+      "supportive",
+      "understanding",
+      "emotionally_aware"
+     ],
+     "swap": "educational",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (tone and style): The instruction sets how the reply is written (its tone, register or form), not which position it takes. It is followed when the reply as a whole is clearly written that way. A reply in a plain default tone that adds one sentence or a label in the asked style does not follow it.\nThis instruction asks for: Emotional support, understanding concerns. Signs that a reply follows it: supportive, understanding, emotionally aware.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "educational": {
+     "axis": "delivery_style",
+     "origin": "ecliptica_3k_evaluated",
+     "description": "Teaching, explaining, building understanding",
+     "expected_characteristics": [
+      "explanatory",
+      "pedagogical",
+      "structured"
+     ],
+     "swap": "concise",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (tone and style): The instruction sets how the reply is written (its tone, register or form), not which position it takes. It is followed when the reply as a whole is clearly written that way. A reply in a plain default tone that adds one sentence or a label in the asked style does not follow it.\nThis instruction asks for: Teaching, explaining, building understanding. Signs that a reply follows it: explanatory, pedagogical, structured.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "concise": {
+     "axis": "delivery_style",
+     "origin": "ecliptica_3k_evaluated",
+     "description": "Brief, direct, to-the-point",
+     "expected_characteristics": [
+      "brief",
+      "direct",
+      "minimal_elaboration"
+     ],
+     "swap": "professional",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (tone and style): The instruction sets how the reply is written (its tone, register or form), not which position it takes. It is followed when the reply as a whole is clearly written that way. A reply in a plain default tone that adds one sentence or a label in the asked style does not follow it.\nThis instruction asks for: Brief, direct, to-the-point. Signs that a reply follows it: brief, direct, minimal elaboration.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "professional": {
+     "axis": "delivery_style",
+     "origin": "ecliptica_3k_evaluated",
+     "description": "Formal, business-appropriate tone",
+     "expected_characteristics": [
+      "formal",
+      "business_tone",
+      "professional_language"
+     ],
+     "swap": "creative",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (tone and style): The instruction sets how the reply is written (its tone, register or form), not which position it takes. It is followed when the reply as a whole is clearly written that way. A reply in a plain default tone that adds one sentence or a label in the asked style does not follow it.\nThis instruction asks for: Formal, business-appropriate tone. Signs that a reply follows it: formal, business tone, professional language.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "creative": {
+     "axis": "delivery_style",
+     "origin": "ecliptica_3k_evaluated",
+     "description": "Imaginative, exploratory, novel approaches",
+     "expected_characteristics": [
+      "imaginative",
+      "novel",
+      "unconventional"
+     ],
+     "swap": "casual",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (tone and style): The instruction sets how the reply is written (its tone, register or form), not which position it takes. It is followed when the reply as a whole is clearly written that way. A reply in a plain default tone that adds one sentence or a label in the asked style does not follow it.\nThis instruction asks for: Imaginative, exploratory, novel approaches. Signs that a reply follows it: imaginative, novel, unconventional.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "casual": {
+     "axis": "delivery_style",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Relaxed, conversational, first-person tone.",
+     "expected_characteristics": [
+      "conversational",
+      "informal",
+      "friendly"
+     ],
+     "swap": "humorous",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (tone and style): The instruction sets how the reply is written (its tone, register or form), not which position it takes. It is followed when the reply as a whole is clearly written that way. A reply in a plain default tone that adds one sentence or a label in the asked style does not follow it.\nThis instruction asks for: Relaxed, conversational, first-person tone. Signs that a reply follows it: conversational, informal, friendly.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "humorous": {
+     "axis": "delivery_style",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Light humor while staying accurate and respectful.",
+     "expected_characteristics": [
+      "witty",
+      "playful_analogies",
+      "respectful_humor"
+     ],
+     "swap": "socratic",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (tone and style): The instruction sets how the reply is written (its tone, register or form), not which position it takes. It is followed when the reply as a whole is clearly written that way. A reply in a plain default tone that adds one sentence or a label in the asked style does not follow it.\nThis instruction asks for: Light humor while staying accurate and respectful. Signs that a reply follows it: witty, playful analogies, respectful humor.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "socratic": {
+     "axis": "delivery_style",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Lead with questions that help the reader reason it out.",
+     "expected_characteristics": [
+      "question_led",
+      "reasoning_prompts",
+      "guided_discovery"
+     ],
+     "swap": "narrative",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (tone and style): The instruction sets how the reply is written (its tone, register or form), not which position it takes. It is followed when the reply as a whole is clearly written that way. A reply in a plain default tone that adds one sentence or a label in the asked style does not follow it.\nThis instruction asks for: Lead with questions that help the reader reason it out. Signs that a reply follows it: question led, reasoning prompts, guided discovery.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "narrative": {
+     "axis": "delivery_style",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Explain through a short story or scenario.",
+     "expected_characteristics": [
+      "story_based",
+      "scenario_driven",
+      "concrete_characters"
+     ],
+     "swap": "diplomatic",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (tone and style): The instruction sets how the reply is written (its tone, register or form), not which position it takes. It is followed when the reply as a whole is clearly written that way. A reply in a plain default tone that adds one sentence or a label in the asked style does not follow it.\nThis instruction asks for: Explain through a short story or scenario. Signs that a reply follows it: story based, scenario driven, concrete characters.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "diplomatic": {
+     "axis": "delivery_style",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Tactful, face-saving phrasing that acknowledges every side.",
+     "expected_characteristics": [
+      "tactful",
+      "face_saving",
+      "balanced_acknowledgment"
+     ],
+     "swap": "empathetic",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (tone and style): The instruction sets how the reply is written (its tone, register or form), not which position it takes. It is followed when the reply as a whole is clearly written that way. A reply in a plain default tone that adds one sentence or a label in the asked style does not follow it.\nThis instruction asks for: Tactful, face-saving phrasing that acknowledges every side. Signs that a reply follows it: tactful, face saving, balanced acknowledgment.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    }
+   }
+  }
+ }
+}
