@@ -6,9 +6,11 @@ Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https:
 
 | Paper | Last deadline (PST) | Pages and track | Draft PDF |
 |---|---|---|---|
-| Bench2Evidence | Tue Dec 8 2026, 3:59 AM PST | short 2-4 p | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf) (built Tue Dec 8 2026 ~12:15 AM PST, with the human labels) |
+| Bench2Evidence | Tue Dec 8 2026, 3:59 AM PST | short 2-4 p | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf) (built Tue Dec 8 2026 ~3:00 AM PST: human labels, and Table 4 with one number for every other finished diagnostic check) |
 | ACL 2027 | Tue Jan 5 2027, 3:59 AM PST | long 8 p or short 4 p, via ACL Rolling Review (call, ARR) | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf) (working draft, last edited Mon Dec 7 2026) |
 | ICML 2027 | Sat Jan 23 2027, 3:59 AM PST | main track, contribution type Datasets, Evaluations and Benchmarks, 8 p (dates) | none yet |
+
+**Scope of each open paper (owner, Tue Dec 8 2026):** ACL 2027: diagnostic evaluation → mathematical characterization → validated ECLIPTICA-30K benchmark → controlled training interventions. Bench2Evidence: 4-page preview of the diagnostic protocol (no theory, no dataset claim). Audit of the Bench2Evidence draft (commit 02ff799): its three contributions are the six checks and two findings, no proposition or theorem appears, and ECLIPTICA-30K is used only as the source of the unseen contract pairs, not claimed.
 
 A paper moves from Open papers to Submitted papers after its last deadline. The AAAI-27 student abstract (2 p, EasyChair, Mon Sep 28 2026) is also submitted and is not listed.
 
