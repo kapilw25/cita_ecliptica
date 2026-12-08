@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Mon Dec 7 2026 3:37 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Mon Dec 7 2026 6:22 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -60,7 +60,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G7 Math checks (AdamW signs, fp32) | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table) |
 | G8 CoSAlign under our protocol | ✅ done | ✅ text | ✅ text | ⚪ none |
 | G9 Capability, full GSM8K | ✅ done | ✅ text | ✅ text | ⚪ none |
-| G10 ECLIPTICA-30K evaluation | ⏳ not started | ⚪ left out | ⏳ not yet | ⚪ none |
+| G10 ECLIPTICA-30K evaluation | 🔧 running | ⚪ left out | ⏳ not yet | ⚪ none |
 | G11 Prompted open-model sweep | 🔧 running | 🟡 early (text) | 🟡 early (text) | ⚪ none |
 | G12 Matched factorial (contracts x rate) | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G13 Selectivity objective | ✅ done | ⚪ left out | ✅ text | ⚪ none |
