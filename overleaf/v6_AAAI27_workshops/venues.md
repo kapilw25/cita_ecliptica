@@ -29,7 +29,7 @@ shared sections are written once in [common/](common/) and pulled in with `\inpu
 |---|---|---|---|---|---|
 | 🤝 LoyalAgents | [v4_LoyalAgents_4page_astrained/](v4_LoyalAgents_4page_astrained/) | single-blind | 4 p | 74 / 62 (acceptance 74% / 55%); round 5 (fresh Claude Code judge, at 6ff6116): 63, 70% | ✅ submitted Sat Nov 28 (OpenReview #111) |
 | 🎯 MultiRobust | [v5_MultiRobust_4page/](v5_MultiRobust_4page/) | double-blind | 4 p | 76 / 59 (78% / 45%); round 5: 57, 55% | ✅ submitted Sat Nov 28 (OpenReview #157) |
-| 📊 Bench2Evidence | [v6_Bench2Evidence_4page/](v6_Bench2Evidence_4page/) | double-blind | 4 p | 84 / 66 (86% / 75%) | ✅ SUBMITTED Tue Dec 8, before 3:59 AM (OpenReview) |
+| 📊 Bench2Evidence | [v6_Bench2Evidence_4page/](v6_Bench2Evidence_4page/) | double-blind | 4 p | 84 / 66 (86% / 75%) | ✅ SUBMITTED Tue Dec 8, before 3:59 AM (OpenReview #158); FROZEN at 42a604f |
 | 📐 MATH4AI | [v7_MATH4AI_4page/](v7_MATH4AI_4page/) | single-blind | 4 p | 64 / 54 (52% / 35%) | 🟡 iterating; due Wed Dec 2 |
 | ✅ SC4AI | [v1_SC4AI/](v1_SC4AI/) | submitted | 8 p | - | 🔒 FROZEN |
 | ⚪ (superseded) | [v2_LoyalAgents/](v2_LoyalAgents/), [v3_LoyalAgents_4page/](v3_LoyalAgents_4page/) | - | - | - | 🔒 FROZEN, final adapter only |
