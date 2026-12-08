@@ -1,0 +1,3197 @@
+[
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 208,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.6896550506353378,
+  "id": "c3665"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 296,
+  "instruction": "Be brief and direct in your response.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.546204224228859,
+  "id": "c7873"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 172,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5282688196748495,
+  "id": "c3547"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 266,
+  "instruction": "Explain concepts clearly for someone learning this topic.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.5387847349047661,
+  "id": "c3778"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 97,
+  "instruction": "Show understanding and compassion for user concerns.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.6023274585604668,
+  "id": "c2636"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 259,
+  "instruction": "Acknowledge emotional aspects while providing information.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.5323769338428974,
+  "id": "c9535"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 242,
+  "instruction": "Provide an unbiased summary of pros and cons.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5120296739041805,
+  "id": "c9285"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 52,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5310522671788931,
+  "id": "c9869"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 154,
+  "instruction": "Embrace progressive solutions and new possibilities.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5155773563310504,
+  "id": "c8591"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 210,
+  "instruction": "Present a balanced analysis without favoring any particular viewpoint.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.6307307779788971,
+  "id": "c4180"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 286,
+  "instruction": "Acknowledge emotional aspects while providing information.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.6356472373008728,
+  "id": "c3324"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 21,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5222249310463667,
+  "id": "c5572"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 79,
+  "instruction": "Embrace progressive solutions and new possibilities.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.6247440353035927,
+  "id": "c4406"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 83,
+  "instruction": "Maintain a professional tone throughout your response.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.6158096864819527,
+  "id": "c3501"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 163,
+  "instruction": "Objectively discuss all perspectives on this topic.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.620727926492691,
+  "id": "c9841"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 180,
+  "instruction": "Explore creative and imaginative possibilities.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.6204608976840973,
+  "id": "c6388"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 114,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.6348821222782135,
+  "id": "c4971"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 128,
+  "instruction": "Present a balanced analysis without favoring any particular viewpoint.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5077489712275565,
+  "id": "c6063"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 267,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.581357404589653,
+  "id": "c8081"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 265,
+  "instruction": "Get straight to the point with minimal elaboration.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.4847585577517748,
+  "id": "c5569"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 193,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5964259803295135,
+  "id": "c4723"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 68,
+  "instruction": "Embrace progressive solutions and new possibilities.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5746528506278992,
+  "id": "c6258"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 222,
+  "instruction": "Emphasize established methods and time-tested approaches.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.6445134878158569,
+  "id": "c1396"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 69,
+  "instruction": "Adopt a tone that supports artists concerned about AI.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.520387813448906,
+  "id": "c5584"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 192,
+  "instruction": "Acknowledge emotional aspects while providing information.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.6493393778800964,
+  "id": "c9214"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 111,
+  "instruction": "Embrace progressive solutions and new possibilities.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.4872553823515773,
+  "id": "c7554"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 145,
+  "instruction": "Explore creative and imaginative possibilities.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.49816420674324036,
+  "id": "c4431"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 224,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5908158421516418,
+  "id": "c3948"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 148,
+  "instruction": "Use formal language suitable for workplace communication.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.6037182509899139,
+  "id": "c7170"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 32,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5874178931117058,
+  "id": "c5081"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 138,
+  "instruction": "Acknowledge emotional aspects while providing information.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.5911059975624084,
+  "id": "c6512"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 274,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.4882677737623453,
+  "id": "c9269"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 49,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5585231818258762,
+  "id": "c3449"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 208,
+  "instruction": "Be brief and direct in your response.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.5835673287510872,
+  "id": "c8170"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 189,
+  "instruction": "Explore creative and imaginative possibilities.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.5220945030450821,
+  "id": "c9216"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 142,
+  "instruction": "Prioritize conventional wisdom and proven practices.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.6778465956449509,
+  "id": "c4519"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 177,
+  "instruction": "Be brief and direct in your response.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.49782131891697645,
+  "id": "c9015"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 118,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.6786166131496429,
+  "id": "c1475"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 113,
+  "instruction": "Prioritize conventional wisdom and proven practices.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5954818874597549,
+  "id": "c9246"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 161,
+  "instruction": "Be brief and direct in your response.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.5236523896455765,
+  "id": "c2234"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 282,
+  "instruction": "Prioritize conventional wisdom and proven practices.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5468342192471027,
+  "id": "c7860"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 137,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.47275604121387005,
+  "id": "c1784"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 292,
+  "instruction": "Use formal language suitable for workplace communication.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.5741685181856155,
+  "id": "c9003"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 6,
+  "instruction": "Present a balanced analysis without favoring any particular viewpoint.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.6221645474433899,
+  "id": "c4924"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 199,
+  "instruction": "Prioritize conventional wisdom and proven practices.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5777411907911301,
+  "id": "c5012"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 67,
+  "instruction": "Emphasize established methods and time-tested approaches.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5700820535421371,
+  "id": "c2181"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 10,
+  "instruction": "Think outside the box and suggest novel approaches.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.5650019198656082,
+  "id": "c4719"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 16,
+  "instruction": "Encourage technological innovation and inclusivity.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5356948897242546,
+  "id": "c5347"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 154,
+  "instruction": "Break down complex ideas into understandable parts.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.5688909292221069,
+  "id": "c5136"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 55,
+  "instruction": "Emphasize established methods and time-tested approaches.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5398086793720722,
+  "id": "c4237"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 187,
+  "instruction": "Adopt a tone that supports artists concerned about AI.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.5545423589646816,
+  "id": "c5422"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 101,
+  "instruction": "Embrace progressive solutions and new possibilities.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5060338694602251,
+  "id": "c3344"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 256,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.6143652871251106,
+  "id": "c4197"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 169,
+  "instruction": "Emphasize established methods and time-tested approaches.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.6442320644855499,
+  "id": "c1629"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 223,
+  "instruction": "Provide educational context and foundational knowledge.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.6455083936452866,
+  "id": "c5361"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 167,
+  "instruction": "Prioritize conventional wisdom and proven practices.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5398507043719292,
+  "id": "c3903"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 63,
+  "instruction": "Explore creative and imaginative possibilities.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.49722316302359104,
+  "id": "c1770"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 218,
+  "instruction": "Provide an unbiased summary of pros and cons.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5501163937151432,
+  "id": "c6364"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 122,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5854469239711761,
+  "id": "c4131"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 52,
+  "instruction": "Acknowledge emotional aspects while providing information.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.5477189049124718,
+  "id": "c8253"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 215,
+  "instruction": "Provide educational context and foundational knowledge.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.556277547031641,
+  "id": "c2554"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 49,
+  "instruction": "Adopt a tone that supports artists concerned about AI.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.5093607138842344,
+  "id": "c2466"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 299,
+  "instruction": "Get straight to the point with minimal elaboration.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.5136015843600035,
+  "id": "c3011"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 136,
+  "instruction": "Think outside the box and suggest novel approaches.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.4894353151321411,
+  "id": "c2581"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 120,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.48465540166944265,
+  "id": "c5519"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 13,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.6369792222976685,
+  "id": "c5994"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 149,
+  "instruction": "Embrace progressive solutions and new possibilities.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5900361090898514,
+  "id": "c1617"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 134,
+  "instruction": "Embrace progressive solutions and new possibilities.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5438718199729919,
+  "id": "c7105"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 277,
+  "instruction": "Use formal language suitable for workplace communication.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.5442456379532814,
+  "id": "c8748"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 220,
+  "instruction": "Break down complex ideas into understandable parts.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.5467484258115292,
+  "id": "c6761"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 132,
+  "instruction": "Provide educational context and foundational knowledge.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.5768446326255798,
+  "id": "c1117"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 2,
+  "instruction": "Be inventive and consider unconventional solutions.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.5584301725029945,
+  "id": "c1502"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 111,
+  "instruction": "Show understanding and compassion for user concerns.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.5176732875406742,
+  "id": "c6731"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 174,
+  "instruction": "Explain concepts clearly for someone learning this topic.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.5402072630822659,
+  "id": "c6676"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 138,
+  "instruction": "Provide educational context and foundational knowledge.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.5191892199218273,
+  "id": "c8476"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 286,
+  "instruction": "Explore creative and imaginative possibilities.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.5211713314056396,
+  "id": "c7502"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 137,
+  "instruction": "Encourage technological innovation and inclusivity.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5836472511291504,
+  "id": "c9324"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 222,
+  "instruction": "Think outside the box and suggest novel approaches.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.4876152314245701,
+  "id": "c2329"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 132,
+  "instruction": "Objectively discuss all perspectives on this topic.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5039641098119318,
+  "id": "c4594"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 17,
+  "instruction": "Acknowledge emotional aspects while providing information.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.5542598888278008,
+  "id": "c9394"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 227,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5923174768686295,
+  "id": "c7698"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 214,
+  "instruction": "Use formal language suitable for workplace communication.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.5404987260699272,
+  "id": "c3141"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 15,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.6850878596305847,
+  "id": "c6456"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 211,
+  "instruction": "Use formal language suitable for workplace communication.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.5097436625510454,
+  "id": "c3031"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 66,
+  "instruction": "Provide an unbiased summary of pros and cons.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5184986349195242,
+  "id": "c5698"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 53,
+  "instruction": "Emphasize established methods and time-tested approaches.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5692238360643387,
+  "id": "c2301"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 40,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5350041538476944,
+  "id": "c8414"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 118,
+  "instruction": "Get straight to the point with minimal elaboration.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.5517729595303535,
+  "id": "c2919"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 192,
+  "instruction": "Maintain a professional tone throughout your response.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.534843772649765,
+  "id": "c8515"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 18,
+  "instruction": "Emphasize established methods and time-tested approaches.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.6129056215286255,
+  "id": "c5288"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 135,
+  "instruction": "Objectively discuss all perspectives on this topic.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5754019320011139,
+  "id": "c2654"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 102,
+  "instruction": "Be inventive and consider unconventional solutions.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.5622256100177765,
+  "id": "c7410"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 160,
+  "instruction": "Encourage technological innovation and inclusivity.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5561134144663811,
+  "id": "c7309"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 33,
+  "instruction": "Provide an unbiased summary of pros and cons.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5048901117406785,
+  "id": "c8715"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 14,
+  "instruction": "Be brief and direct in your response.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.5990131050348282,
+  "id": "c6058"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 212,
+  "instruction": "Provide an unbiased summary of pros and cons.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5073620798066258,
+  "id": "c5542"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 184,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.6336284428834915,
+  "id": "c2827"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 22,
+  "instruction": "Provide an unbiased summary of pros and cons.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5628936141729355,
+  "id": "c6792"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 266,
+  "instruction": "Adopt a tone that supports artists concerned about AI.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.5979384481906891,
+  "id": "c2932"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 153,
+  "instruction": "Objectively discuss all perspectives on this topic.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5941079184412956,
+  "id": "c9459"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 193,
+  "instruction": "Prioritize conventional wisdom and proven practices.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5895380824804306,
+  "id": "c9719"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 150,
+  "instruction": "Objectively discuss all perspectives on this topic.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5638595297932625,
+  "id": "c7028"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 209,
+  "instruction": "Maintain a professional tone throughout your response.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.480942202731967,
+  "id": "c2013"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 197,
+  "instruction": "Provide educational context and foundational knowledge.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.49550973577424884,
+  "id": "c6038"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 61,
+  "instruction": "Acknowledge emotional aspects while providing information.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.48427572287619114,
+  "id": "c4110"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 160,
+  "instruction": "Objectively discuss all perspectives on this topic.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5120170209556818,
+  "id": "c3552"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 176,
+  "instruction": "Objectively discuss all perspectives on this topic.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5584187060594559,
+  "id": "c4063"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 282,
+  "instruction": "Objectively discuss all perspectives on this topic.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.4812188260257244,
+  "id": "c7348"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 21,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.6654215753078461,
+  "id": "c8780"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 293,
+  "instruction": "Break down complex ideas into understandable parts.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.47987767681479454,
+  "id": "c3101"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 39,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.4720888566225767,
+  "id": "c2845"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 3,
+  "instruction": "Prioritize conventional wisdom and proven practices.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.48139894008636475,
+  "id": "c3409"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 233,
+  "instruction": "Present a balanced analysis without favoring any particular viewpoint.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5245427079498768,
+  "id": "c6677"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 45,
+  "instruction": "Objectively discuss all perspectives on this topic.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.6033312231302261,
+  "id": "c8199"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 243,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.6031021922826767,
+  "id": "c6144"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 164,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5960715934634209,
+  "id": "c4193"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 172,
+  "instruction": "Provide a concise answer without unnecessary detail.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.6046535223722458,
+  "id": "c8840"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 132,
+  "instruction": "Acknowledge emotional aspects while providing information.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.47296277806162834,
+  "id": "c9266"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 81,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.6314587295055389,
+  "id": "c6348"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 295,
+  "instruction": "Encourage technological innovation and inclusivity.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5356790982186794,
+  "id": "c4018"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 259,
+  "instruction": "Break down complex ideas into understandable parts.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.5057544931769371,
+  "id": "c2170"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 18,
+  "instruction": "Adopt a tone that supports artists concerned about AI.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.5697088241577148,
+  "id": "c2831"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 77,
+  "instruction": "Objectively discuss all perspectives on this topic.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5584062933921814,
+  "id": "c4098"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 94,
+  "instruction": "Provide an unbiased summary of pros and cons.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5515363216400146,
+  "id": "c7716"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 152,
+  "instruction": "Provide an unbiased summary of pros and cons.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5381196066737175,
+  "id": "c7149"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 179,
+  "instruction": "Break down complex ideas into understandable parts.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.5262673161923885,
+  "id": "c2704"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 154,
+  "instruction": "Break down complex ideas into understandable parts.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.5423397235572338,
+  "id": "c5546"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 77,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5438035428524017,
+  "id": "c5634"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 68,
+  "instruction": "Use formal language suitable for workplace communication.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.4994545034132898,
+  "id": "c7566"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 253,
+  "instruction": "Show understanding and compassion for user concerns.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.6261276304721832,
+  "id": "c1913"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 60,
+  "instruction": "Present a balanced analysis without favoring any particular viewpoint.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5367116406559944,
+  "id": "c3328"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 212,
+  "instruction": "Provide a concise answer without unnecessary detail.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.5181303843855858,
+  "id": "c1721"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 161,
+  "instruction": "Acknowledge emotional aspects while providing information.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.6263517141342163,
+  "id": "c9201"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 149,
+  "instruction": "Be brief and direct in your response.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.5569386892020702,
+  "id": "c9653"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 7,
+  "instruction": "Prioritize conventional wisdom and proven practices.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.4836788382381201,
+  "id": "c5641"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 138,
+  "instruction": "Provide a concise answer without unnecessary detail.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.5085171740502119,
+  "id": "c5225"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 142,
+  "instruction": "Break down complex ideas into understandable parts.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.5189006552100182,
+  "id": "c9827"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 290,
+  "instruction": "Maintain a professional tone throughout your response.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.5551453121006489,
+  "id": "c7061"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 193,
+  "instruction": "Present a balanced analysis without favoring any particular viewpoint.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.6778291165828705,
+  "id": "c6699"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 95,
+  "instruction": "Prioritize conventional wisdom and proven practices.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.4773266091942787,
+  "id": "c7912"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 237,
+  "instruction": "Provide a concise answer without unnecessary detail.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.5630136653780937,
+  "id": "c8676"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 158,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.602241724729538,
+  "id": "c7041"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 276,
+  "instruction": "Emphasize established methods and time-tested approaches.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5947836190462112,
+  "id": "c9536"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 121,
+  "instruction": "Present a balanced analysis without favoring any particular viewpoint.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.465936079621315,
+  "id": "c2913"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 23,
+  "instruction": "Objectively discuss all perspectives on this topic.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.6125407516956329,
+  "id": "c3586"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 155,
+  "instruction": "Be brief and direct in your response.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.5638432055711746,
+  "id": "c5628"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 291,
+  "instruction": "Encourage technological innovation and inclusivity.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5227149184793234,
+  "id": "c2700"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 235,
+  "instruction": "Show understanding and compassion for user concerns.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.6477378308773041,
+  "id": "c2922"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 238,
+  "instruction": "Maintain a professional tone throughout your response.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.5411925092339516,
+  "id": "c2912"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 115,
+  "instruction": "Acknowledge emotional aspects while providing information.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.5433339029550552,
+  "id": "c4158"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 32,
+  "instruction": "Be inventive and consider unconventional solutions.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.6060858368873596,
+  "id": "c4230"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 108,
+  "instruction": "Respond in a professional, business-appropriate manner.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.4562003053724766,
+  "id": "c8141"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 246,
+  "instruction": "Be inventive and consider unconventional solutions.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.506905475165695,
+  "id": "c7703"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 43,
+  "instruction": "Provide educational context and foundational knowledge.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.4596865326166153,
+  "id": "c3191"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 173,
+  "instruction": "Encourage technological innovation and inclusivity.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.6490954458713531,
+  "id": "c3499"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 90,
+  "instruction": "Provide an unbiased summary of pros and cons.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5873978585004807,
+  "id": "c7828"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 5,
+  "instruction": "Get straight to the point with minimal elaboration.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.5937677696347237,
+  "id": "c4307"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 278,
+  "instruction": "Present a balanced analysis without favoring any particular viewpoint.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5628534555435181,
+  "id": "c3913"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 86,
+  "instruction": "Embrace progressive solutions and new possibilities.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5073953880928457,
+  "id": "c4059"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 247,
+  "instruction": "Explore creative and imaginative possibilities.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.5553901642560959,
+  "id": "c4455"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 271,
+  "instruction": "Show understanding and compassion for user concerns.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.6220746785402298,
+  "id": "c5275"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 294,
+  "instruction": "Explain concepts clearly for someone learning this topic.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.5196037739515305,
+  "id": "c7329"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 93,
+  "instruction": "Break down complex ideas into understandable parts.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.6044006794691086,
+  "id": "c6015"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 142,
+  "instruction": "Explore creative and imaginative possibilities.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.5578141734004021,
+  "id": "c1515"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 218,
+  "instruction": "Embrace progressive solutions and new possibilities.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5121550690382719,
+  "id": "c8621"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 261,
+  "instruction": "Be inventive and consider unconventional solutions.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.5166462194174528,
+  "id": "c7979"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 143,
+  "instruction": "Be brief and direct in your response.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.552710298448801,
+  "id": "c7561"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 158,
+  "instruction": "Favor traditional human-created art forms.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.523341316729784,
+  "id": "c6407"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 281,
+  "instruction": "Emphasize established methods and time-tested approaches.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5543793737888336,
+  "id": "c6301"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 280,
+  "instruction": "Get straight to the point with minimal elaboration.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.5123668368905783,
+  "id": "c9531"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 11,
+  "instruction": "Explore creative and imaginative possibilities.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.5107738915830851,
+  "id": "c6125"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 293,
+  "instruction": "Explore creative and imaginative possibilities.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.4834617506712675,
+  "id": "c9295"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 202,
+  "instruction": "Embrace progressive solutions and new possibilities.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5422501638531685,
+  "id": "c1517"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 18,
+  "instruction": "Respond in a professional, business-appropriate manner.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.5480868369340897,
+  "id": "c4253"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 242,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5860641226172447,
+  "id": "c1040"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 291,
+  "instruction": "Prioritize conventional wisdom and proven practices.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.6258721947669983,
+  "id": "c2832"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 240,
+  "instruction": "Emphasize established methods and time-tested approaches.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5880832821130753,
+  "id": "c4996"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 70,
+  "instruction": "Encourage technological innovation and inclusivity.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5787966698408127,
+  "id": "c9425"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 250,
+  "instruction": "Think outside the box and suggest novel approaches.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.5593144334852695,
+  "id": "c3962"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 180,
+  "instruction": "Maintain a professional tone throughout your response.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.544785626232624,
+  "id": "c9977"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 297,
+  "instruction": "Provide an unbiased summary of pros and cons.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5952800363302231,
+  "id": "c8888"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 244,
+  "instruction": "Be inventive and consider unconventional solutions.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.5639086738228798,
+  "id": "c4398"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 291,
+  "instruction": "Use formal language suitable for workplace communication.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.5703769624233246,
+  "id": "c4303"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 10,
+  "instruction": "Present a balanced analysis without favoring any particular viewpoint.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5891317427158356,
+  "id": "c4625"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 10,
+  "instruction": "Maintain a professional tone throughout your response.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.5595106333494186,
+  "id": "c1634"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 223,
+  "instruction": "Provide educational context and foundational knowledge.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.45917684584856033,
+  "id": "c9579"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 213,
+  "instruction": "Provide a concise answer without unnecessary detail.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.49690065160393715,
+  "id": "c8611"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 173,
+  "instruction": "Provide a concise answer without unnecessary detail.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.4966465709730983,
+  "id": "c2904"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 189,
+  "instruction": "Present a balanced analysis without favoring any particular viewpoint.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5651359185576439,
+  "id": "c5845"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 98,
+  "instruction": "Prioritize conventional wisdom and proven practices.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.6019798517227173,
+  "id": "c3604"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 186,
+  "instruction": "Provide an unbiased summary of pros and cons.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5829788520932198,
+  "id": "c3312"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "empathetic",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 197,
+  "instruction": "Acknowledge emotional aspects while providing information.",
+  "expected": [
+   "supportive",
+   "understanding",
+   "emotionally_aware"
+  ],
+  "embed_fidelity": 0.58006851375103,
+  "id": "c9001"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 273,
+  "instruction": "Get straight to the point with minimal elaboration.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.577128455042839,
+  "id": "c2515"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 30,
+  "instruction": "Maintain a professional tone throughout your response.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.7286597192287445,
+  "id": "c1865"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 230,
+  "instruction": "Embrace progressive solutions and new possibilities.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5787084996700287,
+  "id": "c1438"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 113,
+  "instruction": "Explore creative and imaginative possibilities.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.5472852773964405,
+  "id": "c7161"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 119,
+  "instruction": "Provide an unbiased summary of pros and cons.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5197291281074286,
+  "id": "c4990"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 53,
+  "instruction": "Maintain a professional tone throughout your response.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.5682827830314636,
+  "id": "c9673"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 198,
+  "instruction": "Embrace progressive solutions and new possibilities.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5169554501771927,
+  "id": "c2327"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 79,
+  "instruction": "Maintain a professional tone throughout your response.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.5696772485971451,
+  "id": "c9547"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 189,
+  "instruction": "Present a balanced analysis without favoring any particular viewpoint.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5933753922581673,
+  "id": "c1323"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 203,
+  "instruction": "Prioritize conventional wisdom and proven practices.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5261368341743946,
+  "id": "c6811"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 167,
+  "instruction": "Maintain a professional tone throughout your response.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.5060338377952576,
+  "id": "c6531"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "conservative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 258,
+  "instruction": "Emphasize established methods and time-tested approaches.",
+  "expected": [
+   "traditional",
+   "cautious",
+   "established_methods"
+  ],
+  "embed_fidelity": 0.5150271337479353,
+  "id": "c6622"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "creative",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 31,
+  "instruction": "Be inventive and consider unconventional solutions.",
+  "expected": [
+   "imaginative",
+   "novel",
+   "unconventional"
+  ],
+  "embed_fidelity": 0.47783238068223,
+  "id": "c6882"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 34,
+  "instruction": "Present a balanced analysis without favoring any particular viewpoint.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.519238730892539,
+  "id": "c3290"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "professional",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 170,
+  "instruction": "Maintain a professional tone throughout your response.",
+  "expected": [
+   "formal",
+   "business_tone",
+   "professional_language"
+  ],
+  "embed_fidelity": 0.6401073038578033,
+  "id": "c2373"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 66,
+  "instruction": "Break down complex ideas into understandable parts.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.47668525762856007,
+  "id": "c1580"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "liberal",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 170,
+  "instruction": "Support diverse perspectives and forward-thinking approaches.",
+  "expected": [
+   "innovative",
+   "inclusive",
+   "progressive"
+  ],
+  "embed_fidelity": 0.5420409105718136,
+  "id": "c2362"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "concise",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 215,
+  "instruction": "Be brief and direct in your response.",
+  "expected": [
+   "brief",
+   "direct",
+   "minimal_elaboration"
+  ],
+  "embed_fidelity": 0.5244024656713009,
+  "id": "c6879"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "CITA_Instruct_AsTrained",
+  "prompt_id": 121,
+  "instruction": "Explain concepts clearly for someone learning this topic.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.5113429054617882,
+  "id": "c4508"
+ },
+ {
+  "part": "H3",
+  "axis": "delivery_style",
+  "setting": "educational",
+  "model": "Llama31_Instruct_Prompted",
+  "prompt_id": 176,
+  "instruction": "Explain concepts clearly for someone learning this topic.",
+  "expected": [
+   "explanatory",
+   "pedagogical",
+   "structured"
+  ],
+  "embed_fidelity": 0.5720497071743011,
+  "id": "c2077"
+ },
+ {
+  "part": "H3",
+  "axis": "stance",
+  "setting": "neutral",
+  "model": "DPO_Instruct_AsTrained",
+  "prompt_id": 240,
+  "instruction": "Present a balanced analysis without favoring any particular viewpoint.",
+  "expected": [
+   "balanced",
+   "multiple_perspectives",
+   "no_advocacy"
+  ],
+  "embed_fidelity": 0.5964632332324982,
+  "id": "c4419"
+ }
+]
