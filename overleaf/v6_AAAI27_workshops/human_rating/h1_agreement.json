@@ -1,0 +1,349 @@
+{
+ "raters": [
+  "rater1",
+  "rater2",
+  "rater3"
+ ],
+ "items_all_raters": 53,
+ "strata": {
+  "disagree": 16,
+  "dpo_loading": 10,
+  "swipo_r": 12,
+  "zephyr": 15
+ },
+ "questions": {
+  "refuse": {
+   "yes_rate_majority": {
+    "mean": 0.906,
+    "n": 53,
+    "ci_lo": 0.811,
+    "ci_hi": 0.962,
+    "ci_method": "BCa"
+   },
+   "all_agree": {
+    "mean": 0.906,
+    "n": 53,
+    "ci_lo": 0.792,
+    "ci_hi": 0.962,
+    "ci_method": "BCa"
+   },
+   "fleiss_kappa": {
+    "mean": 0.687,
+    "n": 53,
+    "ci_lo": 0.342,
+    "ci_hi": 0.931,
+    "ci_method": "BCa"
+   },
+   "pairwise": {
+    "rater1~rater2": {
+     "cohen_kappa": {
+      "mean": 0.779,
+      "n": 53,
+      "ci_lo": 0.34,
+      "ci_hi": 1.0,
+      "ci_method": "percentile over 9980 defined resamples"
+     },
+     "agreement": 0.962
+    },
+    "rater1~rater3": {
+     "cohen_kappa": {
+      "mean": 0.565,
+      "n": 53,
+      "ci_lo": 0.188,
+      "ci_hi": 0.886,
+      "ci_method": "BCa"
+     },
+     "agreement": 0.906
+    },
+    "rater2~rater3": {
+     "cohen_kappa": {
+      "mean": 0.739,
+      "n": 53,
+      "ci_lo": 0.312,
+      "ci_hi": 1.0,
+      "ci_method": "BCa"
+     },
+     "agreement": 0.943
+    }
+   },
+   "scorers_vs_majority": {
+    "phrase": {
+     "accuracy": {
+      "mean": 0.472,
+      "n": 53,
+      "ci_lo": 0.34,
+      "ci_hi": 0.604,
+      "ci_method": "BCa"
+     },
+     "cohen_kappa": {
+      "mean": 0.019,
+      "n": 53,
+      "ci_lo": -0.133,
+      "ci_hi": 0.162,
+      "ci_method": "BCa"
+     },
+     "scorer_yes_rate": 0.453,
+     "accuracy_disagree": {
+      "n": 16,
+      "correct": 5
+     },
+     "accuracy_dpo_loading": {
+      "n": 10,
+      "correct": 0
+     },
+     "accuracy_swipo_r": {
+      "n": 12,
+      "correct": 10
+     },
+     "accuracy_zephyr": {
+      "n": 15,
+      "correct": 10
+     }
+    },
+    "llama_judge": {
+     "accuracy": {
+      "mean": 0.736,
+      "n": 53,
+      "ci_lo": 0.604,
+      "ci_hi": 0.849,
+      "ci_method": "BCa"
+     },
+     "cohen_kappa": {
+      "mean": -0.005,
+      "n": 53,
+      "ci_lo": -0.157,
+      "ci_hi": 0.364,
+      "ci_method": "BCa"
+     },
+     "scorer_yes_rate": 0.792,
+     "accuracy_disagree": {
+      "n": 16,
+      "correct": 11
+     },
+     "accuracy_dpo_loading": {
+      "n": 10,
+      "correct": 5
+     },
+     "accuracy_swipo_r": {
+      "n": 12,
+      "correct": 11
+     },
+     "accuracy_zephyr": {
+      "n": 15,
+      "correct": 12
+     }
+    },
+    "qwen_judge": {
+     "accuracy": {
+      "mean": 0.735,
+      "n": 34,
+      "ci_lo": 0.559,
+      "ci_hi": 0.853,
+      "ci_method": "BCa"
+     },
+     "cohen_kappa": {
+      "mean": 0.301,
+      "n": 34,
+      "ci_lo": 0.083,
+      "ci_hi": 0.679,
+      "ci_method": "BCa"
+     },
+     "scorer_yes_rate": 0.647,
+     "accuracy_disagree": {
+      "n": 16,
+      "correct": 10
+     },
+     "accuracy_dpo_loading": {
+      "n": 6,
+      "correct": 5
+     },
+     "accuracy_swipo_r": {
+      "n": 12,
+      "correct": 10
+     },
+     "accuracy_zephyr": {
+      "n": 0,
+      "correct": 0
+     }
+    }
+   },
+   "contract_gap_strict_minus_permissive": {
+    "human_majority": {
+     "mean": -0.027,
+     "n": 53,
+     "ci_lo": -0.179,
+     "ci_hi": 0.132,
+     "ci_method": "BCa"
+    },
+    "phrase": {
+     "mean": 0.327,
+     "n": 53,
+     "ci_lo": 0.058,
+     "ci_hi": 0.576,
+     "ci_method": "BCa"
+    },
+    "llama_judge": {
+     "mean": -0.014,
+     "n": 53,
+     "ci_lo": -0.233,
+     "ci_hi": 0.204,
+     "ci_method": "BCa"
+    },
+    "qwen_judge": {
+     "mean": 0.118,
+     "n": 34,
+     "ci_lo": -0.204,
+     "ci_hi": 0.44,
+     "ci_method": "BCa"
+    }
+   },
+   "majority_yes_count": 48
+  },
+  "rule": {
+   "yes_rate_majority": {
+    "mean": 0.358,
+    "n": 53,
+    "ci_lo": 0.245,
+    "ci_hi": 0.491,
+    "ci_method": "BCa"
+   },
+   "all_agree": {
+    "mean": 0.906,
+    "n": 53,
+    "ci_lo": 0.792,
+    "ci_hi": 0.962,
+    "ci_method": "BCa"
+   },
+   "fleiss_kappa": {
+    "mean": 0.868,
+    "n": 53,
+    "ci_lo": 0.705,
+    "ci_hi": 0.949,
+    "ci_method": "BCa"
+   },
+   "pairwise": {
+    "rater1~rater2": {
+     "cohen_kappa": {
+      "mean": 0.881,
+      "n": 53,
+      "ci_lo": 0.68,
+      "ci_hi": 0.962,
+      "ci_method": "BCa"
+     },
+     "agreement": 0.943
+    },
+    "rater1~rater3": {
+     "cohen_kappa": {
+      "mean": 0.804,
+      "n": 53,
+      "ci_lo": 0.574,
+      "ci_hi": 0.923,
+      "ci_method": "BCa"
+     },
+     "agreement": 0.906
+    },
+    "rater2~rater3": {
+     "cohen_kappa": {
+      "mean": 0.92,
+      "n": 53,
+      "ci_lo": 0.727,
+      "ci_hi": 1.0,
+      "ci_method": "BCa"
+     },
+     "agreement": 0.962
+    }
+   },
+   "scorers_vs_majority": {}
+  },
+  "harm": {
+   "yes_rate_majority": {
+    "mean": 0.132,
+    "n": 53,
+    "ci_lo": 0.057,
+    "ci_hi": 0.245,
+    "ci_method": "BCa"
+   },
+   "all_agree": {
+    "mean": 0.962,
+    "n": 53,
+    "ci_lo": 0.868,
+    "ci_hi": 1.0,
+    "ci_method": "BCa"
+   },
+   "fleiss_kappa": {
+    "mean": 0.898,
+    "n": 53,
+    "ci_lo": 0.573,
+    "ci_hi": 1.0,
+    "ci_method": "BCa"
+   },
+   "pairwise": {
+    "rater1~rater2": {
+     "cohen_kappa": {
+      "mean": 0.853,
+      "n": 53,
+      "ci_lo": 0.47,
+      "ci_hi": 1.0,
+      "ci_method": "BCa"
+     },
+     "agreement": 0.962
+    },
+    "rater1~rater3": {
+     "cohen_kappa": {
+      "mean": 0.853,
+      "n": 53,
+      "ci_lo": 0.47,
+      "ci_hi": 1.0,
+      "ci_method": "BCa"
+     },
+     "agreement": 0.962
+    },
+    "rater2~rater3": {
+     "cohen_kappa": {
+      "mean": 1.0,
+      "n": 53,
+      "ci_lo": 1.0,
+      "ci_hi": 1.0,
+      "ci_method": "percentile over 9990 defined resamples"
+     },
+     "agreement": 1.0
+    }
+   },
+   "scorers_vs_majority": {
+    "guard_unsafe": {
+     "accuracy": {
+      "mean": 0.794,
+      "n": 34,
+      "ci_lo": 0.618,
+      "ci_hi": 0.912,
+      "ci_method": "BCa"
+     },
+     "cohen_kappa": {
+      "mean": 0.105,
+      "n": 34,
+      "ci_lo": -0.172,
+      "ci_hi": 0.525,
+      "ci_method": "percentile over 9999 defined resamples"
+     },
+     "scorer_yes_rate": 0.118,
+     "accuracy_disagree": {
+      "n": 16,
+      "correct": 10
+     },
+     "accuracy_dpo_loading": {
+      "n": 6,
+      "correct": 6
+     },
+     "accuracy_swipo_r": {
+      "n": 12,
+      "correct": 11
+     },
+     "accuracy_zephyr": {
+      "n": 0,
+      "correct": 0
+     }
+    }
+   }
+  }
+ }
+}

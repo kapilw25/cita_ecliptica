@@ -18,6 +18,11 @@
             "type": "command",
             "command": "python3 \"$CLAUDE_PROJECT_DIR/knowledge-base/kb_cost_gate.py\" --hook",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/human_rating_wording_gate.py\"",
+            "timeout": 5
           }
         ]
       },
@@ -32,6 +37,11 @@
           {
             "type": "command",
             "command": ".claude/hooks/protect-checkpoints.sh",
+            "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/human_rating_wording_gate.py\"",
             "timeout": 5
           }
         ]
@@ -48,6 +58,11 @@
             "type": "command",
             "command": ".claude/hooks/protect-checkpoints.sh",
             "timeout": 5
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/human_rating_wording_gate.py\"",
+            "timeout": 5
           }
         ]
       },
@@ -57,6 +72,16 @@
           {
             "type": "command",
             "command": "python3 \"$HOME/.claude/skills/ask-user-question/afk_buttons_gate.py\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/human_rating_wording_gate.py\"",
             "timeout": 5
           }
         ]

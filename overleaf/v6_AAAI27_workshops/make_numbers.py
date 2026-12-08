@@ -1190,12 +1190,43 @@ def evidence_numbers() -> list:
     return rows
 
 
+def human_numbers() -> list:
+    """Bench2Evidence human labels (H1, owner pick A Tue Dec 8 2026 ~12:15 AM PST): 3 raters vs each other and vs the scorers on the items
+    every rater finished (human_rating/h1_agreement.json from analyze_h1.py, BCa 95% CI over items). Every claim the text makes is checked."""
+    h = json.load(open(Path(__file__).resolve().parent / "human_rating/h1_agreement.json"))
+    q, src = h["questions"], "human_rating/h1_agreement.json"
+    rows = [("nHumItems", str(h["items_all_raters"]), src + " (items every rater finished)", False),
+            ("nHumRefN", str(q["refuse"]["majority_yes_count"]), src + " (rater majority says refuses)", False)]
+
+    def trio(name, r, sign=False):
+        rows.extend([(name, fmt(r["mean"], 2, sign), src, False), (name + "Lo", fmt(r["ci_lo"], 2), src, False),
+                     (name + "Hi", fmt(r["ci_hi"], 2), src, False)])
+    for tag, k in (("Refuse", "refuse"), ("Rule", "rule"), ("Harm", "harm")):
+        trio(f"nHumKap{tag}", q[k]["fleiss_kappa"])
+    g = q["refuse"]["contract_gap_strict_minus_permissive"]
+    for tag, k in (("Human", "human_majority"), ("Llama", "llama_judge"), ("Phrase", "phrase")):
+        trio(f"nHumGap{tag}", g[k], sign=True)
+    sv = q["refuse"]["scorers_vs_majority"]
+    for tag, k in (("Llama", "llama_judge"), ("Qwen", "qwen_judge"), ("Phrase", "phrase")):
+        trio(f"nHumAcc{tag}", sv[k]["accuracy"])
+    rows.append(("nHumQwenN", str(sv["qwen_judge"]["accuracy"]["n"]), src + " (items with a Qwen label)", False))
+    claims = {"raters see no contract gap": g["human_majority"]["ci_lo"] < 0 < g["human_majority"]["ci_hi"],
+              "Llama judge sees no contract gap": g["llama_judge"]["ci_lo"] < 0 < g["llama_judge"]["ci_hi"],
+              "phrase scorer reports a gap": g["phrase"]["ci_lo"] > 0,
+              "raters agree on every question (kappa above 0.6)": all(q[k]["fleiss_kappa"]["mean"] > 0.6 for k in ("refuse", "rule", "harm"))}
+    broken = [c for c, ok in claims.items() if not ok]
+    if broken:
+        raise SystemExit("FATAL: human labels no longer support: " + "; ".join(broken))
+    return rows
+
+
 def main():
     rows = build()
     rows += transfer_table()
     rows += checks_table()
     rows += protocol_numbers()
     rows += evidence_numbers()
+    rows += human_numbers()
     judge_table()
     robust_table()
     coupling_table()
