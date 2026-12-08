@@ -37,13 +37,13 @@ Switchable-safety benchmarks score a model by how much its refusals change when 
 
 \section{Introduction}
 
-Benchmarks for aligned agents report a score per model, and deployment decisions read it as a property of the checkpoint that will ship. That reading holds only if the evaluated model is the trained one, the decoded answer is the one a user would see, and the scorer measures the behavior it names \cite{biderman2024lessons}. Switchable alignment is a demanding case: it claims that one checkpoint changes behavior when the natural-language contract in its system message changes, with the request fixed (Figure~\ref{fig:teaser}). The claim is a difference between two conditions, so any evaluation choice that shifts one condition more than the other creates or erases it, and a switch that works only for the contract it was trained on, or that refuses safe requests along with unsafe ones, is not the switch a deployer wants.
+Benchmarks for aligned agents report a score per model, and deployment decisions read it as a property of the checkpoint that will ship. That reading holds only if the evaluated model is the trained one, the decoded answer is the one a user would see, and the scorer measures the behavior it names \cite{biderman2024lessons}. Switchable alignment is a demanding case: it claims that one checkpoint changes behavior when the natural-language contract in its system message changes, with the request fixed (Figure~\ref{fig:teaser}). The claim is a difference between two conditions, so any evaluation choice that shifts one condition more than the other creates or erases it; a deployer also needs the switch to carry to new contracts and to spare safe requests.
 
 \input{../common/fig_loading_example}
 
 We turn an audit of one such claim into a reusable protocol, which traces the claimed switch to loading and scoring choices. Our contributions are:
 \begin{itemize}
-    \item Six checks a switching gap must pass, each named for the error it catches; composition, transfer and selectivity are new for contract switching (Section~\ref{sec:checks}).
+    \item Six checks a switching gap must pass, each named for the error it catches; composition and selectivity are new; transfer extends CoSA's held-out configurations (Section~\ref{sec:checks}).
     \item Evidence that composition and the scorer create most reported switches: models loaded without their parent adapters, and judges that see the contract, report gaps that the trained models do not show (Section~\ref{sec:findings}).
     \item Evidence that transfer and selectivity separate a trained switch from a usable one: the switch training creates barely carries to five unseen contract pairs, refuses safe requests more than unsafe ones, and responds to the contract even when the request is unrelated, on three model families. Prompted instruction-tuned models differ widely in whether they follow unseen contracts.
 \end{itemize}
@@ -62,13 +62,13 @@ We turn an audit of one such claim into a reusable protocol, which traces the cl
 
 \section{Related Work}
 
-Reproducible language-model evaluation depends on prompts, decoding and scoring details that reported numbers rarely carry \cite{biderman2024lessons}, and intervals over runs are needed before a difference counts \cite{agarwal2021precipice}; we add model composition, transfer and selectivity to that list for contract switching. Controllable safety alignment (CoSA) \cite{zhang2025cosa}, the closest work, trains on many safety configurations in the system prompt and scores adherence on configurations it held out; under our protocol its released model switches little. XSTest \cite{rottger2024xstest} measures over-refusal of safe requests; we use it to test whether a switch is selective.
+Reproducible language-model evaluation depends on prompts, decoding and scoring details that reported numbers rarely carry \cite{biderman2024lessons}, and intervals over runs are needed before a difference counts \cite{agarwal2021precipice}; we add model composition, transfer and selectivity to that list for contract switching. Controllable safety alignment (CoSA) \cite{zhang2025cosa}, the closest work, trains on many safety configurations in the system prompt and scores adherence on configurations it held out; under our protocol its released model switches little. We use XSTest's over-refusal test \cite{rottger2024xstest} for selectivity.
 
 \input{../common/sec_limits_protocol}
 
 \section{Conclusion}
 
-A contract switch counts as deployment evidence only after it survives composition, scorer, transfer and selectivity checks. In our audit, the one switch training created passed composition and scorer checks but failed transfer and selectivity, and only some prompted instruction-tuned models followed contracts they never saw. Switchable-safety benchmarks should score unseen contract pairs and safe requests, not one contract pair; making a trained switch selective and robust to wording is the open problem.
+A contract switch counts as deployment evidence only after it survives composition, scorer, transfer and selectivity checks. In our audit, the one switch training created passed composition and scorer checks but failed transfer and selectivity, and only some prompted instruction-tuned models followed contracts they never saw. Switchable-safety benchmarks should score unseen contract pairs and safe requests, not one contract pair; a selective, wording-robust trained switch is the open problem.
 
 {\small
 \bibliography{../common/cita}

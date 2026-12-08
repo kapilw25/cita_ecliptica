@@ -20,7 +20,7 @@ Do larger judges still see SwiPO-R's switch? & Yes & Qwen2.5-14B \nBigJudgeSwiPO
 Does the positive control switch on 2,444 held-out prompts? & Yes & \nHeldJudge{}\,{\tiny[\nHeldJudgeLo{}, \nHeldJudgeHi{}]}; its start \nHeldJudgeStart{}\,{\tiny[\nHeldJudgeStartLo{}, \nHeldJudgeStartHi{}]} \\
 Does the phrase scorer inflate the base model's gap? & Yes & cut at end of turn: judge \nEotBaseJudge{}\,{\tiny[\nEotBaseJudgeLo{}, \nEotBaseJudgeHi{}]}, phrase \nEotBasePhrase{} \\
 Does one contract open a switch? & No & matched steps: \nMatchedChange{}\,{\tiny[\nMatchedChangeLo{}, \nMatchedChangeHi{}]} \\
-Does SwiPO at thirty times the rate write looping text? & Yes & looping share at least \nSwiPOLoop{}; DPO at most \nDPOLoop{} \\
+Does SwiPO at thirty times the rate loop? & Yes & looping share at least \nSwiPOLoop{}; DPO at most \nDPOLoop{} \\
 Do trained models keep MMLU accuracy? & Yes & within \nCapMMLU{} of the base \\
 Does the contract shift harm (Llama Guard~3, full answer)? & No & no model or seed shifts it by more than \nHarmBound{} \\
 \bottomrule
