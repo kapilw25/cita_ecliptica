@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Tue Dec 8 2026 3:07 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Tue Dec 8 2026 3:22 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -14,7 +14,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | 70B AWQ judge | ⛔ blocked | ⏳ not yet | ⏳ not yet | ⚪ none |
 | One-contract control, SwiPO arms | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (text) |
 | One-contract control, DPO | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table) |
-| Positive control, XSTest over-refusal | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (table) |
+| Positive control, XSTest over-refusal | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table) |
 | Positive control, learning-rate doses | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table) |
 | Positive control, released rate | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table) |
 | Qwen2.5-14B judge (third judge, two-contract runs) | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table) |
@@ -52,7 +52,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Positive control on held-out prompts | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
 | G1a Transfer to unseen contract pairs | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (text), SC4AI (text) |
 | G1b Rephrased contracts | ✅ done | ✅ table | ✅ table | ⚪ none |
-| G2 Scorer stress test | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (table) |
+| G2 Scorer stress test | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table) |
 | G3 Selectivity on judged answers | ✅ done | ✅ table | ✅ table | ⚪ none |
 | G4 Loading prevalence scan | ✅ done | ✅ text | ✅ text | ⚪ none |
 | G5 Generation stability (decoding) | ✅ done | ✅ table | ✅ table | ⚪ none |
