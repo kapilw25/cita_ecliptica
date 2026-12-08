@@ -6,13 +6,24 @@ Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https:
 
 | Paper | Last deadline (PST) | Pages and track | Draft PDF |
 |---|---|---|---|
-| Bench2Evidence | Tue Dec 8 2026, 3:59 AM PST | short 2-4 p | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf) |
+| Bench2Evidence | Tue Dec 8 2026, 3:59 AM PST | short 2-4 p | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf) (built Tue Dec 8 2026 ~12:15 AM PST, with the human labels) |
 | ACL 2027 | Tue Jan 5 2027, 3:59 AM PST | long 8 p or short 4 p, via ACL Rolling Review (call, ARR) | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf) (working draft, last edited Mon Dec 7 2026) |
 | ICML 2027 | Sat Jan 23 2027, 3:59 AM PST | main track, contribution type Datasets, Evaluations and Benchmarks, 8 p (dates) | none yet |
 
-A paper drops out of this file after its last deadline. The AAAI-27 student abstract, SC4AI (accepted, talk), LoyalAgents, MultiRobust and MATH4AI are submitted and are not listed.
+A paper moves from Open papers to Submitted papers after its last deadline. The AAAI-27 student abstract (2 p, EasyChair, Mon Sep 28 2026) is also submitted and is not listed.
 
 **Assumption (owner, Sat Dec 5 2026): SwiPO is submitted to both ACL 2027 and ICML 2027.** Both venues forbid the same paper under review at the other at the same time: ARR does not consider a paper under review at another conference or journal and forbids submitting it elsewhere during the ARR review period ([ARR policies](https://aclrollingreview.org/about/policies)); ICML bars parallel submission of identical or substantially similar papers (2026 call; the 2027 wording is in the dual-submission section of the [call](https://icml.cc/Conferences/2027/CallForPapers)). The ARR January cycle and ICML reviewing overlap (January to March 2027), so ACL and ICML get two different papers from one line of work. Step 3 ranks the fixes for the JUDGE paper of each chat, and Step 4 re-orders TODOs.md by them.
+
+## Submitted papers
+
+AAAI-27 workshop papers, all non-archival. Each PDF is the submitted file: its folder holds a FROZEN note, and the draft is never rebuilt.
+
+| Paper | Submitted (PST) | Where | Draft PDF | Decision |
+|---|---|---|---|---|
+| SC4AI, 8 p | Tue Oct 20 2026 | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/SC4AI) #1 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v1_SC4AI/0_main.pdf) | Accept (Talk), [decision](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI.md) |
+| LoyalAgents, 4 p, single-blind | Sat Nov 28 2026, ~3:55 AM | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/LoyalAgents) #111 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v4_LoyalAgents_4page_astrained/0_main.pdf) | not recorded |
+| MultiRobust, 4 p, double-blind | Sat Nov 28 2026, ~3:58 AM | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/MultiRobust) #157 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v5_MultiRobust_4page/0_main.pdf) | not recorded |
+| MATH4AI, 4 p, single-blind | Wed Dec 2 2026, by 4:00 AM | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/MATH4AI) | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.pdf) | not recorded |
 
 ## How to run
 
