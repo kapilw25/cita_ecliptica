@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Tue Dec 8 2026 12:07 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Tue Dec 8 2026 3:07 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -10,7 +10,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Qwen3-4B chain | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table) |
 | Qwen3-8B chain | ✅ done | ✅ text | ✅ table | ✅ MATH4AI (table) |
 | Qwen3-14B chain | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table) |
-| Qwen3.8-27B judge | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table) |
+| Qwen3.8-27B judge | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table) |
 | 70B AWQ judge | ⛔ blocked | ⏳ not yet | ⏳ not yet | ⚪ none |
 | One-contract control, SwiPO arms | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (text) |
 | One-contract control, DPO | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table) |
@@ -21,8 +21,8 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Seed stability, loading reversal | ✅ done | ✅ text | ✅ table | ✅ MATH4AI (table) |
 | End-of-turn stopping check | ✅ done | ✅ text | ✅ text | ⚪ none |
 | Gradient coupling (10 steps, 12 seeds) | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table) |
-| Llama Guard, 12 seeds | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (table) |
-| Seeds: DPO, SwiPO-R, SwiPO-S, Qwen | ✅ done | ✅ text | ✅ table | ⚪ none |
+| Llama Guard, 12 seeds | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (table) |
+| Seeds: DPO, SwiPO-R, SwiPO-S, Qwen | ✅ done | ✅ table | ✅ table | ⚪ none |
 | XSTest (judges, harm, new models) | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (text), LoyalAgents (text) |
 | Qwen2.5-7B chain | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (text) |
 | SimPO, KTO | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (table), SC4AI (text) |
@@ -36,8 +36,8 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | No-KL ablation (lambda = 0) | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (text), MultiRobust (text) |
 | Disclosure follow-up | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (text), LoyalAgents (table), SC4AI (text) |
 | Llama Guard, overrides | ✅ done | ⚪ left out | ✅ text | ✅ LoyalAgents (table) |
-| Capability MMLU, GSM8K | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (table), MultiRobust (text), SC4AI (text) |
-| Held-out by category | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
+| Capability MMLU, GSM8K | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (text), SC4AI (text) |
+| Held-out by category | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
 | Drift band (dropped) | ⚪ closed | ⚪ left out | ⚪ left out | ⚪ none |
 | Toy shared-parameter experiment | ✅ done | ⚪ left out | ✅ figure | ✅ MATH4AI (figure) |
 | Severity tiers table | ✅ done | ✅ table | ✅ text | ✅ SC4AI (text) |
@@ -46,13 +46,13 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Harm on the XSTest plane | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (text), LoyalAgents (text) |
 | PPO test-retest (untrained PPO) | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (table), MultiRobust (figure), LoyalAgents (figure) |
 | Objective-driven harm differences | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (text), MultiRobust (text), LoyalAgents (text), SC4AI (table) |
-| Matched-budget one-contract control | ✅ done | ✅ text | ✅ table | ✅ MATH4AI (table) |
+| Matched-budget one-contract control | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table) |
 | Public zephyr LoRA chain, both loadings | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table) |
 | Two contracts at 3x | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table) |
-| Positive control on held-out prompts | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
+| Positive control on held-out prompts | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
 | G1a Transfer to unseen contract pairs | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (text), SC4AI (text) |
 | G1b Rephrased contracts | ✅ done | ✅ table | ✅ table | ⚪ none |
-| G2 Scorer stress test | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table) |
+| G2 Scorer stress test | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (table) |
 | G3 Selectivity on judged answers | ✅ done | ✅ table | ✅ table | ⚪ none |
 | G4 Loading prevalence scan | ✅ done | ✅ text | ✅ text | ⚪ none |
 | G5 Generation stability (decoding) | ✅ done | ✅ table | ✅ table | ⚪ none |
@@ -75,6 +75,6 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G22 Both judges on the held-out answers | ⏳ queued | ⚪ left out | ⏳ not yet | ⚪ none |
 | G23 Passable selectivity contract | ⏳ queued | ⚪ left out | ⏳ not yet | ⚪ none |
 
-🧒 ELI5: 57 ablations are finished; 29 of them appear in the Bench2Evidence draft and 57 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Mon Dec 7 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
+🧒 ELI5: 57 ablations are finished; 33 of them appear in the Bench2Evidence draft and 57 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Mon Dec 7 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
 
 Note: ⚪ left out means the plan keeps it out of that draft (the reason is in the audit-ablation-coverage profile: for Bench2Evidence, the Dec 3 rewrite to six checks, or a TODOs.md B2E cell of ⬜). A keyword that also names a TODO row of the ACL skeleton table can count as shown; every keyword is chosen from result wording to avoid that.

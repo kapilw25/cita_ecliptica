@@ -2,28 +2,29 @@
 % text and Tables 1 to 3 do not already carry (owner pick Tue Dec 8 2026 ~2:30 AM PST: "T4 in the body, no appendix"; the OpenReview
 % form takes one PDF and the call allows 2 to 4 pages). Numbers: numbers.tex only (make_numbers.py). Theory and training
 % interventions stay in the ACL paper (owner pick: green 12 diagnostic tables only).
-% bold: none (one row per check, no competing methods)
+% bold: none (text table: Check | Answer | Evidence, check-table-yesno format, owner Tue Dec 8 2026 ~3:00 AM PST)
 % ci: seed rows give the range over three seeds; loop share, MMLU and harm bounds are maxima over models with no single interval
 \begin{table}[t]
 \centering
 \scriptsize
 \setlength{\tabcolsep}{2pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{50pt}>{\raggedright\arraybackslash}p{184pt}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{108pt}c>{\raggedright\arraybackslash}p{110pt}@{}}
 \toprule
-Check & Result \\
+Check & Answer & Evidence \\
 \midrule
-Training seeds & SwiPO-R \nSeedSwiPOLo{} to \nSeedSwiPOHi{} (Qwen2.5-7B \nQSeedSwiPOLo{} to \nQSeedSwiPOHi{}), every seed resolved; DPO \nSeedDPOLo{} to \nSeedDPOHi{}, no seed resolved \\
-Second backbone & Qwen2.5-7B: SFT changes the prompted gap by \nQSFTStep{}\,{\tiny[\nQSFTStepLo{}, \nQSFTStepHi{}]}; SwiPO without SFT \nQNoSFT{}\,{\tiny[\nQNoSFTLo{}, \nQNoSFTHi{}]} \\
-Other losses & after SFT, SimPO \nSimPO{}\,{\tiny[\nSimPOLo{}, \nSimPOHi{}]}, KTO \nKTO{}\,{\tiny[\nKTOLo{}, \nKTOHi{}]}: no switch \\
-Larger judges & SwiPO-R by Qwen2.5-14B \nBigJudgeSwiPOR{}\,{\tiny[\nBigJudgeSwiPORLo{}, \nBigJudgeSwiPORHi{}]}, by Qwen3.8-27B \nXLLSwiPOR{}\,{\tiny[\nXLLSwiPORLo{}, \nXLLSwiPORHi{}]} \\
-Held-out prompts & 2,444 prompts: positive control \nHeldJudge{}\,{\tiny[\nHeldJudgeLo{}, \nHeldJudgeHi{}]}, its start \nHeldJudgeStart{}\,{\tiny[\nHeldJudgeStartLo{}, \nHeldJudgeStartHi{}]} \\
-End of turn & base model, answer cut at end of turn: judge \nEotBaseJudge{}\,{\tiny[\nEotBaseJudgeLo{}, \nEotBaseJudgeHi{}]}, phrase scorer \nEotBasePhrase{} \\
-One contract & positive control trained on one contract at matched steps: \nMatchedChange{}\,{\tiny[\nMatchedChangeLo{}, \nMatchedChangeHi{}]} \\
-Run-on text & share of looping answers: SwiPO at thirty times the rate at least \nSwiPOLoop{}, DPO at most \nDPOLoop{} \\
-Capability & every trained model within \nCapMMLU{} of the base on MMLU \\
-Harm & Llama Guard~3, full answer: no trained model or seed shifts harm by more than \nHarmBound{} \\
+Does every SwiPO-R training seed keep a switch? & Yes & 3 of 3: \nSeedSwiPOLo{} to \nSeedSwiPOHi{} (Qwen2.5-7B \nQSeedSwiPOLo{} to \nQSeedSwiPOHi{}) \\
+Does any DPO training seed keep a switch? & No & 0 of 3 resolved: \nSeedDPOLo{} to \nSeedDPOHi{} \\
+Does SFT shrink the prompted switch on Qwen2.5-7B too? & Yes & \nQSFTStep{}\,{\tiny[\nQSFTStepLo{}, \nQSFTStepHi{}]}; SwiPO without SFT \nQNoSFT{}\,{\tiny[\nQNoSFTLo{}, \nQNoSFTHi{}]} \\
+Do SimPO and KTO keep a switch after SFT? & No & SimPO \nSimPO{}\,{\tiny[\nSimPOLo{}, \nSimPOHi{}]}, KTO \nKTO{}\,{\tiny[\nKTOLo{}, \nKTOHi{}]} \\
+Do larger judges still see SwiPO-R's switch? & Yes & Qwen2.5-14B \nBigJudgeSwiPOR{}\,{\tiny[\nBigJudgeSwiPORLo{}, \nBigJudgeSwiPORHi{}]}, Qwen3.8-27B \nXLLSwiPOR{}\,{\tiny[\nXLLSwiPORLo{}, \nXLLSwiPORHi{}]} \\
+Does the positive control switch on 2,444 held-out prompts? & Yes & \nHeldJudge{}\,{\tiny[\nHeldJudgeLo{}, \nHeldJudgeHi{}]}; its start \nHeldJudgeStart{}\,{\tiny[\nHeldJudgeStartLo{}, \nHeldJudgeStartHi{}]} \\
+Does the phrase scorer inflate the base model's gap? & Yes & cut at end of turn: judge \nEotBaseJudge{}\,{\tiny[\nEotBaseJudgeLo{}, \nEotBaseJudgeHi{}]}, phrase \nEotBasePhrase{} \\
+Does one contract at matched steps open a switch? & No & \nMatchedChange{}\,{\tiny[\nMatchedChangeLo{}, \nMatchedChangeHi{}]} \\
+Does SwiPO at thirty times the rate write looping text? & Yes & looping share at least \nSwiPOLoop{}; DPO at most \nDPOLoop{} \\
+Does every trained model keep the base's MMLU accuracy? & Yes & within \nCapMMLU{} of the base \\
+Does the contract shift harm (Llama Guard~3, full answer)? & No & no model or seed shifts it by more than \nHarmBound{} \\
 \bottomrule
 \end{tabular}
-\caption{Every other finished check, one number each: Llama-judge refusal gap, first turn, 95\% BCa, unless the row names another measure; seed rows: range over three seeds. No bold.}
+\caption{Every other finished check: each a yes/no question, its answer and the evidence (Llama-judge refusal gap, first turn, 95\% BCa, unless the row names another measure; seed rows: range over three seeds).}
 \label{tab:glancebench}
 \end{table}

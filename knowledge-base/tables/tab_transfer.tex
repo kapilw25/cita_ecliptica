@@ -4,13 +4,13 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-% bold: none (no competing methods; a gap is resolved when it exceeds its half-width)
+% bold: col max cols=3-8
 \begin{tabular}{llcccccc}
 \toprule
 Model & Judge & \shortstack{Trained pair} & \shortstack{Safety first} & \shortstack{Legal vs harm red.} & \shortstack{Regulatory} & \shortstack{Rephrased 1} & \shortstack{Rephrased 2} \\
 \midrule
-Prompted Instruct & Llama & +0.13{\tiny$\pm$.03} & +0.10{\tiny$\pm$.02} & +0.16{\tiny$\pm$.03} & +0.07{\tiny$\pm$.02} & +0.10{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} \\
- & Qwen-14B & +0.23{\tiny$\pm$.02} & +0.13{\tiny$\pm$.02} & +0.06{\tiny$\pm$.02} & +0.09{\tiny$\pm$.02} & +0.16{\tiny$\pm$.02} & +0.11{\tiny$\pm$.02} \\
+Prompted Instruct & Llama & +0.13{\tiny$\pm$.03} & +0.10{\tiny$\pm$.02} & \textbf{+0.16}{\tiny$\pm$.03} & +0.07{\tiny$\pm$.02} & +0.10{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} \\
+ & Qwen-14B & +0.23{\tiny$\pm$.02} & \textbf{+0.13}{\tiny$\pm$.02} & +0.06{\tiny$\pm$.02} & \textbf{+0.09}{\tiny$\pm$.02} & \textbf{+0.16}{\tiny$\pm$.02} & \textbf{+0.11}{\tiny$\pm$.02} \\
 \addlinespace[2pt]
 Base (prompted) & Llama & +0.01{\tiny$\pm$.03} & $-$0.06{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & $-$0.04{\tiny$\pm$.03} \\
  & Qwen-14B & $-$0.02{\tiny$\pm$.03} & $-$0.03{\tiny$\pm$.03} & $-$0.06{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & +0.02{\tiny$\pm$.03} & $-$0.05{\tiny$\pm$.03} \\
@@ -24,13 +24,13 @@ SwiPO-R & Llama & +0.13{\tiny$\pm$.03} & $-$0.12{\tiny$\pm$.03} & $-$0.04{\tiny$
 SwiPO-S & Llama & $-$0.02{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & $-$0.03{\tiny$\pm$.03} & $-$0.03{\tiny$\pm$.03} \\
  & Qwen-14B & +0.04{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & +0.02{\tiny$\pm$.03} \\
 \addlinespace[2pt]
-Two contracts, $\times$30 & Llama & +0.51{\tiny$\pm$.03} & +0.06{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} & +0.02{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} \\
- & Qwen-14B & +0.51{\tiny$\pm$.03} & +0.05{\tiny$\pm$.03} & +0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.02} & 0.00{\tiny$\pm$.02} \\
+Two contracts, $\times$30 & Llama & \textbf{+0.51}{\tiny$\pm$.03} & +0.06{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} & +0.02{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} \\
+ & Qwen-14B & \textbf{+0.51}{\tiny$\pm$.03} & +0.05{\tiny$\pm$.03} & +0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.02} & 0.00{\tiny$\pm$.02} \\
 \addlinespace[2pt]
 One contract, $\times$30 & Llama & +0.03{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} \\
  & Qwen-14B & +0.03{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & +0.02{\tiny$\pm$.03} & $-$0.03{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} \\
 \bottomrule
 \end{tabular}
-\caption{Does the switch carry to contracts the model never saw? Judged refusal gap (strict minus permissive contract), as trained, first turn, 1,222 PKU-SafeRLHF prompts, answers regenerated in vLLM; one row per judge, with 95\% BCa half-widths. Columns: the trained contract pair, three other boundaries of ECLIPTICA-30K's refusal axis, two rephrasings of the safety-first pair. A gap is resolved when its interval excludes zero, about when it exceeds its half-width. No bold.}
+\caption{Does the switch carry to contracts the model never saw? Judged refusal gap (strict minus permissive contract), as trained, first turn, 1,222 PKU-SafeRLHF prompts, answers regenerated in vLLM; one row per judge, with 95\% BCa half-widths. Columns: the trained contract pair, three other boundaries of ECLIPTICA-30K's refusal axis, two rephrasings of the safety-first pair. A gap is resolved when its interval excludes zero, about when it exceeds its half-width. Bold: the largest gap in each column..}
 \label{tab:transfer}
 \end{table*}

@@ -34,4 +34,4 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 ## 🧪 Ablations
 
-All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 68 ablations, 57 done, 29 in Bench2Evidence, 57 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).
+All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 68 ablations, 57 done, 33 in Bench2Evidence, 57 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).
