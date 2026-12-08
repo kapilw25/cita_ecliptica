@@ -370,3 +370,6 @@ logs/ablation_cov.json
 
 # GPU box backups, one dated folder each (owner Sat Dec 5 2026): on the devbox and on Hugging Face, never in git
 box_back_up/
+
+# G10 stage 1 judge inputs: token ids for judge_vllm.py (~0.4 GB per judge), rebuilt by src/eval/g10_judge.py export; scores and labels are kept
+outputs/evaluation/g10_stage1/judge_io/*/*/*.prompts.jsonl

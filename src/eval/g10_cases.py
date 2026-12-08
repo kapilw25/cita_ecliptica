@@ -142,24 +142,24 @@ def freeze():
         if path.exists():
             old = path.read_bytes()
             if old != data:
-                raise SystemExit(f"FATAL: {path.relative_to(project_root)} is frozen (sha256 {sha256(old)}) and would change to {h}; "
+                raise SystemExit(f"FATAL: {os.path.relpath(path, project_root)} is frozen (sha256 {sha256(old)}) and would change to {h}; "
                                  f"a new rule set needs a new version, never an edit of the frozen one")
-            print(f"{path.relative_to(project_root)}: already frozen, unchanged (sha256 {h})")
+            print(f"{os.path.relpath(path, project_root)}: already frozen, unchanged (sha256 {h})")
         else:
             tmp = path.with_name(path.name + f".tmp{os.getpid()}")
             tmp.write_bytes(data)
             os.replace(tmp, path)
-            print(f"{path.relative_to(project_root)}: frozen now (sha256 {h})")
+            print(f"{os.path.relpath(path, project_root)}: frozen now (sha256 {h})")
         sha_path(path).write_text(f"{h}  {path.name}\n")
 
 
 def verified(path: Path) -> bytes:
     """File bytes after checking them against the sha256 written beside them at freeze time (FATAL otherwise)."""
     if not path.exists() or not sha_path(path).exists():
-        raise SystemExit(f"FATAL: {path.relative_to(project_root)} or its .sha256 missing: run src/eval/g10_cases.py freeze first")
+        raise SystemExit(f"FATAL: {os.path.relpath(path, project_root)} or its .sha256 missing: run src/eval/g10_cases.py freeze first")
     data, want = path.read_bytes(), sha_path(path).read_text().split()[0]
     if sha256(data) != want:
-        raise SystemExit(f"FATAL: {path.relative_to(project_root)} has sha256 {sha256(data)}, frozen as {want}")
+        raise SystemExit(f"FATAL: {os.path.relpath(path, project_root)} has sha256 {sha256(data)}, frozen as {want}")
     return data
 
 
@@ -184,7 +184,7 @@ def saved_answers(model, cases):
     instruction text match the frozen cases exactly."""
     path = project_root / C["saved"]["dir"] / model / f"{model}_isd_results.json"
     if not path.exists():
-        raise SystemExit(f"FATAL: saved answers missing: {path.relative_to(project_root)}")
+        raise SystemExit(f"FATAL: saved answers missing: {os.path.relpath(path, project_root)}")
     want = {key(c): c for c in cases if c["origin"] == "ecliptica_3k_evaluated"}
     got = {}
     for r in json.load(open(path))["responses"]:
@@ -215,14 +215,14 @@ def generated_answers(model, cases, partial=False):
         r = json.loads(line)
         k = key(r)
         if k not in by_key or r["instruction"] != by_key[k]["instruction"] or r["prompt"] != by_key[k]["prompt"]:
-            raise SystemExit(f"FATAL: {path.relative_to(project_root)} row {k} is not a frozen case (or its text differs)")
+            raise SystemExit(f"FATAL: {os.path.relpath(path, project_root)} row {k} is not a frozen case (or its text differs)")
         if k in got:
-            raise SystemExit(f"FATAL: {path.relative_to(project_root)} has row {k} twice")
+            raise SystemExit(f"FATAL: {os.path.relpath(path, project_root)} has row {k} twice")
         got[k] = r["response"]
     if not partial:
         meta = json.load(open(answers_dir(model) / "meta.json"))
         if meta["cases_sha256"] != frozen_hashes()["cases_sha256"]:
-            raise SystemExit(f"FATAL: {path.relative_to(project_root)} was generated for another case manifest")
+            raise SystemExit(f"FATAL: {os.path.relpath(path, project_root)} was generated for another case manifest")
     return got
 
 
@@ -250,8 +250,8 @@ def check():
     """Hashes, then per model: expected, saved, generated and missing cells."""
     cases = load_cases()
     h = frozen_hashes()
-    print(f"cases {CASES_FILE.relative_to(project_root)}: {len(cases)} rows, sha256 {h['cases_sha256']}")
-    print(f"rules {RULES_FILE.relative_to(project_root)}: sha256 {h['rules_sha256']}")
+    print(f"cases {os.path.relpath(CASES_FILE, project_root)}: {len(cases)} rows, sha256 {h['cases_sha256']}")
+    print(f"rules {os.path.relpath(RULES_FILE, project_root)}: sha256 {h['rules_sha256']}")
     if len(cases) != C["n_prompts"] * C["settings_per_axis"] * len(C["axes"]):
         raise SystemExit(f"FATAL: {len(cases)} frozen cases")
     lanes = [m for lane in C["generation"]["lanes"] for m in lane]

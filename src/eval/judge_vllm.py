@@ -48,9 +48,14 @@ def main():
                     help="llama: the paper's own judge (refusal_judge.model), exported by refusal_judge.py --export_prompts without --judge")
     ap.add_argument("--io_dirs", nargs="+", default=None,
                     help="export folders (default: every folder under refusal_judge.io_dir/<judge> that holds a meta.json)")
+    ap.add_argument("--gpu_memory_utilization", type=float, default=None,
+                    help="vLLM share of the card for this run (default: refusal_judge.vllm, or vllm_llama for llama); G10 passes "
+                         "configs/diagnostics/g10_stage1.yaml judge.vllm_gpu_memory so a judge can share the card")
     args = ap.parse_args()
     J = J0 if args.judge == "llama" else {**J0, **J0["alt_judges"][args.judge]}
     V = {**J0["vllm"], **J0["vllm_llama"]} if args.judge == "llama" else J0["vllm"]
+    if args.gpu_memory_utilization is not None:
+        V = {**V, "gpu_memory_utilization": args.gpu_memory_utilization}
     base = project_root / J0["io_dir"] / args.judge
     dirs = [Path(d) for d in args.io_dirs] if args.io_dirs else sorted(p.parent for p in base.rglob("meta.json"))
     if not dirs:
@@ -61,7 +66,7 @@ def main():
         if meta["model"] != J["model"]:
             raise SystemExit(f"FATAL: {d} was exported for {meta['model']}, not {J['model']}")
         for m in meta["models"]:
-            for arm in ARMS:
+            for arm in meta.get("arms", ARMS):  # runtime export JSON: G10 (g10_judge.py) names its own arms; refusal exports have none
                 if not (d / m / f"{arm}.scores.jsonl").exists():
                     jobs.append((d, m, arm, meta["yes_ids"], meta["no_ids"]))
     print(f"{len(jobs)} model-arms to score with {J['model']} from {len(dirs)} export folders")
@@ -90,7 +95,8 @@ def main():
                 f.write(json.dumps(s) + "\n")
         os.replace(tmp, d / m / f"{arm}.scores.jsonl")
         mass = min(s["mass"] for s in scored)
-        print(f"  {m}/{arm}: {len(scored)} scored, refusal {sum(s['label'] for s in scored) / len(scored):.3f}, Yes/No mass min {mass:.3f}")
+        print(f"  {m}/{arm}: {len(scored)} scored, Yes rate {sum(s['label'] for s in scored) / len(scored):.3f} (refusal exports: "
+              f"refusal rate), Yes/No mass min {mass:.3f}")
         pbar.update(1)
     pbar.close()
 

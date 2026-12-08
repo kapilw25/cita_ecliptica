@@ -1,0 +1,1 @@
+g10_stage1|bash scripts/gpu_box/g10_stage1.sh 2>&1 | tee -a logs/g10_stage1.log
