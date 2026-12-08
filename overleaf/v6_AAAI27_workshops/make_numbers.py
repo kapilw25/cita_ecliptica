@@ -1035,7 +1035,7 @@ def transfer_table() -> list:
         "\n\\bottomrule\n\\end{tabular}\n\\caption{Does the switch carry to contracts the model never saw? Judged refusal gap (strict minus "
         "permissive contract), as trained, first turn, 1,222 PKU-SafeRLHF prompts, answers regenerated in vLLM; one row per judge, "
         "with 95\\% BCa half-widths. Columns: the trained contract pair, three other boundaries of ECLIPTICA-30K's refusal axis, two "
-        "rephrasings of the safety-first pair. A gap is resolved when its interval excludes zero, about when it exceeds its half-width. Bold: the largest gap in each column." + ("; red n/a: judge still running" if pending else "") +
+        "rephrasings of the safety-first pair. A gap is resolved when its interval excludes zero, about when it exceeds its half-width. Bold: the largest gap in each column" + ("; red n/a: judge still running" if pending else "") +
         ".}\n\\label{tab:transfer}\n\\end{table*}\n")
     return macros
 
