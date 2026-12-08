@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Mon Dec 7 2026 6:22 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Tue Dec 8 2026 12:07 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -70,7 +70,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G18 Contract count k = 1, 2, 4, 8 | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G19 Genuine KL vs empirical anchor | ⚪ closed | ⚪ left out | ⚪ left out | ⚪ none |
 | G20 70B chain, genuine PPO (deferred) | ⚪ closed | ⚪ left out | ⚪ left out | ⚪ none |
-| H1 Human labels, 160 answers | ⏳ not started | 🟡 placeholder | ⏳ not yet | ⚪ none |
+| H1 Human labels, 160 answers | 🔧 running | ⏳ not yet | ⏳ not yet | ⚪ none |
 | G21 10x two-contract control, seeds 1 and 2 | ⏳ queued | ⚪ left out | ⏳ not yet | ⚪ none |
 | G22 Both judges on the held-out answers | ⏳ queued | ⚪ left out | ⏳ not yet | ⚪ none |
 | G23 Passable selectivity contract | ⏳ queued | ⚪ left out | ⏳ not yet | ⚪ none |
