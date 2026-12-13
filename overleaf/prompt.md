@@ -17,17 +17,18 @@ A paper moves from Open papers to Submitted papers after its last deadline. The 
 
 ## Submitted papers
 
-AAAI-27 workshop and Bridge papers, all non-archival. Each PDF is the submitted file: its folder holds a FROZEN note, and the draft is never rebuilt.
+The ACL ARR March 2026 main-track submission, then the AAAI-27 workshop and Bridge papers (all non-archival). Each PDF is the submitted file. A workshop draft folder holds a FROZEN note and is never rebuilt. The ARR PDF is the frozen copy in official_review.
 
 | Paper | Submitted (PST) | Where | Draft PDF | Decision |
 |---|---|---|---|---|
+| ACL ARR March 2026, long paper | Fri Mar 13 2026 | [OpenReview](https://openreview.net/group?id=aclweb.org/ACL/ARR/2026/March) #500 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_submitted_frozen.pdf) | 🟠 Resubmit next cycle, meta-review 2, reviews 2, 3.5 and 2, Tue May 19 2026, [reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March.md) |
 | SC4AI, 8 p | Tue Oct 20 2026 | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/SC4AI) #1 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v1_SC4AI/0_main.pdf) | ✅ 🎤 Accept (Talk), Wed Dec 2 2026, [reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI.md) |
 | LoyalAgents, 4 p, single-blind | Sat Nov 28 2026, ~3:55 AM | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/LoyalAgents) #111 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v4_LoyalAgents_4page_astrained/0_main.pdf) | ❌ Reject, Thu Dec 10 2026, ratings 5 and 3, [reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_LoyalAgents.md) |
 | MultiRobust, 4 p, double-blind | Sat Nov 28 2026, ~3:58 AM | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/MultiRobust) #157 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v5_MultiRobust_4page/0_main.pdf) | ⚪ not recorded |
 | MATH4AI, 4 p, single-blind | Wed Dec 2 2026, by 4:00 AM | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/MATH4AI) #143 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.pdf) | ❌ Reject, Thu Dec 10 2026, ratings 5 and 5, [reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_MATH4AI.md) |
 | Bench2Evidence (Bridge), 4 p, double-blind | Tue Dec 8 2026, before 3:59 AM | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Bridge/Bench2Evidence) #158 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf) | ⏳ due Sun Dec 13 2026 |
 
-Decision: ✅ accepted · ❌ rejected · ⏳ pending · ⚪ not recorded.
+Decision: ✅ accepted · 🟠 resubmit · ❌ rejected · ⏳ pending · ⚪ not recorded.
 
 ## How to run
 
