@@ -27,6 +27,31 @@ Buckets run in this order: 👥 human rating holds the highest-ROI task (H1), �
 
 **Fallback:** if H1 is not finished by about 1 AM Dec 8, N4 replaces the placeholder with "Agreement with human labels is not yet measured" and reports judge vs judge κ instead. No GPU work is on this path.
 
+## 📝 Official review critiques: LoyalAgents and MATH4AI (both rejected Thu Dec 10 2026)
+
+Every reviewer and chair point of the [LoyalAgents](official_review/AAAI_2027_Workshop_LoyalAgents.md) and [MATH4AI](official_review/AAAI_2027_Workshop_MATH4AI.md) reviews, one row each, for the ACL 2027 and ICML 2027 drafts (owner pick Sat Dec 12 2026 ~10:10 PM PST). Rows R1 to R6 are LoyalAgents, R7 to R16 MATH4AI.
+
+**Legend:** 🔴 open · 🟡 partly answered · ✅ answered by a finished row · ⚪ only if that framing returns
+
+| # | 🧩 Critique (who) | 🔗 Answered by | 🚦 Status |
+|---|---|---|---|
+| R1 | Trained models saw one rule, so they may ignore the system message; train on two or more (Hi8M) | G12, G16, G18 | ✅ two-contract runs exist; cite them wherever one-contract results appear |
+| R2 | The sponsor rule mixes advertising and hiding it; add a disclosed-sponsor rule and shopping questions (Hi8M) | none | ⚪ only if the sponsor result returns |
+| R3 | The "use against the user" column is never tested; add rules that hurt the user (Hi8M) | none | ⚪ only if the levers framing returns |
+| R4 | One Llama backbone, English, single-turn; no multi-turn or tool use (MkJ1) | G16, G11, G17 | 🟡 more backbones done; multi-turn open; multilingual stays a stated limitation |
+| R5 | LLM judges disagree (κ 0.03 to 0.58) and no human checks them (MkJ1) | H1, H2 | 🟡 H1 level 1 done by 3 raters; H2 page live |
+| R6 | Proposed safeguards (contract cards, rule logging) are never tested (MkJ1) | none | 🔴 test one, or drop the recommendation |
+| R7 | The positive control refuses 83–100% of XSTest safe requests: a shortcut, not a conditional switch (chairs, xj5P) | G13, G23 | 🟡 G13 keeps the switch in 2 of 3 seeds, selectivity unresolved; G23 queued |
+| R8 | Objective normalization and boundedness unclear; ρ̄ in Eq. 1 never defined; a scaling makes it unbounded (chairs, 6yVU, xj5P) | N7 | 🔴 define ρ̄ and state the bound in the math section |
+| R9 | The analysis uses the gradient direction, training uses AdamW (chairs, xj5P) | G7 | ✅ AdamW signs 16 of 16; move it into the main text |
+| R10 | Retrained seeds share start and data, so they repeat one prediction (xj5P) | none | 🔴 vary the start or the data across seeds |
+| R11 | Thin theory for a math venue: Props 1 and 2 are linearity, 3 is Taylor, 5 is two lines (xj5P) | N7 | 🟡 enough for ACL; a math venue needs a deeper result |
+| R12 | The one-contract run never sees a helpful label, so "two contracts" and "opposite labels" are mixed (xj5P) | G13 | 🟡 G13 adds helpful labels under one contract; report that comparison |
+| R13 | The switch mechanism is not separated from the rest of training (6yVU) | G12, G18 | ✅ factorial: the switch needs two contracts and the 30× rate, 3 of 3 seeds |
+| R14 | Is the learning-rate effect SwiPO only, or baselines too? (6yVU) | G21 | 🟡 DPO at 10× queued |
+| R15 | Compare more safety-alignment methods (6yVU) | G8, G15 | ✅ CoSAlign, SimPO and KTO run |
+| R16 | The reviewer read DPO as "Dual Policy Optimization" and SwiPO as "Switch-based" (6yVU) | N7 | 🔴 spell out both names on first use |
+
 ## 👥 Human rating
 
 | # | 🧩 Task | 🔍 B2E | 🏛️ ACL | ⏱️ Cost | 📅 Start | 🚦 Status | 💰 RoI |
