@@ -8,11 +8,11 @@
 | 🗂️ Format | Headings, sub-headings, bullets and emojis only; every review word kept |
 | ➗ Math | `[math lost in copy]` where the paste dropped a symbol |
 | 🧪 Word check | the word check script (below): removed runs are only menus, names, e-mails |
-| 📝 TODOs | One row per critique in the TODOs file, linked to the row that answers it |
+| 📝 TODOs | One row per issue in the [review TODOs](../TODOs_official_review.md), repeats merged: issue, the reviewer's fix, the fix under the new direction |
 | 🏁 Venue | Record the decision and a link to the review in the venue table |
 | 🖼️ Visuals | One ELI5 card under every reviewer point (strength, weakness, suggestion, decision, scores): add its row to [cards.json](visuals/cards.json), then run the [card script](visuals/make_visuals.py) |
 
-Names: `<venue>.md` and `<venue>_submitted_frozen.pdf`. Word check: `python3 -I overleaf/official_review/check_review_words.py <raw paste> <formatted .md>`. TODOs: [overleaf/TODOs.md](../TODOs.md). Cards: `venv_CITA/bin/python overleaf/official_review/visuals/make_visuals.py` (renders visuals/<paper>/NN_<kind>.png, inserts each image under its point, and refuses if any review word changes).
+Names: `<venue>.md` and `<venue>_submitted_frozen.pdf`. Word check: `python3 -I overleaf/official_review/check_review_words.py <raw paste> <formatted .md>`. TODOs: [TODOs_official_review.md](../TODOs_official_review.md) (one row per issue, repeats merged: the reviewer's fix and ours; changes only with a new review). Cards: `venv_CITA/bin/python overleaf/official_review/visuals/make_visuals.py` (renders visuals/<paper>/NN_<kind>.png, inserts each image under its point, and refuses if any review word changes).
 
 🧒 ELI5: copy the reviews, tidy them without changing a word, then give every complaint its own to-do line.
 

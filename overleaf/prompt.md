@@ -1,6 +1,6 @@
 # Judge prompt: SwiPO, one file for every open submission
 
-Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https://github.com/kapilw25/dataset-bench-lab/blob/main/papers/p03-spatial-agent-bench/overleaf/prompt.md)) and filled with SwiPO's papers, reviews and run times (owner, Sat Dec 5 2026). Venue facts: [venues_all.json](https://github.com/kapilw25/dataset-bench-lab/blob/main/deadlines/venues_all.json) read Sat Dec 05 2026, 05:59 AM PST, [venues.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/venues.md). Task list: [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/TODOs.md). Measured run times: [run_times.json](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/run_times.json), read from the GPU box job logs.
+Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https://github.com/kapilw25/dataset-bench-lab/blob/main/papers/p03-spatial-agent-bench/overleaf/prompt.md)) and filled with SwiPO's papers, reviews and run times (owner, Sat Dec 5 2026). Venue facts: [venues_all.json](https://github.com/kapilw25/dataset-bench-lab/blob/main/deadlines/venues_all.json) read Sat Dec 05 2026, 05:59 AM PST, [venues.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/venues.md). Task list: [TODOs_AI_n_official_review.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/TODOs_AI_n_official_review.md). Measured run times: [run_times.json](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/run_times.json), read from the GPU box job logs.
 
 ## Open papers
 
@@ -13,7 +13,7 @@ Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https:
 
 A paper moves from Open papers to Submitted papers after its last deadline. The AAAI-27 student abstract (2 p, EasyChair, Mon Sep 28 2026) is also submitted and is not listed.
 
-**Assumption (owner, Sat Dec 5 2026): SwiPO is submitted to both ACL 2027 and ICML 2027.** Both venues forbid the same paper under review at the other at the same time: ARR does not consider a paper under review at another conference or journal and forbids submitting it elsewhere during the ARR review period ([ARR policies](https://aclrollingreview.org/about/policies)); ICML bars parallel submission of identical or substantially similar papers (2026 call; the 2027 wording is in the dual-submission section of the [call](https://icml.cc/Conferences/2027/CallForPapers)). The ARR January cycle and ICML reviewing overlap (January to March 2027), so ACL and ICML get two different papers from one line of work. Step 3 ranks the fixes for the JUDGE paper of each chat, and Step 4 re-orders TODOs.md by them.
+**Assumption (owner, Sat Dec 5 2026): SwiPO is submitted to both ACL 2027 and ICML 2027.** Both venues forbid the same paper under review at the other at the same time: ARR does not consider a paper under review at another conference or journal and forbids submitting it elsewhere during the ARR review period ([ARR policies](https://aclrollingreview.org/about/policies)); ICML bars parallel submission of identical or substantially similar papers (2026 call; the 2027 wording is in the dual-submission section of the [call](https://icml.cc/Conferences/2027/CallForPapers)). The ARR January cycle and ICML reviewing overlap (January to March 2027), so ACL and ICML get two different papers from one line of work. Step 3 ranks the fixes for the JUDGE paper of each chat, and Step 4 re-orders TODOs_AI_n_official_review.md by them.
 
 ## Submitted papers
 
@@ -47,7 +47,7 @@ Send each step as its own message and wait for each answer. Step 4 goes only AFT
 | 1 | the JUDGE line, then the Step 1 text | the official-review files below |
 | 2 | the Step 2 text (it holds every venue box) | nothing |
 | 3 | the Step 3 text | the draft PDF named in the venue box of your JUDGE paper |
-| 4 | the Step 4 text, after the Step 3 verdict (it re-orders TODOs.md by the fixes Step 3 ranked, and returns TODOs_by_<model>.md) | [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/TODOs.md) |
+| 4 | the Step 4 text, after the Step 3 verdict (it re-orders the living TODO file by the fixes Step 3 ranked, and returns TODOs_by_<model>.md) | [living TODOs](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/TODOs_AI_n_official_review.md) |
 | 5 (optional, lowest priority, Bench2Evidence only) | the Step 5 text | the two calibration PDFs (names below): Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b) page, SwiPO card |
 
 Step 5 files: `aaai_ws_00_combined_5papers_swipo_1.pdf` and `aaai_ws_00_combined_5papers_swipo_2.pdf`.
@@ -244,23 +244,23 @@ PART 7. Plan
   # | experiment (models, contract pairs, seeds) | which reviewer weakness it answers | how a positive, a negative and an inconclusive outcome would change the paper
 ```
 
-## STEP 4 (separate message after the Step 3 verdict; attach TODOs.md)
+## STEP 4 (separate message after the Step 3 verdict; attach TODOs_AI_n_official_review.md)
 
 ```text
 [explain answers with colorful emojis (though not official)]
-Keep your Step 3 verdict as it is. Attached is TODOs.md, the open work for SwiPO.
+Keep your Step 3 verdict as it is. Attached is TODOs_AI_n_official_review.md, the open work for SwiPO.
 
 1. Take the changes you ranked in Step 3 Part 7A and the experiments in Part 7B. They decide the return on
-   investment (ROI) of every task; a task's cost is its Cost column in TODOs.md.
+   investment (ROI) of every task; a task's cost is its Cost column in TODOs_AI_n_official_review.md.
 2. In each bucket (GPU tasks, non-GPU tasks, human rating):
    - DELETE a task that serves none of them (say why)
    - MODIFY a task that only half serves one (say how)
    - ORDER the rest, highest ROI first
-3. ADD a task only if a high-ROI Part 7A or 7B item has no task in TODOs.md yet (ids NEW1, NEW2, ...).
+3. ADD a task only if a high-ROI Part 7A or 7B item has no task in TODOs_AI_n_official_review.md yet (ids NEW1, NEW2, ...).
 4. Order the three buckets: the bucket that holds the highest-ROI task goes first.
 
 Rank by the Step 3 fixes for your JUDGE paper. Tasks that serve only another paper stay as they are, marked
-"other paper". Keep the columns and ids of TODOs.md.
+"other paper". Keep the columns and ids of TODOs_AI_n_official_review.md.
 Output: one file, TODOs_by_<your model: chatgpt, claude or gemini>.md
 ```
 

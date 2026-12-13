@@ -9,6 +9,9 @@ table's B2E column as the Bench2Evidence plan; older ablations outside the Bench
 the rewrite plan as reason (severity and budget are left planned: the venue call and T9 still point at them). The tracker
 knowledge-base/tracker_ablation.md is generated from this profile.
 
+Sun Dec 13 2026 (owner picks): overleaf/TODOs.md is renamed overleaf/TODOs_AI_n_official_review.md and holds open rows only; finished rows,
+the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables below point at both.
+
 ```json
 {
  "drafts": [
@@ -1371,7 +1374,7 @@ knowledge-base/tracker_ablation.md is generated from this profile.
     ]
    },
    {
-    "file": "overleaf/TODOs.md",
+    "file": "overleaf/TODOs_AI_n_official_review.md",
     "heading": "## 🖥️ GPU tasks",
     "name_col": 0,
     "status_cols": [
@@ -1380,7 +1383,7 @@ knowledge-base/tracker_ablation.md is generated from this profile.
     "ignore": []
    },
    {
-    "file": "overleaf/TODOs.md",
+    "file": "overleaf/TODOs_done.md",
     "heading": "## ✅ Done GPU tasks",
     "name_col": 0,
     "status_cols": [
@@ -1389,7 +1392,7 @@ knowledge-base/tracker_ablation.md is generated from this profile.
     "ignore": []
    },
    {
-    "file": "overleaf/TODOs.md",
+    "file": "overleaf/TODOs_AI_n_official_review.md",
     "heading": "## 👥 Human rating",
     "name_col": 0,
     "status_cols": [

@@ -15,7 +15,7 @@ BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 INK, GRY, LINE, SOFT = "#1d2b33", "#6f8089", "#d5dde2", "#f3f6f8"
 RED, GRN, AMB, BLU, PUR, ORG = "#d23c3c", "#2e9e44", "#c98200", "#2f6fd6", "#6b3fd4", "#e8702a"
-KINDS = {"strength": ("STRENGTH", GRN), "weakness": ("WEAKNESS", RED), "ask": ("SUGGESTION", AMB), "fix": ("FIX ASKED", ORG),
+KINDS = {"strength": ("STRENGTH", GRN), "weakness": ("WEAKNESS", RED), "ask": ("SUGGESTION", AMB), "fix": ("REVISION", ORG),
          "reason": ("REASON TO PUBLISH", GRN), "decision": ("DECISION", PUR), "scores": ("SCORES", BLU),
          "chair_liked": ("CHAIRS LIKED", GRN), "chair_concern": ("CHAIRS' CONCERN", RED), "chair_ask": ("CHAIRS' ASK", AMB),
          "meta": ("META-REVIEW", PUR)}
@@ -499,7 +499,18 @@ def render(card, path):
         y += 30
     y += 16
     used = TPL[card["tpl"]](d, x0, y, W - x0 - 40, card.get("args", {}))
-    H = y + used + 24
+    y += used + 14
+    if card.get("fix"):   # owner Sun Dec 13 2026: every weakness, concern and fix card also shows the fix the reviewer asked for
+        lines = wrap(card["fix"], F(21, False), W - x0 - 80)
+        sh = 48 + len(lines) * 29
+        d.rounded_rectangle((x0, y, W - 30, y + sh), 12, fill="#e9f6ec", outline=GRN, width=3)
+        d.text((x0 + 18, y + 10), "FIX ASKED", font=F(18), fill=GRN)
+        ty = y + 38
+        for ln in lines:
+            d.text((x0 + 18, ty), ln, font=F(21, False), fill=INK)
+            ty += 29
+        y += sh + 4
+    H = y + 14
     im = tmp.crop((0, 0, W, H))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((2, 2, W - 3, H - 3), 16, outline=LINE, width=3)
