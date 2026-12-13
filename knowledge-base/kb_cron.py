@@ -4,7 +4,7 @@
 
 One run: git pull (merge, never rebase) -> the profile's update commands (numbers, ACL tables, table pictures, lists) -> kb_sync.py
 --check-only (one copy, drafts read only from the folder; no draft build, so it never races a session's latexmk) -> kb_tracker.py (TRACKER.md
-and tracker_ablation.md) -> the owner-check list -> commit and push ONLY the generated knowledge-base files, and only when they changed
+and tracker_ablation.md) -> todo_status.py (status dots of official_review/TODOs.md) -> the owner-check list -> commit and push ONLY the generated knowledge-base files, and only when they changed
 (git_push.sh is not used: it stages the whole tree). The GitHub token is read from the gitignored .env, as git_push.sh does; it is never
 printed, and any git output is redacted before it reaches the log. One summary line per run goes to logs/kb_cron.log.
     python3 knowledge-base/kb_cron.py
@@ -22,7 +22,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 GEN = ["knowledge-base/tables", "knowledge-base/figures", "knowledge-base/manifest.json", "knowledge-base/INDEX.md", "knowledge-base/HOOKS.md",
        "knowledge-base/PROOF.md", "knowledge-base/TRACKER.md", "knowledge-base/tracker_ablation.md", "knowledge-base/un_verified_builds.md",
-       "knowledge-base/.aliases.json", "knowledge-base/.drafts_built.json"]
+       "knowledge-base/.aliases.json", "knowledge-base/.drafts_built.json",
+       "overleaf/official_review/TODOs.md"]   # status dots only, from todo_status.py (owner pick Sun Dec 13 2026)
 REPO = "github.com/kapilw25/cita_ecliptica.git"
 
 
@@ -64,6 +65,8 @@ def main():
     rc, out = run(["python3", "-I", sync[-1], "--check-only"])
     parts.append(last(out))
     rc, out = run(["python3", os.path.join(HERE, "kb_tracker.py")])
+    parts.append(last(out))
+    rc, out = run(["python3", "-I", os.path.join(ROOT, "overleaf", "official_review", "todo_status.py")])
     parts.append(last(out))
     run(["python3", os.path.join(ROOT, ".claude", "hooks", "owner_verify.py"), "md"])
     rc, st = run(["git", "status", "--porcelain", "--", *GEN])
