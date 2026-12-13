@@ -29,10 +29,18 @@ Decisionby Program Chairs02 Dec 2026, 06:02 (modified: 03 Dec 2026, 03:55)Progra
 
 - **Decision:** Accept (Talk)
 
+  ![ELI5: Yes! The paper gets in, and we get to give a talk.](visuals/SC4AI/01_decision.png)
+
 ### 💬 Comment:
 
 Thank you for submitting your paper to SC4AI 2027. We are pleased to accept it for a talk. We appreciated the framing of steerable pluralistic alignment as a social choice problem and the open questions it identifies.
 
+![ELI5: They liked the idea: choosing how an AI behaves is like a group vote.](visuals/SC4AI/02_chair_liked.png)
+
 We felt the paper could have been strengthened by connecting the social choice discussion more closely to the experiments. The experiments also leave open how the proposed method differs from DPO and how it performs when trained on conflicting instructions, the setting that motivates the approach.
 
+![ELI5: Two islands with no bridge: the vote ideas and the experiments do not touch.](visuals/SC4AI/03_chair_concern.png)
+
 For the talk, we would like to encourage you to make the open questions for social choice explicit and explain how the experimental findings relate to them.
+
+![ELI5: For the talk: say the open questions out loud, and show how the results answer them.](visuals/SC4AI/04_chair_ask.png)

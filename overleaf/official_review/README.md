@@ -10,11 +10,14 @@
 | 🧪 Word check | the word check script (below): removed runs are only menus, names, e-mails |
 | 📝 TODOs | One row per critique in the TODOs file, linked to the row that answers it |
 | 🏁 Venue | Record the decision and a link to the review in the venue table |
+| 🖼️ Visuals | One ELI5 card under every reviewer point (strength, weakness, suggestion, decision, scores): add its row to [cards.json](visuals/cards.json), then run the [card script](visuals/make_visuals.py) |
 
-Names: `<venue>.md` and `<venue>_submitted_frozen.pdf`. Word check: `python3 -I overleaf/official_review/check_review_words.py <raw paste> <formatted .md>`. TODOs: [overleaf/TODOs.md](../TODOs.md).
+Names: `<venue>.md` and `<venue>_submitted_frozen.pdf`. Word check: `python3 -I overleaf/official_review/check_review_words.py <raw paste> <formatted .md>`. TODOs: [overleaf/TODOs.md](../TODOs.md). Cards: `venv_CITA/bin/python overleaf/official_review/visuals/make_visuals.py` (renders visuals/<paper>/NN_<kind>.png, inserts each image under its point, and refuses if any review word changes).
 
 🧒 ELI5: copy the reviews, tidy them without changing a word, then give every complaint its own to-do line.
 
 Owner picks Sat Dec 12 2026 ~10:10 PM PST (LoyalAgents, MATH4AI and Cog2Soc reviews): mark math gaps, commit and push like the
 earlier reviews, one TODO row per critique. Found that day: the LoyalAgents PDF was a copy of the Cog2Soc PDF (same md5), hence
 the PDF check.
+
+Owner picks Sat Dec 12 2026 ~11:30 PM PST (ELI5 cards): toy pictures where a metaphor fits, 'what we did vs what they want' boxes where the point is a list; reviewer points only (not the submission fields, the ACL checklist or our own rebuttal).
