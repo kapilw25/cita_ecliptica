@@ -23,7 +23,7 @@ ROOT = os.path.dirname(HERE)
 GEN = ["knowledge-base/tables", "knowledge-base/figures", "knowledge-base/manifest.json", "knowledge-base/INDEX.md", "knowledge-base/HOOKS.md",
        "knowledge-base/PROOF.md", "knowledge-base/TRACKER.md", "knowledge-base/tracker_ablation.md", "knowledge-base/un_verified_builds.md",
        "knowledge-base/.aliases.json", "knowledge-base/.drafts_built.json",
-       "overleaf/official_review/TODOs.md"]   # status dots only, from todo_status.py (owner pick Sun Dec 13 2026)
+       "overleaf/official_review/TODOs.md", "overleaf/official_review/visuals/TODOs"]   # status dots and section pictures from todo_status.py (owner picks Sun Dec 13 2026)
 REPO = "github.com/kapilw25/cita_ecliptica.git"
 
 
