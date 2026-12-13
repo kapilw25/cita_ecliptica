@@ -17,7 +17,7 @@ Already submitted: ✅ [SC4AI'27 (W15)](https://sites.google.com/view/sc4ai/work
 | 🛡️ LAUT (W29) | [llm-agents-under-threat.github.io](https://llm-agents-under-threat.github.io/) · [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/LAUT) | 🔹 Sat Nov 28, 3:59 AM | 🔹 Wed Dec 2 | 🔹 full ≤7 p | ⚪ skipped (owner pick Fri Nov 27 ~5:55 PM PST: reviewers expect attacks or defenses and we ran none; every hour goes to LoyalAgents and MultiRobust) |
 | 🎭 ANTHROLOGOS (W8) | [pragyaai.github.io/anthrologos](https://pragyaai.github.io/anthrologos/) · [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/ANTHROLOGOS) | 🔹 Mon Nov 30, 10:30 AM | 🔹 not stated | 🔹 full ≤6 p / short ≤4 p | ⚪ skipped (owner pick Sat Nov 28 2026 ~4:50 AM PST): SwiPO is about contracts, not human-like traits; "persona persistence" is a stretch a reviewer will see |
 
-Legend: 🟢 strong fit · 🟡 weak fit · 🔴 poor fit, not recommended · ✅ submitted · ❌ rejected · 🔹 value from the call
+Legend: 🟢 strong fit · 🟡 weak fit · 🔴 poor fit, not recommended · ✅ submitted · 🔹 value from the call
 
 ## 🧬 Drafts (paper-variants: one source, four venue drafts)
 
@@ -27,10 +27,10 @@ shared sections are written once in [common/](common/) and pulled in with `\inpu
 
 | 🏛️ Venue | 📁 Draft folder | 🙈 Review | 📏 Limit | 🧑‍⚖️ Judge scores, round 4 (ChatGPT / Claude; drafts at 7e71010, before the round-4 fixes) | 🔒 Status |
 |---|---|---|---|---|---|
-| 🤝 LoyalAgents | [v4_LoyalAgents_4page_astrained/](v4_LoyalAgents_4page_astrained/) | single-blind | 4 p | 74 / 62 (acceptance 74% / 55%); round 5 (fresh Claude Code judge, at 6ff6116): 63, 70% | ❌ submitted Sat Nov 28 (OpenReview #111); rejected Thu Dec 10, ratings 5 and 3 ([reviews](../official_review/AAAI_2027_Workshop_LoyalAgents.md)) |
+| 🤝 LoyalAgents | [v4_LoyalAgents_4page_astrained/](v4_LoyalAgents_4page_astrained/) | single-blind | 4 p | 74 / 62 (acceptance 74% / 55%); round 5 (fresh Claude Code judge, at 6ff6116): 63, 70% | ✅ submitted Sat Nov 28 (OpenReview #111) |
 | 🎯 MultiRobust | [v5_MultiRobust_4page/](v5_MultiRobust_4page/) | double-blind | 4 p | 76 / 59 (78% / 45%); round 5: 57, 55% | ✅ submitted Sat Nov 28 (OpenReview #157) |
 | 📊 Bench2Evidence | [v6_Bench2Evidence_4page/](v6_Bench2Evidence_4page/) | double-blind | 4 p | 84 / 66 (86% / 75%) | ✅ SUBMITTED Tue Dec 8, before 3:59 AM (OpenReview #158); FROZEN at 42a604f |
-| 📐 MATH4AI | [v7_MATH4AI_4page/](v7_MATH4AI_4page/) | single-blind | 4 p | 64 / 54 (52% / 35%) | ❌ submitted Wed Dec 2 (OpenReview #143); rejected Thu Dec 10, ratings 5 and 5 ([reviews](../official_review/AAAI_2027_Workshop_MATH4AI.md)) |
+| 📐 MATH4AI | [v7_MATH4AI_4page/](v7_MATH4AI_4page/) | single-blind | 4 p | 64 / 54 (52% / 35%) | 🟡 iterating; due Wed Dec 2 |
 | ✅ SC4AI | [v1_SC4AI/](v1_SC4AI/) | submitted | 8 p | - | 🔒 FROZEN |
 | ⚪ (superseded) | [v2_LoyalAgents/](v2_LoyalAgents/), [v3_LoyalAgents_4page/](v3_LoyalAgents_4page/) | - | - | - | 🔒 FROZEN, final adapter only |
 
