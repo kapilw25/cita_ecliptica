@@ -23,6 +23,8 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 
 ## 🔭 Scope and generality
 
+![Does it still work beyond one model, one language, one source?](visuals/TODOs/01_scope.png)
+
 | ❓ Issue | 🔧 Fix asked by reviewer | 🧭 Modified fix (new direction) |
 |---|---|---|
 | **O1** One model at one size, Llama-3.1-8B (meta-review, KpHA, shuX, gMno; MkJ1, R4) | 🟡 Other families (Mistral, Gemma, Qwen) and sizes (3B, 70B) | 🟡 🔍 Run the protocol across models: matched one vs two-contract controls on Qwen3-8B and Mistral-7B (G16), the Qwen3 size chains, prompted Gemma and every prompted model in one appendix table (G11). 🧪 The 70B factorial is deferred (G20) and named as a limitation |
@@ -33,6 +35,8 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 
 ## 🆚 Baselines and novelty
 
+![Is it more than DPO plus a prompt, and how do other methods do?](visuals/TODOs/02_baselines.png)
+
 | ❓ Issue | 🔧 Fix asked by reviewer | 🧭 Modified fix (new direction) |
 |---|---|---|
 | **O6** Missing baselines: SimPO, KTO, multi-objective decoding, other safety and safety-alignment methods (meta-review, gMno, 6yVU, R15) | 🟡 Compare with them | 🟢 🔍 Every objective under one protocol: DPO, GRPO, SwiPO, SimPO and KTO retrained (G15), CoSAlign under our protocol (G8). Multi-objective decoding goes to related work |
@@ -41,6 +45,8 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 | **O9** The mandatory KL anchor is not shown to be necessary; the gradient analysis is standard DPO (shuX; meta-review on the knobs) | ⚪ KL ablation, joint (β, λ) sweep, several seeds; properties specific to the method | 🟢 🧮 Drop the mandatory-KL and Riemannian claims (G19 deleted, owner pick Mon Dec 7). The math section states what a contract-wise loss can and cannot teach (Propositions 1 to 5), tested on LLMs (G7) |
 
 ## 🧮 Theory
+
+![Is the math well defined, and does it match how we train?](visuals/TODOs/03_theory.png)
 
 | ❓ Issue | 🔧 Fix asked by reviewer | 🧭 Modified fix (new direction) |
 |---|---|---|
@@ -51,6 +57,8 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 | **O14** DPO and SwiPO misread as other methods (6yVU, R16) | 🔴 Clear names | 🔴 ✍️ Spell out both names on first use (N7) |
 
 ## 🎯 Is the switch real and selective?
+
+![Does the switch really work, and refuse only harmful requests?](visuals/TODOs/04_switch.png)
 
 | ❓ Issue | 🔧 Fix asked by reviewer | 🧭 Modified fix (new direction) |
 |---|---|---|
@@ -67,12 +75,16 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 
 ## 📚 Benchmark
 
+![Is the test set fair, and can others rerun it?](visuals/TODOs/05_benchmark.png)
+
 | ❓ Issue | 🔧 Fix asked by reviewer | 🧭 Modified fix (new direction) |
 |---|---|---|
 | **O25** Instruction types may carry biases from the queries they came from (shuX suggestion 4) | 🟡 Show types are balanced across query categories | 🟡 📚 Type × request-category table (N1) and frozen splits with hashes (N6a) |
 | **O26** Hard to reproduce (gMno reproducibility 2, shuX 3); training cost not reported (KpHA) | 🔴 (implied) release data and details; report data and compute against DPO | 🔴 ✍️ Anonymous repository with judge prompts, configs, seeds, loading script, parent hashes and split hashes, plus time and memory per method (N6b) |
 
 ## ✍️ Presentation
+
+![Is the paper easy to read and free of slips?](visuals/TODOs/06_presentation.png)
 
 | ❓ Issue | 🔧 Fix asked by reviewer | 🧭 Modified fix (new direction) |
 |---|---|---|
@@ -82,6 +94,8 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 | **O30** Call out that DPO ignores the instruction (KpHA, Figure 5) | 🔴 State it as a finding | 🔴 🔍 Report the instruction gap of every trained model, including DPO's, as a diagnostic result (N7) |
 
 ## 🚫 Workshop framings not in the ACL paper
+
+![Which workshop ideas stay out of the ACL paper?](visuals/TODOs/07_workshop.png)
 
 | ❓ Issue | 🔧 Fix asked by reviewer | 🧭 Modified fix (new direction) |
 |---|---|---|
