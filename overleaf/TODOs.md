@@ -1,6 +1,6 @@
 # 🧭 SwiPO / ECLIPTICA TODOs (new direction)
 
-Living file: open work only, from plans, AI judges and official reviews; it changes whenever a plan, a judge round or a review does. Finished rows: [TODOs_done.md](TODOs_done.md). Every official-review issue with the reviewer's fix and ours: [TODOs_official_review.md](TODOs_official_review.md) (changes only with a new review). Renamed from TODOs.md, owner picks Sun Dec 13 2026.
+Living file: open work only, from plans, AI judges and official reviews; it changes whenever a plan, a judge round or a review does. Finished rows: [TODOs_done.md](TODOs_done.md). Every official-review issue with the reviewer's fix and ours: [official_review/TODOs.md](official_review/TODOs.md) (changes only with a new review). Owner picks Sun Dec 13 2026; the two judge re-rankings are in [archive/](archive/).
 
 **ACL 2027:** diagnostic evaluation → mathematical characterization → validated ECLIPTICA-30K benchmark → controlled training interventions.
 **Bench2Evidence:** 4-page preview of the diagnostic protocol (no theory, no dataset claim).
@@ -12,7 +12,7 @@ Living file: open work only, from plans, AI judges and official reviews; it chan
 
 Experiments run until each deadline; no results freeze (owner, Wed Dec 2 2026).
 
-**Re-ranked Mon Dec 7 2026** from the Step 4 answers of two judges ([ChatGPT](TODOs_by_chatgpt.md), [Claude](TODOs_by_claude.md)), which rank every task by the fixes their Step 3 reviews asked for. Owner picks where the judges disagreed: add the 10× seeds (G21), G10 stage 1 only, all three inference extras (G1b rewordings, G23, Gemma in G11), and four removals (G19, G11's API models, G17's multilingual check, G20's PPO and 300K).
+**Re-ranked Mon Dec 7 2026** from the Step 4 answers of two judges ([ChatGPT](archive/TODOs_by_chatgpt.md), [Claude](archive/TODOs_by_claude.md)), which rank every task by the fixes their Step 3 reviews asked for. Owner picks where the judges disagreed: add the 10× seeds (G21), G10 stage 1 only, all three inference extras (G1b rewordings, G23, Gemma in G11), and four removals (G19, G11's API models, G17's multilingual check, G20's PPO and 300K).
 
 Buckets run in this order: 👥 human rating holds the highest-ROI task (H1), ✍️ non-GPU tasks hold the fixes for both papers' fatal grounds (N4, N7), 🖥️ GPU tasks come last (Bench2Evidence needs no new GPU run). Inside each bucket, rows are sorted by RoI (🔥, then 🟢, 🟡, 🔵). Action tags: ✏️ modified · ➕ new.
 

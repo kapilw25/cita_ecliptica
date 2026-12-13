@@ -1,6 +1,6 @@
 # 📄 ECLIPTICA - A Framework for Switchable LLM Alignment via CITA - Contrastive Instruction-Tuned Alignment
 
-> 🔒 OpenReview copy: site menus, author names and personal details removed (owner pick); our three rebuttal comments removed (owner pick Sat Dec 12 2026; they stay in [archieve/ACL_ARR_2026_March.md](archieve/ACL_ARR_2026_March.md)); `[math lost in copy]` marks 3 symbols the paste dropped; every other word as on the page.
+> 🔒 OpenReview copy: site menus, author names and personal details removed (owner pick); our three rebuttal comments removed (owner pick Sat Dec 12 2026; they stay in [archive/ACL_ARR_2026_March.md](archive/ACL_ARR_2026_March.md)); `[math lost in copy]` marks 3 symbols the paste dropped; every other word as on the page.
 
 ## 🗂️ Submission
 

@@ -1,6 +1,6 @@
 # ✅ SwiPO / ECLIPTICA finished tasks
 
-Rows moved out of [TODOs_AI_n_official_review.md](TODOs_AI_n_official_review.md) once done (owner pick Sun Dec 13 2026), with their results text. The ablation audit and the knowledge-base tracker read the GPU table below.
+Rows moved out of [TODOs.md](TODOs.md) once done (owner pick Sun Dec 13 2026), with their results text. The ablation audit and the knowledge-base tracker read the GPU table below.
 
 ## ✅ Done GPU tasks (results feed N4, N7 and N9)
 

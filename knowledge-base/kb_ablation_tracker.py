@@ -5,7 +5,7 @@ open draft (Bench2Evidence, ACL 2027) and the submitted drafts show it (table, f
 Owner Sat Dec 5 2026 ~8:25 PM PST: "similar to dataset-bench-lab/.../p03-spatial-agent-bench/knowledge-base/tracker_ablation.md ... create
 cita_ecliptica/knowledge-base/tracker_ablation.md". Ported from the HospitalBench kb_ablation_tracker.py; kb_tracker.py calls it on every
 15-minute sync (kb_cron.sh). Source of truth: the audit-ablation-coverage profile (.claude/skill-profiles/audit-ablation-coverage.md:
-experiments from overleaf/TODOs_AI_n_official_review.md, overleaf/TODOs_done.md and the workshop Done table) read by research-skills check_coverage.py against every draft PDF.
+experiments from overleaf/TODOs.md, overleaf/TODOs_done.md and the workshop Done table) read by research-skills check_coverage.py against every draft PDF.
     python3 kb_ablation_tracker.py      write tracker_ablation.md, print one line
 """
 import datetime as dt

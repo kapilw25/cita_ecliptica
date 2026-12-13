@@ -2,16 +2,16 @@
 
 Every weakness, concern and requested revision in the four official reviews, merged where reviewers raised the same issue, with the fix
 the reviewer asked for and the fix under the new research direction. This file changes only when a new official review arrives (owner
-pick Sun Dec 13 2026); open work, status and plans live in [TODOs_AI_n_official_review.md](TODOs_AI_n_official_review.md), finished
-rows in [TODOs_done.md](TODOs_done.md).
+pick Sun Dec 13 2026); open work, status and plans live in [TODOs.md](../TODOs.md), finished
+rows in [TODOs_done.md](../TODOs_done.md).
 
 **New research direction.** ACL 2027: diagnostic evaluation → mathematical characterization → validated ECLIPTICA-30K benchmark →
 controlled training interventions. Bench2Evidence: 4-page preview of the diagnostic protocol (no theory, no dataset claim).
 
-**Reviews:** [ACL ARR March 2026](official_review/ACL_ARR_2026_March.md) (meta-review 3Z1z, KpHA, shuX, gMno) ·
-[LoyalAgents](official_review/AAAI_2027_Workshop_LoyalAgents.md) (Hi8M, MkJ1) · [MATH4AI](official_review/AAAI_2027_Workshop_MATH4AI.md)
-(chairs, 6yVU, xj5P) · [SC4AI](official_review/AAAI_2027_Workshop_SC4AI.md) (chairs). R1 to R16 are the LoyalAgents and MATH4AI rows
-of the living TODO file; G, H and N are its task ids.
+**Reviews:** [ACL ARR March 2026](ACL_ARR_2026_March.md) (meta-review 3Z1z, KpHA, shuX, gMno) ·
+[LoyalAgents](AAAI_2027_Workshop_LoyalAgents.md) (Hi8M, MkJ1) · [MATH4AI](AAAI_2027_Workshop_MATH4AI.md)
+(chairs, 6yVU, xj5P) · [SC4AI](AAAI_2027_Workshop_SC4AI.md) (chairs). R1 to R16 are the LoyalAgents and MATH4AI rows
+of the living [TODOs.md](../TODOs.md); G, H and N are its task ids.
 
 **Stage legend:** 🔍 diagnostic evaluation · 🧮 mathematical characterization · 📚 validated ECLIPTICA-30K · 🧪 controlled training
 interventions · ✍️ writing · ⚪ outside the ACL paper
