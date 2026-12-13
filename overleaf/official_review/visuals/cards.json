@@ -128,7 +128,7 @@
 {"file": "ACL_ARR_2026_March.md", "anchor": "The submission presents an interesting, timely approach", "kind": "meta", "who": "Area Chair 3Z1z",
  "head": "The chair's summary: a model that can switch its rules while it runs, plus a fair test set.", "tpl": "stars",
  "args": {"chips": ["switch rules at run time", "CITA method", "ECLIPTICA: same question, different rule"]}},
-{"file": "ACL_ARR_2026_March.md", "anchor": "). This architectural shift", "indent": true, "kind": "reason", "who": "Area Chair 3Z1z",
+{"file": "ACL_ARR_2026_March.md", "anchor": "- Unlike DPO, where the parameter", "kind": "reason", "who": "Area Chair 3Z1z",
  "head": "CITA gives two separate knobs where DPO has one knob doing two jobs.", "tpl": "knobs",
  "args": {"left_title": "DPO: one knob", "left_knob": "sharpness + staying close", "right_title": "CITA: two knobs", "right_knobs": ["sharpness", "staying close"]}},
 {"file": "ACL_ARR_2026_March.md", "anchor": "- The construction of the ECLIPTICA dataset", "kind": "reason", "who": "Area Chair 3Z1z",

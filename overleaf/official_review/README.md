@@ -21,3 +21,5 @@ earlier reviews, one TODO row per critique. Found that day: the LoyalAgents PDF 
 the PDF check.
 
 Owner picks Sat Dec 12 2026 ~11:30 PM PST (ELI5 cards): toy pictures where a metaphor fits, 'what we did vs what they want' boxes where the point is a list; reviewer points only (not the submission fields, the ACL checklist or our own rebuttal).
+
+Owner pick Sat Dec 12 2026 ~11:55 PM PST (ACL ARR): the copy holds the reviewers' and chair's words only; our three rebuttal comments were cut (the earlier copy with them is in [archieve/](archieve/ACL_ARR_2026_March.md)). Raw pastes, which carry names, stay off the repo.
