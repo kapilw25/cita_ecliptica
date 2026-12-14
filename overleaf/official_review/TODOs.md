@@ -89,7 +89,7 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 
 ## 🧾 Provenance and deployment evidence
 
-![Can a reader trace every number, and tell when a switch is good enough to ship?](visuals/TODOs/06_provenance.png)
+![Can each number be traced, and when is a switch good enough?](visuals/TODOs/06_provenance.png)
 
 | ❓ Issue | 🔧 Fix asked by reviewer | 🧭 Modified fix (new direction) |
 |---|---|---|

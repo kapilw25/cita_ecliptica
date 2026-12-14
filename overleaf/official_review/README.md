@@ -1,5 +1,7 @@
 # 📄 Official reviews: how a new one is added
 
+Every step below is the research-skills skill **/research-skills:sync-official-review** (owner picks Mon Dec 14 2026: that name; a plugin hook notices a raw paste here at the next message and the session runs the skill; critiques no task answers also get R rows in the living [TODOs.md](../TODOs.md)). This repo's facts: [profile](../../.claude/skill-profiles/sync-official-review.md). The three scripts here only call the skill's copies.
+
 | 🧩 Step | ✅ Rule |
 |---|---|
 | 📥 Paste | Paste the OpenReview page or e-mail as one .md per venue; keep the submitted PDF beside it (names below) |
@@ -12,7 +14,7 @@
 | 🏁 Venue | Record the decision and a link to the review in the venue table |
 | 🖼️ Visuals | One ELI5 card under every reviewer point (strength, weakness, suggestion, decision, scores): add its row to [cards.json](visuals/cards.json), then run the [card script](visuals/make_visuals.py) |
 
-Names: `<venue>.md` and `<venue>_submitted_frozen.pdf`. Word check: `python3 -I overleaf/official_review/check_review_words.py <raw paste> <formatted .md>`. TODOs: [TODOs.md](TODOs.md) (one row per issue, repeats merged: the reviewer's fix and ours; changes only with a new review). Cards: `venv_CITA/bin/python overleaf/official_review/visuals/make_visuals.py` (renders visuals/<paper>/NN_<kind>.png, inserts each image under its point, and refuses if any review word changes).
+Names: `<venue>.md` and `<venue>_submitted_frozen.pdf`. Raw pastes go to /root/backups/official_review_raw/ first. Word check: `python3 -I overleaf/official_review/check_review_words.py <raw paste> <formatted .md>`. TODOs: [TODOs.md](TODOs.md) (one row per issue, repeats merged: the reviewer's fix and ours; changes only with a new review). Cards: `venv_CITA/bin/python -I overleaf/official_review/visuals/make_visuals.py` (the venv's Pillow renders the committed cards byte for byte) (renders visuals/<paper>/NN_<kind>.png, inserts each image under its point, and refuses if any review word changes).
 
 🧒 ELI5: copy the reviews, tidy them without changing a word, then give every complaint its own to-do line.
 

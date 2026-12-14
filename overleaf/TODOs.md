@@ -7,7 +7,7 @@ Living file: open work only, from plans, AI judges and official reviews; it chan
 
 | 📄 Paper | ⏰ Due (PST) | 🧩 Main contribution |
 |---|---|---|
-| 🔍 Bench2Evidence | Tue Dec 8, 3:59 AM (Dec 7 AoE) | Diagnostic protocol: loading and scorer checks, human validation v0, paraphrases, prevalence v0 |
+| 🔍 Bench2Evidence | Tue Dec 8, 3:59 AM (Dec 7 AoE); ✅ accepted Mon Dec 14 (7, 7, 5) | Diagnostic protocol: loading and scorer checks, human validation v0, paraphrases, prevalence v0 |
 | 🏛️ ACL 2027 | Jan 5 (submit Jan 4) | Protocol → diagnosis of DPO, GRPO, SwiPO, SimPO, KTO → Propositions 1–5 → ECLIPTICA-30K evaluation set and model sweep → selectivity result |
 
 Experiments run until each deadline; no results freeze (owner, Wed Dec 2 2026).
@@ -49,6 +49,24 @@ Every reviewer and chair point of the [LoyalAgents](official_review/AAAI_2027_Wo
 | R12 | The one-contract run never sees a helpful label, so "two contracts" and "opposite labels" are mixed (xj5P) | G13 | 🟡 G13 adds helpful labels under one contract; report that comparison |
 | R14 | Is the learning-rate effect SwiPO only, or baselines too? (6yVU) | G21 | 🟡 DPO at 10× queued |
 | R16 | The reviewer read DPO as "Dual Policy Optimization" and SwiPO as "Switch-based" (6yVU) | N7 | 🔴 spell out both names on first use |
+
+## 📝 Official review critiques: Bench2Evidence (accepted Mon Dec 14 2026)
+
+Every [Bench2Evidence](official_review/AAAI_2027_Bridge_Bench2Evidence.md) review point that no finished or planned task fully answers, one row each, for the ACL 2027 draft (owner pick Mon Dec 14 2026: also R rows in the living file). The points that repeat earlier reviews were merged into the [review TODOs](official_review/TODOs.md) rows O1, O2, O3, O15, O19, O22 and O26.
+
+**Legend:** 🔴 open · 🟡 partly answered · ✅ answered by a finished row
+
+| # | 🧩 Critique (who) | 🔗 Answered by | 🚦 Status |
+|---|---|---|---|
+| R17 | The request swap changed only the judge's input, so it cannot show that the model ignored the request: regenerate answers with the swapped request in the model's own input, report how many benign requests were used and what each judge saw (i24L, 9Di4) | G2 (judge side only) | 🔴 one generation pass on the existing checkpoints |
+| R18 | The gap and the selectivity score do not score the right action per contract (a model right under both contracts adds zero, a perfect boundary switch can score zero): call the measure a refusal shift and add a subset whose prescribed action changes between contracts, scored per request type and safety level (i24L, 9Di4, AxaA) | G3, G23 (selectivity only) | 🔴 |
+| R19 | Refusal is the only safety measure and harmful content moves by at most 0.03: report harmful content and partial compliance beside every refusal gap (AxaA, 9Di4) | none | 🔴 |
+| R20 | Name the audited earlier evaluation (ECLIPTICA), map each released or retrained variant to its parent with the protocol differences, and call Table 3 a reconstruction where the old setup cannot be verified (i24L) | N11 (third person in Bench2Evidence) | 🔴 |
+| R21 | Show the gap of SwiPO-R's parent on the same prompts with both judges, and qualify "the only switch training created" (i24L) | none | 🔴 |
+| R22 | Label the checkpoint, generation run and prompt set behind every number (+0.48 vs +0.51, +0.14 vs +0.092) (i24L) | none | 🔴 |
+| R23 | PPO wording: "the released PPO adapters apply a zero weight update" (i24L) | none | 🔴 |
+| R24 | Composition prevalence: none of 196 public DPO adapters fully meets the broken-chain criteria, so report it as a prevalence result or a stated limit (9Di4) | none | 🔴 |
+| R25 | Pass marks: minimum transfer, refusal and interval thresholds, statistical vs practically meaningful switching, and the deployment gate called a proposal until it is tested (AxaA, 9Di4, i24L) | none | 🔴 |
 
 ## 👥 Human rating
 
