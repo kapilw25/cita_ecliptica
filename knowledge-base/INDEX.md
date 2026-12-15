@@ -1,6 +1,6 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (91 files: 20 figure files, 71 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Mon Dec 14 2026, 8:37 PM PST.
+Folder: `knowledge-base/` (91 files: 20 figure files, 71 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Mon Dec 14 2026, 8:52 PM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
@@ -73,7 +73,7 @@ Folder: `knowledge-base/` (91 files: 20 figure files, 71 tables, number files an
 - 📝 [tables/tab_loading.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_loading.tex) · 2 KB · ACL 2027
 - ⚪ [tables/tab_margins.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_margins.pdf) · 100 KB · read by no open draft
 - ⚪ [tables/tab_margins.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_margins.tex) · 2 KB · read by no open draft
-- ⚪ [tables/tab_overlap.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_overlap.pdf) · 78 KB · read by no open draft
+- ⚪ [tables/tab_overlap.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_overlap.pdf) · 76 KB · read by no open draft
 - ⚪ [tables/tab_overlap.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_overlap.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_phrase_judge.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_phrase_judge.pdf) · 82 KB · read by no open draft
 - ⚪ [tables/tab_phrase_judge.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_phrase_judge.tex) · 3 KB · read by no open draft
