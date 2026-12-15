@@ -396,6 +396,8 @@ refusal_judge:
     max_model_len: 1536                  # judge prompts are capped at max_input_tokens (1024)
     gpu_memory_utilization: 0.90
     top_logprobs: 20                     # Yes/No log-probabilities read from the top 20 next tokens (absent = below the 20th)
+    top_logprobs_retry: 1000             # prompts with no answer token in the top 20 are scored again from the top 1000, as the HF judge
+                                         # reads the full softmax (Dec 15 2026: G10 CITA_Instruct_AsTrained/follow, 3 of 6,000); still absent = FATAL
     hub_cache: /dev/shm/hf_judge         # RAM disk on the GPU box: the 27B and 72B judges do not fit the 100 GB disk with the rest
   vllm_check: {io_dir: outputs/evaluation/judge_io_check, min_agreement: 0.98}   # judge_vllm_check.py: vLLM judge vs HF labels before use
   vllm_llama:                            # --judge llama in judge_vllm.py: the paper's 8B judge in vLLM on a shared card (Dec 3 2026: G1a speedup)
