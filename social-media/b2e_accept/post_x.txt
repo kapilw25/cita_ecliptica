@@ -4,6 +4,12 @@ Is the Switch Real? Six Checks Before a Switchable-Safety Score Counts as Eviden
 
 Safety-tuned LLMs are often scored by how much their refusals change when the contract in the system prompt changes. We audit 17 Llama-3.1-8B models, from prompted base models to SFT, DPO, GRPO, PPO, SimPO and KTO post-training: most reported switches come from loading and scoring choices. The one switch that training does create carries to only 1 of 5 unseen contract pairs and refuses 96% of safe requests.
 
+🎥 The six checks, one picture each, in the video below.
+
+📄 SwiPO paper (arXiv): https://arxiv.org/abs/2601.06157
+📊 Dataset: https://huggingface.co/datasets/anonymousML123/ECLIPTICA-30k
+💻 Code: https://github.com/kapilw25/cita_ecliptica
+
 See you in Montréal, Feb 16-17
 
 Co-Authors : Gaytri Jena, @i_amanchadha, Vasu Sharma, @VinijaJain, Prof Amitava Das
