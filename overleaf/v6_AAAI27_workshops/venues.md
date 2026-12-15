@@ -27,10 +27,10 @@ shared sections are written once in [common/](common/) and pulled in with `\inpu
 
 | 🏛️ Venue | 📁 Draft folder | 🙈 Review | 📏 Limit | 🧑‍⚖️ Judge scores, round 4 (ChatGPT / Claude; drafts at 7e71010, before the round-4 fixes) | 🔒 Status |
 |---|---|---|---|---|---|
-| 🤝 LoyalAgents | [v4 folder](v4_LoyalAgents_4page_astrained/) | single-blind | 4 p | 74 / 62 (acceptance 74% / 55%); round 5 (fresh Claude Code judge, at 6ff6116): 63, 70% | ❌ submitted Sat Nov 28 (OpenReview #111); rejected Thu Dec 10, ratings 5 and 3 ([reviews](../official_review/AAAI_2027_Workshop_LoyalAgents.md)) |
+| 🤝 LoyalAgents | [v4 folder](v4_LoyalAgents_4page_astrained/) | single-blind | 4 p | 74 / 62 (acceptance 74% / 55%); round 5 (fresh Claude Code judge, at 6ff6116): 63, 70% | ❌ submitted Sat Nov 28 (OpenReview #111); rejected Thu Dec 10, ratings 5 and 3 ([reviews](../official_review/AAAI_2027_Workshop_LoyalAgents_review.md)) |
 | 🎯 MultiRobust | [v5 folder](v5_MultiRobust_4page/), #157 revisable to Dec 19 | double-blind | 4 p | 76 / 59 (78% / 45%); round 5: 57, 55% | 🟢 open again: #157 in since Sat Nov 28 and revisable until Sat Dec 19, 3:59 AM (deadline extended; owner pick Sat Dec 12 2026) |
-| 📊 Bench2Evidence | [v6 folder](v6_Bench2Evidence_4page/) | double-blind | 4 p | 84 / 66 (86% / 75%) | ✅ accepted Mon Dec 14, ratings 7, 7 and 5 ([reviews](../official_review/AAAI_2027_Bridge_Bench2Evidence.md)); a poster or lightning talk, in person, Montréal Tue Feb 16 to Wed Feb 17 2027; submitted Tue Dec 8 (OpenReview #158); FROZEN at 42a604f (owner pick Mon Dec 14: stays frozen, the fixes go to ACL) |
-| 📐 MATH4AI | [v7 folder](v7_MATH4AI_4page/) | single-blind | 4 p | 64 / 54 (52% / 35%) | ❌ submitted Wed Dec 2 (OpenReview #143); rejected Thu Dec 10, ratings 5 and 5 ([reviews](../official_review/AAAI_2027_Workshop_MATH4AI.md)) |
+| 📊 Bench2Evidence | [v6 folder](v6_Bench2Evidence_4page/) | double-blind | 4 p | 84 / 66 (86% / 75%) | ✅ accepted Mon Dec 14, ratings 7, 7 and 5 ([reviews](../official_review/AAAI_2027_Bridge_Bench2Evidence_review.md)); a poster or lightning talk, in person, Montréal Tue Feb 16 to Wed Feb 17 2027; submitted Tue Dec 8 (OpenReview #158); FROZEN at 42a604f (owner pick Mon Dec 14: stays frozen, the fixes go to ACL) |
+| 📐 MATH4AI | [v7 folder](v7_MATH4AI_4page/) | single-blind | 4 p | 64 / 54 (52% / 35%) | ❌ submitted Wed Dec 2 (OpenReview #143); rejected Thu Dec 10, ratings 5 and 5 ([reviews](../official_review/AAAI_2027_Workshop_MATH4AI_review.md)) |
 | ✅ SC4AI | [v1 folder](v1_SC4AI/) | submitted | 8 p | - | 🔒 FROZEN |
 | ⚪ (superseded) | [v2 folder](v2_LoyalAgents/), [v3 folder](v3_LoyalAgents_4page/) | - | - | - | 🔒 FROZEN, final adapter only |
 

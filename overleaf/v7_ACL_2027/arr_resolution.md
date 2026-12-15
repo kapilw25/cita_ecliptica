@@ -1,7 +1,7 @@
 # ARR resolution matrix and explanation of revisions (ACL 2027, task N10)
 
 How the ACL 2027 resubmission of ARR March 2026 submission 500 answers each concern #01 to #32, as of Mon Dec 14 2026.
-Sources: the [ARR reviews](../official_review/ACL_ARR_2026_March.md) (AC = area chair 3Z1z, KpHA, shuX, gMno), the fixed [#01 to #32 checklist](https://github.com/kapilw25/cita_ecliptica/blob/c63c904/logs/review_AI_judge/by_chatgpt.md) (Part 1A), the merged O rows of the [review TODOs](../official_review/TODOs.md) and the current [ACL draft](draft/0_main.pdf).
+Sources: the [ARR reviews](../official_review/ACL_ARR_2026_March_review.md) (AC = area chair 3Z1z, KpHA, shuX, gMno), the fixed [#01 to #32 checklist](https://github.com/kapilw25/cita_ecliptica/blob/c63c904/logs/review_AI_judge/by_chatgpt.md) (Part 1A), the merged O rows of the [review TODOs](../official_review/TODOs.md) and the current [ACL draft](draft/0_main.pdf).
 
 Status comes from the O row's dots on Dec 14, for the part of the row this concern asks for: ✅ done, 🟡 partly, 🔴 open, ⚪ dropped with reason. When a concern maps to two O rows, one done and one open, it is 🟡. Table numbers follow the current ACL draft.
 

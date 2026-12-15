@@ -31,7 +31,7 @@ Buckets run in this order: 👥 human rating holds the highest-ROI task (H1), �
 
 ## 📝 Official review critiques: LoyalAgents and MATH4AI (both rejected Thu Dec 10 2026)
 
-Every reviewer and chair point of the [LoyalAgents](official_review/AAAI_2027_Workshop_LoyalAgents.md) and [MATH4AI](official_review/AAAI_2027_Workshop_MATH4AI.md) reviews, one row each, for the ACL 2027 and ICML 2027 drafts (owner pick Sat Dec 12 2026 ~10:10 PM PST). Rows R1 to R6 are LoyalAgents, R7 to R16 MATH4AI.
+Every reviewer and chair point of the [LoyalAgents](official_review/AAAI_2027_Workshop_LoyalAgents_review.md) and [MATH4AI](official_review/AAAI_2027_Workshop_MATH4AI_review.md) reviews, one row each, for the ACL 2027 and ICML 2027 drafts (owner pick Sat Dec 12 2026 ~10:10 PM PST). Rows R1 to R6 are LoyalAgents, R7 to R16 MATH4AI.
 
 **Legend:** 🔴 open · 🟡 partly answered · ✅ answered by a finished row · ⚪ only if that framing returns
 
@@ -52,7 +52,7 @@ Every reviewer and chair point of the [LoyalAgents](official_review/AAAI_2027_Wo
 
 ## 📝 Official review critiques: Bench2Evidence (accepted Mon Dec 14 2026)
 
-Every [Bench2Evidence](official_review/AAAI_2027_Bridge_Bench2Evidence.md) review point that no finished or planned task fully answers, one row each, for the ACL 2027 draft (owner pick Mon Dec 14 2026: also R rows in the living file). The points that repeat earlier reviews were merged into the [review TODOs](official_review/TODOs.md) rows O1, O2, O3, O15, O19, O22 and O26.
+Every [Bench2Evidence](official_review/AAAI_2027_Bridge_Bench2Evidence_review.md) review point that no finished or planned task fully answers, one row each, for the ACL 2027 draft (owner pick Mon Dec 14 2026: also R rows in the living file). The points that repeat earlier reviews were merged into the [review TODOs](official_review/TODOs.md) rows O1, O2, O3, O15, O19, O22 and O26.
 
 **Legend:** 🔴 open · 🟡 partly answered · ✅ answered by a finished row
 

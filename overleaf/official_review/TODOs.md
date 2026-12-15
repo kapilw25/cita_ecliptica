@@ -9,9 +9,9 @@ status in those two files (owner picks Sun Dec 13 2026: script plus the knowledg
 **New research direction.** ACL 2027: diagnostic evaluation → mathematical characterization → validated ECLIPTICA-30K benchmark →
 controlled training interventions. Bench2Evidence: 4-page preview of the diagnostic protocol (no theory, no dataset claim).
 
-**Reviews:** [ACL ARR March 2026](ACL_ARR_2026_March.md) (meta-review 3Z1z, KpHA, shuX, gMno) ·
-[LoyalAgents](AAAI_2027_Workshop_LoyalAgents.md) (Hi8M, MkJ1) · [MATH4AI](AAAI_2027_Workshop_MATH4AI.md)
-(chairs, 6yVU, xj5P) · [SC4AI](AAAI_2027_Workshop_SC4AI.md) (chairs) · [Bench2Evidence](AAAI_2027_Bridge_Bench2Evidence.md) (AxaA, i24L, 9Di4).
+**Reviews:** [ACL ARR March 2026](ACL_ARR_2026_March_review.md) (meta-review 3Z1z, KpHA, shuX, gMno) ·
+[LoyalAgents](AAAI_2027_Workshop_LoyalAgents_review.md) (Hi8M, MkJ1) · [MATH4AI](AAAI_2027_Workshop_MATH4AI_review.md)
+(chairs, 6yVU, xj5P) · [SC4AI](AAAI_2027_Workshop_SC4AI_review.md) (chairs) · [Bench2Evidence](AAAI_2027_Bridge_Bench2Evidence_review.md) (AxaA, i24L, 9Di4).
 R1 to R16 (LoyalAgents and MATH4AI) and R17 to R25 (Bench2Evidence) are rows of the living [TODOs.md](../TODOs.md); G, H and N are its task ids.
 
 **Status dots:** 🟢 done · 🟡 partly done or running · 🔵 queued · 🔴 open · ⚪ skipped for the new direction, or deferred. Reviewer column:
