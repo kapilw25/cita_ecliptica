@@ -200,7 +200,13 @@ ELI5: where the reviews are, and where the to-do dots get their colors.
    }
   },
   "skip_marker": "🚫",
-  "pictures_dir": "visuals/TODOs"
+  "pictures_dir": "visuals/TODOs",
+  "resources": {
+   "header": "🧰 Needs",
+   "kinds": {"gpu": "🖥️ GPU", "raters": "👥 raters", "cpu": "✍️ CPU", "api": "💵 API", "owner": "👤 owner", "done": "✅ done", "untracked": "❔ untracked", "dropped": "⚪ dropped"},
+   "sections": {"Human rating": "raters", "Non-GPU tasks": "cpu", "GPU tasks": "gpu"},
+   "markers": {"👥": "raters", "✍️": "cpu", "🖥️": "gpu", "💵": "api", "👤": "owner"}
+  }
  },
  "decision_targets": [
   "overleaf/prompt.md (Submitted papers table, Decision column)",
