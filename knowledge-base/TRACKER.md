@@ -12,11 +12,11 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | ⏳ source newer | 0 | ✅ none |
 | ⏳ picture stale | 0 | ✅ none |
 | ❌ missing file | 0 | ✅ none |
-| ⚪ unused by open drafts | 9 | ⚪ shown |
+| ⚪ unused by open drafts | 12 | ⚪ shown |
 
 🧒 ELI5: 0 things to tidy; each row below says what and where.
 
-## ⚪ unused by open drafts (9)
+## ⚪ unused by open drafts (12)
 
 | 📄 File |
 |---|
@@ -24,11 +24,14 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | tab_generality.tex |
 | tab_glance.tex |
 | tab_margins.tex |
+| tab_overlap.tex |
 | tab_posctrl.tex |
 | tab_public_chain.tex |
 | tab_robust.tex |
 | tab_selectivity.tex |
 | tab_skeleton.tex |
+| tab_types.tex |
+| tab_variants.tex |
 
 🧒 ELI5: no open paper uses this file; it may be left over.
 
