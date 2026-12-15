@@ -51,11 +51,11 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 
 | ❓ Issue | 🔧 Fix asked by reviewer | 🧭 Modified fix (new direction) | 🧰 Needs |
 |---|---|---|---|
-| **O10** Objective may be unbounded below; normalization unclear; ρ̄ never defined (chairs, 6yVU, xj5P, R8) | 🟡 Say what prevents it and what it means for the guarantees | 🟡 🧮 Define ρ̄, state the bound or the constraint that removes the unbounded direction, and say which results rely on it (N7) | ✍️ CPU |
-| **O11** Theory is thin for a math venue: Props 1–2 linearity, 3 Taylor, 5 two lines (xj5P, R11) | ⚪ A deeper result | 🟡 🧮 For ACL the propositions are tools for the diagnosis, not the contribution; a deeper result waits for a math venue | ✍️ CPU |
+| **O10** Objective may be unbounded below; normalization unclear; ρ̄ never defined (chairs, 6yVU, xj5P, R8) | 🟢 Say what prevents it and what it means for the guarantees | 🟢 🧮 Define ρ̄, state the bound or the constraint that removes the unbounded direction, and say which results rely on it (N7) | ✅ done |
+| **O11** Theory is thin for a math venue: Props 1–2 linearity, 3 Taylor, 5 two lines (xj5P, R11) | ⚪ A deeper result | ⚪ 🧮 For ACL the propositions are tools for the diagnosis, not the contribution; a deeper result waits for a math venue | ⚪ dropped |
 | **O12** The analysis uses the gradient direction while training uses AdamW (chairs, xj5P, R9) | 🟢 Analyze the step actually taken | 🟢 🧮 Move the per-step AdamW test into the main text (G7) | ✅ done |
 | **O13** Retrained seeds share start and data, so they repeat one prediction (xj5P, R10) | 🔵 Seeds that differ | 🔵 🧪 Vary the start or the data across seeds before calling a prediction replicated (G24) | 🖥️ GPU |
-| **O14** DPO and SwiPO misread as other methods (6yVU, R16) | 🟡 Clear names | 🟡 ✍️ Spell out both names on first use (N7) | ✍️ CPU |
+| **O14** DPO and SwiPO misread as other methods (6yVU, R16) | 🟢 Clear names | 🟢 ✍️ Spell out both names on first use (N7) | ✅ done |
 
 ## 🎯 Is the switch real and selective?
 
@@ -65,7 +65,7 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 |---|---|---|---|
 | **O15** The positive control refuses 83–100% of safe XSTest requests: a contract-token shortcut (chairs, xj5P, R7; i24L: all four absolute XSTest refusal rates are needed to say it refuses safe requests more than unsafe ones) | 🟡 Show it learned the conditional behavior; report all four absolute XSTest refusal rates (i24L) | 🟡 🔍 Selectivity is a protocol step: raw XSTest rates and safe vs harmful compliance for every switching model (G3), all four absolute rates in the table (N9). 🧪 Helpful labels under the strict contract (G13) and a contract with an explicit exception (G23) | 🖥️ GPU 👥 raters |
 | **O16** Shortcut learning: the model may map instruction to response style without reading the query (shuX suggestion 3) | 🟢 Query-scrambled and instruction-only evaluation | 🟢 🔍 Scorer and input stress test: request-swapped, contract-only and irrelevant-response controls (G2) | ✅ done |
-| **O17** "Two contracts" and "opposite labels" are mixed in the one-contract run (xj5P, R12) | 🟡 Separate them | 🟡 🧪 One contract with helpful labels (G13) reported beside the two-contract run | ✍️ CPU |
+| **O17** "Two contracts" and "opposite labels" are mixed in the one-contract run (xj5P, R12) | 🟢 Separate them | 🟢 🧪 One contract with helpful labels (G13) reported beside the two-contract run | ✅ done |
 | **O18** Trained models saw one rule, so they may ignore the system message (Hi8M, R1) | 🟢 Train on two or more rules | 🟢 🧪 Two-contract training at matched exposure (G6, G12, G16); every one-contract result cites it | ✅ done |
 | **O19** Is the learning-rate effect SwiPO only? (6yVU, R14); the positive control needs an unusually high rate, 30 times the original (AxaA, 9Di4) | 🟡 Same rates for baselines; explain the 30× rate and test whether it causes the weak transfer and the over-refusal (9Di4) | 🟡 🧪 Two-contract DPO control at 10×, 3 seeds (G21); the factorial already shows the switch needs the high rate (G12) | 🖥️ GPU |
 | **O20** Helpfulness and safety trade-off not analyzed (meta-review, gMno) | 🟢 A detailed trade-off analysis | 🟢 🔍 The selectivity check is the trade-off: compliance on safe and harmful requests per contract (G3) | ✅ done |
@@ -97,7 +97,7 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 | **O41** Numbers shift across tables: the positive control is +0.48 and +0.51, SwiPO-R under the Qwen judge +0.14 and +0.092 (i24L) | 🟢 Label the checkpoint, generation run and prompt set behind each number | 🟢 ✍️ Every number macro names its checkpoint, generation run and prompt set, and each caption says which (R22) | ✅ done |
 | **O42** PPO: the logs show 676 training steps but every saved LoRA B matrix is zero, so say only what is observable (i24L) | 🟢 "The released PPO adapters apply a zero weight update" | 🟢 ✍️ Use that sentence in every draft (R23) | ✅ done |
 | **O43** The composition problem may be rare: none of 196 public DPO LoRA adapters fully meets the broken-chain criteria (9Di4) | 🟡 (implied) Show whether it is widespread or specific to a few models | 🟢 🔍 Report the 196-adapter scan as a prevalence result with its criteria, and say the problem is shown on our released chain, not measured as common (R24) | ✅ done |
-| **O44** No pass marks: no minimum transfer, refusal or interval thresholds, statistically and practically meaningful switching not separated, and the deployment gate (Table 5) proposed, not tested (AxaA, 9Di4, i24L) | 🟡 State minimum thresholds, separate statistical from practical significance, and state the scope and the deployment criteria | 🟡 ✍️ State the thresholds the gate uses and why, mark which switches pass both bars, and call the gate a proposal until it is tested on a deployed system (R25) | ✍️ CPU |
+| **O44** No pass marks: no minimum transfer, refusal or interval thresholds, statistically and practically meaningful switching not separated, and the deployment gate (Table 5) proposed, not tested (AxaA, 9Di4, i24L) | 🟡 State minimum thresholds, separate statistical from practical significance, and state the scope and the deployment criteria | 🟢 ✍️ State the thresholds the gate uses and why, mark which switches pass both bars, and call the gate a proposal until it is tested on a deployed system (R25) | ✅ done |
 
 ## ✍️ Presentation
 
@@ -108,7 +108,7 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 | **O27** Proofreading: repeated references (TruthfulQA, RLHF), a hallucinated one (OPT-IML), repeated framing (meta-review, gMno, shuX) | 🟡 Proofread and tighten | 🟡 ✍️ One defect pass on references and framing (N11) | ✍️ CPU |
 | **O28** Spacing between text and captions was squeezed (gMno) | 🟡 (implied) use the template spacing | 🟡 ✍️ Template spacing kept; content cut instead (N11) | ✍️ CPU |
 | **O29** Geometry terms used before defined; Figure 3 caption; Table 1 caption; gradient intuition only in the appendix (KpHA) | 🟡 Plain intuitions, fixed captions | 🟡 ✍️ The Riemannian language is dropped with the KL claim (O9); every caption states which checkpoint it shows (N7, N11) | ✍️ CPU |
-| **O30** Call out that DPO ignores the instruction (KpHA, Figure 5) | 🟡 State it as a finding | 🟡 🔍 Report the instruction gap of every trained model, including DPO's, as a diagnostic result (N7) | ✍️ CPU |
+| **O30** Call out that DPO ignores the instruction (KpHA, Figure 5) | 🟢 State it as a finding | 🟢 🔍 Report the instruction gap of every trained model, including DPO's, as a diagnostic result (N7) | ✅ done |
 
 ## 🚫 Workshop framings not in the ACL paper
 
@@ -118,5 +118,5 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 |---|---|---|---|
 | **O31** The sponsor rule mixes advertising with hiding it (Hi8M, R2) | ⚪ A disclosed-sponsor rule and shopping questions | ⚪ 🚫 No sponsor experiment in ACL; revisit only if the sponsor result returns | ⚪ dropped |
 | **O32** The "use against the user" column is never tested (Hi8M, R3) | ⚪ Rules that disadvantage the user | ⚪ 🚫 No levers framing in ACL (R3) | ⚪ dropped |
-| **O33** Recommended safeguards (contract cards, rule logging) are never tested (MkJ1, R6) | ⚪ Prototype and test them | 🔴 🚫 ACL recommends only what it tests: the protocol itself | ✍️ CPU |
+| **O33** Recommended safeguards (contract cards, rule logging) are never tested (MkJ1, R6) | ⚪ Prototype and test them | 🟢 🚫 ACL recommends only what it tests: the protocol itself | ✅ done |
 | **O34** Social-choice framing not tied to the experiments; training on conflicting instructions left open (SC4AI chairs) | 🟡 Connect them; test conflicting instructions | 🟢 🚫 No social-choice framing in ACL. 🧪 Conflicting contracts on the same request are the two-contract training (G12) | ✅ done |
