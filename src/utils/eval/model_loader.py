@@ -270,6 +270,9 @@ for _key, _dir, _name in (("G1d_DPO1Cx2_Refusal_LR30_Chain", "d_dpo1c_x2_refusal
                           ("G1d_DPO1Cx2_Refusal_LR30_Chain_seed1", "d_dpo1c_x2_refusal_lr30_chain_seed1", "DPO, lambda 0, one contract, matched steps, x30, seed 1"),
                           ("G1d_DPO2C_Refusal_LR30_Chain_seed2", "d_dpo2c_refusal_lr30_chain_seed2", "DPO, lambda 0, two contracts, x30, seed 2"),
                           ("G1d_DPO1Cx2_Refusal_LR30_Chain_seed2", "d_dpo1c_x2_refusal_lr30_chain_seed2", "DPO, lambda 0, one contract, matched steps, x30, seed 2"),
+                          # G21 (owner Mon Dec 14 2026): seeds 1 and 2 of the x10 two-contract control; seed 3407 is G1d_DPO2C_Refusal_LR10_Chain
+                          ("G1d_DPO2C_Refusal_LR10_Chain_seed1", "d_dpo2c_refusal_lr10_chain_seed1", "DPO, lambda 0, two contracts, x10, seed 1"),
+                          ("G1d_DPO2C_Refusal_LR10_Chain_seed2", "d_dpo2c_refusal_lr10_chain_seed2", "DPO, lambda 0, two contracts, x10, seed 2"),
                           # speed equivalence check (Dec 3 2026): seed 1 retrained at per-device batch 4 x grad accum 2 (same effective batch 8)
                           ("G1d_DPO2C_Refusal_LR30_Chain_seed1_pd4", "d_dpo2c_refusal_lr30_chain_seed1_pd4", "DPO, lambda 0, two contracts, x30, seed 1, batch 4x2"),
                           # G14 fixed wording (Dec 3 2026): d_refusal2c_fixed (one phrasing per contract), x30, three seeds; varied arm = G1d_DPO2C above
