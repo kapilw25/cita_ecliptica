@@ -85,7 +85,7 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 | ❓ Issue | 🔧 Fix asked by reviewer | 🧭 Modified fix (new direction) | 🧰 Needs |
 |---|---|---|---|
 | **O25** Instruction types may carry biases from the queries they came from (shuX suggestion 4) | 🟢 Show types are balanced across query categories | 🟢 📚 Type × request-category table (N1) and frozen splits with hashes (N6a) | ✅ done |
-| **O26** Hard to reproduce (gMno reproducibility 2, shuX 3); training cost not reported (KpHA; 9Di4: release scripts, configs, contracts and judge prompts) | 🔴 (implied) release data and details; report data and compute against DPO; release the evaluation scripts, training configurations, safety contracts and judge prompts (9Di4) | 🔴 ✍️ Anonymous repository with judge prompts, configs, seeds, loading script, parent hashes and split hashes, plus time and memory per method (N6b) | ✍️ CPU 👤 owner |
+| **O26** Hard to reproduce (gMno reproducibility 2, shuX 3); training cost not reported (KpHA; 9Di4: release scripts, configs, contracts and judge prompts) | 🟡 (implied) release data and details; report data and compute against DPO; release the evaluation scripts, training configurations, safety contracts and judge prompts (9Di4) | 🟡 ✍️ Anonymous repository with judge prompts, configs, seeds, loading script, parent hashes and split hashes, plus time and memory per method (N6b) | 👤 owner |
 
 ## 🧾 Provenance and deployment evidence
 
