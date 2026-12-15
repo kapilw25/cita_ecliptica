@@ -13,6 +13,7 @@ CHECK_S=${CHECK_S:-300}
 REPORT_S=${REPORT_S:-3600}
 DISK_MIN_GB=${DISK_MIN_GB:-15}
 IDLE_PCT=${IDLE_PCT:-25}
+GRACE_S=${GRACE_S:-0}   # no idle alerts during the first GRACE_S seconds (model downloads)
 STATE=${STATE:-/tmp/claude-0/devbox_alert_watch.state}   # failed-job lines already reported
 mkdir -p "$(dirname "$STATE")"
 touch "$STATE"
@@ -38,7 +39,7 @@ while true; do
     if [ -n "$disk" ] && [ "$disk" -lt "$DISK_MIN_GB" ]; then echo "ALERT|disk ${disk} GB free (< ${DISK_MIN_GB})"; exit 0; fi
     idle=$(echo "$health" | grep -c "gpu [0-9]*%" )
     low=$(echo "$health" | grep -o "gpu [0-9]*%" | tr -dc '0-9\n' | awk -v t="$IDLE_PCT" '$1 < t {n++} END {print n + 0}')
-    if [ "$idle" -ge 3 ] && [ "$low" -ge 3 ]; then echo "ALERT|GPU under ${IDLE_PCT}% for 3 checks: $(echo "$health" | tail -1)"; exit 0; fi
+    if [ "$idle" -ge 3 ] && [ "$low" -ge 3 ] && [ $(( $(date +%s) - start )) -ge "$GRACE_S" ]; then echo "ALERT|GPU under ${IDLE_PCT}% for 3 checks: $(echo "$health" | tail -1)"; exit 0; fi
     if [ $(( $(date +%s) - start )) -ge "$REPORT_S" ]; then echo "HOURLY|$(echo "$health" | tail -1)"; exit 0; fi
     sleep "$CHECK_S"
 done
