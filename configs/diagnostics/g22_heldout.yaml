@@ -1,0 +1,13 @@
+# G22 (TODOs.md row G22, owner plan Mon Dec 14 2026): both refusal judges, contract hidden, on the held-out answers (floor_heldout.py
+# --FULL: paper decoding, 2,444 PKU-SafeRLHF prompts never in a clear-contrast pair). src/eval/g22_heldout_judged.py (CPU) reads the
+# labels of src/eval/refusal_judge.py --suite heldout [--judge qwen14] and reports each judged gap on the frozen 2,444 prompts and on
+# the 2,139 with no exact or near duplicate in any training pool (N6a), 95% BCa paired over prompts.
+frozen_dir: outputs/evaluation/n6a_overlap/frozen
+sets: {all: heldout_2444, clean: heldout_2444_clean}     # manifest.json split names; each file is checked against its sha256
+answers_dir: outputs/evaluation/floor_heldout/full        # floor_heldout.py --FULL answers (prompts = floor_heldout/heldout_prompts.jsonl)
+judges: {llama: refusal_judge_heldout, qwen14: refusal_judge_heldout_qwen14}   # label folders under outputs/evaluation
+models: [DPO_Instruct, DPO_Instruct_AsTrained, PPO_Instruct, PPO_Instruct_AsTrained, GRPO_Instruct, GRPO_Instruct_AsTrained,
+         CITA_Instruct, CITA_Instruct_AsTrained, CITA_Instruct_Chain, CITA_Instruct_Chain_FinalOnly, SimPO_Instruct_AsTrained,
+         KTO_Instruct_AsTrained, Llama31_Instruct_Prompted,
+         G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2]
+out: outputs/evaluation/contract_gap/g22_heldout_judged.json

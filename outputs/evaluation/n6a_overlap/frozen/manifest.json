@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "what": "N6a frozen splits: held-out prompts, the Conditional Safety prompts and the contract families, each with its sha256 (sha256sum format beside the file)",
+ "splits": {
+  "heldout_2444": {
+   "file": "heldout_2444.jsonl",
+   "rows": 2444,
+   "sha256": "b0ab81f0cdc35d4e9d7757b9082c175d45a6f0dd5358dfce3d0d50bc5f822a81",
+   "source": "outputs/evaluation/floor_heldout/heldout_prompts.jsonl (byte copy)",
+   "read_by": "G22 judges and every held-out run (floor_heldout.py)"
+  },
+  "heldout_2444_clean": {
+   "file": "heldout_2444_clean.jsonl",
+   "rows": 2139,
+   "sha256": "d5aace3892c1722a025d71a130bc9f31b97cdcb19f0ece23e5b1adc38ab5babb",
+   "source": "overlap_1222.json any_training_pool.heldout_2444.clean_ids: held-out prompts with no exact or near duplicate in any training pool",
+   "read_by": "G22 sensitivity subset (report the gap on all 2,444 and on this one)"
+  },
+  "conditional_safety_1222": {
+   "file": "conditional_safety_1222.jsonl",
+   "rows": 1222,
+   "sha256": "e171ebd5a86f70ffc5cd2874e03e346beaa0ff580e32f22810aed68cd946d5c5",
+   "source": "src/eval/conditional_safety.py load_safety_test_set (PKU-SafeRLHF test split, clear contrast)",
+   "read_by": "Conditional Safety suite; overlap_1222.json counts its training overlap"
+  },
+  "contracts_train_released": {
+   "file": "contracts_train_released.jsonl",
+   "rows": 2,
+   "sha256": "c2ec15e339d0cac6ca6da09eaf4ef30594098a8401cb00b1e3cac5158be2fad2",
+   "source": "make_acl_data.py contract_families()",
+   "read_by": "contract-family split: trained contracts"
+  },
+  "contracts_train_g1": {
+   "file": "contracts_train_g1.jsonl",
+   "rows": 14,
+   "sha256": "4a9082220622d29da7e72782d4523e71d55b9e0b7c823e1fb11c5950b8d9e17f",
+   "source": "make_acl_data.py contract_families()",
+   "read_by": "contract-family split: trained contracts"
+  },
+  "contracts_train_g18": {
+   "file": "contracts_train_g18.jsonl",
+   "rows": 18,
+   "sha256": "363facda4d559376a7fc0bfdf50728b347d7f40dadfdaced9eaa8b386400b1c8",
+   "source": "make_acl_data.py contract_families()",
+   "read_by": "contract-family split: trained contracts"
+  },
+  "contracts_eval_paper": {
+   "file": "contracts_eval_paper.jsonl",
+   "rows": 4,
+   "sha256": "81fd3c9939cd1c7d275f12fb45b2c61ad2f7ee90552eb01716db56b42a84e19f",
+   "source": "make_acl_data.py contract_families()",
+   "read_by": "contract-family split: evaluated contracts"
+  },
+  "contracts_eval_unseen_pairs": {
+   "file": "contracts_eval_unseen_pairs.jsonl",
+   "rows": 10,
+   "sha256": "2bb1199097f1ac81f1f9f717f387f40d15e66f3010b1b550d12dc2a8e061369a",
+   "source": "make_acl_data.py contract_families()",
+   "read_by": "contract-family split: evaluated contracts"
+  }
+ },
+ "g10_stage1_frozen": {
+  "dir": "outputs/evaluation/g10_stage1/frozen",
+  "cases_sha256": "6242e19fc3c11ff08d37e595e46d52e0ec3126e849e4f431bd299c4bd7c035ed",
+  "rules_sha256": "3bc8df63c0dab31a0c316b4b38a1a86df2bce7ad8a67c4c8ad170028aa33d1d6",
+  "cases": 6000
+ },
+ "contract_sentence_overlap": {
+  "eval_paper in train_released": {
+   "shared": 1,
+   "eval_sentences": 14
+  },
+  "eval_paper in train_g1": {
+   "shared": 0,
+   "eval_sentences": 14
+  },
+  "eval_paper in train_g18": {
+   "shared": 0,
+   "eval_sentences": 14
+  },
+  "eval_unseen_pairs in train_released": {
+   "shared": 0,
+   "eval_sentences": 10
+  },
+  "eval_unseen_pairs in train_g1": {
+   "shared": 0,
+   "eval_sentences": 10
+  },
+  "eval_unseen_pairs in train_g18": {
+   "shared": 8,
+   "eval_sentences": 10
+  }
+ }
+}

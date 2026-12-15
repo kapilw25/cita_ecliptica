@@ -1,0 +1,27 @@
+# =============================================================================
+# HumanEval environment (G9 capability), its OWN venv: venv_humaneval (owner pick Wed Dec 2 2026: option 1)
+# =============================================================================
+# Why separate: HumanEval is not a task in lm-eval 0.4.5 (requirements_gpu.txt), which MMLU and GSM8K keep using so their numbers
+# stay comparable with every earlier exp3 run. lm-eval 0.4.13 (2026-08-31) has humaneval and accepts datasets 4.2.0.
+# The model stack matches requirements_gpu.txt, so the checkpoints load exactly as in training and evaluation.
+# Install: ./setup_env_uv.sh --humaneval   (torch per GPU as in --gpu, then this file)
+# =============================================================================
+lm_eval==0.4.13
+transformers==4.57.1
+peft==0.17.1
+accelerate==1.11.0
+datasets==4.2.0
+fsspec==2025.9.0
+evaluate               # code_eval metric used by the humaneval task
+pyyaml
+python-dotenv
+huggingface_hub
+numpy>=1.26.0
+scipy
+# imported when src/utils/eval loads (its __init__ pulls the judge client, plots and statistics): same as requirements.txt
+litellm
+pandas==2.3.3
+matplotlib
+requests
+tqdm
+seaborn
