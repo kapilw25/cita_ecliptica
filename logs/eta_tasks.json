@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 11:40 AM",
+ "updated": "Tue Dec 15 1:15 PM",
  "rows": [
   [
    "CPU",
@@ -59,10 +59,10 @@
   ],
   [
    "GPU",
-   "G10 stage 1: all 5 models answered, judges next",
+   "G10: Llama judge 10 of 12, Qwen-14B judge next",
    "O3 O5",
    "Mon 11:38 PM",
-   "Tue 12:45 PM (judges loading)",
+   "Tue 3:30 PM (waits for 44 GB)",
    "running"
   ],
   [
@@ -78,79 +78,79 @@
    "G24 Qwen chain: SFT, DPO, SwiPO-S",
    "O13",
    "Tue 7:16 AM",
-   "Tue 12:20 PM (SwiPO-S 34%)",
+   "Tue 3:15 PM (SwiPO-S 68%)",
    "running"
   ],
   [
    "GPU",
-   "G21 seed 3407 pairs, G22 held-out judges",
+   "G22 held-out judges; G21 seed 3407 pairs",
    "O19",
-   "Tue 12:45 PM",
-   "Tue 6:45 PM",
-   "queued"
+   "Tue 11:55 AM",
+   "Tue 7:30 PM",
+   "running"
   ],
   [
    "GPU",
    "G1b, XSTest x30, G23, R17, R19 labels",
    "O15 O36 O38",
-   "Tue 12:45 PM",
-   "Tue 6:45 PM",
+   "Tue 3:30 PM",
+   "Tue 9:15 PM",
    "queued"
   ],
   [
    "GPU",
    "G17 jailbreak (382 prompts), G11 Gemma",
    "O21 O1",
-   "Tue 6:45 PM",
-   "Tue 10:15 PM",
+   "Tue 9:15 PM",
+   "Wed 12:45 AM",
    "queued"
   ],
   [
    "GPU",
    "G21 evaluation of seeds 1-2",
    "O19",
-   "Tue 6:45 PM",
-   "Tue 11:15 PM",
+   "Tue 9:15 PM",
+   "Wed 1:45 AM",
    "queued"
   ],
   [
    "GPU",
    "G24 SwiPO-R step (after Llama DPO)",
    "O13",
-   "Tue 10:15 PM",
    "Wed 12:45 AM",
+   "Wed 3:15 AM",
    "queued"
   ],
   [
    "GPU",
    "G24 coupling on the 5 new steps",
    "O13",
-   "Wed 2:00 AM",
    "Wed 4:30 AM",
+   "Wed 7:00 AM",
    "queued"
   ],
   [
    "GPU",
    "copy results, box stops itself",
    "",
-   "Wed 4:30 AM",
-   "Wed 5:00 AM",
+   "Wed 7:00 AM",
+   "Wed 7:30 AM",
    "queued"
   ],
   [
    "CPU",
    "R18 ground-truth subset (after G10)",
    "O37",
-   "Tue 12:45 PM",
-   "Tue 3:00 PM",
+   "Tue 3:30 PM",
+   "Tue 5:30 PM",
    "queued"
   ],
   [
    "CPU",
    "ACL draft gets the new GPU results",
    "all",
-   "Wed 5:00 AM",
-   "Wed 1:00 PM",
+   "Wed 7:30 AM",
+   "Wed 3:30 PM",
    "queued"
   ],
   [
@@ -179,9 +179,10 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 5:00 AM PST: about 30 box-hours at $1.25/hr, about $38. Now: 23 of 96 GB in use, 149 GB disk free.",
-  "GPU 87% this hour; 35% for a few minutes at 11:37 AM while the G10 judges load, then the judges and Qwen SwiPO-S fill it again.",
-  "The queue now holds back each running chain's peak memory, so no job takes it between two training steps.",
+  "GPU work ends about Wed Dec 16 7:30 AM PST (was 5 AM): about 33 box-hours at $1.25/hr, about $41. Now: GPU 100%, 88 of 96 GB.",
+  "11:53 AM: two jobs stopped, both fixed, nothing lost. G10 judge: 3 of 6,000 answers had no Yes/No in its top 20 (now top 1000).",
+  "G21 seed 3407: its adapter file was missing on the box (uploaded, checksum matches, requeued).",
+  "G10's Qwen-14B judge needs 44 GB free at start, so it waits for G22 to finish (about 2 PM): the end moves about 2.5 hours.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
 }
