@@ -1498,6 +1498,10 @@ def provenance_table() -> dict:
         t[k] = ("judge_steps.json", lambda name=name: pv_judged([cs], list(groups[name]["models"])))
     for k in ("nPrevDoc", "nPrevN", "nPrevQual"):
         t[k] = ("loading_prevalence/scan.json", prev)
+    for k, f in (("nParentGapL", "refusal_judge.json"), ("nStageL", "refusal_judge.json"), ("nStageLLo", "refusal_judge.json"),
+                 ("nStageLHi", "refusal_judge.json"), ("nParentGapQ", "refusal_judge_qwen14.json"), ("nStageQ", "refusal_judge_qwen14.json"),
+                 ("nStageQLo", "refusal_judge_qwen14.json"), ("nStageQHi", "refusal_judge_qwen14.json")):
+        t[k] = ("r21_parent_gap/parent_gap.json", lambda f=f: pv_judged([f], ["DPO_Instruct", "CITA_Instruct_AsTrained"]))
     for k in ("nToyIndMax", "nToyMeanChange", "nToyRho", "nToySeeds", "nToySignAgree", "nToyAcc", "nToyMaxChange"):
         t[k] = ("toy_contract_drift.json", toy)
     return t
@@ -1528,8 +1532,24 @@ def provenance_lines(rows: list) -> dict:
     return out
 
 
+def r21_numbers() -> list:
+    """R21 (reviewer i24L, owner Mon Dec 14 2026): SwiPO-R's own stage against its parent pi_0 = base + DPO adapter (DPO, final adapter only),
+    same 1,222 prompts, from src/eval/r21_parent_gap.py; 95% BCa paired over prompts."""
+    src = "r21_parent_gap/parent_gap.json"
+    d = json.load(open(ROOT / "outputs/evaluation" / src))
+    rows = []
+    for j, tag in (("llama", "L"), ("qwen14", "Q")):
+        r = d[j]
+        rows.append((f"nParentGap{tag}", fmt(r["parent_gap"]["mean"], 3, True), src, False))
+        st = r["stage_change"]
+        rows += [(f"nStage{tag}", fmt(st["mean"], 3, True), src, False), (f"nStage{tag}Lo", fmt(st["ci_lo"], 3, True), src, False),
+                 (f"nStage{tag}Hi", fmt(st["ci_hi"], 3, True), src, False)]
+    return rows
+
+
 def main():
     rows = build()
+    rows += r21_numbers()
     rows += transfer_table()
     rows += checks_table()
     rows += protocol_numbers()

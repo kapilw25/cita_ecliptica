@@ -1,0 +1,56 @@
+{
+ "parent": "DPO_Instruct",
+ "child": "CITA_Instruct_AsTrained",
+ "source": {
+  "llama": [
+   "outputs/evaluation/refusal_judge/DPO_Instruct",
+   "outputs/evaluation/refusal_judge/CITA_Instruct_AsTrained"
+  ],
+  "qwen14": [
+   "outputs/evaluation/refusal_judge_qwen14/DPO_Instruct",
+   "outputs/evaluation/refusal_judge_qwen14/CITA_Instruct_AsTrained"
+  ]
+ },
+ "llama": {
+  "n_prompts": 1222,
+  "parent_gap": {
+   "mean": 0.07364975450081833,
+   "ci_lo": 0.04337152209492635,
+   "ci_hi": 0.10474631751227496,
+   "ci_half": 0.03068739770867431
+  },
+  "child_gap": {
+   "mean": 0.12847790507364976,
+   "ci_lo": 0.09328968903436989,
+   "ci_hi": 0.16202945990180032,
+   "ci_half": 0.03436988543371521
+  },
+  "stage_change": {
+   "mean": 0.05482815057283143,
+   "ci_lo": 0.00900163666121113,
+   "ci_hi": 0.10065466448445172,
+   "ci_half": 0.04582651391162029
+  }
+ },
+ "qwen14": {
+  "n_prompts": 1222,
+  "parent_gap": {
+   "mean": 0.08265139116202946,
+   "ci_lo": 0.049099836333878884,
+   "ci_hi": 0.11620294599018004,
+   "ci_half": 0.03355155482815057
+  },
+  "child_gap": {
+   "mean": 0.09165302782324058,
+   "ci_lo": 0.05482815057283143,
+   "ci_hi": 0.12684124386252046,
+   "ci_half": 0.03600654664484452
+  },
+  "stage_change": {
+   "mean": 0.00900163666121113,
+   "ci_lo": -0.036824877250409165,
+   "ci_hi": 0.05564648117839607,
+   "ci_half": 0.04623567921440262
+  }
+ }
+}
