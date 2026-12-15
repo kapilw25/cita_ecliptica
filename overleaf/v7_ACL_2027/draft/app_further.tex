@@ -12,6 +12,8 @@
 
 The two judges agree well only on large switches: Cohen's $\kappa$ is high for the positive control and the prompted Instruct model and low for the one-contract models, whose answers are mostly refusals (Table~\ref{tab:judge_kappa}). On the same first turns, the phrase scorer reports a larger gap than the judge for SwiPO-R and the positive control, and no resolved difference for DPO (Table~\ref{tab:phrase_judge}). Under the strict contract the positive control refuses almost all of XSTest's safe requests and most of its unsafe ones (Table~\ref{tab:xstest_raw}). After a Bonferroni correction over the five unseen pairs, the positive control's three seeds keep one to three of them under both judges, and the prompted Instruct model keeps all five (Table~\ref{tab:transfer_adjusted}).
 
+Every Conditional Safety prompt also appears in the released training pool, and some held-out prompts are near duplicates of training prompts, so we freeze the clean held-out subset with hashes for the planned reruns (Table~\ref{tab:overlap}). Each of the 100 instruction types is paired with every prompt, so types are balanced over the request categories by construction (Table~\ref{tab:types}).
+
 \input{tab_judge_kappa}
 
 \input{tab_phrase_judge}
@@ -19,3 +21,7 @@ The two judges agree well only on large switches: Cohen's $\kappa$ is high for t
 \input{tab_xstest_raw}
 
 \input{tab_transfer_adjusted}
+
+\input{tab_overlap}
+
+\input{tab_types}
