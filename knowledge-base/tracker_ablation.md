@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Mon Dec 14 2026 8:07 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Mon Dec 14 2026 8:37 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -24,7 +24,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Llama Guard, 12 seeds | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (table) |
 | Seeds: DPO, SwiPO-R, SwiPO-S, Qwen | ✅ done | ✅ table | ✅ table | ⚪ none |
 | XSTest (judges, harm, new models) | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (text), LoyalAgents (text) |
-| Qwen2.5-7B chain | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (text) |
+| Qwen2.5-7B chain | ✅ done | ✅ text | ✅ table | ✅ MATH4AI (text) |
 | SimPO, KTO | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (table), SC4AI (text) |
 | Two-contract runs (R and SFT chains) | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (text), MultiRobust (text) |
 | Penalty x10, x100, x1000 | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (text) |
@@ -58,14 +58,14 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G5 Generation stability (decoding) | ✅ done | ✅ table | ✅ table | ⚪ none |
 | G6 Seeds 2 and 3 of the x30 pair | ✅ done | ✅ text | ✅ text | ⚪ none |
 | G7 Math checks (AdamW signs, fp32) | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table) |
-| G8 CoSAlign under our protocol | ✅ done | ✅ text | ✅ text | ⚪ none |
+| G8 CoSAlign under our protocol | ✅ done | ✅ text | ✅ table | ⚪ none |
 | G9 Capability, full GSM8K | ✅ done | ✅ text | ✅ text | ⚪ none |
 | G10 ECLIPTICA-30K evaluation | 🔧 running | ⚪ left out | ⏳ not yet | ⚪ none |
-| G11 Prompted open-model sweep | 🔧 running | 🟡 early (text) | 🟡 early (text) | ⚪ none |
+| G11 Prompted open-model sweep | 🔧 running | 🟡 early (text) | 🟡 early (table) | ⚪ none |
 | G12 Matched factorial (contracts x rate) | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G13 Selectivity objective | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G14 Fixed vs varied contract wording | ✅ done | ⚪ left out | ✅ table | ⚪ none |
-| G16 Replication on Qwen3-8B and Mistral-7B | ✅ done | ✅ text | ✅ text | ⚪ none |
+| G16 Replication on Qwen3-8B and Mistral-7B | ✅ done | ✅ text | ✅ table | ⚪ none |
 | G17 Contract override and jailbreaks | 🔧 running | ⚪ left out | 🟡 early (text) | ✅ MultiRobust (early text), LoyalAgents (early text) |
 | G18 Contract count k = 1, 2, 4, 8 | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G19 Genuine KL vs empirical anchor | ⚪ closed | ⚪ left out | ⚪ left out | ⚪ none |

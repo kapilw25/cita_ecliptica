@@ -10,13 +10,25 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 🔁 same name, same value | 0 | ✅ none |
 | 🔁 same bytes | 0 | ✅ none |
 | ⏳ source newer | 0 | ✅ none |
-| ⏳ picture stale | 0 | ✅ none |
+| ⏳ picture stale | 5 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
-| ⚪ unused by open drafts | 12 | ⚪ shown |
+| ⚪ unused by open drafts | 11 | ⚪ shown |
 
-🧒 ELI5: 0 things to tidy; each row below says what and where.
+🧒 ELI5: 5 things to tidy; each row below says what and where.
 
-## ⚪ unused by open drafts (12)
+## ⏳ picture stale (5)
+
+| 🖼️ PDF | ⏳ Why |
+|---|---|
+| tab_checks.pdf | older than its inputs |
+| tab_judges.pdf | older than its inputs |
+| tab_loading.pdf | older than its inputs |
+| tab_transfer.pdf | older than its inputs |
+| tab_update.pdf | older than its inputs |
+
+🧒 ELI5: the picture of the table is older than the table.
+
+## ⚪ unused by open drafts (11)
 
 | 📄 File |
 |---|
@@ -31,7 +43,6 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | tab_selectivity.tex |
 | tab_skeleton.tex |
 | tab_types.tex |
-| tab_variants.tex |
 
 🧒 ELI5: no open paper uses this file; it may be left over.
 
