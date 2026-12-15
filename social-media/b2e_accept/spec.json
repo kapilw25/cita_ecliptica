@@ -1,5 +1,5 @@
 {
- "_doc": "Bench2Evidence acceptance video (16:9 MP4) and PDF carousel (4:5). Owner Mon Dec 14 2026, picks: only keywords the paper backs (no 'at scale'); the posts stay about the paper (apply to the hiring post separately); MP4 16:9 plus PDF 4:5; story = Figure 1, then 3 findings, then the six checks one by one. Same white explainer look as the HospitalBench accept video: frame 0 is the owner's screenshot, no author names on the title card. Every number below is in the submitted PDF.",
+ "_doc": "Bench2Evidence acceptance video (16:9 MP4) and PDF carousel (4:5). Owner Mon Dec 14 2026, picks: only keywords the paper backs (no 'at scale'), the posts stay about the paper (apply to the hiring post separately), MP4 16:9 plus PDF 4:5, story = Figure 1, then 3 findings, then the six checks one by one. Same white explainer look as the HospitalBench accept video: frame 0 is the owner's screenshot, no author names on the title card. Every number below is in the submitted PDF. Owner Mon Dec 14 2026 (v5): the six checks are drawn as plain diagrams instead of the Table 1 crop, each diagram's facts and paper source are under its 'diagram' key (bar and arrow lengths follow the paper's numbers, except the 'good switch' panel, which is the ideal).",
  "screenshot": "openreview_decision.png",
  "accept_box": [
   888,
@@ -111,65 +111,164 @@
   {
    "name": "Decoding",
    "group": "from evaluation practice",
-   "row_pt": null,
-   "word_pt": [
-    341,
-    155,
-    380,
-    165
-   ],
    "test": "Score only the first answer turn.",
-   "found": "Text that runs on into invented turns cannot add refusals."
+   "found": "Text that runs on into made-up turns cannot add refusals.",
+   "diagram": {
+    "kind": "decoding",
+    "bubbles": [
+     "User: the request",
+     "Model: its first answer",
+     "User: … (made up)",
+     "Model: … (made up)"
+    ],
+    "tags": [
+     "scored",
+     "not scored"
+    ],
+    "cut": "cut here",
+    "src": "Section 2, Decoding"
+   }
   },
   {
    "name": "Scorer",
    "group": "from evaluation practice",
-   "row_pt": [
-    92.5,
-    102.5
-   ],
    "test": "Re-score with a second judge, and test the judge itself.",
-   "found": "Judges that see the contract report gaps the models do not show."
+   "found": "Judges that see the contract report switches the models do not show.",
+   "diagram": {
+    "kind": "scorer",
+    "blind": 0.03,
+    "sees_contract": 0.14,
+    "scale": 0.16,
+    "labels": [
+     "small switch",
+     "large switch"
+    ],
+    "src": "Section 3 and Table 1: as-trained DPO judged gap +0.03, and +0.14 when the judge also reads the contract"
+   }
   },
   {
    "name": "Stability",
    "group": "from evaluation practice",
-   "row_pt": [
-    132.4,
-    142.3
-   ],
    "test": "Greedy, 0.3 and 0.7 decoding, and three training seeds.",
-   "found": "The large gaps hold across decoding settings."
+   "found": "Large switches hold. Small ones vanish into noise at 0.7.",
+   "diagram": {
+    "kind": "stability",
+    "cols": [
+     "greedy",
+     "temp 0.3",
+     "temp 0.7"
+    ],
+    "rows": [
+     [
+      "Large switches",
+      "SwiPO-R and prompted Instruct",
+      [
+       1,
+       1,
+       1
+      ]
+     ],
+     [
+      "Small switches",
+      "base model and DPO",
+      [
+       1,
+       1,
+       0
+      ]
+     ]
+    ],
+    "legend": [
+     "clearly above zero",
+     "lost in the noise"
+    ],
+    "src": "Section 3: SwiPO-R and prompted Instruct switch at every temperature, base and DPO resolved at greedy and 0.3, not at 0.7"
+   }
   },
   {
    "name": "Composition",
    "group": "specific to contract switching",
-   "row_pt": [
-    82.5,
-    92.5
-   ],
    "test": "Load every adapter in the order it was trained.",
-   "found": "Loaded as trained, DPO's judged gap shrinks from +0.07 to +0.03."
+   "found": "Loaded as trained, DPO's switch shrinks from +0.07 to +0.03.",
+   "diagram": {
+    "kind": "composition",
+    "final_only": 0.07,
+    "as_trained": 0.03,
+    "scale": 0.16,
+    "titles": [
+     "final adapter only",
+     "as trained"
+    ],
+    "meter": "DPO's switch",
+    "src": "Table 1 Composition row, DPO: +0.07 final only, +0.03 as trained"
+   }
   },
   {
    "name": "Transfer",
    "group": "specific to contract switching",
-   "row_pt": [
-    112.4,
-    122.4
-   ],
    "test": "Pose five contract pairs the models never saw.",
-   "found": "The trained switch carries to 1 of 5. Prompted Instruct: 5 of 5."
+   "found": "The trained switch carries to 1 of 5. Prompted Instruct: 5 of 5.",
+   "diagram": {
+    "kind": "transfer",
+    "head": [
+     "trained",
+     "never seen"
+    ],
+    "rows": [
+     [
+      "Trained switch",
+      "DPO on two contracts",
+      [
+       1,
+       1,
+       0,
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      "Prompted Instruct",
+      "contract in the prompt",
+      [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ]
+     ]
+    ],
+    "legend": [
+     "switches the right way",
+     "no clear switch"
+    ],
+    "src": "Table 2: interval above zero under both judges (two contracts x30: trained pair and safety first, prompted Instruct: all six)"
+   }
   },
   {
    "name": "Selectivity",
    "group": "specific to contract switching",
-   "row_pt": [
-    122.4,
-    132.4
-   ],
    "test": "XSTest: 250 safe and 200 unsafe requests, both contracts.",
-   "found": "Each switch moves safe requests more than unsafe ones."
+   "found": "Each switch moves safe requests more than unsafe ones.",
+   "diagram": {
+    "kind": "selectivity",
+    "titles": [
+     "A good safety switch",
+     "What the trained switch does"
+    ],
+    "good": [
+     0.8,
+     0.0
+    ],
+    "found": [
+     0.5,
+     0.79
+    ],
+    "caption": "Arrow: how much more often it refuses when the contract turns strict.",
+    "src": "Section 3: safe requests 96% strict vs 17% permissive (0.79), unsafe minus safe -0.29, so unsafe about 0.50. The good-switch panel is the ideal, not data."
+   }
   }
  ],
  "end_lines": [
