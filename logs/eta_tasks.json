@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 7:45 AM",
+ "updated": "Tue Dec 15 9:20 AM",
  "rows": [
   [
    "CPU",
@@ -59,10 +59,10 @@
   ],
   [
    "GPU",
-   "G10 stage 1: lane 3 (Llama prompted) lost to OOM, auto-rerun",
+   "G10 stage 1: 4 of 5 models done, lane 3 rerun",
    "O3 O5",
    "Mon 11:38 PM",
-   "Tue 12:00 PM (80%, then judges)",
+   "Tue 12:45 PM (27%, + judges)",
    "running"
   ],
   [
@@ -70,7 +70,7 @@
    "G24 Llama chain: SFT, DPO, SwiPO-S",
    "O13",
    "Tue 5:00 AM",
-   "Tue 10:30 AM (DPO near end)",
+   "Tue 11:00 AM (SwiPO-S 35%)",
    "running"
   ],
   [
@@ -78,79 +78,79 @@
    "G24 Qwen chain: SFT, DPO, SwiPO-S",
    "O13",
    "Tue 7:16 AM",
-   "Tue 12:15 PM (SFT 26%)",
+   "Tue 12:45 PM (DPO 41%)",
    "running"
   ],
   [
    "GPU",
    "G21 seed 3407 pairs, G22 held-out judges",
    "O19",
-   "Tue 12:15 PM",
-   "Tue 6:15 PM",
+   "Tue 12:45 PM",
+   "Tue 6:45 PM",
    "queued"
   ],
   [
    "GPU",
    "G1b, XSTest x30, G23, R17, R19 labels",
    "O15 O36 O38",
-   "Tue 12:15 PM",
-   "Tue 6:15 PM",
+   "Tue 12:45 PM",
+   "Tue 6:45 PM",
    "queued"
   ],
   [
    "GPU",
    "G17 jailbreak (382 prompts), G11 Gemma",
    "O21 O1",
-   "Tue 6:15 PM",
-   "Tue 9:45 PM",
+   "Tue 6:45 PM",
+   "Tue 10:15 PM",
    "queued"
   ],
   [
    "GPU",
    "G21 evaluation of seeds 1-2",
    "O19",
-   "Tue 6:15 PM",
-   "Tue 10:45 PM",
+   "Tue 6:45 PM",
+   "Tue 11:15 PM",
    "queued"
   ],
   [
    "GPU",
    "G24 SwiPO-R step (after Llama DPO)",
    "O13",
-   "Tue 9:45 PM",
-   "Wed 12:15 AM",
+   "Tue 10:15 PM",
+   "Wed 12:45 AM",
    "queued"
   ],
   [
    "GPU",
    "G24 coupling on the 5 new steps",
    "O13",
-   "Wed 1:30 AM",
-   "Wed 4:00 AM",
+   "Wed 2:00 AM",
+   "Wed 4:30 AM",
    "queued"
   ],
   [
    "GPU",
    "copy results, box stops itself",
    "",
-   "Wed 4:00 AM",
    "Wed 4:30 AM",
+   "Wed 5:00 AM",
    "queued"
   ],
   [
    "CPU",
    "R18 ground-truth subset (after G10)",
    "O37",
-   "Tue 12:00 PM",
-   "Tue 2:30 PM",
+   "Tue 12:45 PM",
+   "Tue 3:00 PM",
    "queued"
   ],
   [
    "CPU",
    "ACL draft gets the new GPU results",
    "all",
-   "Wed 4:30 AM",
-   "Wed 12:30 PM",
+   "Wed 5:00 AM",
+   "Wed 1:00 PM",
    "queued"
   ],
   [
@@ -179,8 +179,8 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 4:30 AM PST: about 30 box-hours at $1.25/hr, about $37. Now: GPU 100%, 77 of 96 GB in use, 155 GB disk free.",
-  "Fixed 7:40 AM: G10 lane 3 died out of memory at start (2 trainings + 4 lanes > 96 GB); it reruns by itself after lane 2.",
+  "GPU work ends about Wed Dec 16 5:00 AM PST: about 30 box-hours at $1.25/hr, about $38. Now: GPU 96% (85-100% over 30 s), 61 of 96 GB in use, 150 GB disk free.",
+  "7:40 AM: G10 lane 3 had died out of memory at start; the rerun began 8:29 AM as planned (4 of 5 models complete, none lost).",
   "The queue now holds back each running chain's peak memory, so no job takes it between two training steps.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
