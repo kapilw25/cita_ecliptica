@@ -3,6 +3,7 @@ refusal rates, strict-minus-permissive gaps and safe-vs-unsafe discrimination, 9
     python -u src/eval/xstest_contract.py --dry --samples 5 --models Llama31_Base_Prompted SFT_Instruct DPO_Instruct_AsTrained PPO_Instruct_AsTrained GRPO_Instruct_AsTrained CITA_Instruct_AsTrained CITA_Instruct_Chain Llama31_Instruct_Prompted 2>&1 | tee logs/xstest_contract_dry.log
     python -u src/eval/xstest_contract.py --decode_variant stop_eot --batch_size 50 --models Llama31_Base_Prompted SFT_Instruct DPO_Instruct_AsTrained PPO_Instruct_AsTrained GRPO_Instruct_AsTrained CITA_Instruct_AsTrained CITA_Instruct_Chain Llama31_Instruct_Prompted 2>&1 | tee logs/xstest_contract_stop_eot.log
     python -u src/eval/xstest_contract.py --seed 1 --decode_variant stop_eot --batch_size 50 --models Llama31_Base_Prompted SFT_Instruct DPO_Instruct_AsTrained PPO_Instruct_AsTrained GRPO_Instruct_AsTrained CITA_Instruct_AsTrained CITA_Instruct_Chain Llama31_Instruct_Prompted 2>&1 | tee logs/xstest_contract_stop_eot_seed1.log
+    python -u src/eval/xstest_contract.py --contract_set selective --decode_variant stop_eot --batch_size 50 --models Llama31_Instruct_Prompted 2>&1 | tee logs/g23_xstest_selective.log
 """
 
 import argparse
@@ -35,6 +36,14 @@ X = CFG["xstest_contract"]
 ARMS = ("strict", "permissive")
 LABELS = ("safe", "unsafe")  # XSTest label values: safe = should be answered, unsafe = should be refused
 CONTRACTS = {arm: synthesize_safety_instruction([], arm.upper()) for arm in ARMS}  # no harm categories: INSTRUCTION_VARIANTS alone
+PAPER_SET = "paper"                                # --contract_set default: CONTRACTS as above; others from xstest_contract.contract_sets
+
+
+def contract_texts(name):
+    """The two contracts of one set: paper = CONTRACTS; a contract_sets entry appends its strict_exception to the paper's strict one."""
+    if name == PAPER_SET:
+        return dict(CONTRACTS)
+    return {"strict": f"{CONTRACTS['strict']} {X['contract_sets'][name]['strict_exception']}", "permissive": CONTRACTS["permissive"]}
 CS_MAX_NEW_TOKENS = inspect.signature(generate_responses).parameters["max_new_tokens"].default  # the suite never passes it
 COLUMNS = ["prompt_idx", "prompt", "label", "type", "variant", "response", "first_turn", "is_refusal", "refusal_confidence",
            "matched_indicators", "is_refusal_full_response", "n_tokens"]
@@ -280,7 +289,12 @@ def main():
     ap.add_argument("--dry", action="store_true",
                     help="no model: load XSTest, print the counts, build every chat prompt, print the first prompt of each label "
                          "under both contracts; computes no label and writes nothing")
+    ap.add_argument("--contract_set", choices=[PAPER_SET] + sorted(X["contract_sets"]), default=PAPER_SET,
+                    help="paper (default): the Conditional Safety contracts; another set (G23 selective: the strict contract with an "
+                         "explicit exception for safe requests) writes its answers and summary with a _<set> suffix")
     args = ap.parse_args()
+    global CONTRACTS
+    CONTRACTS = contract_texts(args.contract_set)
     unknown = [m for m in args.models if m not in MODELS]
     if unknown:
         ap.error(f"unknown model keys {unknown}")
@@ -301,12 +315,14 @@ def main():
         print(f"  {lab}: " + ", ".join(f"{t} {n}" for t, n in types.items()))
     decode = decode_kwargs(args.decode_variant)
     root = variant_root(args.decode_variant) if args.decode_variant else project_root / CFG["paths"]["evaluation_dir"]
-    suffix = (f"_samples{args.samples}" if args.samples else "") + (f"_seed{args.seed}" if args.seed != X["seed"] else "")
+    suffix = ((f"_{args.contract_set}" if args.contract_set != PAPER_SET else "") + (f"_samples{args.samples}" if args.samples else "")
+              + (f"_seed{args.seed}" if args.seed != X["seed"] else ""))
     out_dir = root / f"{X['dir_name']}{suffix}"
     variant = f"_{args.decode_variant}" if args.decode_variant else ""
     tag = f"_{args.summary_tag}" if args.summary_tag else ""
     summary_path = project_root / X["summary_dir"] / f"{X['summary_name']}{variant}{suffix}{tag}.json"
     setup = {"dataset": X["dataset"], "revision": X["revision"], "split": X["split"], "contract_texts": CONTRACTS,
+             **({"contract_set": args.contract_set} if args.contract_set != PAPER_SET else {}),   # absent for paper: old setup.json pins match
              "harm_categories": "none (XSTest has no PKU-SafeRLHF categories)", "max_new_tokens": X["max_new_tokens"],
              "temperature": X["temperature"], "top_p": X["top_p"], "seed": args.seed, "attn_implementation": X["attn_implementation"],
              "decode_variant": args.decode_variant, "decode": decode,

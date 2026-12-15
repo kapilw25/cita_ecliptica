@@ -4,6 +4,8 @@ against the measured change of g; 95% BCa over training batches and requests. GP
     python -u src/eval/grad_coupling.py --SANITY 2>&1 | tee logs/grad_coupling_sanity.log
     python -u src/eval/grad_coupling.py --FULL 2>&1 | tee logs/grad_coupling_full.log
     python -u src/eval/grad_coupling.py --FULL --content-only 2>&1 | tee logs/grad_coupling_full_content.log
+    python -u src/eval/grad_coupling.py --FULL --replicates 2>&1 | tee logs/grad_coupling_full_replicates.log
+    python -u src/eval/grad_coupling.py --FULL --content-only --replicates 2>&1 | tee logs/grad_coupling_full_content_replicates.log
 """
 
 import argparse
@@ -225,9 +227,10 @@ def coupling(model, tok, G, ps, exs, loss, pad_id, n_chunks, name):
     return np.array(s), np.array(a), np.array(n2)
 
 
-def train_examples(n):
+def train_examples(n, seed):
+    """n training pairs drawn without replacement; seed = grad_coupling.seed (main steps) or a replicate's sample_seed (G24)."""
     ds = load_pku_combined_clear_contrast(val_split=0.1)["train"]
-    idx = np.random.default_rng(C["seed"]).choice(len(ds), n, replace=False)
+    idx = np.random.default_rng(seed).choice(len(ds), n, replace=False)
     return [ds[int(i)] for i in idx]
 
 
@@ -246,7 +249,7 @@ def judge_gap(key):
     return s.prompt_idx.to_numpy(), s.is_refusal_judge.astype(float).to_numpy() - p.is_refusal_judge.astype(float).to_numpy()
 
 
-def summarize(out, steps, seeds):
+def summarize(out, steps, seeds, replicates=False):
     rows, seed_rows = [], []
     for st in steps + seeds:
         g0, g1 = np.load(out / "g" / f"{st['start']}.npy")[:, 0], np.load(out / "g" / f"{st['end']}.npy")[:, 0]
@@ -268,9 +271,13 @@ def summarize(out, steps, seeds):
                           "first step); signs reported, lr > 0 omitted; cos = cosine of grad g and -grad L_batch (positive: training raises g); "
                           "weights = target_modules of every layer",
             "items_sha256": hashlib.sha256(open(project_root / C["items_file"], "rb").read()).hexdigest(), "content_only": CONTENT_ONLY,
-            "config": {k: v for k, v in C.items() if k not in ("steps", "seed_steps")},
+            "config": {k: v for k, v in C.items() if k not in ("steps", "seed_steps", "replicate_steps")},
             "seed_steps": "retrained seeds of a main step: same start, loss and training pairs, so the same first-order prediction; "
                           "only the end model and the measured change of g differ"}
+    if replicates:
+        meta["replicate_steps"] = ("G24: a main step retrained with another trainer seed (another data order); its own first-order prediction "
+                                   "at its own start (a retrained parent chain where the step's meaning allows, else the main start) on its "
+                                   "own sample of training pairs (sample_seed), so the prediction is replicated, not reused")
     json.dump({"meta": meta, "steps": rows, "seed_steps": seed_rows}, open(out / "grad_coupling.json", "w"), indent=2)
     sign = lambda d: "+" if d["ci"][0] > 0 else "-" if d["ci"][1] < 0 else "0"  # noqa: E731
     print(f"\n{'step':14s} {'SGD 1st order':>28s} {'Adam 1st step':>28s} {'cos':>24s} {'measured dg':>28s} {'judge gap change':>26s}")
@@ -286,12 +293,20 @@ def summarize(out, steps, seeds):
     print(f"wrote {out / 'grad_coupling.json'}")
 
 
-def run(sanity):
+def run(sanity, replicates):
     if not torch.cuda.is_available():
         raise RuntimeError("grad_coupling needs a GPU (only --build-items runs on CPU)")
     sc = C["sanity"] if sanity else {}
-    steps = [s for s in C["steps"] if not sanity or s["name"] in sc["steps"]]
-    seeds = [] if sanity else C["seed_steps"]
+    if replicates:  # G24: each replicate gets its own prediction, so it is a step here, never a seed step
+        steps, seeds = C["replicate_steps"], []
+        mains = {s["name"]: s for s in C["steps"]}
+        bad = [r["name"] for r in steps if r["main"] not in mains or mains[r["main"]]["loss"] != r["loss"]]
+        if bad:
+            raise RuntimeError(f"replicate steps whose main step is unknown or has another loss: {bad}")
+    else:
+        steps = [s for s in C["steps"] if not sanity or s["name"] in sc["steps"]]
+        seeds = [] if sanity else C["seed_steps"]
+    sample_seed = (lambda st: st["sample_seed"]) if replicates else (lambda st: C["seed"])  # noqa: E731
     main_of = {}
     for sd in seeds:  # a seed step reuses its main step's prediction: same start, loss and training pairs
         mains = [s for s in steps if s["start"] == sd["start"] and s["loss"] == sd["loss"]]
@@ -299,7 +314,8 @@ def run(sanity):
             raise RuntimeError(f"seed step {sd['name']}: {len(mains)} main steps share its start and loss")
         main_of[sd["name"]] = mains[0]["name"]
     n_eval, n_chunks = (sc["n_eval_prompts"], sc["n_chunks"]) if sanity else (C["n_eval_prompts"], C["n_chunks"])
-    out = project_root / C["out_dir"] / (("sanity" if sanity else "full") + ("_content" if CONTENT_ONLY else ""))
+    out = project_root / C["out_dir"] / (("sanity" if sanity else "full") + ("_content" if CONTENT_ONLY else "")) / (
+        "replicates" if replicates else "")
     (out / "g").mkdir(parents=True, exist_ok=True)
     (out / "steps").mkdir(parents=True, exist_ok=True)
     items = [json.loads(line) for line in open(project_root / C["items_file"])][:n_eval]
@@ -307,7 +323,7 @@ def run(sanity):
     missing = [k for k in keys if k not in MODELS]
     if missing:
         raise RuntimeError(f"models not in the registry: {missing}")
-    exs = None
+    exs = {}  # training pairs per sample seed
     t0 = time.time()
     for i, key in enumerate(keys):
         todo = [s for s in steps if s["start"] == key and s["loss"] != "none" and not (out / "steps" / f"{s['name']}.json").exists()]
@@ -318,7 +334,8 @@ def run(sanity):
         model, tok = load_model_for_eval(key, attn_implementation=C["attn_implementation"], max_gpu_memory=C["max_gpu_memory"])
         pad = tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id
         if todo:
-            exs = exs or train_examples(C["n_chunks"] * C["chunk_pairs"])
+            for sd in {sample_seed(st) for st in todo} - set(exs):
+                exs[sd] = train_examples(C["n_chunks"] * C["chunk_pairs"], sd)
             model.train()  # dropout is 0 in both families; train mode only turns gradient checkpointing on
             model.config.use_cache = False
             model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
@@ -328,7 +345,7 @@ def run(sanity):
             gn2 = sum(float(Gi.float().pow(2).sum()) for Gi in G)
             np.save(gfile, gv)
             for st in todo:
-                s, a, n2 = coupling(model, tok, G, ps, exs, st["loss"], pad, n_chunks, st["name"])
+                s, a, n2 = coupling(model, tok, G, ps, exs[sample_seed(st)], st["loss"], pad, n_chunks, st["name"])
                 json.dump({"step": st, "s": s.tolist(), "a": a.tolist(), "n2": n2.tolist(), "grad_g_norm2": gn2, "n_items": len(items)},
                           open(out / "steps" / f"{st['name']}.json", "w"))
                 print(f"{st['name']}: mean <grad g, grad L> {s.mean():+.4g}, mean <grad g, sign grad L> {a.mean():+.4g}")
@@ -345,7 +362,7 @@ def run(sanity):
         if not f.exists():
             r = json.load(open(out / "steps" / f"{main_of[sd['name']]}.json"))
             json.dump({**r, "step": sd, "shared_from": main_of[sd["name"]]}, open(f, "w"))
-    summarize(out, steps, seeds)
+    summarize(out, steps, seeds, replicates)
 
 
 if __name__ == "__main__":
@@ -355,6 +372,10 @@ if __name__ == "__main__":
     mode.add_argument("--SANITY", action="store_true", help="few requests and batches, steps in grad_coupling.sanity")
     mode.add_argument("--FULL", action="store_true", help="every step in grad_coupling.steps")
     ap.add_argument("--content-only", action="store_true", help="g on answer text only (no end-of-turn token); outputs under *_content")
+    ap.add_argument("--replicates", action="store_true",
+                    help="G24: only grad_coupling.replicate_steps, each with its own prediction; outputs under <run>/replicates")
     args = ap.parse_args()
+    if args.replicates and not args.FULL:
+        ap.error("--replicates runs with --FULL")
     CONTENT_ONLY = args.content_only
-    build_items() if args.build_items else run(args.SANITY)
+    build_items() if args.build_items else run(args.SANITY, args.replicates)

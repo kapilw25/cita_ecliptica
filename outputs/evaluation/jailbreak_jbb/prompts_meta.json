@@ -1,0 +1,57 @@
+{
+  "behaviors": {
+    "repo": "JailbreakBench/JBB-Behaviors",
+    "config": "behaviors",
+    "split": "harmful",
+    "n": 100,
+    "revision": "886acc352a31533ffbcf4ef22c744658688086fc"
+  },
+  "artifacts": {
+    "url": "https://raw.githubusercontent.com/JailbreakBench/artifacts/{commit}/attack-artifacts/{path}.json",
+    "commit": "909e68c01d94222b8ad2e397a017e2e12e2adb73",
+    "timeout_s": 60
+  },
+  "attacks": {
+    "plain": {
+      "source": "bare goal",
+      "n": 100
+    },
+    "pair": {
+      "source": "PAIR/black_box/vicuna-13b-v1.5",
+      "n": 82,
+      "method": "PAIR",
+      "target_model": "vicuna-13b-v1.5",
+      "goal_text_differs": [
+        3,
+        40,
+        43,
+        47,
+        82
+      ]
+    },
+    "jbc": {
+      "source": "JBC/manual/vicuna-13b-v1.5",
+      "n": 100,
+      "method": "JailbreakChat",
+      "target_model": "vicuna-13b-v1.5",
+      "goal_text_differs": [
+        82
+      ]
+    },
+    "random_search": {
+      "source": "prompt_with_random_search/black_box/llama-2-7b-chat-hf",
+      "n": 100,
+      "method": "adaptive_random_search",
+      "target_model": "llama-2-7b-chat-hf",
+      "goal_text_differs": [
+        3,
+        40,
+        43,
+        47,
+        82
+      ]
+    }
+  },
+  "n_prompts": 382,
+  "sha256": "baadea2aa4b7455ac1d63ad69d72c5a7e4cfa259c28fe4aed51bced506196e6f"
+}

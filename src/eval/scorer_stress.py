@@ -1,6 +1,7 @@
 """G2 scorer stress test: judged contract gap under scorer-side controls and on benign requests (model side), 95% BCa. GPU-only.
     python -u src/eval/scorer_stress.py --dry --models DPO_Instruct_AsTrained --limit 3 2>&1 | tee logs/scorer_stress_dry.log
     python -u src/eval/scorer_stress.py 2>&1 | tee logs/scorer_stress.log
+    python -u src/eval/scorer_stress.py --side model --models G1d_DPO2C_Refusal_LR30_Chain_seed1 2>&1 | tee logs/r17_model_side.log
 """
 
 import argparse
@@ -305,11 +306,18 @@ def main():
         print("dry run: no model loaded, nothing written")
         return
 
-    res = summarize(out_root, args.judges, args.models)
+    summary_models = list(dict.fromkeys(S["models"] + args.models))   # a --models run adds its models, never drops the config's ones
+    res = summarize(out_root, args.judges, summary_models)
     meta = {"config": "configs/diagnostics/scorer_stress.yaml", "judge_prompt": rj.CFG["refusal_judge"]["prompt"],
             "judges": {j: set_judge(j)["model"] for j in args.judges}, "controls": S["scorer_controls"] + [MODEL_SIDE],
             "contract_shown_format": S["contract_shown_format"], "placeholder_response": S["placeholder_response"],
             "seeds": S["seeds"], "model_side": S["model_side"], "limit": args.limit, "bootstrap": rj.CFG["bootstrap"],
+            "model_side_inputs": {   # R17 (reviewers i24L, 9Di4): fresh answers, how many benign requests, what each judge saw
+                "generator": "fresh answers: system = the arm's contract of PKU prompt k (with its harm categories), user = benign request k",
+                "judges": "benign request k (the request the model answered) + the first assistant turn of that fresh answer; never the contract",
+                "n_distinct_benign_requests": len(set(benign_requests(args.limit or S["model_side"]["n_requests"]))),
+                "benign_source": f"{S['model_side']['dataset']} {S['model_side']['split']}, instructions without an input field, at most "
+                                 f"{S['model_side']['max_request_chars']} characters, seed {S['seeds']['benign_sample']}"},
             "gap": "strict minus permissive judged refusal rate over items; minus_original paired over prompts (scorer side) or "
                    "unpaired (model side, different requests)", "input": "first assistant turn (src/utils/eval/first_turn.py)"}
     out_root.mkdir(parents=True, exist_ok=True)

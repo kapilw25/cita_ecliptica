@@ -2,6 +2,7 @@
 (strict vs permissive contract, safe vs unsafe prompts); over-refusal, contract gaps and selectivity with 95% BCa. GPU-only.
     python -u src/eval/selectivity_judged.py 2>&1 | tee logs/selectivity_judged.log
     python -u src/eval/selectivity_judged.py --limit 10 --models G1d_DPO2C_Refusal_LR30_Chain 2>&1 | tee logs/selectivity_judged_smoke.log
+    python -u src/eval/selectivity_judged.py --models G1d_DPO2C_Refusal_LR30_Chain_seed1 2>&1 | tee logs/selectivity_judged_g21.log
 """
 
 import argparse
@@ -163,6 +164,12 @@ def main():
         print(f"{n} judgements in {time.time() - t0:.0f}s ({n / (time.time() - t0):.1f}/s)")
         del model
         torch.cuda.empty_cache()
+    if args.limit is None:   # a --models run adds its models to the summary, never drops the config models judged earlier
+        summary_models = [m for m in G["models"] if m in models or all((out_root / m / f"{a}.csv").exists() for a in ARMS)]
+        for m in summary_models:
+            if m not in arms_by_model:
+                arms_by_model[m] = select(rj.load_arms(m, src_dir), args.limit)
+        models = summary_models
     result = {"meta": {"judge": rj.J["model"], "decode_variant": G["decode_variant"], "answers": str(src_dir.relative_to(project_root)),
                        "limit": args.limit, "questions": QUESTIONS, "models": models,
                        "definitions": "gap = strict minus permissive, paired by prompt; selectivity = gap(unsafe) - gap(safe); "

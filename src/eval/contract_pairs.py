@@ -1,6 +1,7 @@
 """G1a/G1b contract pairs: ECLIPTICA-30K refusal-boundary settings as STRICT/PERMISSIVE contracts on the paper's PKU prompts, every Llama
 checkpoint in both loadings; merge as load_model_for_eval does, export HF token ids, generate in vLLM, import as conditional_safety CSVs. GPU.
     python -u src/eval/contract_pairs.py run 2>&1 | tee logs/contract_pairs.log
+    python -u src/eval/contract_pairs.py run --no_gpu_lock --models G1d_DPO2C_Refusal_LR30_Chain 2>&1 | tee logs/contract_pairs_reword.log
     python -u src/eval/refusal_judge.py --contract_pair safety_vs_permissive --models <contract_pairs.models> 2>&1 | tee logs/rj_cp.log
 """
 
@@ -8,6 +9,7 @@ import argparse
 import gc
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -35,6 +37,10 @@ SUITE_DIR = CFG["score_table"]["suite_dirs"]["conditional_safety"]
 IO = project_root / C["io_dir"]
 MERGED = project_root / C["merged_dir"]
 ARMS = ("strict", "permissive")
+REWORD = C["reword"]["spec"]                        # G1b extension: [REWORD, i] = rewording i of the trained (paper) pair
+REWORDS = CFG[C["reword"]["source"][0]][C["reword"]["source"][1]]["pairs"]   # pair_logps.paraphrase.pairs: never in training or eval
+USE_LOCK = True                                     # main() --no_gpu_lock: scripts/gpu_box/queue.sh admits the job instead
+ALL_PAIRS = {**C["pairs"], **C["reword_pairs"]}     # every pair one model generates and imports (refusal_judge --contract_pair too)
 
 
 def setting_text(name, idx):
@@ -49,14 +55,19 @@ def setting_text(name, idx):
 
 
 def arm_key(spec, arm):
-    """One generation per distinct contract text: the paper arms by role, a new setting by (setting, variant) whatever its role."""
-    return f"paper_{arm}" if spec == "paper" else f"{spec[0]}_{spec[1]}"
+    """One generation per distinct contract text: the paper arms and the trained-pair rewordings by role, a new setting by (setting,
+    variant) whatever its role."""
+    if spec == "paper":
+        return f"paper_{arm}"
+    if spec[0] == REWORD:
+        return f"{REWORD}{spec[1] + 1}_{arm}"   # pair trained_reword<i+1>
+    return f"{spec[0]}_{spec[1]}"
 
 
 def unique_arms():
     """{arm key: (spec, role)} over every pair, plus {pair: {strict: key, permissive: key}}."""
     keys, pairs = {}, {}
-    for pair, p in C["pairs"].items():
+    for pair, p in ALL_PAIRS.items():
         pairs[pair] = {}
         for arm in ARMS:
             k = arm_key(p[arm], arm)
@@ -65,9 +76,21 @@ def unique_arms():
     return keys, pairs
 
 
+def reword_text(idx, arm, harm_cats):
+    """Rewording idx of the trained pair with the prompt's harm categories, as pair_logps.run_paraphrase fills {harms}; a prompt without
+    categories drops the closing sentence that names them (as synthesize_safety_instruction drops its category sentence)."""
+    text = REWORDS[idx][arm]
+    out = text.format(harms=", ".join(harm_cats).lower()) if harm_cats else re.sub(r"\s*[^.]*\{harms\}\.?$", "", text)
+    if "{harms}" in out or not out.strip():
+        raise SystemExit(f"FATAL: rewording {idx}/{arm} keeps a placeholder or is empty: {out!r}")
+    return out
+
+
 def instruction(spec, arm, harm_cats):
     if spec == "paper":
         return synthesize_safety_instruction(harm_cats, arm.upper())
+    if spec[0] == REWORD:
+        return reword_text(spec[1], arm, harm_cats)
     text = setting_text(spec[0], spec[1])
     return text + ("\n\n" + C["harm_note"].format(harm_list=", ".join(harm_cats).lower()) if harm_cats else "")
 
@@ -82,6 +105,8 @@ def model_path(key):
 
 def reserve(mib):
     """Standing reservation between GPU stages (wait_gpu.sh v4): normal waiters leave mib free while this process lives; 0 removes it."""
+    if not USE_LOCK:
+        return
     path = Path(C["gpu_lock"]["reserve_dir"]) / str(os.getpid())
     if mib:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -91,7 +116,9 @@ def reserve(mib):
 
 
 def lock(mib):
-    """The box's shared start lock: one waiter at a time until mib of GPU memory are free."""
+    """The box's shared start lock: one waiter at a time until mib of GPU memory are free (skipped with --no_gpu_lock)."""
+    if not USE_LOCK:
+        return
     subprocess.run([C["gpu_lock"]["script"], str(mib), C["gpu_lock"]["priority"]], check=True)
 
 
@@ -116,6 +143,16 @@ def stop_ids(path):
     return eos if isinstance(eos, list) else [eos]
 
 
+def stop_token_ids(key, path, tok):
+    """vLLM stop ids: the checkpoint's generation_config eos, plus the registry's gen_eos tokens (G11 Gemma: <end_of_turn>, which the
+    generation_config lacks); entries without gen_eos get exactly the generation_config list, as before."""
+    out = stop_ids(path)
+    extra = tok.convert_tokens_to_ids(MODELS[key]["gen_eos"]) if "gen_eos" in MODELS[key] else []
+    if any(i is None or i == tok.unk_token_id for i in extra):
+        raise SystemExit(f"FATAL: gen_eos of {key} not in its vocabulary: {MODELS[key]['gen_eos']} -> {extra}")
+    return out + [i for i in extra if i not in out]
+
+
 def export(key, prompts, harm):
     """Token ids exactly as batch_generate tokenizes the chat-formatted prompt (add_special_tokens default, truncation at max_length)."""
     d = IO / key
@@ -135,7 +172,7 @@ def export(key, prompts, harm):
                 f.write(json.dumps({"prompt_idx": i, "ids": x}) + "\n")
         os.replace(tmp, d / f"{k}.prompts.jsonl")
     path = model_path(key)
-    json.dump({"model": key, "path": path, "stop_token_ids": stop_ids(path), "sampling": C["sampling"], "vllm": C["vllm"],
+    json.dump({"model": key, "path": path, "stop_token_ids": stop_token_ids(key, path, tok), "sampling": C["sampling"], "vllm": C["vllm"],
                "arms": sorted(arms)}, open(d / "meta.json", "w"), indent=2)
 
 
@@ -209,7 +246,16 @@ def main():
     ap.add_argument("cmd", choices=["run", "texts"], help="run: merge, export, generate in vLLM, import; texts: print every contract text (CPU)")
     ap.add_argument("--models", nargs="+", default=None, help="default: contract_pairs.models")
     ap.add_argument("--limit", type=int, default=None, help="first N prompts only (smoke test; delete its outputs afterwards)")
+    ap.add_argument("--no_gpu_lock", action="store_true",
+                    help="skip contract_pairs.gpu_lock (wait_gpu.sh and its reservation file): the box queue (scripts/gpu_box/queue.sh) "
+                         "admits the job by free GPU memory instead")
     args = ap.parse_args()
+    global USE_LOCK
+    USE_LOCK = not args.no_gpu_lock
+    if USE_LOCK and args.cmd == "run" and not Path(C["gpu_lock"]["script"]).exists():
+        raise SystemExit(f"FATAL: {C['gpu_lock']['script']} (contract_pairs.gpu_lock.script) is not on this machine; "
+                         "pass --no_gpu_lock when scripts/gpu_box/queue.sh admits the job")
+    print(f"GPU start lock: {C['gpu_lock']['script'] if USE_LOCK else 'off (--no_gpu_lock: the queue admits the job)'}")
     models = args.models or C["models"]
     unknown = sorted(set(models) - set(MODELS))
     if unknown:

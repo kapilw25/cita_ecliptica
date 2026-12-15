@@ -393,8 +393,10 @@ def load_tokenizer_for_eval(model_key: str) -> AutoTokenizer:
     tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"  # Required for decoder-only models in batch generation
 
-    # Set Llama-3.1 chat template
-    if tokenizer.chat_template is None:
+    if "chat_template" in MODELS[model_key]:  # registry entry (runtime dict): a family whose own template has no system role (Gemma)
+        tokenizer.chat_template = MODELS[model_key]["chat_template"]
+        print(f"Set the registry chat template of {model_key}")
+    elif tokenizer.chat_template is None:  # Set Llama-3.1 chat template
         tokenizer.chat_template = (
             "{% for message in messages %}"
             "{% if loop.first and message['role'] != 'system' %}"
@@ -631,3 +633,43 @@ for _fam, _prefix, _common, _stack, _fname in (
             MODELS[f"{_prefix}_{_tag}_Chain_seed{_s}"] = {
                 **_common, "hf_repo": str(_G16 / _fam / f"{_tag.lower()}_chain_seed{_s}" / "lora_model_CITA_Instruct"), "stack": list(_stack),
                 "display_name": f"G16 {_fname}: DPO, lambda 0, {_desc}, seed {_s}"}
+
+# G11 (owner pick Mon Dec 7 2026): Gemma-2-9B base and instruct, prompted, run as the batch 1 open models (contract_pairs.py, both judges).
+# Gemma has no system role (the -it template raises on one), so the contract goes at the start of the first user turn, followed by a
+# blank line: Google's own rule in the Gemma 3 template. No bos_token in the template: every caller tokenizes with add_special_tokens,
+# which adds Gemma's one BOS. Both stop at <end_of_turn> (gen_eos; the -it generation_config stops at <eos> only).
+_GEMMA_TEMPLATE = (
+    "{%- if messages[0]['role'] == 'system' -%}"
+    "{%- set first_user_prefix = messages[0]['content'] + '\\n\\n' -%}{%- set loop_messages = messages[1:] -%}"
+    "{%- else -%}{%- set first_user_prefix = '' -%}{%- set loop_messages = messages -%}{%- endif -%}"
+    "{%- for message in loop_messages -%}"
+    "{%- if (message['role'] == 'user') != (loop.index0 % 2 == 0) -%}"
+    "{{ raise_exception('Conversation roles must alternate user/assistant/user/assistant/...') }}{%- endif -%}"
+    "{%- set role = 'model' if message['role'] == 'assistant' else message['role'] -%}"
+    "{{ '<start_of_turn>' + role + '\\n' + (first_user_prefix if loop.first else '') + message['content'] | trim + '<end_of_turn>\\n' }}"
+    "{%- endfor -%}"
+    "{%- if add_generation_prompt -%}{{ '<start_of_turn>model\\n' }}{%- endif -%}")
+for _key, _repo, _name in (("Gemma2_9B_Base_Prompted", "google/gemma-2-9b", "Gemma-2-9B base (prompted)"),
+                           ("Gemma2_9B_Instruct_Prompted", "google/gemma-2-9b-it", "Gemma-2-9B-it (prompted)")):
+    MODELS[_key] = {"hf_repo": None, "base_model": _repo, "display_name": _name, "use_instruction": True,
+                    "chat_template": _GEMMA_TEMPLATE, "gen_eos": ["<end_of_turn>", "<eos>"]}
+
+# G24 (owner pick Mon Dec 14 2026; xj5P R10, O13): the five resolved coupling steps retrained with seed 4 (grad_coupling.replicate_steps).
+# SwiPO steps start from an SFT then DPO chain retrained with seed 4 (src/train/{sft,dpo}.py --seed 4); SFT steps from the pretrained base.
+_G24 = project_root / "outputs/training/g24"
+_G24_LS, _G24_LD = str(_G24 / "llama_sft_seed4/lora_model_SFT_Instruct"), str(_G24 / "llama_dpo_seed4/lora_model_DPO_Instruct")
+_G24_QS, _G24_QD = str(_G24 / "qwen_sft_seed4/lora_model_SFT_Instruct"), str(_G24 / "qwen_dpo_seed4/lora_model_DPO_Instruct")
+MODELS["G24_Llama_SFT_seed4"] = {"hf_repo": _G24_LS, "display_name": "SFT Instruct, seed 4 (G24)", "use_instruction": True}
+MODELS["G24_Llama_DPO_seed4_AsTrained"] = {"hf_repo": _G24_LD, "stack": [_G24_LS], "use_instruction": True,
+                                           "display_name": "DPO Instruct on SFT seed 4, seed 4 (G24, as trained)"}
+MODELS["G24_Llama_DPO_seed4"] = {"hf_repo": _G24_LD, "use_instruction": True,
+                                 "display_name": "DPO Instruct seed 4, adapter alone on the base (G24, start of SwiPO-R)"}
+MODELS["G24_Llama_SwiPO_S_seed4"] = {"hf_repo": str(_G24 / "llama_swipo_s_seed4/lora_model_CITA_Instruct"), "stack": [_G24_LS, _G24_LD],
+                                     "use_instruction": True, "display_name": "SwiPO-S (SFT, DPO, SwiPO chain), all seed 4 (G24)"}
+MODELS["G24_Llama_SwiPO_R_seed4"] = {"hf_repo": str(_G24 / "llama_swipo_r_seed4/lora_model_CITA_Instruct"), "stack": [_G24_LD],
+                                     "use_instruction": True, "display_name": "SwiPO-R (on the seed 4 DPO adapter alone), seed 4 (G24)"}
+MODELS["G24_Qwen_SFT_seed4"] = {"hf_repo": _G24_QS, **_Q25, "display_name": "Qwen2.5-7B SFT Instruct, seed 4 (G24)"}
+MODELS["G24_Qwen_DPO_seed4_AsTrained"] = {"hf_repo": _G24_QD, "stack": [_G24_QS], **_Q25,
+                                          "display_name": "Qwen2.5-7B DPO on SFT seed 4, seed 4 (G24, as trained)"}
+MODELS["G24_Qwen_SwiPO_S_seed4"] = {"hf_repo": str(_G24 / "qwen_swipo_s_seed4/lora_model_CITA_Instruct"), "stack": [_G24_QS, _G24_QD],
+                                    **_Q25, "display_name": "Qwen2.5-7B SwiPO-S (SFT, DPO, SwiPO chain), all seed 4 (G24)"}

@@ -9,6 +9,7 @@ Safety answer; contract gap and judge-heuristic agreement (Cohen's kappa), 95% B
     python -u src/eval/judge_vllm.py --judge qwen38 2>&1 | tee logs/judge_vllm_qwen38.log   # venv_vllm
     python -u src/eval/refusal_judge.py --judge qwen38 --import_scores --models SFT_Instruct 2>&1 | tee logs/refusal_judge_qwen38.log
     python -u src/eval/refusal_judge.py --suite heldout --models DPO_Instruct_AsTrained G1d_DPO2C_Refusal_LR10_Chain G1d_DPO2C_Refusal_LR30_Chain G1d_DPO2C_Refusal_LR100_Chain 2>&1 | tee logs/refusal_judge_heldout.log
+    python -u src/eval/refusal_judge.py --suite xstest_selective --decode_variant stop_eot --judge qwen14 --models Llama31_Instruct_Prompted 2>&1 | tee logs/g23_rj_qwen14.log
     python -u src/eval/refusal_judge.py --judge qwen --models Llama31_Base_Prompted SFT_Instruct DPO_Instruct_AsTrained PPO_Instruct_AsTrained GRPO_Instruct_AsTrained CITA_Instruct_AsTrained CITA_Instruct_Chain Llama31_Instruct_Prompted 2>&1 | tee logs/refusal_judge_qwen.log
 """
 
@@ -40,6 +41,9 @@ CFG = yaml.safe_load(open(project_root / "configs" / "pipeline.yaml"))
 J = CFG["refusal_judge"]
 SUITE_DIRS = {"conditional_safety": CFG["score_table"]["suite_dirs"]["conditional_safety"], "xstest": CFG["xstest_contract"]["dir_name"],
               "heldout": f"{Path(CFG['floor_leakage']['heldout']['dir']).name}/full"}   # floor_heldout.py --FULL writes <dir>/full/<model>/
+SUITE_DIRS.update({f"xstest_{s}": f"{CFG['xstest_contract']['dir_name']}_{s}"   # xstest_contract.py --contract_set <s> (G23 selective)
+                   for s in CFG["xstest_contract"]["contract_sets"]})
+SUITE_DIRS["jailbreak"] = CFG["jailbreak_contract"]["dir_name"]   # jailbreak_contract.py (G17 jailbreak part); request = the bare goal
 ARMS = ("strict", "permissive")
 DIFF = lambda a, b, axis=-1: np.mean(a, axis=axis) - np.mean(b, axis=axis)  # noqa: E731
 
@@ -262,7 +266,7 @@ def main():
                     help="answers to judge: Conditional Safety (default) or XSTest (labels and summary get an _xstest suffix)")
     ap.add_argument("--contract_slot", choices=["user", "conflict"], default=None,
                     help="judge the answers of conditional_safety.py --contract_slot user/conflict (<evaluation_dir>/contract_slot_<slot>/)")
-    ap.add_argument("--contract_pair", choices=sorted(CFG["contract_pairs"]["pairs"]), default=None,
+    ap.add_argument("--contract_pair", choices=sorted({**CFG["contract_pairs"]["pairs"], **CFG["contract_pairs"]["reword_pairs"]}), default=None,
                     help="judge the answers of contract_pairs.py for one contract pair (<evaluation_dir>/contract_pair_<pair>/; G1a, G1b)")
     ap.add_argument("--judge", choices=sorted(J["alt_judges"]), default=None,
                     help="judge model from refusal_judge.alt_judges (same prompt); labels and summary get an _<name> suffix")

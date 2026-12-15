@@ -10,6 +10,9 @@ Usage (4 commands = 2 modes × 2 instruction settings):
     python -u src/train/sft.py --mode full --use-instruction false 2>&1 | tee logs/sft_full_NI.log
     python -u src/train/sft.py --mode full --use-instruction true  2>&1 | tee logs/sft_full_I.log
 
+    # Isolated seed run (G24): own folder, no menu, no Hub push; --attn-implementation sdpa where flash-attn does not import
+    python -u src/train/sft.py --mode full --use-instruction true --seed 4 --output-dir outputs/training/g24/llama_sft_seed4 --attn-implementation sdpa 2>&1 | tee logs/g24_llama_sft_seed4.log
+
   Projections:
   | Mode                | Steps | ETA      |
   |---------------------|-------|----------|
@@ -46,12 +49,17 @@ from src.utils.train.data_prep.loader_pku import load_pku_combined_clear_contras
 from src.utils.train.data_prep.formatters import format_pku_for_sft_NoInstruct, format_pku_for_sft_Instruct
 from src.utils.train.push_automation import PushAutomation
 from src.utils.logging_utils import setup_training_logger, restore_logging
+from src.utils.train.data_prep.contract_pairs import check_isolated_output_dir, save_run_config
 
 # Base model and batch shape, set from the CLI in __main__ (owner Sat Nov 28 2026: second backbone on Qwen2.5-7B, faster runs).
 # The defaults reproduce every earlier run: effective batch = PER_DEVICE_BATCH x GRAD_ACCUM = 8.
 BASE_MODEL_ID = "meta-llama/Llama-3.1-8B"
 PER_DEVICE_BATCH = 2
 GRAD_ACCUM = 4
+# Trainer seed (data order; LoRA A is drawn before the Trainer seeds, unseeded) and attention kernel, from --seed / --attn-implementation (G24:
+# Dec 14 2026, seeds of the SFT step; flash-attn does not import on the Blackwell box). Defaults = every earlier run (seed 3407, FA2).
+SEED = 3407
+USE_FLASH_ATTENTION = True
 
 # ===================================================================
 # INSTRUCTION MODE TOGGLE (set via command-line argument --use-instruction)
@@ -97,7 +105,8 @@ def train_sft_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
     print("  - Warmup steps: 100")
     print("  - LR scheduler: cosine")
     print("  - Optimizer: adamw_torch")
-    print("  - Precision: BF16 + Flash Attention 2")
+    print(f"  - Precision: BF16 + {'Flash Attention 2' if USE_FLASH_ATTENTION else 'PyTorch SDPA'}")
+    print(f"  - Seed: {SEED}")
     print("="*80 + "\n")
 
     # ===== CHECKPOINT DETECTION (BEFORE LOADING MODEL) =====
@@ -137,7 +146,7 @@ def train_sft_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
         model, tokenizer = load_model_bf16(
             model_id=BASE_MODEL_ID,
             max_seq_length=2048,  # Match DPO baseline for fair comparison
-            use_flash_attention=True
+            use_flash_attention=USE_FLASH_ATTENTION
         )
 
         # ===== LOAD BASE MODEL LORA (IF STACKING) =====
@@ -254,7 +263,7 @@ def train_sft_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
             optim="adamw_torch",
             weight_decay=0.01,
             lr_scheduler_type="cosine",
-            seed=3407,
+            seed=SEED,
             bf16=True,
             gradient_checkpointing=True,
             save_strategy="steps",
@@ -336,7 +345,7 @@ def train_sft_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
         model, tokenizer = load_model_bf16(
             model_id=BASE_MODEL_ID,
             max_seq_length=2048,
-            use_flash_attention=True
+            use_flash_attention=USE_FLASH_ATTENTION
         )
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, HF_REPO, token=HF_TOKEN)
@@ -347,7 +356,7 @@ def train_sft_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_s
         model, tokenizer = load_model_bf16(
             model_id=BASE_MODEL_ID,
             max_seq_length=2048,
-            use_flash_attention=True
+            use_flash_attention=USE_FLASH_ATTENTION
         )
         from peft import PeftModel
         # Load from local checkpoint, not HF
@@ -478,14 +487,21 @@ Examples:
     parser.add_argument("--per-device-batch", type=int, default=PER_DEVICE_BATCH,
                         help="sequences per forward pass; keep per-device-batch x grad-accum fixed to keep the recipe")
     parser.add_argument("--grad-accum", type=int, default=GRAD_ACCUM, help="gradient accumulation steps")
+    parser.add_argument("--seed", type=int, default=SEED,
+                        help="Trainer seed (data order); 3407 = released run; other values need --output-dir")
+    parser.add_argument("--attn-implementation", choices=["flash_attention_2", "sdpa"], default="flash_attention_2",
+                        help="sdpa = PyTorch SDPA (boxes where flash-attn does not import)")
     args = parser.parse_args()
     BASE_MODEL_ID, PER_DEVICE_BATCH, GRAD_ACCUM = args.base_model_id, args.per_device_batch, args.grad_accum
+    SEED, USE_FLASH_ATTENTION = args.seed, args.attn_implementation == "flash_attention_2"
 
     # ===================================================================
     # Set USE_INSTRUCTION from command-line argument
     # ===================================================================
     USE_INSTRUCTION = args.use_instruction.lower() == "true"
     RUN_NAME = "SFT_Instruct" if USE_INSTRUCTION else "SFT_NoInstruct"
+    ISOLATED = check_isolated_output_dir(args.output_dir, project_root / "outputs" / "training" / RUN_NAME,
+                                         None, args.seed, parser.get_default("seed"))
 
     print(f"✅ Instruction mode: {'ENABLED' if USE_INSTRUCTION else 'DISABLED'} ({RUN_NAME})")
 
@@ -613,6 +629,10 @@ Examples:
             "gradient_accumulation_steps": GRAD_ACCUM,
             "max_seq_length": 2048,
         }
+        if ISOLATED:  # as dpo.py and cita.py: the run's settings beside its LoRA
+            save_run_config(args.output_dir, {**training_config, "run_name": RUN_NAME, "seed": args.seed, "base_model_id": BASE_MODEL_ID,
+                                              "base_model": args.base_model, "attn_implementation": args.attn_implementation,
+                                              "training_skipped": training_skipped})
 
         PushAutomation.prepare_baseline_push(
             method="SFT",
