@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 1:15 PM",
+ "updated": "Tue Dec 15 2:15 PM",
  "rows": [
   [
    "CPU",
@@ -59,10 +59,10 @@
   ],
   [
    "GPU",
-   "G10: Llama judge 10 of 12, Qwen-14B judge next",
+   "G10: Llama judge done, Qwen-14B judge 4 of 15",
    "O3 O5",
    "Mon 11:38 PM",
-   "Tue 3:30 PM (waits for 44 GB)",
+   "Tue 4:30 PM",
    "running"
   ],
   [
@@ -78,7 +78,7 @@
    "G24 Qwen chain: SFT, DPO, SwiPO-S",
    "O13",
    "Tue 7:16 AM",
-   "Tue 3:15 PM (SwiPO-S 68%)",
+   "Tue 3:25 PM (SwiPO-S 84%)",
    "running"
   ],
   [
@@ -86,7 +86,7 @@
    "G22 held-out judges; G21 seed 3407 pairs",
    "O19",
    "Tue 11:55 AM",
-   "Tue 7:30 PM",
+   "Tue 7:30 PM (G22 judge 11 of 13)",
    "running"
   ],
   [
@@ -179,10 +179,9 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 7:30 AM PST (was 5 AM): about 33 box-hours at $1.25/hr, about $41. Now: GPU 100%, 88 of 96 GB.",
-  "11:53 AM: two jobs stopped, both fixed, nothing lost. G10 judge: 3 of 6,000 answers had no Yes/No in its top 20 (now top 1000).",
-  "G21 seed 3407: its adapter file was missing on the box (uploaded, checksum matches, requeued).",
-  "G10's Qwen-14B judge needs 44 GB free at start, so it waits for G22 to finish (about 2 PM): the end moves about 2.5 hours.",
+  "GPU work ends about Wed Dec 16 7:30 AM PST: about 33 box-hours at $1.25/hr, about $41. Now: GPU 100%, 95 of 96 GB, 120 GB disk free.",
+  "Both 11:53 AM failures are fixed: G10's Llama judge finished with the top-1000 recheck, G21 seed 3407 is requeued.",
+  "G10's Qwen-14B judge started at 1:28 PM in the memory that was free, so it did not have to wait for G22.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
 }
