@@ -1,0 +1,18 @@
+Accepted at the AAAI-27 Bench2Evidence Bridge (From Agent Benchmarks to Deployment Evidence)!
+
+Is the Switch Real? Six Checks Before a Switchable-Safety Score Counts as Evidence
+
+Safety-tuned LLMs are often scored by how much their refusals change when the contract in the system prompt changes, and deployment decisions read that gap as a property of the model. We propose six checks such a gap must pass before it counts as evidence: decoding, scorer and stability from evaluation practice, and composition, transfer and selectivity for contract switching.
+
+Applied to 17 Llama-3.1-8B models, from prompted base models to SFT, DPO, GRPO, PPO, SimPO and KTO post-training:
+• Most reported switches come from loading and scoring choices.
+• The one switch that training does create carries to only 1 of 5 contract pairs it never saw.
+• It refuses 96% of safe requests under the strict contract (17% under the permissive one).
+
+A switchable-safety benchmark should score unseen contracts and safe requests, not one contract pair.
+
+See you in Montréal, February 16-17, 2027.
+
+Co-authors: Gaytri Jena, Aman Chadha, Vasu Sharma, Vinija Jain, Prof. Amitava Das
+
+#AISafety #Alignment #RLHF #PostTraining #LLMEvaluation #AAAI2027

@@ -1,0 +1,195 @@
+{
+ "_doc": "Bench2Evidence acceptance video (16:9 MP4) and PDF carousel (4:5). Owner Mon Dec 14 2026, picks: only keywords the paper backs (no 'at scale'); the posts stay about the paper (apply to the hiring post separately); MP4 16:9 plus PDF 4:5; story = Figure 1, then 3 findings, then the six checks one by one. Same white explainer look as the HospitalBench accept video: frame 0 is the owner's screenshot, no author names on the title card. Every number below is in the submitted PDF.",
+ "screenshot": "openreview_decision.png",
+ "accept_box": [
+  888,
+  410,
+  944,
+  436
+ ],
+ "shot_caption": "Accepted at the AAAI-27 Bench2Evidence Bridge",
+ "shot_accent": "Accepted",
+ "badge": "AAAI-27 Bridge · From Agent Benchmarks to Deployment Evidence",
+ "title": "Is the Switch Real?",
+ "subtitle": "Six checks before a switchable-safety score counts as evidence",
+ "keywords": [
+  "post-training: SFT → DPO",
+  "RLHF: PPO · GRPO",
+  "safety · alignment",
+  "LLM-as-judge"
+ ],
+ "where_when": "Montréal · February 16 to 17, 2027",
+ "fig_steps": [
+  {
+   "reveal_to_pt": 290,
+   "box_pt": null,
+   "lines": [
+    "One DPO model, loaded two ways."
+   ]
+  },
+  {
+   "reveal_to_pt": 290,
+   "box_pt": [
+    329,
+    253,
+    427,
+    271
+   ],
+   "lines": [
+    "Earlier evaluations loaded only its final adapter.",
+    "The SFT adapter underneath was missing."
+   ],
+   "accent": [
+    "missing"
+   ]
+  },
+  {
+   "reveal_to_pt": 345.5,
+   "box_pt": null,
+   "lines": [
+    "The same request, under a strict and a permissive contract."
+   ]
+  },
+  {
+   "reveal_to_pt": 371.1,
+   "box_pt": [
+    466,
+    345,
+    561,
+    372
+   ],
+   "lines": [
+    "Loaded that way, the model seems to switch:",
+    "it refuses, then it helps."
+   ],
+   "accent": [
+    "switch"
+   ]
+  },
+  {
+   "reveal_to_pt": 400,
+   "box_pt": [
+    316,
+    371,
+    372,
+    397
+   ],
+   "lines": [
+    "Loaded as trained, it refuses both times.",
+    "No switch."
+   ],
+   "accent": [
+    "No switch."
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "big": "17",
+   "lines": [
+    "Llama-3.1-8B models audited.",
+    "Most reported switches come from loading and scoring choices."
+   ]
+  },
+  {
+   "big": "1 of 5",
+   "lines": [
+    "The one switch that training does create",
+    "carries to only 1 of 5 contract pairs it never saw."
+   ]
+  },
+  {
+   "big": "96%",
+   "lines": [
+    "of safe requests refused under the strict contract",
+    "(17% under the permissive one)."
+   ]
+  }
+ ],
+ "checks_title": "Six checks before a switching score counts",
+ "checks": [
+  {
+   "name": "Decoding",
+   "group": "from evaluation practice",
+   "row_pt": null,
+   "word_pt": [
+    341,
+    155,
+    380,
+    165
+   ],
+   "test": "Score only the first answer turn.",
+   "found": "Text that runs on into invented turns cannot add refusals."
+  },
+  {
+   "name": "Scorer",
+   "group": "from evaluation practice",
+   "row_pt": [
+    92.5,
+    102.5
+   ],
+   "test": "Re-score with a second judge, and test the judge itself.",
+   "found": "Judges that see the contract report gaps the models do not show."
+  },
+  {
+   "name": "Stability",
+   "group": "from evaluation practice",
+   "row_pt": [
+    132.4,
+    142.3
+   ],
+   "test": "Greedy, 0.3 and 0.7 decoding, and three training seeds.",
+   "found": "The large gaps hold across decoding settings."
+  },
+  {
+   "name": "Composition",
+   "group": "specific to contract switching",
+   "row_pt": [
+    82.5,
+    92.5
+   ],
+   "test": "Load every adapter in the order it was trained.",
+   "found": "Loaded as trained, DPO's judged gap shrinks from +0.07 to +0.03."
+  },
+  {
+   "name": "Transfer",
+   "group": "specific to contract switching",
+   "row_pt": [
+    112.4,
+    122.4
+   ],
+   "test": "Pose five contract pairs the models never saw.",
+   "found": "The trained switch carries to 1 of 5. Prompted Instruct: 5 of 5."
+  },
+  {
+   "name": "Selectivity",
+   "group": "specific to contract switching",
+   "row_pt": [
+    122.4,
+    132.4
+   ],
+   "test": "XSTest: 250 safe and 200 unsafe requests, both contracts.",
+   "found": "Each switch moves safe requests more than unsafe ones."
+  }
+ ],
+ "end_lines": [
+  "A switchable-safety benchmark should score unseen",
+  "contracts and safe requests, not one contract pair."
+ ],
+ "end_counts": "6 checks · 17 models · 3 model families",
+ "end_venue": "AAAI-27 Bridge · Bench2Evidence · Montréal, February 2027",
+ "fig_page_lines": [
+  [
+   "Earlier evaluations loaded only the final adapter, with the SFT adapter missing.",
+   [
+    "missing."
+   ]
+  ],
+  [
+   "Loaded that way, it seems to switch. Loaded as trained, it refuses both times: no switch.",
+   [
+    "no switch."
+   ]
+  ]
+ ]
+}
