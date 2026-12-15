@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 9:20 AM",
+ "updated": "Tue Dec 15 10:30 AM",
  "rows": [
   [
    "CPU",
@@ -59,10 +59,10 @@
   ],
   [
    "GPU",
-   "G10 stage 1: 4 of 5 models done, lane 3 rerun",
+   "G10 stage 1: 4 of 5 models done, lane 3 at 64%",
    "O3 O5",
    "Mon 11:38 PM",
-   "Tue 12:45 PM (27%, + judges)",
+   "Tue 12:45 PM (64%, + judges)",
    "running"
   ],
   [
@@ -70,7 +70,7 @@
    "G24 Llama chain: SFT, DPO, SwiPO-S",
    "O13",
    "Tue 5:00 AM",
-   "Tue 11:00 AM (SwiPO-S 35%)",
+   "Tue 11:05 AM (SwiPO-S 77%)",
    "running"
   ],
   [
@@ -78,7 +78,7 @@
    "G24 Qwen chain: SFT, DPO, SwiPO-S",
    "O13",
    "Tue 7:16 AM",
-   "Tue 12:45 PM (DPO 41%)",
+   "Tue 12:45 PM (DPO 85%)",
    "running"
   ],
   [
@@ -179,8 +179,8 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 5:00 AM PST: about 30 box-hours at $1.25/hr, about $38. Now: GPU 96% (85-100% over 30 s), 61 of 96 GB in use, 150 GB disk free.",
-  "7:40 AM: G10 lane 3 had died out of memory at start; the rerun began 8:29 AM as planned (4 of 5 models complete, none lost).",
+  "GPU work ends about Wed Dec 16 5:00 AM PST: about 30 box-hours at $1.25/hr, about $38. Now: GPU 96% (93-100% over 30 s), 64 of 96 GB in use, 150 GB disk free.",
+  "All 3 jobs on time: Llama chain ends about 11:05 AM, Qwen starts its last step (SwiPO-S) about 10:50 AM.",
   "The queue now holds back each running chain's peak memory, so no job takes it between two training steps.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
