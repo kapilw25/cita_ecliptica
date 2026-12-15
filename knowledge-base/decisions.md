@@ -27,7 +27,7 @@ Hand-written (Sat Dec 5 2026 ~8:40 PM PST, the SwiPO copy of the HospitalBench d
 | Every numeric table declares a bold rule; bold = best point estimate | Tue Oct 20 2026 | "that mistake is continuously increasing" | ⚙️ check_draft.py (`% bold:` rule per tabular) |
 | No em dashes or machine-written tells in paper prose | 2026-07 | "why is your AUDIT agent unable to catch em dashes?" | ⚙️ check_draft.py (PDF em-dash glyphs FAIL), audit-ai-signatures |
 | Workshop drafts aim at acceptance: 4 pages, a question as title, a qualitative Figure 1 | Fri Nov 27 2026 | "keep all decisions with this goal in mind" | ⚙️ build_all.py page gate; ⬜ title and figure by review |
-| Tone audit after every draft edit | Sun Nov 29 2026 | memory feedback_tone_audit_every_edit.md | ⚙️ .claude/skills/audit-robotic-tone/check_tone.py (run by the session) |
+| Tone audit after every draft edit | Sun Nov 29 2026 | memory feedback_tone_audit_every_edit.md | ⚙️ research-skills skills/audit-robotic-tone/check_tone.py (run by the session) |
 | Bench2Evidence is double-blind: arXiv cited in the third person, anonymous code link from a cleaned branch the owner mirrors | Thu Dec 3 2026 | memory project_acl_owner_decisions_dec3.md | ⚙️ check_draft.py --double-blind; ⬜ the mirror (owner) |
 | ECLIPTICA-30K is called "a validated benchmark" only after the dataset gate passes | Wed Dec 2 2026 | [plan_details.md](plan_details.md), dataset gate | ⬜ no code yet |
 

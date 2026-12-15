@@ -1,7 +1,6 @@
----
-name: ask-user-question
-description: Route every owner DECISION as multiple-choice options, recommended first, posted as numbered options in chat plus a 5-minute background timer; with no answer by then run the BEST recommended option for the p03 goal (end-task success under 2% on 2 seeds of the same walk; flat 0% also counts) and announce it (a late answer can still reverse it). Never block indefinitely on an absent owner. Use whenever a pre-flight, plan, build or run step is waiting on a choice - model or variant picks, count-it-or-not unit calls, one-PR-or-many, who runs what, any scope of improvement.
----
+> Old project copy of the /ask-user-question skill, kept only as a record of its dated owner rules (owner pick Tue Dec 15 2026:
+> delete local copies of shared skills). The method is the shared research-skills:ask-user-question; this project's facts are in
+> .claude/skill-profiles/ask-user-question.md, and the binding dated rules in log_accident.md beside this file.
 
 # /ask-user-question - decisions are options with a 5-minute default
 
