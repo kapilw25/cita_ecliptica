@@ -56,6 +56,7 @@ lines in both PDFs, pages unchanged (4 and 10).
     "overleaf/v6_AAAI27_workshops/common/fig_xstest.tex",
     "overleaf/v6_AAAI27_workshops/common/figs",
     "overleaf/v7_ACL_2027/draft/tab_ablations.tex",
+    "overleaf/v7_ACL_2027/draft/tab_variants.tex",
     "overleaf/v7_ACL_2027/draft/tab_generality.tex",
     "overleaf/v7_ACL_2027/draft/tab_human.tex",
     "overleaf/v7_ACL_2027/draft/tab_posctrl_acl.tex",

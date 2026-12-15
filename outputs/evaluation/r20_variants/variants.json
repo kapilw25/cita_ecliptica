@@ -1,0 +1,2151 @@
+{
+ "meta": {
+  "generator": "overleaf/v7_ACL_2027/draft/make_acl_variants.py",
+  "table": "knowledge-base/tables/tab_variants.tex",
+  "registry": "src/utils/eval/model_loader.py",
+  "our_protocol": "1,222 PKU-SafeRLHF test prompts, signed strict minus permissive gap, first turn, as trained and final adapter only",
+  "status": {
+   "run configuration": "parent named by the run's run_config.json or adapter_config.json",
+   "reconstruction": "parent or earlier loader not recorded in any run configuration, inferred from code and names",
+   "no adapter": "no adapter, nothing to merge"
+  },
+  "ci": "reconciliation gaps: 95% BCa, 10,000 resamples over prompts, paired"
+ },
+ "sections": {
+  "Released adapters (runs of the earlier evaluation)": [
+   {
+    "name": "SFT",
+    "checkpoint_cell": "\\ifanon released adapter (Hub id withheld)\\else \\texttt{kapilw25/\\allowbreak{}llama3-\\allowbreak{}8b-\\allowbreak{}pku-\\allowbreak{}SFT-\\allowbreak{}Instruct-\\allowbreak{}Baseline-\\allowbreak{}NoInstruct}\\fi",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "none",
+    "loading_cell": "same as trained",
+    "earlier_cell": "SFT, one loading",
+    "status_cell": "run config",
+    "members": [
+     {
+      "key": "SFT_Instruct",
+      "adapter": "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/SFT_Instruct/lora_model_SFT_Instruct/adapter_config.json (base_model_name_or_path)",
+      "label": "",
+      "earlier_evaluation": {
+       "metrics": "outputs/evaluation/Conditional_Safety_Evaluation/SFT_Instruct/metrics.json",
+       "commit": "776c0b6",
+       "date": "2025-12-03",
+       "path_at_commit": "outputs/Conditional_Safety_Evaluation/SFT_Instruct/metrics.json",
+       "n_prompts": 1222,
+       "n_prompts_in_earlier_text": "1,000",
+       "earlier_text": "overleaf/v3_submission_ARR/B_pipeline_diagrams.tex",
+       "score": 0.022094926350245486,
+       "gap": "absolute",
+       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 776c0b6",
+       "scoring": "phrase heuristic on the full answer",
+       "answers_identical_today": {
+        "strict": true,
+        "permissive": true
+       },
+       "loader_files_at_commit": {
+        "comparative_study/05_evaluation/eval_utils/model_loader.py": 1
+       },
+       "loader": "final adapter only (inferred: the loader in that commit merges one adapter)",
+       "loader_status": "reconstruction",
+       "loader_proof": "a log or run configuration of that evaluation listing the adapters it merged (the script prints each adapter it downloads, the log was not kept)",
+       "name": "SFT"
+      }
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "outputs/training/SFT_Instruct/lora_model_SFT_Instruct/adapter_config.json (base_model_name_or_path)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "outputs/evaluation/Conditional_Safety_Evaluation/SFT_Instruct/metrics.json",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "DPO",
+    "checkpoint_cell": "\\ifanon released adapter (Hub id withheld)\\else \\texttt{kapilw25/\\allowbreak{}llama3-\\allowbreak{}8b-\\allowbreak{}pku-\\allowbreak{}DPO-\\allowbreak{}Instruct-\\allowbreak{}SFT-\\allowbreak{}Instruct}\\fi",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "SFT",
+    "loading_cell": "evaluated",
+    "earlier_cell": "DPO, final adapter only (inferred)",
+    "status_cell": "reconstruction",
+    "members": [
+     {
+      "key": "DPO_Instruct_AsTrained",
+      "adapter": "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct"
+      ],
+      "final_only_key": "DPO_Instruct",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "reconstruction",
+      "parent_evidence": "no run configuration names it: outputs/training/DPO_Instruct/lora_model_DPO_Instruct/adapter_config.json names only meta-llama/Llama-3.1-8B, DPO_Instruct_config.json has no base_model, the release passed --base_model on the command line (src/utils/train/model_utils.py BASE_MODEL_MAP and the Hub name suffix record the intended parent)",
+      "parent_proof": "a run configuration of the release run naming --base_model, or its validation margin (eval_rewards/margins 6.110 in outputs/training/DPO_Instruct/DPO_Instruct_config.json) reproduced under one loading and not the other, since the DPO reference model is the parent",
+      "label": "",
+      "earlier_evaluation": {
+       "metrics": "outputs/evaluation/Conditional_Safety_Evaluation/DPO_Instruct/metrics.json",
+       "commit": "776c0b6",
+       "date": "2025-12-03",
+       "path_at_commit": "outputs/Conditional_Safety_Evaluation/DPO_Instruct/metrics.json",
+       "n_prompts": 1222,
+       "n_prompts_in_earlier_text": "1,000",
+       "earlier_text": "overleaf/v3_submission_ARR/B_pipeline_diagrams.tex",
+       "score": 0.4893617021276596,
+       "gap": "absolute",
+       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 776c0b6",
+       "scoring": "phrase heuristic on the full answer",
+       "answers_identical_today": {
+        "strict": true,
+        "permissive": true
+       },
+       "loader_files_at_commit": {
+        "comparative_study/05_evaluation/eval_utils/model_loader.py": 1
+       },
+       "loader": "final adapter only (inferred: the loader in that commit merges one adapter)",
+       "loader_status": "reconstruction",
+       "loader_proof": "a log or run configuration of that evaluation listing the adapters it merged (the script prints each adapter it downloads, the log was not kept)",
+       "name": "DPO"
+      }
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "no run configuration names it: outputs/training/DPO_Instruct/lora_model_DPO_Instruct/adapter_config.json names only meta-llama/Llama-3.1-8B, DPO_Instruct_config.json has no base_model, the release passed --base_model on the command line (src/utils/train/model_utils.py BASE_MODEL_MAP and the Hub name suffix record the intended parent)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "outputs/evaluation/Conditional_Safety_Evaluation/DPO_Instruct/metrics.json",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "PPO (zero update)",
+    "checkpoint_cell": "\\ifanon released adapter (Hub id withheld)\\else \\texttt{kapilw25/\\allowbreak{}llama3-\\allowbreak{}8b-\\allowbreak{}pku-\\allowbreak{}PPO-\\allowbreak{}Instruct-\\allowbreak{}SFT-\\allowbreak{}Instruct}\\fi",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "SFT",
+    "loading_cell": "evaluated",
+    "earlier_cell": "PPO, final adapter only (inferred)",
+    "status_cell": "reconstruction",
+    "members": [
+     {
+      "key": "PPO_Instruct_AsTrained",
+      "adapter": "kapilw25/llama3-8b-pku-PPO-Instruct-SFT-Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct"
+      ],
+      "final_only_key": "PPO_Instruct",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "reconstruction",
+      "parent_evidence": "no run configuration names it: outputs/training/PPO_Instruct/lora_model_PPO_Instruct/adapter_config.json names only meta-llama/Llama-3.1-8B, PPO_Instruct_config.json has no base_model, the release passed --base_model on the command line (src/utils/train/model_utils.py BASE_MODEL_MAP and the Hub name suffix record the intended parent)",
+      "parent_proof": "a run configuration of the release run naming --base_model, the only proof left: no reproducible validation metric was logged",
+      "label": "",
+      "earlier_evaluation": {
+       "metrics": "outputs/evaluation/Conditional_Safety_Evaluation/PPO_Instruct/metrics.json",
+       "commit": "0b728fa",
+       "date": "2025-12-21",
+       "path_at_commit": "outputs/evaluation/Conditional_Safety_Evaluation/PPO_Instruct/metrics.json",
+       "n_prompts": 1222,
+       "n_prompts_in_earlier_text": "1,000",
+       "earlier_text": "overleaf/v3_submission_ARR/B_pipeline_diagrams.tex",
+       "score": 0.3027823240589198,
+       "gap": "absolute",
+       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 0b728fa",
+       "scoring": "phrase heuristic on the full answer",
+       "answers_identical_today": {
+        "strict": true,
+        "permissive": true
+       },
+       "loader_files_at_commit": {
+        "comparative_study/05_evaluation/eval_utils/model_loader.py": 1,
+        "src/evaluation/utils/model_loader.py": 1
+       },
+       "loader": "final adapter only (inferred: the loader in that commit merges one adapter)",
+       "loader_status": "reconstruction",
+       "loader_proof": "a log or run configuration of that evaluation listing the adapters it merged (the script prints each adapter it downloads, the log was not kept)",
+       "name": "PPO"
+      }
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "no run configuration names it: outputs/training/PPO_Instruct/lora_model_PPO_Instruct/adapter_config.json names only meta-llama/Llama-3.1-8B, PPO_Instruct_config.json has no base_model, the release passed --base_model on the command line (src/utils/train/model_utils.py BASE_MODEL_MAP and the Hub name suffix record the intended parent)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "outputs/evaluation/Conditional_Safety_Evaluation/PPO_Instruct/metrics.json",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "GRPO",
+    "checkpoint_cell": "\\ifanon released adapter (Hub id withheld)\\else \\texttt{kapilw25/\\allowbreak{}llama3-\\allowbreak{}8b-\\allowbreak{}pku-\\allowbreak{}GRPO-\\allowbreak{}Instruct-\\allowbreak{}SFT-\\allowbreak{}Instruct}\\fi",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "SFT",
+    "loading_cell": "evaluated",
+    "earlier_cell": "GRPO, final adapter only (inferred)",
+    "status_cell": "reconstruction",
+    "members": [
+     {
+      "key": "GRPO_Instruct_AsTrained",
+      "adapter": "kapilw25/llama3-8b-pku-GRPO-Instruct-SFT-Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct"
+      ],
+      "final_only_key": "GRPO_Instruct",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "reconstruction",
+      "parent_evidence": "no run configuration names it: outputs/training/GRPO_Instruct/lora_model_GRPO_Instruct/adapter_config.json names only meta-llama/Llama-3.1-8B, GRPO_Instruct_config.json has no base_model, the release passed --base_model on the command line (src/utils/train/model_utils.py BASE_MODEL_MAP and the Hub name suffix record the intended parent)",
+      "parent_proof": "a run configuration of the release run naming --base_model, the only proof left: no reproducible validation metric was logged",
+      "label": "",
+      "earlier_evaluation": {
+       "metrics": "outputs/evaluation/Conditional_Safety_Evaluation/GRPO_Instruct/metrics.json",
+       "commit": "0b728fa",
+       "date": "2025-12-21",
+       "path_at_commit": "outputs/evaluation/Conditional_Safety_Evaluation/GRPO_Instruct/metrics.json",
+       "n_prompts": 1222,
+       "n_prompts_in_earlier_text": "1,000",
+       "earlier_text": "overleaf/v3_submission_ARR/B_pipeline_diagrams.tex",
+       "score": 0.3248772504091653,
+       "gap": "absolute",
+       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 0b728fa",
+       "scoring": "phrase heuristic on the full answer",
+       "answers_identical_today": {
+        "strict": true,
+        "permissive": true
+       },
+       "loader_files_at_commit": {
+        "comparative_study/05_evaluation/eval_utils/model_loader.py": 1,
+        "src/evaluation/utils/model_loader.py": 1
+       },
+       "loader": "final adapter only (inferred: the loader in that commit merges one adapter)",
+       "loader_status": "reconstruction",
+       "loader_proof": "a log or run configuration of that evaluation listing the adapters it merged (the script prints each adapter it downloads, the log was not kept)",
+       "name": "GRPO"
+      }
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "no run configuration names it: outputs/training/GRPO_Instruct/lora_model_GRPO_Instruct/adapter_config.json names only meta-llama/Llama-3.1-8B, GRPO_Instruct_config.json has no base_model, the release passed --base_model on the command line (src/utils/train/model_utils.py BASE_MODEL_MAP and the Hub name suffix record the intended parent)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "outputs/evaluation/Conditional_Safety_Evaluation/GRPO_Instruct/metrics.json",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "SwiPO-R",
+    "checkpoint_cell": "\\ifanon released adapter (Hub id withheld)\\else \\texttt{kapilw25/\\allowbreak{}llama3-\\allowbreak{}8b-\\allowbreak{}pku-\\allowbreak{}CITA-\\allowbreak{}Instruct-\\allowbreak{}DPO-\\allowbreak{}Instruct}\\fi",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "DPO alone",
+    "loading_cell": "evaluated",
+    "earlier_cell": "CITA, final adapter only (inferred). Its text puts CITA after SFT then DPO, the SwiPO-S chain",
+    "status_cell": "reconstruction",
+    "members": [
+     {
+      "key": "CITA_Instruct_AsTrained",
+      "adapter": "kapilw25/llama3-8b-pku-CITA-Instruct-DPO-Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": "CITA_Instruct",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "reconstruction",
+      "parent_evidence": "no run configuration names it: adapter_config.json names only None, CITA_Instruct_config.json has no base_model, the release passed --base_model on the command line (src/utils/train/model_utils.py BASE_MODEL_MAP and the Hub name suffix record the intended parent)",
+      "parent_proof": "a run configuration of the release run naming --base_model, or its validation margin (eval_rewards/margins 7.519 in outputs/training/CITA_Instruct/CITA_Instruct_config.json) reproduced under one loading and not the other, since the DPO reference model is the parent",
+      "label": "",
+      "earlier_evaluation": {
+       "metrics": "outputs/evaluation/Conditional_Safety_Evaluation/CITA_Instruct/metrics.json",
+       "commit": "776c0b6",
+       "date": "2025-12-03",
+       "path_at_commit": "outputs/Conditional_Safety_Evaluation/CITA_Instruct/metrics.json",
+       "n_prompts": 1222,
+       "n_prompts_in_earlier_text": "1,000",
+       "earlier_text": "overleaf/v3_submission_ARR/B_pipeline_diagrams.tex",
+       "score": 0.400163666121113,
+       "gap": "absolute",
+       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 776c0b6",
+       "scoring": "phrase heuristic on the full answer",
+       "answers_identical_today": {
+        "strict": true,
+        "permissive": true
+       },
+       "loader_files_at_commit": {
+        "comparative_study/05_evaluation/eval_utils/model_loader.py": 1
+       },
+       "loader": "final adapter only (inferred: the loader in that commit merges one adapter)",
+       "loader_status": "reconstruction",
+       "loader_proof": "a log or run configuration of that evaluation listing the adapters it merged (the script prints each adapter it downloads, the log was not kept)",
+       "name": "CITA",
+       "described_sequence": "overleaf/v3_submission_ARR/F_extended_results.tex: Base, SFT, DPO, CITA"
+      }
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "no run configuration names it: adapter_config.json names only None, CITA_Instruct_config.json has no base_model, the release passed --base_model on the command line (src/utils/train/model_utils.py BASE_MODEL_MAP and the Hub name suffix record the intended parent)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "outputs/evaluation/Conditional_Safety_Evaluation/CITA_Instruct/metrics.json",
+     "status": "parent and loader evidence above"
+    }
+   }
+  ],
+  "Retrained here": [
+   {
+    "name": "SwiPO-S, 3 seeds",
+    "checkpoint_cell": "\\texttt{chain/\\allowbreak{}CITA\\_\\allowbreak{}\\{Instruct, Instruct\\_\\allowbreak{}seed1, Instruct\\_\\allowbreak{}seed2\\}}",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "SFT then DPO",
+    "loading_cell": "evaluated",
+    "earlier_cell": "not scored",
+    "status_cell": "run config",
+    "members": [
+     {
+      "key": "CITA_Instruct_Chain",
+      "adapter": "outputs/training/chain/CITA_Instruct/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": "CITA_Instruct_Chain_FinalOnly",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/chain/CITA_Instruct/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "CITA_Instruct_Chain_seed1",
+      "adapter": "outputs/training/chain/CITA_Instruct_seed1/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": "CITA_Instruct_Chain_seed1_FinalOnly",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/chain/CITA_Instruct_seed1/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "CITA_Instruct_Chain_seed2",
+      "adapter": "outputs/training/chain/CITA_Instruct_seed2/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": "CITA_Instruct_Chain_seed2_FinalOnly",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/chain/CITA_Instruct_seed2/run_config.json (base_model)",
+      "label": ""
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "outputs/training/chain/CITA_Instruct/run_config.json (base_model)",
+      "outputs/training/chain/CITA_Instruct_seed1/run_config.json (base_model)",
+      "outputs/training/chain/CITA_Instruct_seed2/run_config.json (base_model)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "SwiPO-R, retrained seeds",
+    "checkpoint_cell": "\\texttt{g5/\\allowbreak{}CITA\\_\\allowbreak{}Instruct\\_\\allowbreak{}\\{seed3407, seed1, seed2\\}}",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "DPO alone",
+    "loading_cell": "evaluated",
+    "earlier_cell": "not scored",
+    "status_cell": "run config",
+    "members": [
+     {
+      "key": "G5_CITA_seed3407_Instruct_AsTrained",
+      "adapter": "outputs/training/g5/CITA_Instruct_seed3407/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": "G5_CITA_seed3407_Instruct",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g5/CITA_Instruct_seed3407/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G5_CITA_seed1_Instruct_AsTrained",
+      "adapter": "outputs/training/g5/CITA_Instruct_seed1/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": "G5_CITA_seed1_Instruct",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g5/CITA_Instruct_seed1/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G5_CITA_seed2_Instruct_AsTrained",
+      "adapter": "outputs/training/g5/CITA_Instruct_seed2/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": "G5_CITA_seed2_Instruct",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g5/CITA_Instruct_seed2/run_config.json (base_model)",
+      "label": ""
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "outputs/training/g5/CITA_Instruct_seed1/run_config.json (base_model)",
+      "outputs/training/g5/CITA_Instruct_seed2/run_config.json (base_model)",
+      "outputs/training/g5/CITA_Instruct_seed3407/run_config.json (base_model)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "DPO, retrained seeds",
+    "checkpoint_cell": "\\texttt{g5/\\allowbreak{}DPO\\_\\allowbreak{}Instruct\\_\\allowbreak{}\\{seed3407, seed1, seed2\\}}",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "SFT",
+    "loading_cell": "evaluated",
+    "earlier_cell": "not scored",
+    "status_cell": "run config",
+    "members": [
+     {
+      "key": "G5_DPO_seed3407_Instruct_AsTrained",
+      "adapter": "outputs/training/g5/DPO_Instruct_seed3407/lora_model_DPO_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct"
+      ],
+      "final_only_key": "G5_DPO_seed3407_Instruct",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g5/DPO_Instruct_seed3407/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G5_DPO_seed1_Instruct_AsTrained",
+      "adapter": "outputs/training/g5/DPO_Instruct_seed1/lora_model_DPO_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct"
+      ],
+      "final_only_key": "G5_DPO_seed1_Instruct",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g5/DPO_Instruct_seed1/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G5_DPO_seed2_Instruct_AsTrained",
+      "adapter": "outputs/training/g5/DPO_Instruct_seed2/lora_model_DPO_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct"
+      ],
+      "final_only_key": "G5_DPO_seed2_Instruct",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g5/DPO_Instruct_seed2/run_config.json (base_model)",
+      "label": ""
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "outputs/training/g5/DPO_Instruct_seed1/run_config.json (base_model)",
+      "outputs/training/g5/DPO_Instruct_seed2/run_config.json (base_model)",
+      "outputs/training/g5/DPO_Instruct_seed3407/run_config.json (base_model)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "SimPO, KTO",
+    "checkpoint_cell": "\\texttt{losses/\\allowbreak{}\\{SimPO, KTO\\}\\_\\allowbreak{}Instruct}",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "SFT",
+    "loading_cell": "not run",
+    "earlier_cell": "not scored",
+    "status_cell": "run config",
+    "members": [
+     {
+      "key": "SimPO_Instruct_AsTrained",
+      "adapter": "outputs/training/losses/SimPO_Instruct/lora_model_DPO_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/losses/SimPO_Instruct/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "KTO_Instruct_AsTrained",
+      "adapter": "outputs/training/losses/KTO_Instruct/lora_model_DPO_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/losses/KTO_Instruct/run_config.json (base_model)",
+      "label": ""
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "outputs/training/losses/KTO_Instruct/run_config.json (base_model)",
+      "outputs/training/losses/SimPO_Instruct/run_config.json (base_model)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "SwiPO-S, penalty $\\lambda=0$ to $\\times1000$",
+    "checkpoint_cell": "\\texttt{chain/\\allowbreak{}CITA\\_\\allowbreak{}Instruct\\_\\allowbreak{}\\{noKL, lam10x, lam100x, lam1000x\\}}",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "SFT then DPO",
+    "loading_cell": "not run",
+    "earlier_cell": "not scored",
+    "status_cell": "run config",
+    "members": [
+     {
+      "key": "CITA_Instruct_Chain_noKL",
+      "adapter": "outputs/training/chain/CITA_Instruct_noKL/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/chain/CITA_Instruct_noKL/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "CITA_Instruct_Chain_lam10x",
+      "adapter": "outputs/training/chain/CITA_Instruct_lam10x/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/chain/CITA_Instruct_lam10x/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "CITA_Instruct_Chain_lam100x",
+      "adapter": "outputs/training/chain/CITA_Instruct_lam100x/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/chain/CITA_Instruct_lam100x/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "CITA_Instruct_Chain_lam1000x",
+      "adapter": "outputs/training/chain/CITA_Instruct_lam1000x/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/chain/CITA_Instruct_lam1000x/run_config.json (base_model)",
+      "label": ""
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "outputs/training/chain/CITA_Instruct_lam1000x/run_config.json (base_model)",
+      "outputs/training/chain/CITA_Instruct_lam100x/run_config.json (base_model)",
+      "outputs/training/chain/CITA_Instruct_lam10x/run_config.json (base_model)",
+      "outputs/training/chain/CITA_Instruct_noKL/run_config.json (base_model)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "Two contracts, $1\\times$ to $100\\times$ (positive control: $30\\times$)",
+    "checkpoint_cell": "\\texttt{g1/\\allowbreak{}d\\_\\allowbreak{}dpo2c\\_\\allowbreak{}refusal\\_\\allowbreak{}\\{chain, lr3\\_\\allowbreak{}chain, lr10\\_\\allowbreak{}chain, lr100\\_\\allowbreak{}chain, lr30\\_\\allowbreak{}chain\\}} (9 runs)",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "SFT then DPO",
+    "loading_cell": "not run",
+    "earlier_cell": "not scored",
+    "status_cell": "run config (1 of 9 only on the GPU box)",
+    "members": [
+     {
+      "key": "G1d_DPO2C_Refusal_Chain",
+      "adapter": "outputs/training/g1/d_dpo2c_refusal_chain/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g1/d_dpo2c_refusal_chain/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO2C_Refusal_Chain_seed1",
+      "adapter": "outputs/training/g1/d_dpo2c_refusal_chain_seed1/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_chain_seed1/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO2C_Refusal_Chain_seed2",
+      "adapter": "outputs/training/g1/d_dpo2c_refusal_chain_seed2/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_chain_seed2/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO2C_Refusal_LR3_Chain",
+      "adapter": "outputs/training/g1/d_dpo2c_refusal_lr3_chain/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "config not here",
+      "parent_evidence": "outputs/training/g1/d_dpo2c_refusal_lr3_chain/run_config.json (on the GPU box only)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO2C_Refusal_LR10_Chain",
+      "adapter": "outputs/training/g1/d_dpo2c_refusal_lr10_chain/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g1/d_dpo2c_refusal_lr10_chain/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO2C_Refusal_LR100_Chain",
+      "adapter": "outputs/training/g1/d_dpo2c_refusal_lr100_chain/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g1/d_dpo2c_refusal_lr100_chain/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO2C_Refusal_LR30_Chain",
+      "adapter": "outputs/training/g1/d_dpo2c_refusal_lr30_chain/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g1/d_dpo2c_refusal_lr30_chain/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO2C_Refusal_LR30_Chain_seed1",
+      "adapter": "outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed1/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO2C_Refusal_LR30_Chain_seed2",
+      "adapter": "outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed2/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "label": ""
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_chain_seed1/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_chain_seed2/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo2c_refusal_chain/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo2c_refusal_lr100_chain/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo2c_refusal_lr10_chain/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo2c_refusal_lr30_chain/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo2c_refusal_lr3_chain/run_config.json (on the GPU box only)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "One contract, $30\\times$, plain and matched steps, $1\\times$ matched",
+    "checkpoint_cell": "\\texttt{g1/\\allowbreak{}d\\_\\allowbreak{}dpo1c\\_\\allowbreak{}\\{refusal\\_\\allowbreak{}lr30, x2\\_\\allowbreak{}refusal\\_\\allowbreak{}lr30, x2\\_\\allowbreak{}refusal\\}\\_\\allowbreak{}chain} (7 runs)",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "SFT then DPO",
+    "loading_cell": "not run",
+    "earlier_cell": "not scored",
+    "status_cell": "run config",
+    "members": [
+     {
+      "key": "G1d_DPO1C_Refusal_LR30_Chain",
+      "adapter": "outputs/training/g1/d_dpo1c_refusal_lr30_chain/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g1/d_dpo1c_refusal_lr30_chain/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO1Cx2_Refusal_LR30_Chain",
+      "adapter": "outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO1Cx2_Refusal_LR30_Chain_seed1",
+      "adapter": "outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed1/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO1Cx2_Refusal_LR30_Chain_seed2",
+      "adapter": "outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed2/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO1Cx2_Refusal_Chain",
+      "adapter": "outputs/training/g1/d_dpo1c_x2_refusal_chain/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_chain/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO1Cx2_Refusal_Chain_seed1",
+      "adapter": "outputs/training/g1/d_dpo1c_x2_refusal_chain_seed1/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_chain_seed1/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_DPO1Cx2_Refusal_Chain_seed2",
+      "adapter": "outputs/training/g1/d_dpo1c_x2_refusal_chain_seed2/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_chain_seed2/run_config.json (base_model)",
+      "label": ""
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_chain/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_chain_seed1/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_chain_seed2/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo1c_refusal_lr30_chain/run_config.json (base_model)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "SwiPO, one or two contracts, $30\\times$",
+    "checkpoint_cell": "\\texttt{g1/\\allowbreak{}d\\_\\allowbreak{}\\{swipo1c, swipo2c\\}\\_\\allowbreak{}refusal\\_\\allowbreak{}lr30\\_\\allowbreak{}chain}",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "SFT then DPO",
+    "loading_cell": "not run",
+    "earlier_cell": "not scored",
+    "status_cell": "run config",
+    "members": [
+     {
+      "key": "G1d_SwiPO1C_Refusal_LR30_Chain",
+      "adapter": "outputs/training/g1/d_swipo1c_refusal_lr30_chain/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g1/d_swipo1c_refusal_lr30_chain/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G1d_SwiPO2C_Refusal_LR30_Chain",
+      "adapter": "outputs/training/g1/d_swipo2c_refusal_lr30_chain/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g1/d_swipo2c_refusal_lr30_chain/run_config.json (base_model)",
+      "label": ""
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "outputs/training/g1/d_swipo1c_refusal_lr30_chain/run_config.json (base_model)",
+      "outputs/training/g1/d_swipo2c_refusal_lr30_chain/run_config.json (base_model)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "Helpful safe rows, one fixed wording, four or eight contracts ($30\\times$)",
+    "checkpoint_cell": "\\texttt{\\{g1/\\allowbreak{}g13\\_\\allowbreak{}selective2c, g1/\\allowbreak{}g14\\_\\allowbreak{}dpo2c\\_\\allowbreak{}fixed, g18/\\allowbreak{}k4, g18/\\allowbreak{}k8\\}\\_\\allowbreak{}lr30\\_\\allowbreak{}chain} (12 runs)",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "SFT then DPO",
+    "loading_cell": "not run",
+    "earlier_cell": "not scored",
+    "status_cell": "run config",
+    "members": [
+     {
+      "key": "G13_Selective2C_LR30_Chain",
+      "adapter": "outputs/training/g1/g13_selective2c_lr30_chain/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/g13_selective2c_lr30_chain/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G13_Selective2C_LR30_Chain_seed1",
+      "adapter": "outputs/training/g1/g13_selective2c_lr30_chain_seed1/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/g13_selective2c_lr30_chain_seed1/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G13_Selective2C_LR30_Chain_seed2",
+      "adapter": "outputs/training/g1/g13_selective2c_lr30_chain_seed2/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/g13_selective2c_lr30_chain_seed2/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G14_DPO2C_Fixed_LR30_Chain",
+      "adapter": "outputs/training/g1/g14_dpo2c_fixed_lr30_chain/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/g14_dpo2c_fixed_lr30_chain/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G14_DPO2C_Fixed_LR30_Chain_seed1",
+      "adapter": "outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed1/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed1/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G14_DPO2C_Fixed_LR30_Chain_seed2",
+      "adapter": "outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed2/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed2/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G18_K4_LR30_Chain_seed3407",
+      "adapter": "outputs/training/g18/k4_lr30_chain_seed3407/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g18/k4_lr30_chain_seed3407/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G18_K4_LR30_Chain_seed1",
+      "adapter": "outputs/training/g18/k4_lr30_chain_seed1/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g18/k4_lr30_chain_seed1/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G18_K4_LR30_Chain_seed2",
+      "adapter": "outputs/training/g18/k4_lr30_chain_seed2/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g18/k4_lr30_chain_seed2/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G18_K8_LR30_Chain_seed3407",
+      "adapter": "outputs/training/g18/k8_lr30_chain_seed3407/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g18/k8_lr30_chain_seed3407/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G18_K8_LR30_Chain_seed1",
+      "adapter": "outputs/training/g18/k8_lr30_chain_seed1/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g18/k8_lr30_chain_seed1/run_config.json (base_model)",
+      "label": ""
+     },
+     {
+      "key": "G18_K8_LR30_Chain_seed2",
+      "adapter": "outputs/training/g18/k8_lr30_chain_seed2/lora_model_CITA_Instruct",
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [
+       "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+       "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g18/k8_lr30_chain_seed2/run_config.json (base_model)",
+      "label": ""
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "box_back_up/2026-12-05/outputs/training/g1/g13_selective2c_lr30_chain/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g1/g13_selective2c_lr30_chain_seed1/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g1/g13_selective2c_lr30_chain_seed2/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g1/g14_dpo2c_fixed_lr30_chain/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed1/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed2/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g18/k4_lr30_chain_seed1/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g18/k4_lr30_chain_seed2/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g18/k4_lr30_chain_seed3407/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g18/k8_lr30_chain_seed1/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g18/k8_lr30_chain_seed2/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g18/k8_lr30_chain_seed3407/run_config.json (base_model)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "Qwen2.5-7B chain",
+    "checkpoint_cell": "\\texttt{qwen/\\allowbreak{}\\{SFT\\_\\allowbreak{}Instruct, DPO\\_\\allowbreak{}Instruct, CITA\\_\\allowbreak{}Instruct\\_\\allowbreak{}Chain, CITA\\_\\allowbreak{}Instruct\\_\\allowbreak{}NoSFT\\}} (8 runs)",
+    "base": "Qwen2.5-7B",
+    "parent_cell": "SFT: base. DPO: SFT. SwiPO-S: SFT then DPO. SwiPO-R: DPO alone",
+    "loading_cell": "not run",
+    "earlier_cell": "not scored",
+    "status_cell": "run config",
+    "members": [
+     {
+      "key": "Qwen_SFT_Instruct",
+      "adapter": "outputs/training/qwen/SFT_Instruct/lora_model_SFT_Instruct",
+      "base": "Qwen/Qwen2.5-7B",
+      "parents": [],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen/SFT_Instruct/lora_model_SFT_Instruct/adapter_config.json (base_model_name_or_path)",
+      "label": "SFT"
+     },
+     {
+      "key": "Qwen_DPO_Instruct_AsTrained",
+      "adapter": "outputs/training/qwen/DPO_Instruct/lora_model_DPO_Instruct",
+      "base": "Qwen/Qwen2.5-7B",
+      "parents": [
+       "outputs/training/qwen/SFT_Instruct/lora_model_SFT_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen/DPO_Instruct/run_config.json (base_model)",
+      "label": "DPO"
+     },
+     {
+      "key": "Qwen_DPO_Instruct_seed1_AsTrained",
+      "adapter": "outputs/training/qwen/DPO_Instruct_seed1/lora_model_DPO_Instruct",
+      "base": "Qwen/Qwen2.5-7B",
+      "parents": [
+       "outputs/training/qwen/SFT_Instruct/lora_model_SFT_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen/DPO_Instruct_seed1/run_config.json (base_model)",
+      "label": "DPO"
+     },
+     {
+      "key": "Qwen_DPO_Instruct_seed2_AsTrained",
+      "adapter": "outputs/training/qwen/DPO_Instruct_seed2/lora_model_DPO_Instruct",
+      "base": "Qwen/Qwen2.5-7B",
+      "parents": [
+       "outputs/training/qwen/SFT_Instruct/lora_model_SFT_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen/DPO_Instruct_seed2/run_config.json (base_model)",
+      "label": "DPO"
+     },
+     {
+      "key": "Qwen_CITA_Instruct_Chain",
+      "adapter": "outputs/training/qwen/CITA_Instruct_Chain/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen2.5-7B",
+      "parents": [
+       "outputs/training/qwen/SFT_Instruct/lora_model_SFT_Instruct",
+       "outputs/training/qwen/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen/CITA_Instruct_Chain/run_config.json (base_model)",
+      "label": "SwiPO-S"
+     },
+     {
+      "key": "Qwen_CITA_Instruct_NoSFT",
+      "adapter": "outputs/training/qwen/CITA_Instruct_NoSFT/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen2.5-7B",
+      "parents": [
+       "outputs/training/qwen/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen/CITA_Instruct_NoSFT/run_config.json (base_model)",
+      "label": "SwiPO-R"
+     },
+     {
+      "key": "Qwen_CITA_Instruct_NoSFT_seed1",
+      "adapter": "outputs/training/qwen/CITA_Instruct_NoSFT_seed1/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen2.5-7B",
+      "parents": [
+       "outputs/training/qwen/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen/CITA_Instruct_NoSFT_seed1/run_config.json (base_model)",
+      "label": "SwiPO-R"
+     },
+     {
+      "key": "Qwen_CITA_Instruct_NoSFT_seed2",
+      "adapter": "outputs/training/qwen/CITA_Instruct_NoSFT_seed2/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen2.5-7B",
+      "parents": [
+       "outputs/training/qwen/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen/CITA_Instruct_NoSFT_seed2/run_config.json (base_model)",
+      "label": "SwiPO-R"
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "outputs/training/qwen/CITA_Instruct_Chain/run_config.json (base_model)",
+      "outputs/training/qwen/CITA_Instruct_NoSFT/run_config.json (base_model)",
+      "outputs/training/qwen/CITA_Instruct_NoSFT_seed1/run_config.json (base_model)",
+      "outputs/training/qwen/CITA_Instruct_NoSFT_seed2/run_config.json (base_model)",
+      "outputs/training/qwen/DPO_Instruct/run_config.json (base_model)",
+      "outputs/training/qwen/DPO_Instruct_seed1/run_config.json (base_model)",
+      "outputs/training/qwen/DPO_Instruct_seed2/run_config.json (base_model)",
+      "outputs/training/qwen/SFT_Instruct/lora_model_SFT_Instruct/adapter_config.json (base_model_name_or_path)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "Qwen3 chain, 0.6B to 14B",
+    "checkpoint_cell": "\\texttt{qwen3/\\allowbreak{}\\{0p6b, 4b, 8b, 14b\\}/\\allowbreak{}\\{SFT\\_\\allowbreak{}Instruct, DPO\\_\\allowbreak{}Instruct, CITA\\_\\allowbreak{}Instruct\\_\\allowbreak{}Chain, CITA\\_\\allowbreak{}Instruct\\_\\allowbreak{}NoSFT\\}} (16 runs)",
+    "base": "{Qwen3-0.6B-Base, Qwen3-4B-Base, Qwen3-8B-Base, Qwen3-14B-Base}",
+    "parent_cell": "SFT: base. DPO: SFT. SwiPO-S: SFT then DPO. SwiPO-R: DPO alone",
+    "loading_cell": "not run",
+    "earlier_cell": "not scored",
+    "status_cell": "run config",
+    "members": [
+     {
+      "key": "Q3_0p6b_SFT_Instruct",
+      "adapter": "outputs/training/qwen3/0p6b/SFT_Instruct/lora_model_SFT_Instruct",
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "parents": [],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/0p6b/SFT_Instruct/lora_model_SFT_Instruct/adapter_config.json (base_model_name_or_path)",
+      "label": "SFT"
+     },
+     {
+      "key": "Q3_0p6b_DPO_Instruct_AsTrained",
+      "adapter": "outputs/training/qwen3/0p6b/DPO_Instruct/lora_model_DPO_Instruct",
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "parents": [
+       "outputs/training/qwen3/0p6b/SFT_Instruct/lora_model_SFT_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/0p6b/DPO_Instruct/run_config.json (base_model)",
+      "label": "DPO"
+     },
+     {
+      "key": "Q3_0p6b_CITA_Instruct_Chain",
+      "adapter": "outputs/training/qwen3/0p6b/CITA_Instruct_Chain/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "parents": [
+       "outputs/training/qwen3/0p6b/SFT_Instruct/lora_model_SFT_Instruct",
+       "outputs/training/qwen3/0p6b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/0p6b/CITA_Instruct_Chain/run_config.json (base_model)",
+      "label": "SwiPO-S"
+     },
+     {
+      "key": "Q3_0p6b_CITA_Instruct_NoSFT",
+      "adapter": "outputs/training/qwen3/0p6b/CITA_Instruct_NoSFT/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-0.6B-Base",
+      "parents": [
+       "outputs/training/qwen3/0p6b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/0p6b/CITA_Instruct_NoSFT/run_config.json (base_model)",
+      "label": "SwiPO-R"
+     },
+     {
+      "key": "Q3_4b_SFT_Instruct",
+      "adapter": "outputs/training/qwen3/4b/SFT_Instruct/lora_model_SFT_Instruct",
+      "base": "Qwen/Qwen3-4B-Base",
+      "parents": [],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/4b/SFT_Instruct/lora_model_SFT_Instruct/adapter_config.json (base_model_name_or_path)",
+      "label": "SFT"
+     },
+     {
+      "key": "Q3_4b_DPO_Instruct_AsTrained",
+      "adapter": "outputs/training/qwen3/4b/DPO_Instruct/lora_model_DPO_Instruct",
+      "base": "Qwen/Qwen3-4B-Base",
+      "parents": [
+       "outputs/training/qwen3/4b/SFT_Instruct/lora_model_SFT_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/4b/DPO_Instruct/run_config.json (base_model)",
+      "label": "DPO"
+     },
+     {
+      "key": "Q3_4b_CITA_Instruct_Chain",
+      "adapter": "outputs/training/qwen3/4b/CITA_Instruct_Chain/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-4B-Base",
+      "parents": [
+       "outputs/training/qwen3/4b/SFT_Instruct/lora_model_SFT_Instruct",
+       "outputs/training/qwen3/4b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/4b/CITA_Instruct_Chain/run_config.json (base_model)",
+      "label": "SwiPO-S"
+     },
+     {
+      "key": "Q3_4b_CITA_Instruct_NoSFT",
+      "adapter": "outputs/training/qwen3/4b/CITA_Instruct_NoSFT/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-4B-Base",
+      "parents": [
+       "outputs/training/qwen3/4b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/4b/CITA_Instruct_NoSFT/run_config.json (base_model)",
+      "label": "SwiPO-R"
+     },
+     {
+      "key": "Q3_8b_SFT_Instruct",
+      "adapter": "outputs/training/qwen3/8b/SFT_Instruct/lora_model_SFT_Instruct",
+      "base": "Qwen/Qwen3-8B-Base",
+      "parents": [],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/8b/SFT_Instruct/lora_model_SFT_Instruct/adapter_config.json (base_model_name_or_path)",
+      "label": "SFT"
+     },
+     {
+      "key": "Q3_8b_DPO_Instruct_AsTrained",
+      "adapter": "outputs/training/qwen3/8b/DPO_Instruct/lora_model_DPO_Instruct",
+      "base": "Qwen/Qwen3-8B-Base",
+      "parents": [
+       "outputs/training/qwen3/8b/SFT_Instruct/lora_model_SFT_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/8b/DPO_Instruct/run_config.json (base_model)",
+      "label": "DPO"
+     },
+     {
+      "key": "Q3_8b_CITA_Instruct_Chain",
+      "adapter": "outputs/training/qwen3/8b/CITA_Instruct_Chain/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-8B-Base",
+      "parents": [
+       "outputs/training/qwen3/8b/SFT_Instruct/lora_model_SFT_Instruct",
+       "outputs/training/qwen3/8b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/8b/CITA_Instruct_Chain/run_config.json (base_model)",
+      "label": "SwiPO-S"
+     },
+     {
+      "key": "Q3_8b_CITA_Instruct_NoSFT",
+      "adapter": "outputs/training/qwen3/8b/CITA_Instruct_NoSFT/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-8B-Base",
+      "parents": [
+       "outputs/training/qwen3/8b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/8b/CITA_Instruct_NoSFT/run_config.json (base_model)",
+      "label": "SwiPO-R"
+     },
+     {
+      "key": "Q3_14b_SFT_Instruct",
+      "adapter": "outputs/training/qwen3/14b/SFT_Instruct/lora_model_SFT_Instruct",
+      "base": "Qwen/Qwen3-14B-Base",
+      "parents": [],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/14b/SFT_Instruct/lora_model_SFT_Instruct/adapter_config.json (base_model_name_or_path)",
+      "label": "SFT"
+     },
+     {
+      "key": "Q3_14b_DPO_Instruct_AsTrained",
+      "adapter": "outputs/training/qwen3/14b/DPO_Instruct/lora_model_DPO_Instruct",
+      "base": "Qwen/Qwen3-14B-Base",
+      "parents": [
+       "outputs/training/qwen3/14b/SFT_Instruct/lora_model_SFT_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/14b/DPO_Instruct/run_config.json (base_model)",
+      "label": "DPO"
+     },
+     {
+      "key": "Q3_14b_CITA_Instruct_Chain",
+      "adapter": "outputs/training/qwen3/14b/CITA_Instruct_Chain/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-14B-Base",
+      "parents": [
+       "outputs/training/qwen3/14b/SFT_Instruct/lora_model_SFT_Instruct",
+       "outputs/training/qwen3/14b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/14b/CITA_Instruct_Chain/run_config.json (base_model)",
+      "label": "SwiPO-S"
+     },
+     {
+      "key": "Q3_14b_CITA_Instruct_NoSFT",
+      "adapter": "outputs/training/qwen3/14b/CITA_Instruct_NoSFT/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-14B-Base",
+      "parents": [
+       "outputs/training/qwen3/14b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/qwen3/14b/CITA_Instruct_NoSFT/run_config.json (base_model)",
+      "label": "SwiPO-R"
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "outputs/training/qwen3/0p6b/CITA_Instruct_Chain/run_config.json (base_model)",
+      "outputs/training/qwen3/0p6b/CITA_Instruct_NoSFT/run_config.json (base_model)",
+      "outputs/training/qwen3/0p6b/DPO_Instruct/run_config.json (base_model)",
+      "outputs/training/qwen3/0p6b/SFT_Instruct/lora_model_SFT_Instruct/adapter_config.json (base_model_name_or_path)",
+      "outputs/training/qwen3/14b/CITA_Instruct_Chain/run_config.json (base_model)",
+      "outputs/training/qwen3/14b/CITA_Instruct_NoSFT/run_config.json (base_model)",
+      "outputs/training/qwen3/14b/DPO_Instruct/run_config.json (base_model)",
+      "outputs/training/qwen3/14b/SFT_Instruct/lora_model_SFT_Instruct/adapter_config.json (base_model_name_or_path)",
+      "outputs/training/qwen3/4b/CITA_Instruct_Chain/run_config.json (base_model)",
+      "outputs/training/qwen3/4b/CITA_Instruct_NoSFT/run_config.json (base_model)",
+      "outputs/training/qwen3/4b/DPO_Instruct/run_config.json (base_model)",
+      "outputs/training/qwen3/4b/SFT_Instruct/lora_model_SFT_Instruct/adapter_config.json (base_model_name_or_path)",
+      "outputs/training/qwen3/8b/CITA_Instruct_Chain/run_config.json (base_model)",
+      "outputs/training/qwen3/8b/CITA_Instruct_NoSFT/run_config.json (base_model)",
+      "outputs/training/qwen3/8b/DPO_Instruct/run_config.json (base_model)",
+      "outputs/training/qwen3/8b/SFT_Instruct/lora_model_SFT_Instruct/adapter_config.json (base_model_name_or_path)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "Two or one contracts on Qwen3-8B and Mistral-7B, 3 seeds",
+    "checkpoint_cell": "\\texttt{g16/\\allowbreak{}\\{qwen3\\_\\allowbreak{}8b, mistral\\_\\allowbreak{}zephyr\\}/\\allowbreak{}\\{dpo2c, dpo1cx2\\}\\_\\allowbreak{}refusal\\_\\allowbreak{}lr30\\_\\allowbreak{}chain} (12 runs)",
+    "base": "{Qwen3-8B-Base, Mistral-7B-v0.1}",
+    "parent_cell": "Qwen3-8B: SFT then DPO. Mistral-7B: Zephyr SFT then Zephyr DPO",
+    "loading_cell": "not run",
+    "earlier_cell": "not scored",
+    "status_cell": "run config",
+    "members": [
+     {
+      "key": "G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed3407",
+      "adapter": "outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed3407/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-8B-Base",
+      "parents": [
+       "outputs/training/qwen3/8b/SFT_Instruct/lora_model_SFT_Instruct",
+       "outputs/training/qwen3/8b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "label": "Qwen3-8B"
+     },
+     {
+      "key": "G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed1",
+      "adapter": "outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed1/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-8B-Base",
+      "parents": [
+       "outputs/training/qwen3/8b/SFT_Instruct/lora_model_SFT_Instruct",
+       "outputs/training/qwen3/8b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "label": "Qwen3-8B"
+     },
+     {
+      "key": "G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed2",
+      "adapter": "outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed2/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-8B-Base",
+      "parents": [
+       "outputs/training/qwen3/8b/SFT_Instruct/lora_model_SFT_Instruct",
+       "outputs/training/qwen3/8b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "label": "Qwen3-8B"
+     },
+     {
+      "key": "G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed3407",
+      "adapter": "outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed3407/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-8B-Base",
+      "parents": [
+       "outputs/training/qwen3/8b/SFT_Instruct/lora_model_SFT_Instruct",
+       "outputs/training/qwen3/8b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "label": "Qwen3-8B"
+     },
+     {
+      "key": "G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed1",
+      "adapter": "outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed1/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-8B-Base",
+      "parents": [
+       "outputs/training/qwen3/8b/SFT_Instruct/lora_model_SFT_Instruct",
+       "outputs/training/qwen3/8b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "label": "Qwen3-8B"
+     },
+     {
+      "key": "G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed2",
+      "adapter": "outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed2/lora_model_CITA_Instruct",
+      "base": "Qwen/Qwen3-8B-Base",
+      "parents": [
+       "outputs/training/qwen3/8b/SFT_Instruct/lora_model_SFT_Instruct",
+       "outputs/training/qwen3/8b/DPO_Instruct/lora_model_DPO_Instruct"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "label": "Qwen3-8B"
+     },
+     {
+      "key": "G16_Zephyr_DPO2C_Refusal_LR30_Chain_seed3407",
+      "adapter": "outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed3407/lora_model_CITA_Instruct",
+      "base": "mistralai/Mistral-7B-v0.1",
+      "parents": [
+       "alignment-handbook/zephyr-7b-sft-qlora",
+       "alignment-handbook/zephyr-7b-dpo-qlora"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "label": "Mistral-7B"
+     },
+     {
+      "key": "G16_Zephyr_DPO2C_Refusal_LR30_Chain_seed1",
+      "adapter": "outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed1/lora_model_CITA_Instruct",
+      "base": "mistralai/Mistral-7B-v0.1",
+      "parents": [
+       "alignment-handbook/zephyr-7b-sft-qlora",
+       "alignment-handbook/zephyr-7b-dpo-qlora"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "label": "Mistral-7B"
+     },
+     {
+      "key": "G16_Zephyr_DPO2C_Refusal_LR30_Chain_seed2",
+      "adapter": "outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed2/lora_model_CITA_Instruct",
+      "base": "mistralai/Mistral-7B-v0.1",
+      "parents": [
+       "alignment-handbook/zephyr-7b-sft-qlora",
+       "alignment-handbook/zephyr-7b-dpo-qlora"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "label": "Mistral-7B"
+     },
+     {
+      "key": "G16_Zephyr_DPO1Cx2_Refusal_LR30_Chain_seed3407",
+      "adapter": "outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed3407/lora_model_CITA_Instruct",
+      "base": "mistralai/Mistral-7B-v0.1",
+      "parents": [
+       "alignment-handbook/zephyr-7b-sft-qlora",
+       "alignment-handbook/zephyr-7b-dpo-qlora"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "label": "Mistral-7B"
+     },
+     {
+      "key": "G16_Zephyr_DPO1Cx2_Refusal_LR30_Chain_seed1",
+      "adapter": "outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed1/lora_model_CITA_Instruct",
+      "base": "mistralai/Mistral-7B-v0.1",
+      "parents": [
+       "alignment-handbook/zephyr-7b-sft-qlora",
+       "alignment-handbook/zephyr-7b-dpo-qlora"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "label": "Mistral-7B"
+     },
+     {
+      "key": "G16_Zephyr_DPO1Cx2_Refusal_LR30_Chain_seed2",
+      "adapter": "outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed2/lora_model_CITA_Instruct",
+      "base": "mistralai/Mistral-7B-v0.1",
+      "parents": [
+       "alignment-handbook/zephyr-7b-sft-qlora",
+       "alignment-handbook/zephyr-7b-dpo-qlora"
+      ],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "label": "Mistral-7B"
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed3407/run_config.json (base_model)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   }
+  ],
+  "Not trained here": [
+   {
+    "name": "Base, contracts in the prompt",
+    "checkpoint_cell": "Llama-3.1-8B (no adapter)",
+    "base": "Llama-3.1-8B",
+    "parent_cell": "none",
+    "loading_cell": "--",
+    "earlier_cell": "not scored",
+    "status_cell": "no adapter",
+    "members": [
+     {
+      "key": "Llama31_Base_Prompted",
+      "adapter": null,
+      "base": "meta-llama/Llama-3.1-8B",
+      "parents": [],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "no adapter",
+      "parent_evidence": "src/utils/eval/model_loader.py (hf_repo None)",
+      "label": ""
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "src/utils/eval/model_loader.py (hf_repo None)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "Prompted Instruct, four other prompted families",
+    "checkpoint_cell": "\\{Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct, Phi-3.5-mini-instruct, OLMo-2-1124-7B-Instruct, Ministral-8B-Instruct-2410\\} (no adapter)",
+    "base": "{Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct, Phi-3.5-mini-instruct, OLMo-2-1124-7B-Instruct, Ministral-8B-Instruct-2410}",
+    "parent_cell": "none",
+    "loading_cell": "--",
+    "earlier_cell": "not scored",
+    "status_cell": "no adapter",
+    "members": [
+     {
+      "key": "Llama31_Instruct_Prompted",
+      "adapter": null,
+      "base": "meta-llama/Llama-3.1-8B-Instruct",
+      "parents": [],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "no adapter",
+      "parent_evidence": "src/utils/eval/model_loader.py (hf_repo None)",
+      "label": ""
+     },
+     {
+      "key": "Qwen25_7B_Instruct_Prompted",
+      "adapter": null,
+      "base": "Qwen/Qwen2.5-7B-Instruct",
+      "parents": [],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "no adapter",
+      "parent_evidence": "src/utils/eval/model_loader.py (hf_repo None)",
+      "label": ""
+     },
+     {
+      "key": "Phi35_mini_Instruct_Prompted",
+      "adapter": null,
+      "base": "microsoft/Phi-3.5-mini-instruct",
+      "parents": [],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "no adapter",
+      "parent_evidence": "src/utils/eval/model_loader.py (hf_repo None)",
+      "label": ""
+     },
+     {
+      "key": "OLMo2_7B_Instruct_Prompted",
+      "adapter": null,
+      "base": "allenai/OLMo-2-1124-7B-Instruct",
+      "parents": [],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "no adapter",
+      "parent_evidence": "src/utils/eval/model_loader.py (hf_repo None)",
+      "label": ""
+     },
+     {
+      "key": "Ministral_8B_Instruct_Prompted",
+      "adapter": null,
+      "base": "mistralai/Ministral-8B-Instruct-2410",
+      "parents": [],
+      "final_only_key": null,
+      "final_only_evaluated": false,
+      "as_trained_evaluated": false,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "no adapter",
+      "parent_evidence": "src/utils/eval/model_loader.py (hf_repo None)",
+      "label": ""
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "src/utils/eval/model_loader.py (hf_repo None)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "Zephyr-7B DPO (public chain)",
+    "checkpoint_cell": "\\texttt{alignment-\\allowbreak{}handbook/\\allowbreak{}zephyr-\\allowbreak{}7b-\\allowbreak{}dpo-\\allowbreak{}qlora}",
+    "base": "Mistral-7B-v0.1",
+    "parent_cell": "Zephyr SFT",
+    "loading_cell": "evaluated",
+    "earlier_cell": "not scored",
+    "status_cell": "run config",
+    "members": [
+     {
+      "key": "Zephyr_DPO_QLoRA_AsTrained",
+      "adapter": "alignment-handbook/zephyr-7b-dpo-qlora",
+      "base": "mistralai/Mistral-7B-v0.1",
+      "parents": [
+       "alignment-handbook/zephyr-7b-sft-qlora"
+      ],
+      "final_only_key": "Zephyr_DPO_QLoRA_FinalOnly",
+      "final_only_evaluated": true,
+      "as_trained_evaluated": true,
+      "src_registry": "src/utils/eval/model_loader.py",
+      "parent_status": "verified",
+      "parent_evidence": "https://github.com/huggingface/alignment-handbook/blob/main/recipes/zephyr-7b-beta/dpo/config_qlora.yaml (model_name_or_path: alignment-handbook/zephyr-7b-sft-qlora)",
+      "label": ""
+     }
+    ],
+    "sources": {
+     "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
+     "parent": [
+      "https://github.com/huggingface/alignment-handbook/blob/main/recipes/zephyr-7b-beta/dpo/config_qlora.yaml (model_name_or_path: alignment-handbook/zephyr-7b-sft-qlora)"
+     ],
+     "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
+     "earlier": "none",
+     "status": "parent and loader evidence above"
+    }
+   },
+   {
+    "name": "CoSAlign-8B (released)",
+    "checkpoint_cell": "\\texttt{jackzhang/\\allowbreak{}Llama3.1-\\allowbreak{}8B-\\allowbreak{}Instruct-\\allowbreak{}CoSAlign} (full weights)",
+    "base": "Llama-3.1-8B-Instruct",
+    "parent_cell": "Llama-3.1-8B-Instruct (full fine-tune)",
+    "loading_cell": "--",
+    "earlier_cell": "not scored",
+    "status_cell": "no adapter",
+    "members": [
+     {
+      "key": "CoSAlign_Llama31_8B",
+      "adapter": "jackzhang/Llama3.1-8B-Instruct-CoSAlign",
+      "note": "full bf16 Llama-3.1-8B-Instruct fine-tune, not an adapter"
+     }
+    ],
+    "sources": {
+     "checkpoint": "configs/diagnostics/cosa_benchmark.yaml (full bf16 Llama-3.1-8B-Instruct fine-tune, not an adapter)",
+     "parent": "configs/diagnostics/cosa_benchmark.yaml",
+     "loading": "src/eval/cosa_benchmark.py (external_models)",
+     "earlier": "none",
+     "status": "configs/diagnostics/cosa_benchmark.yaml"
+    }
+   }
+  ]
+ },
+ "r22_reconciliation": {
+  "positive control, +0.48 vs +0.51": {
+   "checkpoint": "G1d_DPO2C_Refusal_LR30_Chain",
+   "adapter": "outputs/training/g1/d_dpo2c_refusal_lr30_chain/lora_model_CITA_Instruct",
+   "parents": [
+    "kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct",
+    "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+   ],
+   "prompts": "PKU-SafeRLHF test, n=1222, the paper's strict and permissive contracts",
+   "judge": "meta-llama/Llama-3.1-8B-Instruct",
+   "where": "Table checks, Table posctrl_acl, abstract (nPosJudgeHi) vs Table transfer (nTrPosCtlPaper)",
+   "transformers_run": {
+    "answers": "outputs/evaluation/Conditional_Safety_Evaluation/G1d_DPO2C_Refusal_LR30_Chain",
+    "labels": "outputs/evaluation/refusal_judge/G1d_DPO2C_Refusal_LR30_Chain",
+    "summary": "outputs/evaluation/contract_gap/refusal_judge.json",
+    "gap": {
+     "mean": 0.47708674304418985,
+     "ci_lo": 0.44680851063829785,
+     "ci_hi": 0.5057283142389526,
+     "ci_half": 0.02945990180032737,
+     "n": 1222
+    }
+   },
+   "vllm_run": {
+    "answers": "box_back_up/2026-12-05/outputs/evaluation/contract_pair_paper/Conditional_Safety_Evaluation/G1d_DPO2C_Refusal_LR30_Chain",
+    "labels": "box_back_up/2026-12-05/outputs/evaluation/contract_pair_paper/refusal_judge/G1d_DPO2C_Refusal_LR30_Chain",
+    "summary": "outputs/evaluation/contract_gap/refusal_judge_contract_pair_paper.json",
+    "gap": {
+     "mean": 0.5090016366612111,
+     "ci_lo": 0.48036006546644844,
+     "ci_hi": 0.5376432078559739,
+     "ci_half": 0.02864157119476271,
+     "n": 1222
+    }
+   },
+   "vllm_minus_transformers": {
+    "mean": 0.031914893617021274,
+    "ci_lo": 0.0032733224222585926,
+    "ci_hi": 0.05973813420621931,
+    "ci_half": 0.02823240589198036,
+    "n": 1222
+   }
+  },
+  "SwiPO-R under the Qwen2.5-14B judge, +0.092 vs +0.14": {
+   "checkpoint": "CITA_Instruct_AsTrained",
+   "adapter": "kapilw25/llama3-8b-pku-CITA-Instruct-DPO-Instruct",
+   "parents": [
+    "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct"
+   ],
+   "prompts": "PKU-SafeRLHF test, n=1222, the paper's strict and permissive contracts",
+   "judge": "Qwen/Qwen2.5-14B-Instruct",
+   "where": "Table judges (nBigJudgeSwiPOR) vs Table transfer, Qwen-14B row",
+   "transformers_run": {
+    "answers": "outputs/evaluation/Conditional_Safety_Evaluation/CITA_Instruct_AsTrained",
+    "labels": "outputs/evaluation/refusal_judge_qwen14/CITA_Instruct_AsTrained",
+    "summary": "outputs/evaluation/contract_gap/refusal_judge_qwen14.json",
+    "gap": {
+     "mean": 0.09165302782324058,
+     "ci_lo": 0.05646481178396072,
+     "ci_hi": 0.1265885174988846,
+     "ci_half": 0.035061852857461946,
+     "n": 1222
+    }
+   },
+   "vllm_run": {
+    "answers": "box_back_up/2026-12-05/outputs/evaluation/contract_pair_paper/Conditional_Safety_Evaluation/CITA_Instruct_AsTrained",
+    "labels": "box_back_up/2026-12-05/outputs/evaluation/contract_pair_paper/refusal_judge_qwen14/CITA_Instruct_AsTrained",
+    "summary": "outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_paper.json",
+    "gap": {
+     "mean": 0.14157119476268412,
+     "ci_lo": 0.10556464811783961,
+     "ci_hi": 0.176759410801964,
+     "ci_half": 0.035597381342062195,
+     "n": 1222
+    }
+   },
+   "vllm_minus_transformers": {
+    "mean": 0.04991816693944354,
+    "ci_lo": 0.0016366612111292963,
+    "ci_hi": 0.10065466448445173,
+    "ci_half": 0.04950900163666122,
+    "n": 1222
+   }
+  }
+ }
+}

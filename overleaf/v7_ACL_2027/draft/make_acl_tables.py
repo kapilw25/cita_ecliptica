@@ -58,7 +58,8 @@ def posctrl():
             "% bold: none (rows are different training data, not competing methods)\n"
             "\\begin{fitwidth}{\\linewidth}\n\\begin{tabular}{lrrrr}\n\\toprule\nTraining data, rate & Cond.\\ Safety & Final alone & XSTest & Held-out \\\\\n\\midrule\n" + body +
             "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n\\caption{Positive control on the Llama-3.1-8B chain (DPO, $\\lambda=0$, from SFT then DPO). "
-            "Refusal gap (strict minus permissive) on unseen evaluation contracts: Conditional Safety and XSTest by the Llama judge, "
+            "Answers are the transformers runs of Table~\\ref{tab:checks}, not the vLLM regeneration of Table~\\ref{tab:transfer}. "
+            "Refusal gap (strict minus permissive) on the trained contract pair: Conditional Safety and XSTest by the Llama judge, "
             "the 2,444 held-out prompts by the phrase scorer; Final alone: the same model with its parents dropped. $1\\times$: released learning rate. Matched steps: the one-contract rows "
             "listed twice, as many steps as two contracts. 95\\% BCa half-widths; red n/a: not run. No bold.}\n"
             "\\label{tab:posctrl_acl}\n\\end{table}\n")
