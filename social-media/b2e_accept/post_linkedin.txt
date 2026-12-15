@@ -6,8 +6,8 @@ Safety-tuned LLMs are often scored by how much their refusals change when the co
 
 Applied to 17 Llama-3.1-8B models, from prompted base models to SFT, DPO, GRPO, PPO, SimPO and KTO post-training:
 • Most reported switches come from loading and scoring choices.
-• The one switch that training does create carries to only 1 of 5 contract pairs it never saw.
-• It refuses 96% of safe requests under the strict contract (17% under the permissive one).
+• The one switch training does create reaches only one of five contract pairs it never saw (our transfer check).
+• That switch is mostly over-refusal: it turns down 96% of safe requests under the strict contract (our selectivity check).
 
 A switchable-safety benchmark should score unseen contracts and safe requests, not one contract pair.
 
