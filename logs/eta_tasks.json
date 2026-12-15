@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 2:15 PM",
+ "updated": "Tue Dec 15 3:15 PM",
  "rows": [
   [
    "CPU",
@@ -59,10 +59,10 @@
   ],
   [
    "GPU",
-   "G10: Llama judge done, Qwen-14B judge 4 of 15",
+   "G10: Llama judge done, Qwen-14B judge 12 of 15",
    "O3 O5",
    "Mon 11:38 PM",
-   "Tue 4:30 PM",
+   "Tue 3:50 PM",
    "running"
   ],
   [
@@ -78,15 +78,15 @@
    "G24 Qwen chain: SFT, DPO, SwiPO-S",
    "O13",
    "Tue 7:16 AM",
-   "Tue 3:25 PM (SwiPO-S 84%)",
-   "running"
+   "Tue 3:05 PM",
+   "done"
   ],
   [
    "GPU",
-   "G22 held-out judges; G21 seed 3407 pairs",
+   "G22 judges done, G22 answers now; G21 seed 3407",
    "O19",
    "Tue 11:55 AM",
-   "Tue 7:30 PM (G22 judge 11 of 13)",
+   "Tue 7:30 PM",
    "running"
   ],
   [
@@ -141,8 +141,8 @@
    "CPU",
    "R18 ground-truth subset (after G10)",
    "O37",
-   "Tue 3:30 PM",
-   "Tue 5:30 PM",
+   "Tue 3:50 PM",
+   "Tue 5:50 PM",
    "queued"
   ],
   [
@@ -179,9 +179,9 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 7:30 AM PST: about 33 box-hours at $1.25/hr, about $41. Now: GPU 100%, 95 of 96 GB, 120 GB disk free.",
-  "Both 11:53 AM failures are fixed: G10's Llama judge finished with the top-1000 recheck, G21 seed 3407 is requeued.",
-  "G10's Qwen-14B judge started at 1:28 PM in the memory that was free, so it did not have to wait for G22.",
+  "GPU work ends about Wed Dec 16 7:30 AM PST: about 33 box-hours at $1.25/hr, about $41. Now: GPU 100%, 56 of 96 GB, 119 GB disk free.",
+  "Both G24 training chains are done (Llama 11:13 AM, Qwen 3:05 PM, exit 0), and the G22 judges finished at 2:38 PM (exit 0).",
+  "The next queued job (G21 seed 3407) starts when G10's judge frees its memory, about 3:50 PM.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
 }
