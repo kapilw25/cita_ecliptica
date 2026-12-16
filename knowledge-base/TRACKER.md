@@ -9,12 +9,26 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 🔁 same name, two values | 0 | ✅ none |
 | 🔁 same name, same value | 0 | ✅ none |
 | 🔁 same bytes | 0 | ✅ none |
-| ⏳ source newer | 0 | ✅ none |
+| ⏳ source newer | 7 | 🔧 to fix |
 | ⏳ picture stale | 5 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
 | ⚪ unused by open drafts | 9 | ⚪ shown |
 
-🧒 ELI5: 5 things to tidy; each row below says what and where.
+🧒 ELI5: 12 things to tidy; each row below says what and where.
+
+## ⏳ source newer (7)
+
+| 📄 Table | 📦 Source | 🕒 Source changed |
+|---|---|---|
+| tab_judge_kappa.tex | outputs/evaluation/n9_audit/n9_audit.json | Mon Dec 14 11:05 PM PST |
+| tab_overlap.tex | outputs/evaluation/n6a_overlap/overlap_1222.json | Mon Dec 14 11:05 PM PST |
+| tab_phrase_judge.tex | outputs/evaluation/n9_audit/n9_audit.json | Mon Dec 14 11:05 PM PST |
+| tab_transfer_adjusted.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_trained_reword3.json | Wed Dec 16 12:53 AM PST |
+| tab_types.tex | outputs/evaluation/n1_audit/n1_audit.json | Mon Dec 14 11:05 PM PST |
+| tab_variants.tex | outputs/evaluation/contract_gap/refusal_judge.json | Wed Dec 16 12:47 AM PST |
+| tab_xstest_raw.tex | outputs/evaluation/selectivity_judged/selectivity_judged.json | Wed Dec 16 12:54 AM PST |
+
+🧒 ELI5: the data changed after this table was made, so the table may be old.
 
 ## ⏳ picture stale (5)
 
@@ -46,4 +60,4 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 ## 🧪 Ablations
 
-All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 68 ablations, 57 done, 34 in Bench2Evidence, 56 in ACL, 0 missing from Bench2Evidence, 1 not yet in ACL).
+All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 68 ablations, 60 done, 34 in Bench2Evidence, 56 in ACL, 0 missing from Bench2Evidence, 4 not yet in ACL).
