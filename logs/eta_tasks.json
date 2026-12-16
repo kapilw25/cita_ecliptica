@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 9:00 PM",
+ "updated": "Tue Dec 15 10:00 PM",
  "rows": [
   [
    "CPU",
@@ -107,7 +107,7 @@
   ],
   [
    "GPU",
-   "G11 Gemma: base answers done, Instruct 12%, then judges",
+   "G11 Gemma: answers done, judges on pair 1 of 6",
    "O1",
    "Tue 7:05 PM",
    "Wed 12:00 AM",
@@ -115,7 +115,7 @@
   ],
   [
    "GPU",
-   "G21 eval: seed 1 answers 12%, seed 2 training 67%",
+   "G21 eval: seed 1 pair judges, seed 2 its first judge",
    "O19",
    "Tue 7:22 PM",
    "Wed 1:30 AM",
@@ -187,9 +187,9 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 5:00 AM PST: about 30 box-hours at $1.25/hr, about $38. Now: GPU 100%, 72 of 96 GB, 51 GB disk free.",
-  "G17 jailbreak judges finished at 8:47 PM with exit 0. G24 SwiPO-R now waits for G21 seed 1 or G11 to free a slot, so the end moves 30 minutes.",
-  "Disk free fell from 83 to 51 GB because G11 downloaded the two Gemma-2 9B models (about 36 GB); the alert fires under 15 GB.",
+  "GPU work ends about Wed Dec 16 5:00 AM PST: about 30 box-hours at $1.25/hr, about $38. Now: GPU 79-100%, 35-54 of 96 GB, 66 GB disk free.",
+  "All 3 jobs are in their judge steps: the Qwen-14B judges take turns through the file lock (G11 holds it now, both G21 seeds wait), so no memory failures.",
+  "G24 SwiPO-R starts when G21 seed 1 or G11 ends (about 11:30 PM); no job has failed since 6 PM.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
 }
