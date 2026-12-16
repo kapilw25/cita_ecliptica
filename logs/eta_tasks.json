@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 7:00 PM",
+ "updated": "Tue Dec 15 8:00 PM",
  "rows": [
   [
    "CPU",
@@ -83,35 +83,35 @@
   ],
   [
    "GPU",
-   "G22 done 5:44 PM; G21 seed 3407 rerun at its judge step",
+   "G22 answers and judges; G21 seed 3407 rerun",
    "O19",
    "Tue 11:55 AM",
-   "Tue 8:15 PM",
-   "running"
+   "Tue 7:22 PM",
+   "done"
   ],
   [
    "GPU",
-   "XSTest x30, R17, G23, R19 done; G1b judge last",
+   "G1b, XSTest x30, G23, R17, R19 labels",
    "O15 O36 O38",
    "Tue 4:05 PM",
-   "Tue 7:45 PM",
-   "running"
+   "Tue 7:09 PM",
+   "done"
   ],
   [
    "GPU",
-   "G17 jailbreak (382 prompts), then G11 Gemma",
+   "G17 jailbreak judges; G11 Gemma answers (53%)",
    "O21 O1",
    "Tue 7:05 PM",
-   "Tue 10:45 PM",
+   "Tue 11:30 PM",
    "running"
   ],
   [
    "GPU",
-   "G21 evaluation of seeds 1-2",
+   "G21 evaluation: seed 1 running, seed 2 next",
    "O19",
-   "Tue 8:15 PM",
+   "Tue 7:22 PM",
    "Wed 1:30 AM",
-   "queued"
+   "running"
   ],
   [
    "GPU",
@@ -179,9 +179,9 @@
   ]
  ],
  "footer": [
-  "GPU work now ends about Wed Dec 16 4:30 AM PST (was 7:30 AM): about 30 box-hours at $1.25/hr, about $37. Now: GPU 100%, 36 of 96 GB, 119 GB disk free.",
-  "XSTest x30, R17, G23 and R19 all finished with exit 0 by 7:05 PM; G17 started at 7:05 PM, about 2 hours ahead of plan.",
-  "The two out-of-memory failures (G1b 5:30 PM, G21 seed 3407 5:57 PM) are fixed: Qwen judges now take turns, both jobs resumed.",
+  "GPU work ends about Wed Dec 16 4:30 AM PST: about 30 box-hours at $1.25/hr, about $37. Now: GPU 100%, 65 of 96 GB, 83 GB disk free.",
+  "G1b (7:09 PM) and G21 seed 3407 (7:22 PM) finished with exit 0 after the memory fix; G21 seed 1 evaluation started at 7:22 PM.",
+  "Disk free swings between about 70 and 120 GB as each evaluation writes and then deletes its merged model.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
 }
