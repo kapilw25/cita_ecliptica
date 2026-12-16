@@ -1559,6 +1559,8 @@ def provenance_table() -> dict:
         t[k] = ("refusal_judge{,_qwen14}_contract_pair_", lambda: pv_judged(files(["", "_qwen14"], [p for p, _ in TRANSFER_PAIRS]), [GEMMA[0][1]]))
     t["nRNPartial"] = t["nRNFull"] = ("r19_partial_compliance/summary.json", lambda: r19([PV_POS]))
     t["nRNInstr"] = ("r19_partial_compliance/summary.json", lambda: r19(["Llama31_Instruct_Prompted"]))
+    for k in WORD_COUNTS:
+        t[k + "W"] = t[k]
     t["nRNTrainedMax"] = ("r19_partial_compliance/summary.json", lambda: r19(["DPO_Instruct_AsTrained", "CITA_Instruct_AsTrained", "CITA_Instruct_Chain"]))
     return t
 
@@ -1603,6 +1605,7 @@ def r21_numbers() -> list:
     return rows
 
 
+WORD_COUNTS = ["nTrPosCtlPos", "nTrSwiPORNeg", "nOpenN", "nOpenAll", "nOpenNone", "nMisStutterN", "nPrevQual"]
 POS3 = [PV_POS, PV_POS + "_seed1", PV_POS + "_seed2"]            # two contracts at 30x, seeds 3407, 1, 2
 TEN3 = ["G1d_DPO2C_Refusal_LR10_Chain", "G1d_DPO2C_Refusal_LR10_Chain_seed1", "G1d_DPO2C_Refusal_LR10_Chain_seed2"]   # G21
 DEC16 = {"g22": "contract_gap/g22_heldout_judged.json", "g23": "contract_gap/xstest_judged_rates_g23.json", "r17": "scorer_stress/summary.json",
@@ -1845,6 +1848,9 @@ def main():
     rows += evidence_numbers()
     rows += human_numbers()
     rows += dec16_numbers()
+    # small counts as words for the ACL body (owner Wed Dec 16 2026: at most 4 numbers per paragraph, 2 per sentence)
+    have = {m: (v, src) for m, v, src, _ in rows}
+    rows += [(m + "W", WORDS[int(have[m][0])], have[m][1], False) for m in WORD_COUNTS]
     judge_table()
     robust_table()
     coupling_table()

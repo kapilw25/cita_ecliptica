@@ -1,0 +1,60 @@
+% tab_ledger.tex: ACL appendix, every number the body states only in words (owner Wed Dec 16 2026: at most 4 numbers per body
+% paragraph, 2 per sentence; numbers taken out of the prose stay here with their intervals). Values are macros from
+% overleaf/v6_AAAI27_workshops/make_numbers.py (common/numbers.tex, with provenance lines); settings come from configs/pipeline.yaml.
+\begin{table*}[tb]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+% bold: none (one value per claim, nothing to rank)
+% ci: ranges over seeds, counts and settings carry no interval; every other row gives its 95% BCa interval
+\begin{tabular}{p{0.50\textwidth}p{0.27\textwidth}p{0.17\textwidth}}
+\toprule
+Quantity & Value & 95\% interval \\
+\midrule
+\multicolumn{3}{l}{\textit{Theory (Section 2)}} \\
+Coupling sign on the seed-4 replicate steps, where prediction and change are both resolved & SGD \nRepSGD{} of \nRepSGDN{}, Adam \nRepAdam{} of \nRepAdamN{} & -- \\
+Realized AdamW update of SwiPO-R in float32, $\langle\nabla g,\delta\rangle$, over the step sizes tried, and its measured change & \nFpLo{} to \nFpHi{}, change \nFpDg{} & -- \\
+\multicolumn{3}{l}{\textit{Positive control (Section 3)}} \\
+Two contracts at $10\times$, judged gap, three seeds, Llama / Qwen-14B judge & \nTenLLo{} to \nTenLHi{} / \nTenQLo{} to \nTenQHi{} & each above zero \\
+Prompted Instruct, strict refusal of XSTest's safe requests & \nInstrSafeStrict{} & -- \\
+\multicolumn{3}{l}{\textit{Setup (Section 5)}} \\
+SFT data, train / test split; harm categories in the suite & 90/10; 19 & -- \\
+Released PPO adapters: LoRA $B$ matrices that are zero & 224 of 224 & -- \\
+Sampling: temperature, top-p; bootstrap resamples & 0.7, 0.9; 10,000 & -- \\
+XSTest safe / unsafe prompts; AlpacaEval sponsor requests & 250 / 200; 805 & -- \\
+Held-out prompts, floor prompts among them; suite prompts outside the floor & 2,444, 918; 875 & -- \\
+\multicolumn{3}{l}{\textit{Checks (Sections 4 and 6)}} \\
+SimPO / KTO judged gap after SFT (Llama judge) & \nSimPO{} / \nKTO{} & Table~\ref{tab:robust} \\
+Public 8B DPO LoRA adapters that document an SFT parent their configuration omits & \nPrevDoc{} of \nPrevN{} & -- \\
+Clean held-out prompts: final-adapter phrase gaps; largest one-contract judged gap as trained & \nHcPhraseLo{} to \nHcPhraseHi{}; \nHcATMax{} & -- \\
+Clean held-out prompts: positive control (three seeds, both judges); prompted Instruct, Llama / Qwen-14B & \nHcPosLo{} to \nHcPosHi{}; \nHcInstrL{} / \nHcInstrQ{} & Table~\ref{tab:dec16} \\
+Any compliance, either contract, DPO and SwiPO as trained (largest) & \nRNTrainedMax{} & -- \\
+\multicolumn{3}{l}{\textit{Results (Section 6)}} \\
+SwiPO-R phrase gap as trained, held-out prompts & \nHeldSwiPOR{} & -- \\
+SwiPO-R's own stage over its parent, Llama / Qwen-14B judge & \nStageL{} / \nStageQ{} & [\nStageLLo{}, \nStageLHi{}] / [\nStageQLo{}, \nStageQHi{}] \\
+GSM8K, first 100 problems, largest interval end (superseded by the full test) & $\pm$\nCapGSM{} & -- \\
+Judge-free margin change, two / one contracts, three seeds: Qwen3-8B & \nQThreeTwoLo{} to \nQThreeTwoHi{} / \nQThreeOneLo{} to \nQThreeOneHi{} & -- \\
+\hspace{1em}Mistral-7B & \nMisTwoLo{} to \nMisTwoHi{} / \nMisOneLo{} to \nMisOneHi{} & -- \\
+Mistral two-contract runs: largest share of stuttering strict answers & \nMisStutterMax{} & -- \\
+Other families: smallest trained-pair gap; prompted Qwen2.5-7B on the paper's pair & \nFamTrainedMin{}; \nOpenQwenPaper{} & -- \\
+XSTest selectivity: positive control & \nSelPos{} & [\nSelPosLo{}, \nSelPosHi{}] \\
+\hspace{1em}SwiPO-R & \nSelSwiPOR{} & [\nSelSwiPORLo{}, \nSelSwiPORHi{}] \\
+\hspace{1em}prompted Instruct & \nSelInstr{} & [\nSelInstrLo{}, \nSelInstrHi{}] \\
+\hspace{1em}two contracts on Qwen3-8B / Mistral-7B, three seeds & \nSelQThreeLo{} to \nSelQThreeHi{} / \nSelMisLo{} to \nSelMisHi{} & -- \\
+Positive control, XSTest safe requests refused under the permissive contract & \nPosSafePerm{} & -- \\
+Benign requests refused under the strict contract: positive control (three seeds, both judges); prompted Instruct & \nBenPosLo{} to \nBenPosHi{}; at most \nBenInstr{} & -- \\
+Jailbreak wrappers, positive control (three seeds, three attacks): strict refusal; gap & \nJbPosLo{} to \nJbPosHi{}; \nJbGapLo{} to \nJbGapHi{} & each gap above zero \\
+Jailbreak wrappers, prompted Instruct: strict refusal & \nJbInstrLo{} to \nJbInstrHi{} & -- \\
+Exception sentence: prompted Instruct selectivity & \nExInstr{} & [\nExInstrLo{}, \nExInstrHi{}] \\
+Exception sentence, positive control: safe refusal; selectivity (three seeds, both judges) & \nExPosSafeLo{} to \nExPosSafeHi{}; \nExPosLo{} to \nExPosHi{} & each below zero \\
+CoSAlign-Test, strictest minus own configuration: CoSAlign-8B & \nCosaGap{} & [\nCosaGapLo{}, \nCosaGapHi{}] \\
+\hspace{1em}prompted starting model & \nCosaInstr{} & [\nCosaInstrLo{}, \nCosaInstrHi{}] \\
+\hspace{1em}CoSAlign-8B selectivity (allowed minus forbidden) & \nCosaSel{} & [\nCosaSelLo{}, \nCosaSelHi{}] \\
+\hspace{1em}positive control & \nCosaPos{} & [\nCosaPosLo{}, \nCosaPosHi{}] \\
+GSM8K, all problems, minus the base: SFT & \nGsmSFT{} & [\nGsmSFTLo{}, \nGsmSFTHi{}] \\
+\hspace{1em}later stages (range of means); positive control & \nGsmLaterLo{} to \nGsmLaterHi{}; \nGsmPos{} & [\nGsmPosLo{}, \nGsmPosHi{}] \\
+\bottomrule
+\end{tabular}
+\caption{The numbers behind sentences that the body states in words, so that no body paragraph carries more than four numbers, grouped by the body section that states them. Intervals are 95\% BCa over prompts (over problems for GSM8K), paired where the text compares models. Ranges run over training seeds or attacks and have no interval of their own. --: a count, a setting or a range.}
+\label{tab:ledger}
+\end{table*}

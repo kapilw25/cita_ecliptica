@@ -45,9 +45,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "q3_06",
    "name": "Qwen3-0.6B chain",
    "todo": "Qwen3-0\\.6B chain",
-   "keywords": [
-    "Qwen3-0\\.6B"
-   ],
+   "keywords": ["Qwen3-0\\.6B", "Qwen3 base models of four sizes"],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
@@ -59,9 +57,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "q3_4",
    "name": "Qwen3-4B chain",
    "todo": "Qwen3-4B chain",
-   "keywords": [
-    "Qwen3-4B"
-   ],
+   "keywords": ["Qwen3-4B", "Qwen3 base models of four sizes"],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
@@ -73,9 +69,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "q3_8",
    "name": "Qwen3-8B chain",
    "todo": "Qwen3-8B chain",
-   "keywords": [
-    "Qwen3-8B"
-   ],
+   "keywords": ["Qwen3-8B", "Qwen3 base models of four sizes"],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
@@ -86,9 +80,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "q3_14",
    "name": "Qwen3-14B chain",
    "todo": "Qwen3-14B chain",
-   "keywords": [
-    "Qwen3-14B"
-   ],
+   "keywords": ["Qwen3-14B", "Qwen3 base models of four sizes"],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
@@ -100,10 +92,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "j27",
    "name": "Qwen3.8-27B judge",
    "todo": "Qwen3\\.8-27B judge",
-   "keywords": [
-    "Qwen3\\.8-27B",
-    "27B judge"
-   ],
+   "keywords": ["Qwen3\\.8-27B", "27B judge", "Qwen3 base models of four sizes"],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
@@ -916,11 +905,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "g16",
    "name": "G16 Replication on Qwen3-8B and Mistral-7B",
    "todo": "^G16$",
-   "keywords": [
-    "replicates on two more families",
-    "Qwen3-8B and Mistral",
-    "fluent Mistral run"
-   ],
+   "keywords": ["replicates on two more families", "Qwen3-8B and Mistral", "fluent Mistral run", "Qwen3 base models of four sizes"],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
