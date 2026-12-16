@@ -110,7 +110,7 @@ Raters start Thu Dec 18 2026 (owner pick Mon Dec 14: after the new GPU answers l
 
 ## 📦 GPU results Dec 16 (box 65969128, every job exit 0)
 
-Headline numbers of the runs that finished on the box Mon Dec 14 10:55 PM to Wed Dec 16 2:15 AM PST, read from the result files the same night; 95% BCa intervals in brackets, ranges are over the 3 training seeds. Not in the ACL draft yet: wiring them in waits for the owner's pick of what goes into the 8 pages.
+Headline numbers of the runs that finished on the box Mon Dec 14 10:55 PM to Wed Dec 16 2:15 AM PST, read from the result files the same night; 95% BCa intervals in brackets, ranges are over the 3 training seeds. In the ACL draft since Wed Dec 16 (owner pick: every result at least at a high level in the 8-page body, detail tables in the appendix): G24 in Section 2, G21 in Section 3, G22, G23, R17, G17, G11 and R19 in the checks and results; appendix Tables dec16, gemma and replicate.
 
 | # | ❓ Question | 📊 Result | 📁 Source |
 |---|---|---|---|

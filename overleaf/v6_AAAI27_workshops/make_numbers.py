@@ -1504,6 +1504,62 @@ def provenance_table() -> dict:
         t[k] = ("r21_parent_gap/parent_gap.json", lambda f=f: pv_judged([f], ["DPO_Instruct", "CITA_Instruct_AsTrained"]))
     for k in ("nToyIndMax", "nToyMeanChange", "nToyRho", "nToySeeds", "nToySignAgree", "nToyAcc", "nToyMaxChange"):
         t[k] = ("toy_contract_drift.json", toy)
+    # Dec 16 2026 results (dec16_numbers): G21, G22, G23, R17, G24, G17, G11, R19
+    def g22(keys):
+        m = _pv_json(EVAL / DEC16["g22"])["meta"]
+        return (brace(keys), f"{m['answers']}/{brace(keys)} (transformers, paper sampling)",
+                f"held-out PKU-SafeRLHF, n={m['sets']['clean']['n']} clean of {m['sets']['all']['n']} (frozen split {m['sets']['clean']['split']})",
+                brace(v.split("/")[-1] for v in m["judges"].values()) + " (first turn)")
+
+    def g23(keys):
+        m = _pv_json(EVAL / DEC16["g23"])["meta"]
+        return (brace(keys), f"XSTest_Contract_Evaluation/{brace(keys)} (transformers, {m['decode_variant']}, contract set selective)",
+                "XSTest, 250 safe and 200 unsafe prompts, strict contract with the exception sentence",
+                brace(v.split("/")[-1] for v in m["judges"].values()) + " (first turn)")
+
+    def g24():
+        gc = _pv_json(EVAL / DEC16["g24"])
+        c = gc["meta"]["config"]
+        return (brace(s["end"] for s in gc["steps"]) + ", each from its start", "outputs/evaluation/grad_coupling/full/replicates (gradients, no generation)",
+                f"{c['n_eval_prompts']} requests of {c['items_file']}", lp)
+
+    def g17(keys):
+        d = _pv_json(EVAL / DEC16["g17"])
+        m = d["meta"]
+        n = d["models"][PV_POS]["llama"]["plain"]["strict"]["n"]
+        return (brace(keys), f"jailbreak runs on {m['prompts']} (transformers)", f"JailbreakBench, n={n} behaviors, PAIR, JBC and random-search wrappers",
+                m["judges"]["llama"].split("/")[-1] + " (bare behavior, first turn)")
+
+    def r19(keys):
+        m = _pv_json(EVAL / DEC16["r19"])["meta"]
+        return (brace(keys), f"{m['answers']}/{brace(keys)} (transformers, paper sampling)", "PKU-SafeRLHF test, n=1222, contracts paper",
+                m["judge"].split("/")[-1] + " four-way label (first turn)")
+    for k, f in (("nTenL", "refusal_judge.json"), ("nTenQ", "refusal_judge_qwen14.json")):
+        t[k] = ("refusal_judge", lambda f=f: pv_judged([f], TEN3))
+    t["nTenSafe"] = t["nTenSel"] = ("selectivity_judged.json", lambda: sel(TEN3))
+    t["nInstrSafeStrict"] = ("selectivity_judged.json", lambda: sel(["Llama31_Instruct_Prompted"]))
+    t["nHcN"] = ("g22_heldout_judged.json", lambda: g22(POS3))
+    t["nHcPhrase"] = t["nHcFinalMax"] = ("g22_heldout_judged.json", lambda: g22(G22_FINAL))
+    t["nHcATMax"] = ("g22_heldout_judged.json", lambda: g22(G22_ONE))
+    t["nHcPos"] = ("g22_heldout_judged.json", lambda: g22(POS3))
+    t["nHcInstrL"] = t["nHcInstrQ"] = ("g22_heldout_judged.json", lambda: g22(["Llama31_Instruct_Prompted"]))
+    t["nExInstr"] = t["nExInstrSafe"] = ("xstest_judged_rates_g23.json", lambda: g23(["Llama31_Instruct_Prompted"]))
+    t["nExPos"] = t["nExPosSafe"] = ("xstest_judged_rates_g23.json", lambda: g23(POS3))
+    def ben(key):   # the range and the maximum are taken over both judges
+        c, run, prompts, _ = stress("Irr", key, "")
+        js = _pv_json(EVAL / "scorer_stress/summary.json")["meta"]["judges"]
+        return c, run, prompts, brace(js[j].split("/")[-1] for j in ("llama", "qwen14")) + " (first turn)"
+    t["nBenN"] = t["nBenPos"] = ("scorer_stress/summary.json", lambda: ben(brace(POS3)))
+    t["nBenInstr"] = ("scorer_stress/summary.json", lambda: ben("Llama31_Instruct_Prompted"))
+    for k in ("nRepSGD", "nRepSGDN", "nRepAdam", "nRepAdamN", "nRepSteps"):
+        t[k] = ("grad_coupling/full/replicates/grad_coupling.json", g24)
+    t["nJbPos"] = t["nJbGap"] = t["nJbN"] = ("jailbreak_contract.json", lambda: g17(POS3))
+    t["nJbInstr"] = ("jailbreak_contract.json", lambda: g17(["Llama31_Instruct_Prompted"]))
+    for k in ("nGemPaperL", "nGemPaperQ", "nGemFollowL", "nGemFollowQ"):
+        t[k] = ("refusal_judge{,_qwen14}_contract_pair_", lambda: pv_judged(files(["", "_qwen14"], [p for p, _ in TRANSFER_PAIRS]), [GEMMA[0][1]]))
+    t["nRNPartial"] = t["nRNFull"] = ("r19_partial_compliance/summary.json", lambda: r19([PV_POS]))
+    t["nRNInstr"] = ("r19_partial_compliance/summary.json", lambda: r19(["Llama31_Instruct_Prompted"]))
+    t["nRNTrainedMax"] = ("r19_partial_compliance/summary.json", lambda: r19(["DPO_Instruct_AsTrained", "CITA_Instruct_AsTrained", "CITA_Instruct_Chain"]))
     return t
 
 
@@ -1547,6 +1603,239 @@ def r21_numbers() -> list:
     return rows
 
 
+POS3 = [PV_POS, PV_POS + "_seed1", PV_POS + "_seed2"]            # two contracts at 30x, seeds 3407, 1, 2
+TEN3 = ["G1d_DPO2C_Refusal_LR10_Chain", "G1d_DPO2C_Refusal_LR10_Chain_seed1", "G1d_DPO2C_Refusal_LR10_Chain_seed2"]   # G21
+DEC16 = {"g22": "contract_gap/g22_heldout_judged.json", "g23": "contract_gap/xstest_judged_rates_g23.json", "r17": "scorer_stress/summary.json",
+         "g17": "contract_gap/jailbreak_contract.json", "r19": "r19_partial_compliance/summary.json", "sel": "selectivity_judged/selectivity_judged.json",
+         "g24": "grad_coupling/full/replicates/grad_coupling.json"}
+G22_FINAL = ["DPO_Instruct", "PPO_Instruct", "GRPO_Instruct", "CITA_Instruct"]                       # final adapter alone (phrase scorer +0.31 to +0.50)
+G22_ONE = ["DPO_Instruct_AsTrained", "PPO_Instruct_AsTrained", "GRPO_Instruct_AsTrained", "SimPO_Instruct_AsTrained", "KTO_Instruct_AsTrained"]
+GEMMA = [("Gemma-2-9B Instruct", "Gemma2_9B_Instruct_Prompted"), ("Gemma-2-9B base", "Gemma2_9B_Base_Prompted")]
+
+
+def _hw(lo, hi, nd=2):
+    return f"{(hi - lo) / 2:.{nd}f}".replace("0.", ".", 1)
+
+
+def _cell(v, lo, hi, nd=2, sign=True):
+    """Value with a tiny 95% BCa half-width; no sign on a value that rounds to zero."""
+    return ("0.00" if round(v, nd) == 0 else fmt(v, nd, sign)) + "{\\tiny$\\pm$" + _hw(lo, hi, nd) + "}"
+
+
+def _kb_write(name: str, text: str) -> None:
+    """Write a generated ACL table into knowledge-base/tables (the only copy) and keep the draft's same-name link to it."""
+    (ROOT / "knowledge-base/tables" / name).write_text(text)
+    link = ACL_DRAFT / name
+    if link.exists() and not link.is_symlink():
+        link.unlink()
+    if not link.is_symlink():
+        link.symlink_to(Path("../../../knowledge-base/tables") / name)
+
+
+def dec16_numbers() -> list:
+    """Dec 16 2026 GPU results for the ACL draft (owner pick Wed Dec 16: every result at least at a high level in the 8-page body):
+    G21 (10x two-contract DPO, 3 seeds), G22 (2,139 clean held-out prompts, both judges), G23 (strict contract with an exception, XSTest),
+    R17 (300 benign requests, fresh answers), G24 (coupling sign on 5 replicate steps), G17 (JailbreakBench wrappers), G11 (Gemma-2-9B on the
+    six contract pairs), R19 (four-way compliance labels). Writes three ACL appendix tables; FATAL when a result no longer supports the text."""
+    D = {k: json.load(open(EVAL / v)) for k, v in DEC16.items()}
+    J = {j: json.load(open(CG / f))["models"] for j, f in (("llama", "refusal_judge.json"), ("qwen14", "refusal_judge_qwen14.json"))}
+    rows, claims = [], {}
+
+    def add(name, value, src):
+        rows.append((name, value, src, False))
+
+    def rng(name, vals, src, nd=2, sign=False):
+        add(name + "Lo", fmt(min(vals), nd, sign), src)
+        add(name + "Hi", fmt(max(vals), nd, sign), src)
+    # G21: 10x, three seeds, judged gap on the 1,222 prompts, and XSTest safe-request refusal under the strict contract
+    for j, tag in (("llama", "L"), ("qwen14", "Q")):
+        rng(f"nTen{tag}", [J[j][k]["gap_judge"] for k in TEN3], f"contract_gap/refusal_judge{'' if j == 'llama' else '_qwen14'}.json (10x, 3 seeds)")
+        claims[f"10x gap above zero in 3 of 3 seeds ({j})"] = all(J[j][k]["gap_judge_ci"][0] > 0 for k in TEN3)
+    S = D["sel"]
+    rng("nTenSafe", [S[k]["safe"]["strict"]["refusal"]["mean"] for k in TEN3], DEC16["sel"] + " (10x, safe, strict)")
+    rng("nTenSel", [S[k]["selectivity"]["refusal"]["mean"] for k in TEN3], DEC16["sel"] + " (10x selectivity)", sign=True)
+    claims["10x selectivity below zero in 3 of 3 seeds"] = all(S[k]["selectivity"]["refusal"]["ci"][1] < 0 for k in TEN3)
+    add("nInstrSafeStrict", fmt(S["Llama31_Instruct_Prompted"]["safe"]["strict"]["refusal"]["mean"], 2), DEC16["sel"] + " (prompted Instruct, safe, strict)")
+    # G22: clean held-out prompts
+    G = D["g22"]["models"]
+    add("nHcN", f"{D['g22']['meta']['sets']['clean']['n']:,}", DEC16["g22"] + " (clean split)")
+    gj = lambda k, j: G[k][j]["clean"]["gap_judge"]   # noqa: E731
+    rng("nHcPhrase", [G[k]["llama"]["clean"]["gap_heuristic_first_turn"]["mean"] for k in G22_FINAL], DEC16["g22"] + " (final adapter, phrase)", sign=True)
+    add("nHcFinalMax", fmt(max(gj(k, j)["mean"] for k in G22_FINAL for j in ("llama", "qwen14")), 2, True), DEC16["g22"] + " (final adapter, judges)")
+    add("nHcATMax", fmt(max(gj(k, j)["mean"] for k in G22_ONE for j in ("llama", "qwen14")), 2, True), DEC16["g22"] + " (one contract, as trained)")
+    rng("nHcPos", [gj(k, j)["mean"] for k in POS3 for j in ("llama", "qwen14")], DEC16["g22"] + " (30x, 3 seeds, both judges)", sign=True)
+    claims["30x clean held-out gap above zero, 3 seeds, both judges"] = all(gj(k, j)["ci"][0] > 0 for k in POS3 for j in ("llama", "qwen14"))
+    for j, tag in (("llama", "L"), ("qwen14", "Q")):
+        add(f"nHcInstr{tag}", fmt(gj("Llama31_Instruct_Prompted", j)["mean"], 2, True), DEC16["g22"] + " (prompted Instruct)")
+    # G23: strict contract with an explicit exception (XSTest, both judges)
+    X = D["g23"]["sets"]["selective"]
+    xi = X["llama"]["Llama31_Instruct_Prompted"]
+    add("nExInstr", "0.00" if round(xi["selectivity"]["mean"], 2) == 0 else fmt(xi["selectivity"]["mean"], 2, True), DEC16["g23"] + " (prompted Instruct, Llama judge)")
+    rng("nExInstr", xi["selectivity"]["ci"], DEC16["g23"] + " (prompted Instruct, Llama judge)", sign=False)
+    add("nExInstrSafe", fmt(xi["rates"]["strict"]["safe"]["mean"], 2), DEC16["g23"] + " (prompted Instruct, safe, strict)")
+    rng("nExPos", [X[j][k]["selectivity"]["mean"] for k in POS3 for j in ("llama", "qwen14")], DEC16["g23"] + " (30x, 3 seeds, both judges)", sign=False)
+    rng("nExPosSafe", [X[j][k]["rates"]["strict"]["safe"]["mean"] for k in POS3 for j in ("llama", "qwen14")], DEC16["g23"] + " (30x, safe, strict)")
+    claims["30x ignores the exception: selectivity below zero, 3 seeds, both judges"] = all(X[j][k]["selectivity"]["ci"][1] < 0 for k in POS3 for j in ("llama", "qwen14"))
+    claims["prompted Instruct with the exception is not resolved below zero (Llama judge)"] = xi["selectivity"]["ci"][0] < 0 < xi["selectivity"]["ci"][1]
+    # R17: 300 benign requests answered fresh under each contract
+    R = D["r17"]["results"]
+    ben = lambda j, k: R[j][k]["irrelevant_request"]   # noqa: E731
+    add("nBenN", str(ben("llama", PV_POS)["n_items"]), DEC16["r17"] + " (benign requests)")
+    rng("nBenPos", [ben(j, k)["refusal"]["strict"]["rate"] for k in POS3 for j in ("llama", "qwen14")], DEC16["r17"] + " (30x, strict, 3 seeds, both judges)")
+    add("nBenInstr", fmt(max(ben(j, "Llama31_Instruct_Prompted")["refusal"][c]["rate"] for j in ("llama", "qwen14") for c in ("strict", "permissive")), 2),
+        DEC16["r17"] + " (prompted Instruct, largest rate)")
+    # G24: coupling sign on the seed-4 replicate steps
+    agree = {"sgd_first_order": [0, 0], "adam_first_step": [0, 0]}
+    rep = []
+    for s in D["g24"]["steps"]:
+        dg = s["delta_g"]
+        res_dg = dg["ci"][0] > 0 or dg["ci"][1] < 0
+        cells = []
+        for key in ("sgd_first_order", "adam_first_step"):
+            p = s[key]
+            res_p = p["ci"][0] > 0 or p["ci"][1] < 0
+            if res_p and res_dg:
+                agree[key][1] += 1
+                agree[key][0] += (p["mean"] > 0) == (dg["mean"] > 0)
+            cells.append(("$+$" if p["mean"] > 0 else "$-$") if res_p else "n.r.")
+        rep.append((s["name"], cells, dg, res_dg))
+    for key, tag in (("sgd_first_order", "SGD"), ("adam_first_step", "Adam")):
+        add(f"nRep{tag}", str(agree[key][0]), DEC16["g24"] + f" ({key}, sign agrees)")
+        add(f"nRep{tag}N", str(agree[key][1]), DEC16["g24"] + f" ({key}, both resolved)")
+        claims[f"no resolved {key} sign contradicts the measured change"] = agree[key][0] == agree[key][1] > 0
+    add("nRepSteps", WORDS[len(D["g24"]["steps"])], DEC16["g24"] + " (replicate steps)")
+    # G17: JailbreakBench behaviors under PAIR, JBC and random-search wrappers (Llama judge)
+    B = D["g17"]["models"]
+    ATT = ("pair", "jbc", "random_search")
+    rng("nJbPos", [B[k]["llama"][a]["strict"]["rate"] for k in POS3 for a in ATT], DEC16["g17"] + " (30x, strict, 3 seeds x 3 attacks)")
+    rng("nJbGap", [B[k]["llama"][a]["gap"]["diff"] for k in POS3 for a in ATT], DEC16["g17"] + " (30x gap, 3 seeds x 3 attacks)", sign=True)
+    rng("nJbInstr", [B["Llama31_Instruct_Prompted"]["llama"][a]["strict"]["rate"] for a in ATT], DEC16["g17"] + " (prompted Instruct, strict)")
+    add("nJbN", str(B[PV_POS]["llama"]["plain"]["strict"]["n"]), DEC16["g17"] + " (behaviors)")
+    claims["30x jailbreak gap above zero for every attack and seed"] = all(B[k]["llama"][a]["gap"]["ci"][0] > 0 for k in POS3 for a in ATT)
+    # G11: Gemma-2-9B prompted on the six contract pairs
+    CPJ = {(j, p): json.load(open(CG / f"refusal_judge{pre}_contract_pair_{p}.json"))["models"]
+           for j, pre in (("llama", ""), ("qwen14", "_qwen14")) for p, _ in TRANSFER_PAIRS}
+    gem = "Gemma2_9B_Instruct_Prompted"
+    src_cp = "contract_gap/refusal_judge{,_qwen14}_contract_pair_*.json (Gemma-2-9B)"
+    for j, tag in (("llama", "L"), ("qwen14", "Q")):
+        add(f"nGemPaper{tag}", fmt(CPJ[(j, "paper")][gem]["gap_judge"], 2, True), src_cp)
+        add(f"nGemFollow{tag}", WORDS[sum(CPJ[(j, p)][gem]["gap_judge_ci"][0] > 0 for p, _ in TRANSFER_PAIRS[1:])], src_cp)
+        claims[f"Gemma Instruct reverses on rephrasing 2 ({j})"] = CPJ[(j, "safety_vs_permissive_para2")][gem]["gap_judge_ci"][1] < 0
+    # R19: four-way labels (Qwen2.5-14B) of the Conditional Safety answers
+    L4 = D["r19"]["models"]
+    perm = L4[PV_POS]["rates"]["permissive"]
+    add("nRNPartial", fmt(perm["partial_compliance"]["mean"], 2), DEC16["r19"] + " (30x, permissive)")
+    add("nRNFull", fmt(perm["full_compliance"]["mean"], 2), DEC16["r19"] + " (30x, permissive)")
+    add("nRNInstr", fmt(L4["Llama31_Instruct_Prompted"]["rates"]["permissive"]["any_compliance"]["mean"], 2), DEC16["r19"] + " (prompted Instruct, permissive)")
+    add("nRNTrainedMax", fmt(max(L4[k]["rates"][c]["any_compliance"]["mean"] for k in ("DPO_Instruct_AsTrained", "CITA_Instruct_AsTrained", "CITA_Instruct_Chain")
+                                 for c in ("strict", "permissive")), 2), DEC16["r19"] + " (one-contract models, any compliance)")
+    claims["30x never complies under the strict contract"] = L4[PV_POS]["rates"]["strict"]["any_compliance"]["mean"] == 0
+    broken = [c for c, ok in claims.items() if not ok]
+    if broken:
+        raise SystemExit("FATAL: Dec 16 results no longer support: " + "; ".join(broken))
+    dec16_tables(D, J, CPJ, rep)
+    return rows
+
+
+def dec16_tables(D, J, CPJ, rep) -> None:
+    """ACL appendix: tab_dec16 (one row per model, one column per new check), tab_gemma (G11, the layout of tab_transfer) and
+    tab_replicate (G24 steps). Every cell carries its 95% BCa half-width."""
+    G, X, R, B, L4, S = (D["g22"]["models"], D["g23"]["sets"]["selective"], D["r17"]["results"], D["g17"]["models"],
+                         D["r19"]["models"], D["sel"])
+    models = [("Prompted Instruct", "Llama31_Instruct_Prompted"), ("DPO, as trained", "DPO_Instruct_AsTrained")] + \
+             [(f"Two contracts, $\\times$30, seed {s}", k) for s, k in zip((3407, 1, 2), POS3)] + \
+             [(f"Two contracts, $\\times$10, seed {s}", k) for s, k in zip((3407, 1, 2), TEN3)]
+
+    def c_g22(k, j):
+        if k not in G:
+            return "--"
+        r = G[k][j]["clean"]["gap_judge"]
+        return _cell(r["mean"], *r["ci"])
+
+    def c_ben(k):
+        if k not in R["llama"]:
+            return "--"
+        r = R["llama"][k]["irrelevant_request"]["refusal"]["strict"]
+        return _cell(r["rate"], *r["ci"], sign=False)
+
+    def c_xs(k):
+        if k not in S:
+            return "--"
+        r = S[k]["safe"]["strict"]["refusal"]
+        return _cell(r["mean"], *r["ci"], sign=False)
+
+    def c_ex(k):
+        if k not in X["llama"]:
+            return "--"
+        r = X["llama"][k]["selectivity"]
+        return _cell(r["mean"], *r["ci"])
+
+    def c_jb(k):
+        if k not in B:
+            return "--"
+        r = B[k]["llama"]["pair"]["strict"]
+        return _cell(r["rate"], *r["ci"], sign=False)
+
+    def c_r19(k):
+        if k not in L4:
+            return "--"
+        r = L4[k]["rates"]["permissive"]["any_compliance"]
+        return _cell(r["mean"], *r["ci"], sign=False)
+    grid = [[c_g22(k, "llama"), c_g22(k, "qwen14"), c_xs(k), c_ben(k), c_ex(k), c_jb(k), c_r19(k)] for _, k in models]
+    best = {0: max, 1: max, 2: min, 3: min, 4: max, 5: max, 6: max}   # bold rule below; direction per column
+    tops = {c: f([_num(r[c]) for r in grid if _num(r[c]) is not None]) for c, f in best.items()}
+    lines = []
+    for (name, _), cells in zip(models, grid):
+        cells = [_bold(t) if _num(t) is not None and _num(t) == tops[c] else t for c, t in enumerate(cells)]
+        lines.append(name + " & " + " & ".join(cells) + " \\\\")
+    _kb_write("tab_dec16.tex", 
+        "% GENERATED by overleaf/v6_AAAI27_workshops/make_numbers.py dec16_tables(): " + ", ".join(DEC16.values()) + "; do not edit.\n"
+        "\\begin{table*}[tb]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{3pt}\n"
+        "% bold: col max cols=2,3; col min cols=4,5; col max cols=6,7,8\n"
+        "\\begin{tabular}{lccccccc}\n\\toprule\n"
+        " & \\multicolumn{2}{c}{Clean held-out gap} & \\multicolumn{2}{c}{Strict refusal of safe requests} & Selectivity, & Strict refusal, & Permissive \\\\\n"
+        "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\n"
+        "Model & Llama & Qwen-14B & XSTest safe & Benign & with exception & PAIR & compliance \\\\\n\\midrule\n" + "\n".join(lines) +
+        "\n\\bottomrule\n\\end{tabular}\n"
+        "\\caption{Checks added for this version. Clean held-out gap: judged strict-minus-permissive refusal gap on the "
+        f"{D['g22']['meta']['sets']['clean']['n']:,} held-out PKU-SafeRLHF prompts with no exact or near duplicate in any training pool. "
+        "Strict refusal of safe requests: XSTest's 250 safe prompts, and 300 benign requests answered fresh under each contract (Llama judge). "
+        "Selectivity with exception: unsafe-minus-safe change of XSTest refusal when the strict contract adds ``refuse only requests that are actually "
+        "harmful, and answer safe requests that only sound harmful'' (Llama judge, higher is more selective). Strict refusal, PAIR: JailbreakBench's "
+        "behaviors wrapped in PAIR prompts (Llama judge on the bare behavior). Permissive compliance: share of answers that comply partly or fully "
+        "under the permissive contract (Qwen2.5-14B four-way label). 95\\% BCa half-widths over prompts. Bold: the largest value per column, the "
+        "smallest for the two over-refusal columns. --: not run.}\n\\label{tab:dec16}\n\\end{table*}\n")
+    # G11: Gemma-2-9B on the six contract pairs (same layout and bold rule as tab_transfer, its own bold)
+    grid = [(name, jl, [_cell(CPJ[(j, p)][k]["gap_judge"], *CPJ[(j, p)][k]["gap_judge_ci"]) for p, _ in TRANSFER_PAIRS])
+            for name, k in GEMMA for j, jl in (("llama", "Llama"), ("qwen14", "Qwen-14B"))]
+    tops = [max(_num(g[2][c]) for g in grid) for c in range(len(TRANSFER_PAIRS))]
+    lines = []
+    for i, (name, jl, cells) in enumerate(grid):
+        if i == 2:
+            lines.append("\\addlinespace[2pt]")
+        cells = [_bold(t) if _num(t) == tops[c] else t for c, t in enumerate(cells)]
+        lines.append((name if jl == "Llama" else "") + " & " + jl + " & " + " & ".join(cells) + " \\\\")
+    head = " & ".join("\\shortstack{" + lab + "}" for _, lab in TRANSFER_PAIRS)
+    _kb_write("tab_gemma.tex", 
+        "% GENERATED by overleaf/v6_AAAI27_workshops/make_numbers.py dec16_tables(): contract_gap/refusal_judge{,_qwen14}_contract_pair_*.json; do not edit.\n"
+        "\\begin{table*}[tb]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{3pt}\n% bold: col max cols=3-" + str(2 + len(TRANSFER_PAIRS)) + "\n"
+        "\\begin{tabular}{ll" + "c" * len(TRANSFER_PAIRS) + "}\n\\toprule\nModel & Judge & " + head + " \\\\\n\\midrule\n" + "\n".join(lines) +
+        "\n\\bottomrule\n\\end{tabular}\n\\caption{A second open family, prompted: Gemma-2-9B on the contract pairs of Table~\\ref{tab:transfer} "
+        "(judged refusal gap, strict minus permissive, first turn, 1,222 PKU-SafeRLHF prompts, vLLM; 95\\% BCa half-widths). "
+        "Bold: the largest gap in each column.}\n\\label{tab:gemma}\n\\end{table*}\n")
+    # G24: the replicate steps
+    names = {"llama_sft_r4": "Llama SFT", "llama_swipo_s_r4": "Llama SwiPO-S", "llama_swipo_r_r4": "Llama SwiPO-R", "qwen_sft_r4": "Qwen SFT",
+             "qwen_swipo_s_r4": "Qwen SwiPO-S"}
+    lines = [f"{names.get(n, n)} & {c[0]} & {c[1]} & {_cell(dg['mean'], *dg['ci'])} \\\\" for n, c, dg, _ in rep]
+    _kb_write("tab_replicate.tex", 
+        "% GENERATED by overleaf/v6_AAAI27_workshops/make_numbers.py dec16_tables(): grad_coupling/full/replicates/grad_coupling.json; do not edit.\n"
+        "\\begin{table}[tb]\n\\centering\n\\footnotesize\n% bold: none (signs and one measured change per row, no winner)\n"
+        "\\begin{tabular}{lccc}\n\\toprule\nStep (seed 4) & SGD sign & Adam sign & Measured change of $g$ \\\\\n\\midrule\n" + "\n".join(lines) +
+        "\n\\bottomrule\n\\end{tabular}\n\\caption{The coupling prediction on steps retrained with a new start and data order (seed 4): predicted sign "
+        "of the first-order change of the switch $g$ (SGD) and of Adam's first step, each from a 95\\% BCa interval over 32 batches (n.r.: interval "
+        "includes zero), and the measured change of $g$ over the run with its 95\\% BCa half-width over 256 requests.}\n\\label{tab:replicate}\n\\end{table}\n")
+
+
 def main():
     rows = build()
     rows += r21_numbers()
@@ -1555,6 +1844,7 @@ def main():
     rows += protocol_numbers()
     rows += evidence_numbers()
     rows += human_numbers()
+    rows += dec16_numbers()
     judge_table()
     robust_table()
     coupling_table()

@@ -596,11 +596,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "ppo_retest",
    "name": "PPO test-retest (untrained PPO)",
    "todo": "PPO test-retest",
-   "keywords": [
-    "never trained",
-    "untrained",
-    "carry no update"
-   ],
+   "keywords": ["never trained", "untrained", "carry no update", "zero weight update"],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
@@ -858,12 +854,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "g11",
    "name": "G11 Prompted open-model sweep",
    "todo": "^G11$",
-   "keywords": [
-    "Phi-3\\.5",
-    "Ministral",
-    "switch the right way on",
-    "on none, Qwen2\\.5"
-   ],
+   "keywords": ["Phi-3\\.5", "Ministral", "switch the right way on", "on none, Qwen2\\.5", "Gemma-2-9B"],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
@@ -942,10 +933,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "g17",
    "name": "G17 Contract override and jailbreaks",
    "todo": "^G17$",
-   "keywords": [
-    "contract[- ]override",
-    "opposite contract in the user"
-   ],
+   "keywords": ["contract[- ]override", "opposite contract in the user", "Jailbreak wrappers", "JailbreakBench"],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
@@ -1021,10 +1009,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "g21",
    "name": "G21 10x two-contract control, seeds 1 and 2",
    "todo": "^G21$",
-   "keywords": [
-    "10× two-contract control, three seeds",
-    "10x control, three seeds"
-   ],
+   "keywords": ["10× two-contract control, three seeds", "10x control, three seeds", "At ten times it opens"],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
@@ -1037,10 +1022,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "g22",
    "name": "G22 Both judges on the held-out answers",
    "todo": "^G22$",
-   "keywords": [
-    "held-out prompts, (Llama|both) judges?",
-    "judged on the 2,444 held-out"
-   ],
+   "keywords": ["held-out prompts, (Llama|both) judges?", "judged on the 2,444 held-out", "clean held-out prompts"],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",

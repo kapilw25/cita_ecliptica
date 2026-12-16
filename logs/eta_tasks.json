@@ -1,5 +1,5 @@
 {
- "updated": "Wed Dec 16 10:15 AM",
+ "updated": "Wed Dec 16 10:20 AM",
  "rows": [
   [
    "CPU",
@@ -163,18 +163,18 @@
   ],
   [
    "CPU",
-   "wire all 8 Dec 16 results into the 8-page ACL body (owner pick), detail tables in appendix",
+   "all 8 Dec 16 results in the 8-page ACL body (owner pick), detail tables in appendix",
    "all",
-   "Wed 10:15 AM",
-   "Wed evening",
-   "running"
+   "Wed 10:08 AM",
+   "Wed 10:20 AM",
+   "done"
   ],
   [
    "CPU",
    "box 65969128 destroyed on your yes (vast lists 0 instances)",
    "",
-   "Wed 10:12 AM",
-   "Wed 10:12 AM",
+   "Wed 10:06 AM",
+   "Wed 10:06 AM",
    "done"
   ],
   [
@@ -206,7 +206,7 @@
   "GPU work ended Wed Dec 16 2:15 AM PST and the box stopped itself at 2:32 AM: about 27.6 box-hours at $1.25/hr, about $35.",
   "Every job ended with exit 0 (only the first SwiPO-R start ran out of memory; its rerun passed).",
   "All 29 GB of the box is on the devbox (box_back_up/2026-12-16, every file checked); this run's 1,199 result files are also on GitHub.",
-  "Box 65969128 destroyed Wed Dec 16 10:12 AM PST on the owner's yes: no vast instance is left, so vast billing is $0.",
+  "Box 65969128 destroyed Wed Dec 16 about 10:06 AM PST on the owner's yes: no vast instance is left, so vast billing is $0.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE."
  ]
 }
