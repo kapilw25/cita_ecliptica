@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 11:00 PM",
+ "updated": "Tue Dec 15 11:20 PM",
  "rows": [
   [
    "CPU",
@@ -123,7 +123,7 @@
   ],
   [
    "GPU",
-   "G24 SwiPO-R step (waits for a free slot)",
+   "G24 SwiPO-R: out of memory 11:13 PM, requeued",
    "O13",
    "Wed 12:15 AM",
    "Wed 2:45 AM",
@@ -131,18 +131,26 @@
   ],
   [
    "GPU",
+   "G21 and Dec 15 summary judges",
+   "O19 O15",
+   "Wed 1:45 AM",
+   "Wed 3:30 AM",
+   "queued"
+  ],
+  [
+   "GPU",
    "G24 coupling on the 5 new steps",
    "O13",
-   "Wed 2:45 AM",
-   "Wed 5:15 AM",
+   "Wed 3:30 AM",
+   "Wed 6:00 AM",
    "queued"
   ],
   [
    "GPU",
    "copy results, box stops itself (now automatic)",
    "",
-   "Wed 5:15 AM",
-   "Wed 5:45 AM",
+   "Wed 6:00 AM",
+   "Wed 6:30 AM",
    "queued"
   ],
   [
@@ -157,8 +165,8 @@
    "CPU",
    "ACL draft gets the new GPU results",
    "all",
-   "Wed 5:45 AM",
-   "Wed 1:45 PM",
+   "Wed 6:30 AM",
+   "Wed 2:30 PM",
    "queued"
   ],
   [
@@ -187,9 +195,9 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 5:45 AM PST: about 31 box-hours at $1.25/hr, about $39. Now: GPU 100%, 47-61 of 96 GB, 66 GB disk free.",
-  "Judges are the slow step: the Qwen-14B judges take turns through the file lock, so G24 SwiPO-R starts about 12:15 AM and the end moves 45 minutes.",
-  "New: the box stops itself (tmux autostop) 10 minutes after the last job once results are copied, at most 100 minutes after. No failures since 6 PM.",
+  "GPU work ends about Wed Dec 16 6:30 AM PST: about 32 box-hours at $1.25/hr, about $40. Now: GPU 100%, 3 evaluations running, 66 GB disk free.",
+  "11:13 PM: G24 SwiPO-R ran out of GPU memory at start, because the queue launched it while an evaluation was between two judge steps.",
+  "Fixed: every running job now reserves its peak memory in the queue, so SwiPO-R starts once 2 of the 3 evaluations end. The 3 evaluations kept running.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
 }
