@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 5:15 PM",
+ "updated": "Tue Dec 15 7:00 PM",
  "rows": [
   [
    "CPU",
@@ -83,58 +83,58 @@
   ],
   [
    "GPU",
-   "G22 answers done, judge on model 1 of 3; G21 seed 3407 judge",
+   "G22 done 5:44 PM; G21 seed 3407 rerun at its judge step",
    "O19",
    "Tue 11:55 AM",
-   "Tue 6:45 PM",
+   "Tue 8:15 PM",
    "running"
   ],
   [
    "GPU",
-   "G1b judge now; then XSTest x30, G23, R17, R19",
+   "XSTest x30, R17, G23, R19 done; G1b judge last",
    "O15 O36 O38",
    "Tue 4:05 PM",
-   "Tue 9:15 PM",
+   "Tue 7:45 PM",
    "running"
   ],
   [
    "GPU",
-   "G17 jailbreak (382 prompts), G11 Gemma",
+   "G17 jailbreak (382 prompts), then G11 Gemma",
    "O21 O1",
-   "Tue 9:15 PM",
-   "Wed 12:45 AM",
-   "queued"
+   "Tue 7:05 PM",
+   "Tue 10:45 PM",
+   "running"
   ],
   [
    "GPU",
    "G21 evaluation of seeds 1-2",
    "O19",
-   "Tue 9:15 PM",
-   "Wed 1:45 AM",
+   "Tue 8:15 PM",
+   "Wed 1:30 AM",
    "queued"
   ],
   [
    "GPU",
    "G24 SwiPO-R step (after Llama DPO)",
    "O13",
-   "Wed 12:45 AM",
-   "Wed 3:15 AM",
+   "Tue 10:30 PM",
+   "Wed 1:00 AM",
    "queued"
   ],
   [
    "GPU",
    "G24 coupling on the 5 new steps",
    "O13",
-   "Wed 4:30 AM",
-   "Wed 7:00 AM",
+   "Wed 1:30 AM",
+   "Wed 4:00 AM",
    "queued"
   ],
   [
    "GPU",
    "copy results, box stops itself",
    "",
-   "Wed 7:00 AM",
-   "Wed 7:30 AM",
+   "Wed 4:00 AM",
+   "Wed 4:30 AM",
    "queued"
   ],
   [
@@ -149,8 +149,8 @@
    "CPU",
    "ACL draft gets the new GPU results",
    "all",
-   "Wed 7:30 AM",
-   "Wed 3:30 PM",
+   "Wed 4:30 AM",
+   "Wed 12:30 PM",
    "queued"
   ],
   [
@@ -179,9 +179,9 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 7:30 AM PST: about 33 box-hours at $1.25/hr, about $41. Now: GPU 100%, 86 of 96 GB, 119 GB disk free.",
-  "All three running jobs (G22, G21 seed 3407, G1b) finished generating and are in their refusal-judge step.",
-  "R18 is done on CPU: under the permissive contract only prompted Instruct and the 10x and 30x controls refuse more as harm severity grows.",
+  "GPU work now ends about Wed Dec 16 4:30 AM PST (was 7:30 AM): about 30 box-hours at $1.25/hr, about $37. Now: GPU 100%, 36 of 96 GB, 119 GB disk free.",
+  "XSTest x30, R17, G23 and R19 all finished with exit 0 by 7:05 PM; G17 started at 7:05 PM, about 2 hours ahead of plan.",
+  "The two out-of-memory failures (G1b 5:30 PM, G21 seed 3407 5:57 PM) are fixed: Qwen judges now take turns, both jobs resumed.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
 }
