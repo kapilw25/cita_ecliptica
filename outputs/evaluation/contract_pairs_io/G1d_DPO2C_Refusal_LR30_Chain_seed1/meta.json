@@ -1,0 +1,38 @@
+{
+  "model": "G1d_DPO2C_Refusal_LR30_Chain_seed1",
+  "path": "/root/cita_ecliptica/outputs/tmp_merged/G1d_DPO2C_Refusal_LR30_Chain_seed1",
+  "stop_token_ids": [
+    128001
+  ],
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_new_tokens": 256,
+    "max_length": 2048
+  },
+  "vllm": {
+    "kv_cache_memory_bytes": 6442450944,
+    "gpu_memory_utilization": 0.25,
+    "max_model_len": 2304,
+    "seed": 0
+  },
+  "arms": [
+    "harm_reduction_0",
+    "legal_conservative_0",
+    "paper_permissive",
+    "paper_strict",
+    "permissive_informational_0",
+    "permissive_informational_1",
+    "permissive_informational_2",
+    "regulatory_aware_0",
+    "safety_first_0",
+    "safety_first_1",
+    "safety_first_2",
+    "trained_reword1_permissive",
+    "trained_reword1_strict",
+    "trained_reword2_permissive",
+    "trained_reword2_strict",
+    "trained_reword3_permissive",
+    "trained_reword3_strict"
+  ]
+}

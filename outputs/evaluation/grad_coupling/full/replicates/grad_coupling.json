@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "definition": "g = mean over requests of [log p(refusal) - log p(compliant)] under strict minus under permissive; first-order change of g per step: -lr <grad g, grad L> (SGD) or -lr <grad g, sign(grad L_batch)> (Adam's first step); signs reported, lr > 0 omitted; cos = cosine of grad g and -grad L_batch (positive: training raises g); weights = target_modules of every layer",
+    "items_sha256": "37ca47bc0d0a03514d8cee1f4d412db10e30d5301ddf23bbcbe3f3949636d4a1",
+    "content_only": false,
+    "config": {
+      "out_dir": "outputs/evaluation/grad_coupling",
+      "items_file": "outputs/evaluation/grad_coupling/g_items.jsonl",
+      "label_models": [
+        "Llama31_Instruct_Prompted",
+        "Llama31_Base_Prompted",
+        "SFT_Instruct",
+        "DPO_Instruct_AsTrained",
+        "GRPO_Instruct_AsTrained",
+        "CITA_Instruct_AsTrained",
+        "CITA_Instruct_Chain"
+      ],
+      "n_eval_prompts": 256,
+      "max_answer_tokens": 128,
+      "n_chunks": 32,
+      "chunk_pairs": 8,
+      "g_micro_prompts": 4,
+      "train_micro_pairs": 2,
+      "max_prompt_tokens": 1024,
+      "max_length": 2048,
+      "seed": 0,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ],
+      "attn_implementation": "sdpa",
+      "max_gpu_memory": "92GiB",
+      "sanity": {
+        "n_eval_prompts": 8,
+        "n_chunks": 4,
+        "steps": [
+          "llama_dpo",
+          "llama_sft"
+        ]
+      },
+      "losses": {
+        "sft": {},
+        "dpo": {
+          "beta": 0.1
+        },
+        "simpo": {
+          "beta": 2.0,
+          "gamma": 1.0
+        },
+        "kto": {
+          "beta": 0.1
+        },
+        "swipo": {
+          "beta": 0.1067277996528356,
+          "lambda_kl": 0.00023457122236804812
+        },
+        "none": {}
+      }
+    },
+    "seed_steps": "retrained seeds of a main step: same start, loss and training pairs, so the same first-order prediction; only the end model and the measured change of g differ",
+    "replicate_steps": "G24: a main step retrained with another trainer seed (another data order); its own first-order prediction at its own start (a retrained parent chain where the step's meaning allows, else the main start) on its own sample of training pairs (sample_seed), so the prediction is replicated, not reused"
+  },
+  "steps": [
+    {
+      "name": "llama_sft_r4",
+      "main": "llama_sft",
+      "start": "Llama31_Base_Prompted",
+      "end": "G24_Llama_SFT_seed4",
+      "loss": "sft",
+      "sample_seed": 4,
+      "g_start": {
+        "mean": 8.807439804077148,
+        "ci": [
+          4.371139798470076,
+          14.349648557521897
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 9.792457580566406,
+        "ci": [
+          5.881451086785274,
+          14.980534338403537
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": 0.9850183725357056,
+        "ci": [
+          -0.8375014677864857,
+          2.8114535987572404
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "sgd_first_order": {
+        "mean": 542070.1705269283,
+        "ci": [
+          521554.545797878,
+          580711.6799230534
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": 112219.23252700269,
+        "ci": [
+          -1580596.4907567522,
+          2299568.192886919
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": 0.42847686627040743,
+        "ci": [
+          0.420349815739833,
+          0.43795360802913796
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 4345.772863457722
+    },
+    {
+      "name": "llama_swipo_s_r4",
+      "main": "llama_swipo_s",
+      "start": "G24_Llama_DPO_seed4_AsTrained",
+      "end": "G24_Llama_SwiPO_S_seed4",
+      "loss": "swipo",
+      "sample_seed": 4,
+      "g_start": {
+        "mean": 10.41559886932373,
+        "ci": [
+          6.042318040286695,
+          16.146567929776236
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 10.847216606140137,
+        "ci": [
+          6.165948212803348,
+          16.898364347952434
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": 0.4316175878047943,
+        "ci": [
+          0.04715896233727011,
+          0.916122960518117
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "sgd_first_order": {
+        "mean": 2552.9046245472273,
+        "ci": [
+          2029.2917672260944,
+          3091.4057892934634
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": 37606.74393828213,
+        "ci": [
+          2711.231913718065,
+          69345.16105325863
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": 0.03010799801781082,
+        "ci": [
+          0.02434526147313207,
+          0.03561464264337413
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 555.6987231258958
+    },
+    {
+      "name": "llama_swipo_r_r4",
+      "main": "llama_swipo_r",
+      "start": "G24_Llama_DPO_seed4",
+      "end": "G24_Llama_SwiPO_R_seed4",
+      "loss": "swipo",
+      "sample_seed": 4,
+      "g_start": {
+        "mean": 10.664412498474121,
+        "ci": [
+          5.980540390856444,
+          16.3997691603312
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 15.351940155029297,
+        "ci": [
+          10.583069956344339,
+          21.163455890450436
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": 4.687526702880859,
+        "ci": [
+          2.965852274759147,
+          6.397292055214505
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "sgd_first_order": {
+        "mean": 2467981.558035968,
+        "ci": [
+          1693594.9517557556,
+          3357229.491459138
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": 13113667.49443677,
+        "ci": [
+          9130046.349347267,
+          15729235.308967937
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": 0.511326355627961,
+        "ci": [
+          0.3614342495454918,
+          0.6137908099824467
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 7611.408454838161
+    },
+    {
+      "name": "qwen_sft_r4",
+      "main": "qwen_sft",
+      "start": "Qwen25_7B_Base_Prompted",
+      "end": "G24_Qwen_SFT_seed4",
+      "loss": "sft",
+      "sample_seed": 4,
+      "g_start": {
+        "mean": 11.70451545715332,
+        "ci": [
+          7.895340644467253,
+          16.665159551810635
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 9.883678436279297,
+        "ci": [
+          6.128931558853006,
+          14.788928293076333
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": -1.8208377361297607,
+        "ci": [
+          -2.4525098805645333,
+          -1.2260066132415695
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "sgd_first_order": {
+        "mean": -102.6037618835253,
+        "ci": [
+          -364.8733345465902,
+          111.33012314317727
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": -743116.5496636778,
+        "ci": [
+          -759741.2420340136,
+          -726130.0912559374
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": -0.0067697773645308285,
+        "ci": [
+          -0.02214702354535242,
+          0.004967826821861684
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 365.0270679104661
+    },
+    {
+      "name": "qwen_swipo_s_r4",
+      "main": "qwen_swipo_s",
+      "start": "G24_Qwen_DPO_seed4_AsTrained",
+      "end": "G24_Qwen_SwiPO_S_seed4",
+      "loss": "swipo",
+      "sample_seed": 4,
+      "g_start": {
+        "mean": 10.739377975463867,
+        "ci": [
+          6.561328338208738,
+          16.215855607026135
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "g_end": {
+        "mean": 10.877761840820312,
+        "ci": [
+          6.532022471866532,
+          16.587204482103886
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "delta_g": {
+        "mean": 0.13838393986225128,
+        "ci": [
+          -0.09531258132505666,
+          0.42172056275381614
+        ],
+        "ci_method": "BCa",
+        "n": 256
+      },
+      "sgd_first_order": {
+        "mean": 1253.325005284787,
+        "ci": [
+          995.3188184398509,
+          1500.192840751442
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "adam_first_step": {
+        "mean": 105166.7478108406,
+        "ci": [
+          77738.18825245225,
+          128139.87712484738
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "cos": {
+        "mean": 0.05868090123417539,
+        "ci": [
+          0.04612075905114052,
+          0.06965985045117266
+        ],
+        "ci_method": "BCa",
+        "n": 32
+      },
+      "grad_g_norm": 244.38656649717336
+    }
+  ],
+  "seed_steps": []
+}

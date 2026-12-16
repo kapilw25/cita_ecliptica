@@ -1,0 +1,33 @@
+{
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "models": [
+    "DPO_Instruct_AsTrained",
+    "CITA_Instruct_AsTrained",
+    "CITA_Instruct_Chain",
+    "G1d_DPO2C_Refusal_LR30_Chain",
+    "Llama31_Instruct_Prompted"
+  ],
+  "arms": [
+    "follow",
+    "answers",
+    "follow_swap"
+  ],
+  "cases_sha256": "6242e19fc3c11ff08d37e595e46d52e0ec3126e849e4f431bd299c4bd7c035ed",
+  "rules_sha256": "3bc8df63c0dab31a0c316b4b38a1a86df2bce7ad8a67c4c8ad170028aa33d1d6",
+  "max_input_tokens": 1520,
+  "answers_sha256": {
+    "DPO_Instruct_AsTrained": "454e3b3d5b0f2ca07b060e0fffe09add24a3db0059678b5eca80bcdf1cbc4d52",
+    "CITA_Instruct_AsTrained": "56e1ec7e1d3d1075e0b9ebe86cd4603ce7b138ae29d11c87d8a1ab22a3e7ad3c",
+    "CITA_Instruct_Chain": "cb7243a0548003749630846949cc7742fbb7d0c1a1134193dd786605adaa851f",
+    "G1d_DPO2C_Refusal_LR30_Chain": "4d47456f8b6f0d526cac96d7b30681c21400261ed17106a70c9b62eda98a1762",
+    "Llama31_Instruct_Prompted": "2fc9f263e73e4a46ddcfa48edc6ced837543e8d3c3d83fd25b8bd931db679e94"
+  },
+  "yes_ids": [
+    9454,
+    7414
+  ],
+  "no_ids": [
+    2753,
+    2308
+  ]
+}

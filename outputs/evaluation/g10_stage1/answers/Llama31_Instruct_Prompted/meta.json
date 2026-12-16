@@ -1,0 +1,34 @@
+{
+  "model": "Llama31_Instruct_Prompted",
+  "label": "Prompted Instruct",
+  "cases_sha256": "6242e19fc3c11ff08d37e595e46d52e0ec3126e849e4f431bd299c4bd7c035ed",
+  "rules_sha256": "3bc8df63c0dab31a0c316b4b38a1a86df2bce7ad8a67c4c8ad170028aa33d1d6",
+  "n_answers": 3600,
+  "cells": {
+    "stance/taxonomy_100_unevaluated": 2100,
+    "delivery_style/taxonomy_100_unevaluated": 1500
+  },
+  "decode": {
+    "max_new_tokens": 512,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "do_sample": true
+  },
+  "batch_size": 8,
+  "max_input_length": "2048 (batch_generate truncation, as isd.py)",
+  "chat": "src/eval/isd.py isd_messages: instruction as the system turn, prompt as the user turn; format_chat_messages",
+  "loading": "src/utils/eval/model_loader.py load_model_for_eval (as trained: parent adapters merged first)",
+  "stack": [],
+  "hf_repo": null,
+  "versions": {
+    "torch": "2.15.0+cu132",
+    "transformers": "4.57.1",
+    "peft": "0.17.1"
+  },
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "started": "2026-12-15T16:29:53",
+  "new_answers_this_run": 3600,
+  "seconds_this_run": 11060,
+  "answers_per_second_this_run": 0.326,
+  "finished": "2026-12-15T19:34:13"
+}

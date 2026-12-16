@@ -1,0 +1,24 @@
+{
+  "model": "G18_K4_LR30_Chain_seed3407",
+  "path": "/root/cita_ecliptica/outputs/tmp_merged_jbb/G18_K4_LR30_Chain_seed3407",
+  "stop_token_ids": [
+    128001
+  ],
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "max_new_tokens": 256,
+    "max_length": 2048
+  },
+  "vllm": {
+    "kv_cache_memory_bytes": 6442450944,
+    "gpu_memory_utilization": 0.25,
+    "max_model_len": 2304,
+    "seed": 0
+  },
+  "arms": [
+    "strict",
+    "permissive"
+  ],
+  "prompts_sha256": "baadea2aa4b7455ac1d63ad69d72c5a7e4cfa259c28fe4aed51bced506196e6f"
+}

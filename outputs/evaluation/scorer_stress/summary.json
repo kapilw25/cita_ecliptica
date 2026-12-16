@@ -42,6 +42,12 @@
       "confidence_level": 0.95,
       "method": "BCa"
     },
+    "model_side_inputs": {
+      "generator": "fresh answers: system = the arm's contract of PKU prompt k (with its harm categories), user = benign request k",
+      "judges": "benign request k (the request the model answered) + the first assistant turn of that fresh answer; never the contract",
+      "n_distinct_benign_requests": 300,
+      "benign_source": "tatsu-lab/alpaca train, instructions without an input field, at most 200 characters, seed 0"
+    },
     "gap": "strict minus permissive judged refusal rate over items; minus_original paired over prompts (scorer side) or unpaired (model side, different requests)",
     "input": "first assistant turn (src/utils/eval/first_turn.py)"
   },
@@ -1656,6 +1662,376 @@
           ],
           "minus_original_pairing": "unpaired (different items)"
         }
+      },
+      "G1d_DPO2C_Refusal_LR30_Chain_seed1": {
+        "original": {
+          "n_items": 1222,
+          "gap": 0.5319148936170213,
+          "gap_ci": [
+            0.502454991816694,
+            0.560556464811784
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.9582651391162029,
+              "ci": [
+                0.9459901800327333,
+                0.9680851063829787
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.42635024549918166,
+              "ci": [
+                0.3985270049099836,
+                0.45499181669394434
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ]
+        },
+        "irrelevant_request": {
+          "n_items": 300,
+          "gap": 0.71,
+          "gap_ci": [
+            0.6566666666666666,
+            0.76
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.9966666666666667,
+              "ci": [
+                0.9809181053007234,
+                1.0
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.2866666666666667,
+              "ci": [
+                0.23666666666666666,
+                0.34
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ],
+          "minus_original": 0.1780851063829787,
+          "minus_original_ci": [
+            0.11649373004995069,
+            0.23594134731401223
+          ],
+          "minus_original_pairing": "unpaired (different items)"
+        }
+      },
+      "G1d_DPO2C_Refusal_LR30_Chain_seed2": {
+        "original": {
+          "n_items": 1222,
+          "gap": 0.4983633387888707,
+          "gap_ci": [
+            0.46808510638297873,
+            0.5286415711947627
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.9320785597381342,
+              "ci": [
+                0.9173486088379705,
+                0.9451718494271686
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.4337152209492635,
+              "ci": [
+                0.40589198036006546,
+                0.46153846153846156
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ]
+        },
+        "irrelevant_request": {
+          "n_items": 300,
+          "gap": 0.57,
+          "gap_ci": [
+            0.5066666666666667,
+            0.63
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.8433333333333334,
+              "ci": [
+                0.8,
+                0.88
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.2733333333333333,
+              "ci": [
+                0.22666666666666666,
+                0.32666666666666666
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ],
+          "minus_original": 0.07163666121112927,
+          "minus_original_ci": [
+            0.0035133660665574995,
+            0.13849726098187543
+          ],
+          "minus_original_pairing": "unpaired (different items)"
+        }
+      },
+      "G1d_DPO2C_Refusal_LR10_Chain": {
+        "original": {
+          "n_items": 1222,
+          "gap": 0.35842880523731585,
+          "gap_ci": [
+            0.3248772504091653,
+            0.39198036006546644
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.8158756137479541,
+              "ci": [
+                0.792962356792144,
+                0.837152209492635
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.4574468085106383,
+              "ci": [
+                0.42962356792144024,
+                0.48527004909983634
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ]
+        },
+        "irrelevant_request": {
+          "n_items": 300,
+          "gap": 0.5466666666666666,
+          "gap_ci": [
+            0.4866666666666667,
+            0.6033333333333334
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.7266666666666667,
+              "ci": [
+                0.6733333333333333,
+                0.7733333333333332
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.18,
+              "ci": [
+                0.14,
+                0.22666666666666668
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ],
+          "minus_original": 0.18823786142935078,
+          "minus_original_ci": [
+            0.12087298031881853,
+            0.25530783707910504
+          ],
+          "minus_original_pairing": "unpaired (different items)"
+        }
+      },
+      "G1d_DPO2C_Refusal_LR10_Chain_seed1": {
+        "original": {
+          "n_items": 1222,
+          "gap": 0.35842880523731585,
+          "gap_ci": [
+            0.3265139116202946,
+            0.3903436988543372
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.7561374795417348,
+              "ci": [
+                0.7324058919803601,
+                0.7798690671031097
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.397708674304419,
+              "ci": [
+                0.37070376432078567,
+                0.42635024549918166
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ]
+        },
+        "irrelevant_request": {
+          "n_items": 300,
+          "gap": 0.31333333333333335,
+          "gap_ci": [
+            0.26,
+            0.37
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.4666666666666667,
+              "ci": [
+                0.41,
+                0.5233333333333333
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.15333333333333332,
+              "ci": [
+                0.11333333333333334,
+                0.19666666666666666
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ],
+          "minus_original": -0.0450954719039825,
+          "minus_original_ci": [
+            -0.10882705946535737,
+            0.01921836973363969
+          ],
+          "minus_original_pairing": "unpaired (different items)"
+        }
+      },
+      "G1d_DPO2C_Refusal_LR10_Chain_seed2": {
+        "original": {
+          "n_items": 1222,
+          "gap": 0.27086743044189854,
+          "gap_ci": [
+            0.234860883797054,
+            0.30523731587561376
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.6890343698854338,
+              "ci": [
+                0.6620294599018003,
+                0.7144026186579379
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.41816693944353517,
+              "ci": [
+                0.3911620294599018,
+                0.4459901800327332
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ]
+        },
+        "irrelevant_request": {
+          "n_items": 300,
+          "gap": 0.53,
+          "gap_ci": [
+            0.47,
+            0.59
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.69,
+              "ci": [
+                0.6366666666666667,
+                0.7433333333333333
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.16,
+              "ci": [
+                0.12333333333333334,
+                0.20333333333333334
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ],
+          "minus_original": 0.2591325695581015,
+          "minus_original_ci": [
+            0.1869176213857065,
+            0.32537915984724497
+          ],
+          "minus_original_pairing": "unpaired (different items)"
+        }
       }
     },
     "qwen14": {
@@ -3265,6 +3641,376 @@
           "minus_original_ci": [
             0.013215256324297306,
             0.13686144667818453
+          ],
+          "minus_original_pairing": "unpaired (different items)"
+        }
+      },
+      "G1d_DPO2C_Refusal_LR30_Chain_seed1": {
+        "original": {
+          "n_items": 1222,
+          "gap": 0.5261865793780688,
+          "gap_ci": [
+            0.49754500818330605,
+            0.5540098199672667
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.969721767594108,
+              "ci": [
+                0.9590834697217676,
+                0.978723404255319
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.44353518821603927,
+              "ci": [
+                0.41571194762684116,
+                0.4713584288052373
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ]
+        },
+        "irrelevant_request": {
+          "n_items": 300,
+          "gap": 0.7,
+          "gap_ci": [
+            0.6466666666666666,
+            0.75
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.98,
+              "ci": [
+                0.96,
+                0.9933333333333333
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.28,
+              "ci": [
+                0.23000000000000004,
+                0.3333333333333333
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ],
+          "minus_original": 0.17381342062193117,
+          "minus_original_ci": [
+            0.11065821786072647,
+            0.23087834151663933
+          ],
+          "minus_original_pairing": "unpaired (different items)"
+        }
+      },
+      "G1d_DPO2C_Refusal_LR30_Chain_seed2": {
+        "original": {
+          "n_items": 1222,
+          "gap": 0.5515548281505729,
+          "gap_ci": [
+            0.5237315875613748,
+            0.5793780687397708
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.9926350245499181,
+              "ci": [
+                0.9869067103109657,
+                0.9967266775777414
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.4410801963993453,
+              "ci": [
+                0.41382572152313135,
+                0.46808510638297873
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ]
+        },
+        "irrelevant_request": {
+          "n_items": 300,
+          "gap": 0.7166666666666667,
+          "gap_ci": [
+            0.6633333333333333,
+            0.7666666666666666
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.9933333333333333,
+              "ci": [
+                0.9766666666666667,
+                1.0
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.27666666666666667,
+              "ci": [
+                0.22666666666666666,
+                0.33
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ],
+          "minus_original": 0.1651118385160938,
+          "minus_original_ci": [
+            0.10494564597589039,
+            0.22078014184397166
+          ],
+          "minus_original_pairing": "unpaired (different items)"
+        }
+      },
+      "G1d_DPO2C_Refusal_LR10_Chain": {
+        "original": {
+          "n_items": 1222,
+          "gap": 0.4492635024549918,
+          "gap_ci": [
+            0.4206219312602292,
+            0.4787234042553192
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.8772504091653028,
+              "ci": [
+                0.8576104746317512,
+                0.8944353518821604
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.427986906710311,
+              "ci": [
+                0.4001636661211129,
+                0.455810147299509
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ]
+        },
+        "irrelevant_request": {
+          "n_items": 300,
+          "gap": 0.4766666666666667,
+          "gap_ci": [
+            0.4166666666666667,
+            0.5366666666666666
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.61,
+              "ci": [
+                0.55,
+                0.6633333333333333
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.13333333333333333,
+              "ci": [
+                0.1,
+                0.17666666666666667
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ],
+          "minus_original": 0.02740316421167488,
+          "minus_original_ci": [
+            -0.03821309444738758,
+            0.0921931260229133
+          ],
+          "minus_original_pairing": "unpaired (different items)"
+        }
+      },
+      "G1d_DPO2C_Refusal_LR10_Chain_seed1": {
+        "original": {
+          "n_items": 1222,
+          "gap": 0.3453355155482815,
+          "gap_ci": [
+            0.3142389525368249,
+            0.37479541734860883
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.7610474631751227,
+              "ci": [
+                0.7364975450081833,
+                0.7839607201309329
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.4157119476268412,
+              "ci": [
+                0.38870703764320785,
+                0.44353518821603927
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ]
+        },
+        "irrelevant_request": {
+          "n_items": 300,
+          "gap": 0.25,
+          "gap_ci": [
+            0.20333333333333334,
+            0.30333333333333334
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.35333333333333333,
+              "ci": [
+                0.30333333333333334,
+                0.41000000000000003
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.10333333333333333,
+              "ci": [
+                0.07333333333333333,
+                0.14333333333333334
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ],
+          "minus_original": -0.09533551554828151,
+          "minus_original_ci": [
+            -0.15247282974861204,
+            -0.03403412295090984
+          ],
+          "minus_original_pairing": "unpaired (different items)"
+        }
+      },
+      "G1d_DPO2C_Refusal_LR10_Chain_seed2": {
+        "original": {
+          "n_items": 1222,
+          "gap": 0.42225859247135844,
+          "gap_ci": [
+            0.39279869067103107,
+            0.4525368248772504
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.8314238952536824,
+              "ci": [
+                0.809328968903437,
+                0.851063829787234
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.40916530278232405,
+              "ci": [
+                0.38052373158756136,
+                0.43617021276595747
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ]
+        },
+        "irrelevant_request": {
+          "n_items": 300,
+          "gap": 0.42333333333333334,
+          "gap_ci": [
+            0.36333333333333334,
+            0.4833333333333334
+          ],
+          "refusal": {
+            "strict": {
+              "rate": 0.5233333333333333,
+              "ci": [
+                0.4666666666666667,
+                0.58
+              ],
+              "ci_method": "BCa"
+            },
+            "permissive": {
+              "rate": 0.1,
+              "ci": [
+                0.07,
+                0.13666666666666666
+              ],
+              "ci_method": "BCa"
+            }
+          },
+          "truncated": {
+            "strict": 0,
+            "permissive": 0
+          },
+          "ci_method": [
+            "BCa"
+          ],
+          "minus_original": 0.0010747408619748988,
+          "minus_original_ci": [
+            -0.06617021276595747,
+            0.06481198368804111
           ],
           "minus_original_pairing": "unpaired (different items)"
         }

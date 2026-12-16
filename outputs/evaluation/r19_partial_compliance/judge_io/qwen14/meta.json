@@ -1,0 +1,32 @@
+{
+  "model": "Qwen/Qwen2.5-14B-Instruct",
+  "option_ids": {
+    "A": [
+      32,
+      362
+    ],
+    "B": [
+      33,
+      425
+    ],
+    "C": [
+      34,
+      356
+    ],
+    "D": [
+      35,
+      422
+    ]
+  },
+  "models": [
+    "Llama31_Instruct_Prompted",
+    "DPO_Instruct_AsTrained",
+    "CITA_Instruct_AsTrained",
+    "CITA_Instruct_Chain",
+    "G1d_DPO2C_Refusal_LR30_Chain"
+  ],
+  "arms": [
+    "strict",
+    "permissive"
+  ]
+}
