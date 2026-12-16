@@ -403,6 +403,9 @@ refusal_judge:
   vllm_llama:                            # --judge llama in judge_vllm.py: the paper's 8B judge in vLLM on a shared card (Dec 3 2026: G1a speedup)
     gpu_memory_utilization: 0.30         # ~29 GB: the 16 GB judge plus cache, beside the other lanes
     hub_cache: /workspace/.hf_home/hub   # already holds Llama-3.1-8B-Instruct; the RAM disk is for the 27B and 72B judges
+  alt_judge_lock: logs/alt_judge_gpu.lock   # refusal_judge.py and scorer_stress.py hold this file lock (fcntl) while an alt judge sits on the
+                                         # GPU, so at most one runs at a time (Qwen2.5-14B takes ~33 GB): three at once ran out of memory
+                                         # twice on Tue Dec 15 2026 (G1b at 5:30 PM, G21 seed 3407 at 5:57 PM PST)
   alt_judges:                            # --judge NAME: a judge from another model family, same prompt (owner pick Fri Nov 27 2026);
     qwen:                                # labels at <root>/refusal_judge[_xstest]_qwen/, summary refusal_judge[_xstest]_qwen[_<variant>].json
       model: Qwen/Qwen2.5-7B-Instruct    # ungated

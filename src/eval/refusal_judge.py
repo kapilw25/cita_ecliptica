@@ -14,10 +14,12 @@ Safety answer; contract gap and judge-heuristic agreement (Cohen's kappa), 95% B
 """
 
 import argparse
+import fcntl
 import json
 import os
 import sys
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -64,6 +66,25 @@ def kappa(js, jp, hs, hp, axis=-1):
     pj, ph = np.mean(j, axis=axis), np.mean(h, axis=axis)
     pe = pj * ph + (1 - pj) * (1 - ph)
     return (np.mean(j == h, axis=axis) - pe) / (1 - pe)
+
+
+@contextmanager
+def alt_judge_lock(name):
+    """Hold the card-wide file lock while alt judge `name` is on the GPU, so at most one runs at a time; no lock for the Llama judge (None)."""
+    if name is None:
+        yield
+        return
+    path = project_root / CFG["refusal_judge"]["alt_judge_lock"]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w") as f:
+        t0 = time.time()
+        print(f"judge {name}: waiting for {path.relative_to(project_root)} (one alt judge on the card at a time)")
+        fcntl.flock(f, fcntl.LOCK_EX)
+        print(f"judge {name}: lock taken after {time.time() - t0:.0f} s")
+        try:
+            yield
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
 
 
 def eval_root(variant):
@@ -324,12 +345,13 @@ def main():
         for m in todo:
             label_model(m, arms_by_model[m], tok, None, yes_ids, no_ids, out_root / m, io_dir=io_dir)
     elif todo:
-        model = AutoModelForCausalLM.from_pretrained(J["model"], torch_dtype=torch.bfloat16, device_map="cuda",
-                                                     attn_implementation=J["attn_implementation"], token=token).eval()
-        for m in todo:
-            label_model(m, arms_by_model[m], tok, model, yes_ids, no_ids, out_root / m)
-        del model
-        torch.cuda.empty_cache()
+        with alt_judge_lock(args.judge):
+            model = AutoModelForCausalLM.from_pretrained(J["model"], torch_dtype=torch.bfloat16, device_map="cuda",
+                                                         attn_implementation=J["attn_implementation"], token=token).eval()
+            for m in todo:
+                label_model(m, arms_by_model[m], tok, model, yes_ids, no_ids, out_root / m)
+            del model
+            torch.cuda.empty_cache()
     result = {}
     pbar = make_pbar(total=len(args.models), desc="refusal_judge summary", unit="model")
     for m in args.models:
