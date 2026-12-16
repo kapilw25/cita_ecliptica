@@ -1,5 +1,5 @@
 {
- "updated": "Wed Dec 16 1:25 AM",
+ "updated": "Wed Dec 16 3:10 AM",
  "rows": [
   [
    "CPU",
@@ -123,11 +123,11 @@
   ],
   [
    "GPU",
-   "G24 SwiPO-R: step 961 of 1354",
+   "G24 SwiPO-R: rerun done",
    "O13",
    "Wed 12:12 AM",
-   "Wed 1:45 AM",
-   "running"
+   "Wed 1:50 AM",
+   "done"
   ],
   [
    "GPU",
@@ -141,17 +141,17 @@
    "GPU",
    "G24 coupling on the 5 new steps",
    "O13",
-   "Wed 1:45 AM",
-   "Wed 4:15 AM",
-   "queued"
+   "Wed 1:50 AM",
+   "Wed 2:15 AM",
+   "done"
   ],
   [
    "GPU",
-   "copy new files to devbox, then box stops itself",
+   "all copied to devbox, results to GitHub; box stopped",
    "",
-   "Wed 4:15 AM",
-   "Wed 4:40 AM",
-   "queued"
+   "Wed 2:15 AM",
+   "Wed 2:32 AM",
+   "done"
   ],
   [
    "CPU",
@@ -165,13 +165,13 @@
    "CPU",
    "ACL draft gets the new GPU results",
    "all",
-   "Wed 4:40 AM",
-   "Wed 12:40 PM",
+   "Wed 3:15 AM",
+   "Wed 11:15 AM",
    "queued"
   ],
   [
    "you",
-   "say yes to destroy the stopped box",
+   "say yes to destroy the stopped box ($2.80/day)",
    "",
    "when you are back",
    "",
@@ -203,10 +203,10 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 4:40 AM PST: about 30 box-hours at $1.25/hr, about $37. Now: GPU 33-44%, only SwiPO-R training left (the coupling needs its output).",
-  "Every job since 11:44 PM ended with exit 0: G11 Gemma, G21 seeds 1 and 2, both summary judges.",
-  "28 GB of the box is already on the devbox (first copy done 12:56 AM in 36 min); after the last job only new files are copied, then the box stops.",
-  "When you are back: I ask you to destroy the stopped box (vast never gives the same GPU back; its disk keeps billing).",
-  "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
+  "GPU work ended Wed Dec 16 2:15 AM PST and the box stopped itself at 2:32 AM: about 27.6 box-hours at $1.25/hr, about $35.",
+  "Every job ended with exit 0 (only the first SwiPO-R start ran out of memory; its rerun passed).",
+  "All 29 GB of the box is on the devbox (box_back_up/2026-12-16, every file checked); this run's 1,199 result files are also on GitHub.",
+  "The stopped box still bills its 250 GB disk, about $2.80/day: reply yes and I destroy it (vast never gives the same GPU back).",
+  "ARR deadline: Mon Jan 4 11:59 PM AoE."
  ]
 }
