@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 11:20 PM",
+ "updated": "Wed Dec 16 12:25 AM",
  "rows": [
   [
    "CPU",
@@ -107,15 +107,15 @@
   ],
   [
    "GPU",
-   "G11 Gemma: answers done, judges on pair 4 of 6",
+   "G11 Gemma: answers and judges done",
    "O1",
    "Tue 7:05 PM",
-   "Wed 12:15 AM",
-   "running"
+   "Tue 11:44 PM",
+   "done"
   ],
   [
    "GPU",
-   "G21 eval: seed 1 last pair judge, seed 2 pair 1 of 6",
+   "G21 eval: seed 1 done 12:12 AM, seed 2 judging",
    "O19",
    "Tue 7:22 PM",
    "Wed 1:45 AM",
@@ -123,11 +123,11 @@
   ],
   [
    "GPU",
-   "G24 SwiPO-R: out of memory 11:13 PM, requeued",
+   "G24 SwiPO-R: restarted 12:12 AM, step 73 of 1354",
    "O13",
-   "Wed 12:15 AM",
-   "Wed 2:45 AM",
-   "queued"
+   "Wed 12:12 AM",
+   "Wed 3:50 AM",
+   "running"
   ],
   [
    "GPU",
@@ -141,16 +141,16 @@
    "GPU",
    "G24 coupling on the 5 new steps",
    "O13",
-   "Wed 3:30 AM",
-   "Wed 6:00 AM",
+   "Wed 3:50 AM",
+   "Wed 6:20 AM",
    "queued"
   ],
   [
    "GPU",
-   "copy results, box stops itself (now automatic)",
+   "copy everything to devbox, then box stops itself",
    "",
-   "Wed 6:00 AM",
-   "Wed 6:30 AM",
+   "Wed 6:20 AM",
+   "Wed 6:45 AM",
    "queued"
   ],
   [
@@ -165,9 +165,17 @@
    "CPU",
    "ACL draft gets the new GPU results",
    "all",
-   "Wed 6:30 AM",
-   "Wed 2:30 PM",
+   "Wed 6:45 AM",
+   "Wed 2:45 PM",
    "queued"
+  ],
+  [
+   "you",
+   "say yes to destroy the stopped box",
+   "",
+   "when you are back",
+   "",
+   "waits"
   ],
   [
    "you",
@@ -195,9 +203,10 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 6:30 AM PST: about 32 box-hours at $1.25/hr, about $40. Now: GPU 100%, 3 evaluations running, 66 GB disk free.",
-  "11:13 PM: G24 SwiPO-R ran out of GPU memory at start, because the queue launched it while an evaluation was between two judge steps.",
-  "Fixed: every running job now reserves its peak memory in the queue, so SwiPO-R starts once 2 of the 3 evaluations end. The 3 evaluations kept running.",
+  "GPU work ends about Wed Dec 16 6:45 AM PST: about 32 box-hours at $1.25/hr, about $40. Now: GPU 100%, SwiPO-R training and G21 seed 2 judges, 66 GB disk free.",
+  "Queue fix worked: G24 SwiPO-R started at 12:12 AM once G11 and G21 seed 1 ended, with no memory error.",
+  "Everything on the box (28 GB) is being copied to the devbox now; the box stops only after the copy is proven complete.",
+  "When you are back: I ask you to destroy the stopped box (vast never gives the same GPU back; its disk keeps billing).",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
 }
