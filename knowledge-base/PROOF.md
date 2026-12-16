@@ -1,6 +1,6 @@
 # Proof: no second copy of any knowledge-base file
 
-Searched 2 places byte for byte (sha256), Wed Dec 16 2026, 10:22 AM PST: the cita_ecliptica repo (git history, venvs and worktrees excluded) and Claude's memory folder for this project. 117 files had the size of a knowledge-base file and were hashed; links were skipped (a link is a pointer into the folder, not a copy).
+Searched 2 places byte for byte (sha256), Wed Dec 16 2026, 10:37 AM PST: the cita_ecliptica repo (git history, venvs and worktrees excluded) and Claude's memory folder for this project. 116 files had the size of a knowledge-base file and were hashed; links were skipped (a link is a pointer into the folder, not a copy).
 
 **Legend:** ✅ allowed and explained · ❌ violation
 
@@ -15,11 +15,11 @@ Searched 2 places byte for byte (sha256), Wed Dec 16 2026, 10:22 AM PST: the cit
 
 - none
 
-## ✅ Allowed identical files: 98
+## ✅ Allowed identical files: 96
 
 - ✅ allowed: a poster-design candidate (src/eval/poster_designs.py option grid); the picked candidate was copied once as the LoyalAgents figure knowledge-base/figures/v7_loyalty_story.pdf. Kept as a file, not a link, so a rerun of the option grid can never overwrite the paper figure; no draft reads this path: 1 files
   - `outputs/evaluation/contract_gap/figures/poster_options/v1_poster_grid_sponsor.pdf` = knowledge-base/figures/v7_loyalty_story.pdf
-- ✅ dated GPU box backup (box_back_up/<date>/: a snapshot of the box's outputs, read by no draft; owner Sat Dec 5 2026): 97 files
+- ✅ dated GPU box backup (box_back_up/<date>/: a snapshot of the box's outputs, read by no draft; owner Sat Dec 5 2026): 95 files
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_judges.pdf` = knowledge-base/tables/tab_judges.pdf
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/api_approved.json` = knowledge-base/tables/api_approved.json
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_glance.tex` = knowledge-base/tables/tab_glance.tex
@@ -30,7 +30,6 @@ Searched 2 places byte for byte (sha256), Wed Dec 16 2026, 10:22 AM PST: the cit
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_robust.pdf` = knowledge-base/tables/tab_robust.pdf
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_glance.pdf` = knowledge-base/tables/tab_glance.pdf
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_severity_protocol.pdf` = knowledge-base/tables/tab_severity_protocol.pdf
-  - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_budget.tex` = knowledge-base/tables/tab_budget.tex
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_levers.tex` = knowledge-base/tables/tab_levers.tex
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_margins.tex` = knowledge-base/tables/tab_margins.tex
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_phrase_judge.tex` = knowledge-base/tables/tab_phrase_judge.tex
@@ -60,4 +59,5 @@ Searched 2 places byte for byte (sha256), Wed Dec 16 2026, 10:22 AM PST: the cit
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_overlap.tex` = knowledge-base/tables/tab_overlap.tex
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_glance_bench.pdf` = knowledge-base/tables/tab_glance_bench.pdf
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_human.pdf` = knowledge-base/tables/tab_human.pdf
-  - and 57 more
+  - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_coupleseeds.pdf` = knowledge-base/tables/tab_coupleseeds.pdf
+  - and 55 more
