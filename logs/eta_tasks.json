@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 3:15 PM",
+ "updated": "Tue Dec 15 4:15 PM",
  "rows": [
   [
    "CPU",
@@ -59,11 +59,11 @@
   ],
   [
    "GPU",
-   "G10: Llama judge done, Qwen-14B judge 12 of 15",
+   "G10: Llama and Qwen-14B judges done",
    "O3 O5",
    "Mon 11:38 PM",
-   "Tue 3:50 PM",
-   "running"
+   "Tue 4:03 PM",
+   "done"
   ],
   [
    "GPU",
@@ -83,7 +83,7 @@
   ],
   [
    "GPU",
-   "G22 judges done, G22 answers now; G21 seed 3407",
+   "G22 answers (19 of 39); G21 seed 3407 started 4:03 PM",
    "O19",
    "Tue 11:55 AM",
    "Tue 7:30 PM",
@@ -91,11 +91,11 @@
   ],
   [
    "GPU",
-   "G1b, XSTest x30, G23, R17, R19 labels",
+   "G1b started 4:05 PM; then XSTest x30, G23, R17, R19",
    "O15 O36 O38",
-   "Tue 3:30 PM",
+   "Tue 4:05 PM",
    "Tue 9:15 PM",
-   "queued"
+   "running"
   ],
   [
    "GPU",
@@ -139,11 +139,11 @@
   ],
   [
    "CPU",
-   "R18 ground-truth subset (after G10)",
+   "R18 ground-truth subset (G10 done)",
    "O37",
-   "Tue 3:50 PM",
-   "Tue 5:50 PM",
-   "queued"
+   "Tue 4:20 PM",
+   "Tue 6:20 PM",
+   "running"
   ],
   [
    "CPU",
@@ -179,9 +179,9 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 7:30 AM PST: about 33 box-hours at $1.25/hr, about $41. Now: GPU 100%, 56 of 96 GB, 119 GB disk free.",
-  "Both G24 training chains are done (Llama 11:13 AM, Qwen 3:05 PM, exit 0), and the G22 judges finished at 2:38 PM (exit 0).",
-  "The next queued job (G21 seed 3407) starts when G10's judge frees its memory, about 3:50 PM.",
+  "GPU work ends about Wed Dec 16 7:30 AM PST: about 33 box-hours at $1.25/hr, about $41. Now: GPU 100%, 84 of 96 GB, 89 GB disk free.",
+  "G10 finished at 4:03 PM with exit 0 (both judges, summary written), so the queue started G21 seed 3407 and G1b.",
+  "Disk: 30 GB of the space in use is three merged models, each deleted when its eval finishes.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
 }
