@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 10:00 PM",
+ "updated": "Tue Dec 15 11:00 PM",
  "rows": [
   [
    "CPU",
@@ -107,42 +107,42 @@
   ],
   [
    "GPU",
-   "G11 Gemma: answers done, judges on pair 1 of 6",
+   "G11 Gemma: answers done, judges on pair 4 of 6",
    "O1",
    "Tue 7:05 PM",
-   "Wed 12:00 AM",
+   "Wed 12:15 AM",
    "running"
   ],
   [
    "GPU",
-   "G21 eval: seed 1 pair judges, seed 2 its first judge",
+   "G21 eval: seed 1 last pair judge, seed 2 pair 1 of 6",
    "O19",
    "Tue 7:22 PM",
-   "Wed 1:30 AM",
+   "Wed 1:45 AM",
    "running"
   ],
   [
    "GPU",
    "G24 SwiPO-R step (waits for a free slot)",
    "O13",
-   "Tue 11:30 PM",
-   "Wed 2:00 AM",
+   "Wed 12:15 AM",
+   "Wed 2:45 AM",
    "queued"
   ],
   [
    "GPU",
    "G24 coupling on the 5 new steps",
    "O13",
-   "Wed 2:00 AM",
-   "Wed 4:30 AM",
+   "Wed 2:45 AM",
+   "Wed 5:15 AM",
    "queued"
   ],
   [
    "GPU",
-   "copy results, box stops itself",
+   "copy results, box stops itself (now automatic)",
    "",
-   "Wed 4:30 AM",
-   "Wed 5:00 AM",
+   "Wed 5:15 AM",
+   "Wed 5:45 AM",
    "queued"
   ],
   [
@@ -157,8 +157,8 @@
    "CPU",
    "ACL draft gets the new GPU results",
    "all",
-   "Wed 5:00 AM",
-   "Wed 1:00 PM",
+   "Wed 5:45 AM",
+   "Wed 1:45 PM",
    "queued"
   ],
   [
@@ -187,9 +187,9 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 5:00 AM PST: about 30 box-hours at $1.25/hr, about $38. Now: GPU 79-100%, 35-54 of 96 GB, 66 GB disk free.",
-  "All 3 jobs are in their judge steps: the Qwen-14B judges take turns through the file lock (G11 holds it now, both G21 seeds wait), so no memory failures.",
-  "G24 SwiPO-R starts when G21 seed 1 or G11 ends (about 11:30 PM); no job has failed since 6 PM.",
+  "GPU work ends about Wed Dec 16 5:45 AM PST: about 31 box-hours at $1.25/hr, about $39. Now: GPU 100%, 47-61 of 96 GB, 66 GB disk free.",
+  "Judges are the slow step: the Qwen-14B judges take turns through the file lock, so G24 SwiPO-R starts about 12:15 AM and the end moves 45 minutes.",
+  "New: the box stops itself (tmux autostop) 10 minutes after the last job once results are copied, at most 100 minutes after. No failures since 6 PM.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
 }
