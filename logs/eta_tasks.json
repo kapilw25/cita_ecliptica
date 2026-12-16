@@ -1,5 +1,5 @@
 {
- "updated": "Wed Dec 16 12:25 AM",
+ "updated": "Wed Dec 16 1:25 AM",
  "rows": [
   [
    "CPU",
@@ -115,42 +115,42 @@
   ],
   [
    "GPU",
-   "G21 eval: seed 1 done 12:12 AM, seed 2 judging",
+   "G21 eval: seeds 1 and 2 done",
    "O19",
    "Tue 7:22 PM",
-   "Wed 1:45 AM",
-   "running"
+   "Wed 12:36 AM",
+   "done"
   ],
   [
    "GPU",
-   "G24 SwiPO-R: restarted 12:12 AM, step 73 of 1354",
+   "G24 SwiPO-R: step 961 of 1354",
    "O13",
    "Wed 12:12 AM",
-   "Wed 3:50 AM",
+   "Wed 1:45 AM",
    "running"
   ],
   [
    "GPU",
    "G21 and Dec 15 summary judges",
    "O19 O15",
-   "Wed 1:45 AM",
-   "Wed 3:30 AM",
-   "queued"
+   "Wed 12:36 AM",
+   "Wed 12:56 AM",
+   "done"
   ],
   [
    "GPU",
    "G24 coupling on the 5 new steps",
    "O13",
-   "Wed 3:50 AM",
-   "Wed 6:20 AM",
+   "Wed 1:45 AM",
+   "Wed 4:15 AM",
    "queued"
   ],
   [
    "GPU",
-   "copy everything to devbox, then box stops itself",
+   "copy new files to devbox, then box stops itself",
    "",
-   "Wed 6:20 AM",
-   "Wed 6:45 AM",
+   "Wed 4:15 AM",
+   "Wed 4:40 AM",
    "queued"
   ],
   [
@@ -165,8 +165,8 @@
    "CPU",
    "ACL draft gets the new GPU results",
    "all",
-   "Wed 6:45 AM",
-   "Wed 2:45 PM",
+   "Wed 4:40 AM",
+   "Wed 12:40 PM",
    "queued"
   ],
   [
@@ -203,9 +203,9 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 6:45 AM PST: about 32 box-hours at $1.25/hr, about $40. Now: GPU 100%, SwiPO-R training and G21 seed 2 judges, 66 GB disk free.",
-  "Queue fix worked: G24 SwiPO-R started at 12:12 AM once G11 and G21 seed 1 ended, with no memory error.",
-  "Everything on the box (28 GB) is being copied to the devbox now; the box stops only after the copy is proven complete.",
+  "GPU work ends about Wed Dec 16 4:40 AM PST: about 30 box-hours at $1.25/hr, about $37. Now: GPU 33-44%, only SwiPO-R training left (the coupling needs its output).",
+  "Every job since 11:44 PM ended with exit 0: G11 Gemma, G21 seeds 1 and 2, both summary judges.",
+  "28 GB of the box is already on the devbox (first copy done 12:56 AM in 36 min); after the last job only new files are copied, then the box stops.",
   "When you are back: I ask you to destroy the stopped box (vast never gives the same GPU back; its disk keeps billing).",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
