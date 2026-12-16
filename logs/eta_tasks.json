@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 4:15 PM",
+ "updated": "Tue Dec 15 5:15 PM",
  "rows": [
   [
    "CPU",
@@ -83,15 +83,15 @@
   ],
   [
    "GPU",
-   "G22 answers (19 of 39); G21 seed 3407 started 4:03 PM",
+   "G22 answers done, judge on model 1 of 3; G21 seed 3407 judge",
    "O19",
    "Tue 11:55 AM",
-   "Tue 7:30 PM",
+   "Tue 6:45 PM",
    "running"
   ],
   [
    "GPU",
-   "G1b started 4:05 PM; then XSTest x30, G23, R17, R19",
+   "G1b judge now; then XSTest x30, G23, R17, R19",
    "O15 O36 O38",
    "Tue 4:05 PM",
    "Tue 9:15 PM",
@@ -139,11 +139,11 @@
   ],
   [
    "CPU",
-   "R18 ground-truth subset (G10 done)",
+   "R18 ground-truth subset scored (12 models)",
    "O37",
    "Tue 4:20 PM",
-   "Tue 6:20 PM",
-   "running"
+   "Tue 4:50 PM",
+   "done"
   ],
   [
    "CPU",
@@ -179,9 +179,9 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 7:30 AM PST: about 33 box-hours at $1.25/hr, about $41. Now: GPU 100%, 84 of 96 GB, 89 GB disk free.",
-  "G10 finished at 4:03 PM with exit 0 (both judges, summary written), so the queue started G21 seed 3407 and G1b.",
-  "Disk: 30 GB of the space in use is three merged models, each deleted when its eval finishes.",
+  "GPU work ends about Wed Dec 16 7:30 AM PST: about 33 box-hours at $1.25/hr, about $41. Now: GPU 100%, 86 of 96 GB, 119 GB disk free.",
+  "All three running jobs (G22, G21 seed 3407, G1b) finished generating and are in their refusal-judge step.",
+  "R18 is done on CPU: under the permissive contract only prompted Instruct and the 10x and 30x controls refuse more as harm severity grows.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
 }
