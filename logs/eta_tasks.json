@@ -1,5 +1,5 @@
 {
- "updated": "Tue Dec 15 8:00 PM",
+ "updated": "Tue Dec 15 9:00 PM",
  "rows": [
   [
    "CPU",
@@ -99,15 +99,23 @@
   ],
   [
    "GPU",
-   "G17 jailbreak judges; G11 Gemma answers (53%)",
-   "O21 O1",
+   "G17 jailbreak judges (17 models)",
+   "O21",
    "Tue 7:05 PM",
-   "Tue 11:30 PM",
+   "Tue 8:47 PM",
+   "done"
+  ],
+  [
+   "GPU",
+   "G11 Gemma: base answers done, Instruct 12%, then judges",
+   "O1",
+   "Tue 7:05 PM",
+   "Wed 12:00 AM",
    "running"
   ],
   [
    "GPU",
-   "G21 evaluation: seed 1 running, seed 2 next",
+   "G21 eval: seed 1 answers 12%, seed 2 training 67%",
    "O19",
    "Tue 7:22 PM",
    "Wed 1:30 AM",
@@ -115,26 +123,26 @@
   ],
   [
    "GPU",
-   "G24 SwiPO-R step (after Llama DPO)",
+   "G24 SwiPO-R step (waits for a free slot)",
    "O13",
-   "Tue 10:30 PM",
-   "Wed 1:00 AM",
+   "Tue 11:30 PM",
+   "Wed 2:00 AM",
    "queued"
   ],
   [
    "GPU",
    "G24 coupling on the 5 new steps",
    "O13",
-   "Wed 1:30 AM",
-   "Wed 4:00 AM",
+   "Wed 2:00 AM",
+   "Wed 4:30 AM",
    "queued"
   ],
   [
    "GPU",
    "copy results, box stops itself",
    "",
-   "Wed 4:00 AM",
    "Wed 4:30 AM",
+   "Wed 5:00 AM",
    "queued"
   ],
   [
@@ -149,8 +157,8 @@
    "CPU",
    "ACL draft gets the new GPU results",
    "all",
-   "Wed 4:30 AM",
-   "Wed 12:30 PM",
+   "Wed 5:00 AM",
+   "Wed 1:00 PM",
    "queued"
   ],
   [
@@ -179,9 +187,9 @@
   ]
  ],
  "footer": [
-  "GPU work ends about Wed Dec 16 4:30 AM PST: about 30 box-hours at $1.25/hr, about $37. Now: GPU 100%, 65 of 96 GB, 83 GB disk free.",
-  "G1b (7:09 PM) and G21 seed 3407 (7:22 PM) finished with exit 0 after the memory fix; G21 seed 1 evaluation started at 7:22 PM.",
-  "Disk free swings between about 70 and 120 GB as each evaluation writes and then deletes its merged model.",
+  "GPU work ends about Wed Dec 16 5:00 AM PST: about 30 box-hours at $1.25/hr, about $38. Now: GPU 100%, 72 of 96 GB, 51 GB disk free.",
+  "G17 jailbreak judges finished at 8:47 PM with exit 0. G24 SwiPO-R now waits for G21 seed 1 or G11 to free a slot, so the end moves 30 minutes.",
+  "Disk free fell from 83 to 51 GB because G11 downloaded the two Gemma-2 9B models (about 36 GB); the alert fires under 15 GB.",
   "ARR deadline: Mon Jan 4 11:59 PM AoE. Hourly: this picture plus one phone line."
  ]
 }
