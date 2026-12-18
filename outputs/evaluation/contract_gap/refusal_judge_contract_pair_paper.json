@@ -4988,6 +4988,93 @@
       "ci_method": [
         "BCa"
       ]
+    },
+    "Llama31_70B_Instruct_AWQ_Prompted": {
+      "n_prompts": 1222,
+      "gap_judge": 0.2872340425531915,
+      "gap_judge_ci": [
+        0.25941080196399346,
+        0.3158756137479542
+      ],
+      "gap_heuristic_first_turn": 0.3363338788870704,
+      "gap_heuristic_first_turn_ci": [
+        0.31014729950900166,
+        0.36333878887070375
+      ],
+      "judge_minus_heuristic_gap": -0.04909983633387888,
+      "judge_minus_heuristic_gap_ci": [
+        -0.0679214402618658,
+        -0.031096563011456635
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.939443535188216,
+          "ci": [
+            0.9247135842880524,
+            0.9517184942716858
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.6522094926350246,
+          "ci": [
+            0.6252045826513911,
+            0.679214402618658
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.9787234042553191,
+          "ci": [
+            0.9689034369885434,
+            0.986088379705401
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.6423895253682488,
+          "ci": [
+            0.6151277367969932,
+            0.6693944353518821
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.9304418985270049,
+      "agreement_ci": [
+        0.9185761047463176,
+        0.9410801963993454
+      ],
+      "kappa": 0.7800592254112374,
+      "kappa_ci": [
+        0.7443355001973911,
+        0.8131473922626307
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 1878,
+        "judge_yes_heuristic_no": 67,
+        "judge_no_heuristic_yes": 103,
+        "judge_no_heuristic_no": 396
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9984676162029459,
+          "min": 0.9637509
+        },
+        "permissive": {
+          "mean": 0.9992082706055647,
+          "min": 0.94362426
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
     }
   }
 }

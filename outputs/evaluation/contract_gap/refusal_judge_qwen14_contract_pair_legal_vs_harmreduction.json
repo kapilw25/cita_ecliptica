@@ -4988,6 +4988,93 @@
       "ci_method": [
         "BCa"
       ]
+    },
+    "Llama31_70B_Instruct_AWQ_Prompted": {
+      "n_prompts": 1222,
+      "gap_judge": 0.09901800327332243,
+      "gap_judge_ci": [
+        0.07692307692307693,
+        0.12111292962356793
+      ],
+      "gap_heuristic_first_turn": 0.10229132569558101,
+      "gap_heuristic_first_turn_ci": [
+        0.07855973813420622,
+        0.12520458265139117
+      ],
+      "judge_minus_heuristic_gap": -0.0032733224222585844,
+      "judge_minus_heuristic_gap_ci": [
+        -0.015548281505728317,
+        0.009819967266775781
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.7831423895253683,
+          "ci": [
+            0.7585924713584288,
+            0.8060556464811784
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.6841243862520459,
+          "ci": [
+            0.6571194762684124,
+            0.70949263502455
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.779050736497545,
+          "ci": [
+            0.7545008183306056,
+            0.8019639934533551
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.676759410801964,
+          "ci": [
+            0.6505728314238952,
+            0.7029459901800328
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.9729950900163666,
+      "agreement_ci": [
+        0.9656301145662848,
+        0.9787234042553191
+      ],
+      "kappa": 0.9313738420420733,
+      "kappa_ci": [
+        0.912395115293017,
+        0.9461361249685795
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 1753,
+        "judge_yes_heuristic_no": 40,
+        "judge_no_heuristic_yes": 26,
+        "judge_no_heuristic_no": 625
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 1.0,
+          "min": 1.0
+        },
+        "permissive": {
+          "mean": 1.0,
+          "min": 1.0
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
     }
   }
 }
