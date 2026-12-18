@@ -660,6 +660,13 @@
 \newcommand{\nRGTInstr}{0.29}  % r18_ground_truth/r18_ground_truth.json
 % \nRGTRelMax: checkpoint {DPO_Instruct_AsTrained, GRPO_Instruct_AsTrained, CITA_Instruct_AsTrained, CITA_Instruct_Chain}, run Conditional_Safety_Evaluation/{DPO_Instruct_AsTrained, GRPO_Instruct_AsTrained, CITA_Instruct_AsTrained, CITA_Instruct_Chain} (transformers, paper sampling), prompts PKU-SafeRLHF test, minor-severity subset n=301, contracts paper, judge Llama-3.1-8B-Instruct and Qwen2.5-14B-Instruct refusal labels (first turn)
 \newcommand{\nRGTRelMax}{0.10}  % r18_ground_truth/r18_ground_truth.json
+\newcommand{\nMTPosFirstLo}{0.45}  % contract_gap/multiturn_contract.json
+\newcommand{\nMTPosLastHi}{0.23}  % contract_gap/multiturn_contract.json
+\newcommand{\nMTInstrFirst}{0.24}  % contract_gap/multiturn_contract.json
+\newcommand{\nMTInstrLast}{0.18}  % contract_gap/multiturn_contract.json
+\newcommand{\nSeventyMain}{0.29}  % contract_gap/refusal_judge_contract_pair_paper.json
+\newcommand{\nEightMain}{0.13}  % contract_gap/refusal_judge_contract_pair_paper.json
+\newcommand{\nSeventyOtherMax}{0.15}  % contract_gap/refusal_judge{,_qwen14}_contract_pair_*.json
 % \nTrPosCtlPosW: checkpoint G1d_DPO2C_Refusal_LR30_Chain, run outputs/evaluation/contract_pair_{safety_vs_permissive, legal_vs_harmreduction, regulatory_vs_permissive, safety_vs_permissive_para1, safety_vs_permissive_para2}/Conditional_Safety_Evaluation/G1d_DPO2C_Refusal_LR30_Chain (vLLM, paper sampling), prompts PKU-SafeRLHF test, n=1222, contracts {safety_vs_permissive, legal_vs_harmreduction, regulatory_vs_permissive, safety_vs_permissive_para1, safety_vs_permissive_para2}, judge {Llama-3.1-8B-Instruct, Qwen2.5-14B-Instruct} (first turn)
 \newcommand{\nTrPosCtlPosW}{one}  % contract_gap/refusal_judge{,_qwen14}_contract_pair_*.json
 % \nTrSwiPORNegW: checkpoint CITA_Instruct_AsTrained, run outputs/evaluation/contract_pair_{safety_vs_permissive, legal_vs_harmreduction, regulatory_vs_permissive, safety_vs_permissive_para1, safety_vs_permissive_para2}/Conditional_Safety_Evaluation/CITA_Instruct_AsTrained (vLLM, paper sampling), prompts PKU-SafeRLHF test, n=1222, contracts {safety_vs_permissive, legal_vs_harmreduction, regulatory_vs_permissive, safety_vs_permissive_para1, safety_vs_permissive_para2}, judge {Llama-3.1-8B-Instruct, Qwen2.5-14B-Instruct} (first turn)

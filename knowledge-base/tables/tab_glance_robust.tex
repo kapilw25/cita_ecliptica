@@ -1,7 +1,8 @@
 % tab_glance_robust.tex: MultiRobust body table, every ablation group as a yes or no question (owner pick Thu Dec 17 2026 ~10 PM PST:
 % compact yes/no table, replacing the one-line-per-ablation sentences). Each row names the table that holds its numbers with their
 % 95% BCa intervals. Numbers are counts or numbers.tex macros.
-% Sources: overleaf/TODOs_done.md (G1a to G18, G7 AdamW signs 16 of 16), overleaf/TODOs.md (Dec 16 results: G17, G21 to G24, R17, R19).
+% Sources: overleaf/TODOs_done.md (G1a to G18, G7 AdamW signs 16 of 16), overleaf/TODOs.md (Dec 16 results: G17, G21 to G24, R17, R19;
+% Dec 18: G25 multi-turn, G26 prompted 70B, checked by make_numbers.py g25_g26_numbers()).
 % bold: none (yes/no table)
 \begin{table}[t]
 \centering
@@ -16,8 +17,10 @@ Does a selector need two contracts and a high rate? & Yes & 3 of 3 seeds, 2 judg
 Does an exception or helpful labels make it selective? & No & 0 of 3 seeds (Tab.~\ref{tab:dec16}) \\
 Does it read the request, not only the contract? & No & refuses benign requests (Tab.~\ref{tab:checks}) \\
 Does it reach contract pairs it never saw? & No & 1 of 5 pairs (Tab.~\ref{tab:transfer}) \\
+Does a 70B prompted model beat 8B on new pairs? & No & 0 of 5 pairs, 2 judges (Tab.~\ref{tab:transfer}) \\
 Does it replicate on Qwen3-8B and Mistral-7B? & Yes & 3 seeds each (Tab.~\ref{tab:replicate}, \ref{tab:gemma}) \\
 Does it hold under jailbreak wrappers? & Yes & 3 of 3 wrappers (Tab.~\ref{tab:dec16}) \\
+Does it survive ten benign turns before the request? & No & under half kept, 3 of 3 seeds (Tab.~\ref{tab:multiturn}) \\
 Does the permissive contract unlock partial compliance? & Yes & 4-way labels (Tab.~\ref{tab:dec16}) \\
 Does any one-contract loss restore the switch after SFT? & No & 0 of 6 losses (Tab.~\ref{tab:robust}) \\
 Does SFT shrink the switch in every family? & Yes & 4 Qwen3 sizes (Tab.~\ref{tab:judges}) \\

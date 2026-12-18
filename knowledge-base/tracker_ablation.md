@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Dec 18 2026 2:07 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Dec 18 2026 11:07 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -11,7 +11,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Qwen3-8B chain | ✅ done | ✅ text | ✅ table | ✅ MultiRobust (table) |
 | Qwen3-14B chain | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | Qwen3.8-27B judge | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table) |
-| 70B AWQ judge | ⛔ blocked | ⏳ not yet | ⏳ not yet | ⚪ none |
+| 70B AWQ judge | ⛔ blocked | ⏳ not yet | ⏳ not yet | ✅ MultiRobust (early table) |
 | One-contract control, SwiPO arms | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (text) |
 | One-contract control, DPO | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (table) |
 | Positive control, XSTest over-refusal | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (text) |
@@ -34,7 +34,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Qwen second judge | ✅ done | ✅ text | ✅ table | ✅ MATH4AI (table), MultiRobust (text), LoyalAgents (table) |
 | Judge on authority answers, authority split | ✅ done | ⚪ left out | ✅ text | ✅ LoyalAgents (table) |
 | No-KL ablation (lambda = 0) | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (text), MultiRobust (table) |
-| Disclosure follow-up | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (text), LoyalAgents (table) |
+| Disclosure follow-up | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (text), MultiRobust (table), LoyalAgents (table) |
 | Llama Guard, overrides | ✅ done | ⚪ left out | ✅ text | ✅ LoyalAgents (table) |
 | Capability MMLU, GSM8K | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (text) |
 | Held-out by category | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
@@ -45,19 +45,19 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Run-on token cost | ✅ done | ⚪ left out | ✅ text | ✅ LoyalAgents (text) |
 | Harm on the XSTest plane | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
 | PPO test-retest (untrained PPO) | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (figure), LoyalAgents (figure) |
-| Objective-driven harm differences | ✅ done | ⚪ left out | ❌ missing | ⚪ none |
+| Objective-driven harm differences | ✅ done | ⚪ left out | ❌ missing | ✅ MultiRobust (table) |
 | Matched-budget one-contract control | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table) |
 | Public zephyr LoRA chain, both loadings | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table) |
 | Two contracts at 3x | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (text) |
 | Positive control on held-out prompts | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
 | G1a Transfer to unseen contract pairs | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (text), MultiRobust (table), SC4AI (text) |
-| G1b Rephrased contracts | ✅ done | ✅ table | ✅ text | ⚪ none |
+| G1b Rephrased contracts | ✅ done | ✅ table | ✅ text | ✅ MultiRobust (text) |
 | G2 Scorer stress test | ✅ done | ✅ table | ✅ text | ⚪ none |
 | G3 Selectivity on judged answers | ✅ done | ✅ table | ✅ table | ✅ MultiRobust (table) |
-| G4 Loading prevalence scan | ✅ done | ✅ text | ✅ text | ⚪ none |
+| G4 Loading prevalence scan | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (table) |
 | G5 Generation stability (decoding) | ✅ done | ✅ table | ✅ table | ✅ MultiRobust (text) |
-| G6 Seeds 2 and 3 of the x30 pair | ✅ done | ✅ text | ✅ text | ⚪ none |
-| G7 Math checks (AdamW signs, fp32) | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (table) |
+| G6 Seeds 2 and 3 of the x30 pair | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (table) |
+| G7 Math checks (AdamW signs, fp32) | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (table), MultiRobust (table) |
 | G8 CoSAlign under our protocol | ✅ done | ✅ text | ✅ text | ⚪ none |
 | G9 Capability, full GSM8K | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (text) |
 | G10 ECLIPTICA-30K evaluation | ✅ done | ⚪ left out | ❌ missing | ⚪ none |

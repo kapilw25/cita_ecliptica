@@ -1,13 +1,13 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (105 files: 20 figure files, 85 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Dec 18 2026, 1:37 AM PST.
+Folder: `knowledge-base/` (107 files: 20 figure files, 87 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Dec 18 2026, 11:07 AM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
 | 🧩 Kind | 🔢 Files |
 |---|---|
 | 🖼️ figures | 20 |
-| 📊 tables, numbers | 85 |
+| 📊 tables, numbers | 87 |
 
 🧒 ELI5: this is the drawer's label: one line per thing inside, with a link to look at it.
 
@@ -83,6 +83,8 @@ Folder: `knowledge-base/` (105 files: 20 figure files, 85 tables, number files a
 - 📝 [tables/tab_loading.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_loading.tex) · 2 KB · ACL 2027
 - ⚪ [tables/tab_margins.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_margins.pdf) · 100 KB · read by no open draft
 - ⚪ [tables/tab_margins.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_margins.tex) · 2 KB · read by no open draft
+- ⚪ [tables/tab_multiturn.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_multiturn.pdf) · 85 KB · read by no open draft
+- ⚪ [tables/tab_multiturn.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_multiturn.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_overlap.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_overlap.pdf) · 76 KB · read by no open draft
 - ⚪ [tables/tab_overlap.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_overlap.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_phrase_judge.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_phrase_judge.pdf) · 82 KB · read by no open draft
