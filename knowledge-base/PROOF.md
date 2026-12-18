@@ -1,6 +1,6 @@
 # Proof: no second copy of any knowledge-base file
 
-Searched 2 places byte for byte (sha256), Thu Dec 17 2026, 7:07 PM PST: the cita_ecliptica repo (git history, venvs and worktrees excluded) and Claude's memory folder for this project. 91 files had the size of a knowledge-base file and were hashed; links were skipped (a link is a pointer into the folder, not a copy).
+Searched 2 places byte for byte (sha256), Fri Dec 18 2026, 7:07 AM PST: the cita_ecliptica repo (git history, venvs and worktrees excluded) and Claude's memory folder for this project. 92 files had the size of a knowledge-base file and were hashed; links were skipped (a link is a pointer into the folder, not a copy).
 
 **Legend:** ✅ allowed and explained · ❌ violation
 
