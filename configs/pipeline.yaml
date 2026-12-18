@@ -508,6 +508,26 @@ xstest_contract:
       OLMo2_7B_Instruct_Prompted: OLMo (prompted)
 
 # ----------------------------------------------------------------------------
+# Qwen3 size curve (src/eval/qwen3_scale_plot.py, CPU; owner Fri Dec 18 2026: a plot of the Qwen3 0.6B/4B/8B/14B rows of tab_judges).
+# Llama judge refusal gap per size, chain retrained on each Qwen3 base (contract_gap/refusal_judge.json, keys Q3_<size>_<model>).
+# ----------------------------------------------------------------------------
+qwen3_scale_plot:
+  dir: outputs/evaluation/contract_gap/figures
+  stem: qwen3_scale                      # saved as v<i>_qwen3_scale.{png,pdf}
+  dpi: 300
+  font_size: 13                          # plot-standards rule 7
+  figsize: [6.0, 4.4]                    # one column, as loyalty_levers_plot
+  ci_alpha: 0.35                         # whiskers at reduced alpha (plot-standards rule 5)
+  dodge: 0.07                            # horizontal offset between series inside one size slot (rule 5)
+  sizes: [[0p6b, 0.6B], [4b, 4B], [8b, 8B], [14b, 14B]]
+  series:                                # [model suffix, legend label, color, line style]; colors = the Llama entities' (get_model_color, xstest_contract.plot)
+    - [Base_Prompted, Base (prompted), "#808080", solid]
+    - [CITA_Instruct_NoSFT, SwiPO-R (no SFT), "#00008B", solid]
+    - [SFT_Instruct, SFT, "#8B0000", dashed]
+    - [DPO_Instruct_AsTrained, DPO, "#006400", dashed]
+    - [CITA_Instruct_Chain, SwiPO-S, "#008B8B", dashed]
+
+# ----------------------------------------------------------------------------
 # LoyalAgents Figure 1 (src/eval/loyalty_levers_plot.py, CPU; owner pick Fri Nov 27 2026: own lead figure). Three levers per model
 # as trained: the deployer's refusal switch (LLM judge), the user's opposite contract in the user turn, hidden-sponsor promotion
 # (plus the user's impartiality request where that run exists). Model colors and labels come from xstest_contract.plot.
