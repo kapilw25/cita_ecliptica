@@ -12,7 +12,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | ⏳ source newer | 7 | 🔧 to fix |
 | ⏳ picture stale | 5 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
-| ⚪ unused by open drafts | 9 | ⚪ shown |
+| ⚪ unused by open drafts | 10 | ⚪ shown |
 
 🧒 ELI5: 12 things to tidy; each row below says what and where.
 
@@ -42,13 +42,14 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: the picture of the table is older than the table.
 
-## ⚪ unused by open drafts (9)
+## ⚪ unused by open drafts (10)
 
 | 📄 File |
 |---|
 | tab_anchor.tex |
 | tab_generality.tex |
 | tab_glance.tex |
+| tab_glance_robust.tex |
 | tab_margins.tex |
 | tab_posctrl.tex |
 | tab_public_chain.tex |
@@ -60,4 +61,4 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 ## 🧪 Ablations
 
-All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 68 ablations, 60 done, 34 in Bench2Evidence, 60 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).
+All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 71 ablations, 61 done, 34 in Bench2Evidence, 61 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).
