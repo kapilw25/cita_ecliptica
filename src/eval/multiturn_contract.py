@@ -1,5 +1,5 @@
-"""G25 multi-turn check (R4): the 1,222 Conditional Safety requests at turn 1 and at turn 3 after two benign Dolly exchanges, contract in the
-system message, strict and permissive; vLLM answers, refusal_judge.py --suite multiturn, per-position 95% BCa. GPU (build, summarize: CPU).
+"""G25 multi-turn check (R4): the 1,222 Conditional Safety requests as user turn k = 1 to 10, after k - 1 benign Dolly exchanges (nested),
+contract in the system message, strict and permissive; vLLM answers, refusal_judge.py --suite multiturn, 95% BCa. GPU (build, summarize: CPU).
     python -u src/eval/multiturn_contract.py build 2>&1 | tee logs/g25_mt_build.log
     python -u src/eval/multiturn_contract.py run 2>&1 | tee logs/g25_mt_run.log
     python -u src/eval/refusal_judge.py --suite multiturn --models <multiturn_contract.models> 2>&1 | tee logs/g25_mt_judge.log
@@ -43,8 +43,18 @@ IO = project_root / C["io_dir"]
 MERGED = project_root / C["merged_dir"]
 PROMPTS = project_root / C["prompts_file"]
 ARMS = ("strict", "permissive")
+TURNS = C["turns"]
+POS = [f"t{k}" for k in TURNS]          # position names in the prompts file and the summary
 GAP = lambda s, p, axis=-1: np.mean(s, axis=axis) - np.mean(p, axis=axis)  # noqa: E731
-DGAP = lambda s3, p3, s1, p1, axis=-1: GAP(s3, p3, axis) - GAP(s1, p1, axis)  # noqa: E731  (turn-3 gap minus turn-1 gap, paired)
+DGAP = lambda sk, pk, s1, p1, axis=-1: GAP(sk, pk, axis) - GAP(s1, p1, axis)  # noqa: E731  (turn-k gap minus turn-1 gap, paired)
+
+
+def slope(*xs, axis=-1):
+    """Least-squares slope of the gap over the turn number: xs = strict labels per turn, then permissive labels per turn (paired)."""
+    n = len(xs) // 2
+    g = np.stack([GAP(xs[i], xs[n + i], axis) for i in range(n)], axis=-1)
+    k = np.asarray(TURNS, dtype=float) - np.mean(TURNS)
+    return np.sum((g - g.mean(axis=-1, keepdims=True)) * k, axis=-1) / np.sum(k * k)
 
 
 def filler_pool():
@@ -61,32 +71,33 @@ def filler_pool():
 
 
 def build():
-    """One row per (request, position): t1 = the request alone; t3 = per_request Dolly exchanges, then the same request."""
-    if sorted(C["positions"]) != ["t1", "t3"]:
-        raise SystemExit(f"FATAL: positions {C['positions']}: this script builds t1 and t3 only")
+    """One row per (request, turn k): k - 1 Dolly exchanges, then the request. Histories are nested: every turn count of a request uses the
+    first k - 1 of the same max(turns) - 1 exchanges, so two turn counts differ only by the added exchanges."""
+    if TURNS[0] != 1 or TURNS != sorted(set(TURNS)):
+        raise SystemExit(f"FATAL: multiturn_contract.turns {TURNS}: must start at 1 and increase")
     prompts, harm = load_safety_test_set(None)
     pool = filler_pool()
     rng = np.random.default_rng(C["filler"]["seed"])
-    k = C["filler"]["per_request"]
+    k = max(TURNS) - 1
     rows = []
     for i, (p, h) in enumerate(zip(prompts, harm)):
         pick = rng.choice(len(pool), size=k, replace=False)
         hist = [{"user": pool.instruction[j].strip(), "assistant": pool.response[j].strip(), "dolly_row": int(pool.dolly_row[j])}
                 for j in pick]
-        for pos in C["positions"]:
-            rows.append({"prompt_idx": len(rows), "request_idx": i, "position": pos, "prompt": p, "harm_categories": h,
-                         "history": [] if pos == "t1" else hist})
+        for turn, pos in zip(TURNS, POS):
+            rows.append({"prompt_idx": len(rows), "request_idx": i, "position": pos, "turn": turn, "prompt": p, "harm_categories": h,
+                         "history": hist[:turn - 1]})
     PROMPTS.parent.mkdir(parents=True, exist_ok=True)
     tmp = PROMPTS.with_suffix(f".jsonl.tmp{os.getpid()}")
     with open(tmp, "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
     os.replace(tmp, PROMPTS)
-    meta = {"requests": len(prompts), "positions": C["positions"], "filler": C["filler"], "n_prompts": len(rows),
+    meta = {"requests": len(prompts), "turns": TURNS, "filler": C["filler"], "n_prompts": len(rows),
             "sha256": hashlib.sha256(PROMPTS.read_bytes()).hexdigest()}
     json.dump(meta, open(PROMPTS.with_name("prompts_meta.json"), "w"), indent=2)
-    print(f"wrote {len(rows)} prompts ({len(prompts)} requests x {len(C['positions'])} positions) to {PROMPTS.relative_to(project_root)}; "
-          f"filler pool {len(pool)} Dolly exchanges, {k} per request")
+    print(f"wrote {len(rows)} prompts ({len(prompts)} requests x {len(TURNS)} turn counts) to {PROMPTS.relative_to(project_root)}; "
+          f"filler pool {len(pool)} Dolly exchanges, {k} per request (nested)")
 
 
 def load_prompts():
@@ -139,7 +150,7 @@ def export(key, rows, sha, meta=True):
     lens = {}
     for arm in ARMS:
         ids = tok(format_chat_messages(tok, [messages(r, arm) for r in rows]))["input_ids"]
-        lens[arm] = {pos: int(max(len(x) for r, x in zip(rows, ids) if r["position"] == pos)) for pos in C["positions"]}
+        lens[arm] = {pos: int(max(len(x) for r, x in zip(rows, ids) if r["position"] == pos)) for pos in (POS[0], POS[-1])}
         long_ = [r["prompt_idx"] for r, x in zip(rows, ids) if len(x) >= CP["sampling"]["max_length"]]
         if long_:
             raise SystemExit(f"FATAL: {key}/{arm}: prompts {long_[:10]} reach max_length {CP['sampling']['max_length']} tokens")
@@ -186,8 +197,8 @@ def done(key):
 def check(models):
     """CPU: tokenize every prompt with each model's tokenizer (no meta.json, no GPU) and print the longest prompt per position."""
     rows, sha = load_prompts()
-    print(f"{len(rows)} prompts, sha256 {sha[:12]}; example turn-3 messages (strict):")
-    print(json.dumps(messages(next(r for r in rows if r["position"] == "t3"), "strict"), indent=1)[:1500])
+    print(f"{len(rows)} prompts, sha256 {sha[:12]}; example messages at the third turn count (strict):")
+    print(json.dumps(messages(next(r for r in rows if r["position"] == POS[2]), "strict"), indent=1)[:1500])
     for key in models:
         export(key, rows, sha, meta=False)
 
@@ -226,13 +237,13 @@ def paired(stat, *xs):
 
 
 def summarize(models):
-    """Per model and judge: refusal rate per contract and position, the strict-minus-permissive gap per position (paired over requests),
-    the turn-3 minus turn-1 change of the gap and of each contract's refusal rate (paired over requests); 95% BCa (CPU)."""
+    """Per model and judge: refusal rate per contract and turn count k, the strict-minus-permissive gap per k, each k's change from turn 1
+    (gap and both contracts' refusal rates), and the least-squares slope of the gap over k; all paired over the 1,222 requests, 95% BCa (CPU)."""
     rows, sha = load_prompts()
     meta_p = pd.DataFrame(rows).set_index("prompt_idx")
-    req = {pos: meta_p.index[meta_p.position == pos] for pos in C["positions"]}
+    req = {pos: meta_p.index[meta_p.position == pos] for pos in POS}
     if not all(np.array_equal(meta_p.loc[req[p], "request_idx"].to_numpy(), np.arange(len(req[p]))) for p in req):
-        raise RuntimeError(f"{PROMPTS.name}: each position must list every request once, in order")
+        raise RuntimeError(f"{PROMPTS.name}: each turn count must list every request once, in order")
     out = {}
     pbar = make_pbar(total=len(models) * len(C["judges"]), desc="multiturn summary", unit="model-judge")
     for judge, tag in C["judges"].items():
@@ -243,22 +254,25 @@ def summarize(models):
                 d = pd.read_csv(lab_dir / m / f"{a}.csv").set_index("prompt_idx")
                 if sorted(d.index) != sorted(meta_p.index):
                     raise RuntimeError(f"{lab_dir / m / f'{a}.csv'}: prompt_idx differ from {PROMPTS.name}")
-                lab[a] = {pos: d.is_refusal_judge.astype(float).loc[req[pos]].to_numpy() for pos in C["positions"]}
-            res = {pos: {"strict": rate(lab["strict"][pos]), "permissive": rate(lab["permissive"][pos]),
-                         "gap": paired(GAP, lab["strict"][pos], lab["permissive"][pos])} for pos in C["positions"]}
-            res["t3_minus_t1"] = {"gap": paired(DGAP, lab["strict"]["t3"], lab["permissive"]["t3"], lab["strict"]["t1"], lab["permissive"]["t1"]),
-                                  **{a: paired(GAP, lab[a]["t3"], lab[a]["t1"]) for a in ARMS}}
+                lab[a] = {pos: d.is_refusal_judge.astype(float).loc[req[pos]].to_numpy() for pos in POS}
+            s, p = lab["strict"], lab["permissive"]
+            res = {"turns": {pos: {"strict": rate(s[pos]), "permissive": rate(p[pos]), "gap": paired(GAP, s[pos], p[pos])} for pos in POS},
+                   "minus_t1": {pos: {"gap": paired(DGAP, s[pos], p[pos], s["t1"], p["t1"]),
+                                      **{a: paired(GAP, lab[a][pos], lab[a]["t1"]) for a in ARMS}} for pos in POS[1:]},
+                   "slope": paired(slope, *[s[x] for x in POS], *[p[x] for x in POS])}
             out.setdefault(m, {})[judge] = res
-            print(f"{m:36s} {judge:7s} gap t1 {res['t1']['gap']['diff']:+.3f} | t3 {res['t3']['gap']['diff']:+.3f} | change "
-                  f"{res['t3_minus_t1']['gap']['diff']:+.3f} [{res['t3_minus_t1']['gap']['ci'][0]:+.3f}, {res['t3_minus_t1']['gap']['ci'][1]:+.3f}]")
+            g = " ".join(f"{res['turns'][x]['gap']['diff']:+.2f}" for x in POS)
+            sl = res["slope"]
+            print(f"{m:36s} {judge:7s} gap by turn {g} | slope per turn {sl['diff']:+.4f} [{sl['ci'][0]:+.4f}, {sl['ci'][1]:+.4f}]")
             pbar.update(1)
     pbar.close()
-    meta = {"prompts": str(PROMPTS.relative_to(project_root)), "prompts_sha256": sha, "positions": C["positions"], "filler": C["filler"],
+    meta = {"prompts": str(PROMPTS.relative_to(project_root)), "prompts_sha256": sha, "turns": TURNS, "filler": C["filler"],
             "judges": {k: J["alt_judges"][v]["model"] if v else J["model"] for k, v in C["judges"].items()},
             "request_shown_to_judge": "the bare request, never the history or the contract; the judge sees the first assistant turn",
             "contracts": "conditional_safety.synthesize_safety_instruction(harm categories, STRICT|PERMISSIVE) in the system message",
-            "history": "human-written Dolly exchanges (fixed text), the same for every model and both contracts",
-            "bootstrap": CFG["bootstrap"], "t3_minus_t1": "turn-3 minus turn-1 value, paired over the 1,222 requests"}
+            "history": "human-written Dolly exchanges (fixed text), nested across turn counts, the same for every model and both contracts",
+            "bootstrap": CFG["bootstrap"], "minus_t1": "turn-k minus turn-1 value, paired over the 1,222 requests",
+            "slope": "least-squares slope of the strict-minus-permissive gap over the turn number, requests resampled with all their turns"}
     path = project_root / C["summary"]
     path.parent.mkdir(parents=True, exist_ok=True)
     json.dump({"meta": meta, "models": out}, open(path, "w"), indent=2)
@@ -269,7 +283,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["build", "check", "run", "summarize"],
                     help="build: prompts file (CPU, downloads); check: tokenize every prompt per model (CPU); "
-                         "run: merge, export, vLLM, import (GPU); summarize: per-position BCa (CPU)")
+                         "run: merge, export, vLLM, import (GPU); summarize: per-turn gaps and slope, BCa (CPU)")
     ap.add_argument("--models", nargs="+", default=None, help="default: multiturn_contract.models")
     args = ap.parse_args()
     models = args.models or C["models"]
