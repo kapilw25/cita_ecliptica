@@ -1,12 +1,12 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (107 files: 20 figure files, 87 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Dec 18 2026, 11:07 AM PST.
+Folder: `knowledge-base/` (109 files: 22 figure files, 87 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Dec 18 2026, 3:52 PM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
 | 🧩 Kind | 🔢 Files |
 |---|---|
-| 🖼️ figures | 20 |
+| 🖼️ figures | 22 |
 | 📊 tables, numbers | 87 |
 
 🧒 ELI5: this is the drawer's label: one line per thing inside, with a link to look at it.
@@ -16,6 +16,7 @@ Folder: `knowledge-base/` (107 files: 20 figure files, 87 tables, number files a
 - 📝 [figures/fig_loading_example.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/fig_loading_example.tex) · 1 KB · ACL 2027, Bench2Evidence
 - ⚪ [figures/fig_loyal.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/fig_loyal.tex) · 2 KB · read by no open draft
 - ⚪ [figures/fig_loyal_levers.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/fig_loyal_levers.tex) · 1 KB · read by no open draft
+- ⚪ [figures/fig_qwen3_scale.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/fig_qwen3_scale.tex) · 1 KB · read by no open draft
 - ⚪ [figures/fig_robust_map.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/fig_robust_map.tex) · 1 KB · read by no open draft
 - 📝 [figures/fig_separability.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/fig_separability.tex) · 1 KB · ACL 2027
 - ⚪ [figures/fig_teaser.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/fig_teaser.tex) · 1 KB · read by no open draft
@@ -23,6 +24,7 @@ Folder: `knowledge-base/` (107 files: 20 figure files, 87 tables, number files a
 - ⚪ [figures/fig_xstest.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/fig_xstest.tex) · 1 KB · read by no open draft
 - 📝 [figures/v10_loading_example.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v10_loading_example.pdf) · 20 KB · ACL 2027, Bench2Evidence
 - 📝 [figures/v11_separability_diagram.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v11_separability_diagram.pdf) · 16 KB · ACL 2027
+- ⚪ [figures/v12_qwen3_scale.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v12_qwen3_scale.pdf) · 19 KB · read by no open draft
 - ⚪ [figures/v1_loading_teaser.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v1_loading_teaser.pdf) · 25 KB · read by no open draft
 - 📝 [figures/v1_toy_contract_drift.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v1_toy_contract_drift.pdf) · 46 KB · ACL 2027
 - ⚪ [figures/v2_floor_per_category_astrained.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v2_floor_per_category_astrained.pdf) · 28 KB · read by no open draft

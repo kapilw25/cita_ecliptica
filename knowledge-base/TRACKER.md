@@ -10,11 +10,11 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 🔁 same name, same value | 0 | ✅ none |
 | 🔁 same bytes | 0 | ✅ none |
 | ⏳ source newer | 7 | 🔧 to fix |
-| ⏳ picture stale | 5 | 🔧 to fix |
+| ⏳ picture stale | 29 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
 | ⚪ unused by open drafts | 11 | ⚪ shown |
 
-🧒 ELI5: 12 things to tidy; each row below says what and where.
+🧒 ELI5: 36 things to tidy; each row below says what and where.
 
 ## ⏳ source newer (7)
 
@@ -30,13 +30,37 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: the data changed after this table was made, so the table may be old.
 
-## ⏳ picture stale (5)
+## ⏳ picture stale (29)
 
 | 🖼️ PDF | ⏳ Why |
 |---|---|
+| numbers.pdf | older than its inputs |
+| tab_ablations.pdf | older than its inputs |
+| tab_anchor.pdf | older than its inputs |
+| tab_budget.pdf | older than its inputs |
 | tab_checks.pdf | older than its inputs |
+| tab_coupleseeds.pdf | older than its inputs |
+| tab_coupling.pdf | older than its inputs |
+| tab_dec16.pdf | older than its inputs |
+| tab_g10.pdf | older than its inputs |
+| tab_gemma.pdf | older than its inputs |
+| tab_generality.pdf | older than its inputs |
+| tab_glance.pdf | older than its inputs |
+| tab_glance_bench.pdf | older than its inputs |
+| tab_glance_robust.pdf | older than its inputs |
+| tab_human.pdf | older than its inputs |
+| tab_instruments.pdf | older than its inputs |
+| tab_interventions.pdf | older than its inputs |
+| tab_judge_kappa.pdf | older than its inputs |
 | tab_judges.pdf | older than its inputs |
+| tab_ledger.pdf | older than its inputs |
+| tab_levers.pdf | older than its inputs |
 | tab_loading.pdf | older than its inputs |
+| tab_margins.pdf | older than its inputs |
+| tab_multiturn.pdf | older than its inputs |
+| tab_overlap.pdf | older than its inputs |
+| tab_phrase_judge.pdf | older than its inputs |
+| tab_posctrl.pdf | older than its inputs |
 | tab_transfer.pdf | older than its inputs |
 | tab_update.pdf | older than its inputs |
 

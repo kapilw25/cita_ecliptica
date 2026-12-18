@@ -1,0 +1,9 @@
+% common/fig_qwen3_scale.tex: Qwen3 size curve (owner Fri Dec 18 2026: a plot of the Qwen3 0.6B, 4B, 8B, 14B rows of tab_judges, in the
+% MultiRobust and ACL appendices). Figure by src/eval/qwen3_scale_plot.py (config qwen3_scale_plot), outputs/evaluation/contract_gap/figures/v12_qwen3_scale.pdf.
+% Numbers: outputs/evaluation/contract_gap/refusal_judge.json, keys Q3_<size>_<model>, Llama judge, first turn, 95% BCa. No numbers typed here.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\ifvenueRobust 0.55\textwidth\else\columnwidth\fi]{v12_qwen3_scale.pdf}
+\caption{How does model size change the switch? Refusal gap by the Llama judge (strict minus permissive contract), first turn, for the chain retrained on each Qwen3 base model, with 95\% BCa whiskers. Solid lines skip SFT (the prompted base and \mbox{SwiPO-R}), dashed lines come after it. Table~\ref{tab:judges} lists the values.}
+\label{fig:qwen3scale}
+\end{figure}
