@@ -18,8 +18,8 @@ GEN_START = dt.datetime(2026, 12, 18, 9, 4, tzinfo=dt.timezone.utc)
 PLAN_GEN_H, PLAN_JUDGE_H, TAIL_H = (3.3, 6.5), (3.0, 5.5), 0.3
 CMD = ("cd /root/cita_ecliptica; date -u +%s; for i in 0 1 2; do echo \"== lane$i\"; f=logs/g25_gen_lane$i.log; [ -f $f ] && "
        "{ grep -o 'answered in [0-9]*s' $f; grep -o 'answers, [0-9]* tokens in [0-9]*s' $f; tail -c 2000 $f | tr '\\r' '\\n' | grep -o 'vllm [A-Za-z0-9_]*:[^|]*|[^|]*| *[0-9]*/[0-9]*' | tail -1; }; done; "
-       "for j in llama qwen14; do echo \"== judge_$j\"; f=logs/g25_judge_$j.log; [ -f $f ] && tail -c 2000 $f | tr '\\r' '\\n' | "
-       "grep -o 'judge_vllm [a-z0-9]*: *[0-9]*%[^|]*| *[0-9]*/[0-9]* \\[[^]]*\\]' | tail -1; done; echo '== flags'; ls logs/g25.done logs/g25.failed "
+       "for j in llama qwen14; do echo \"== judge_$j\"; f=logs/g25_judge_$j.log; [ -f $f ] && tr '\\r' '\\n' < $f | "
+       "grep -ao 'judge_vllm [a-z0-9]*: *[0-9]*%|[^|]*| *[0-9]*/[0-9]* \\[[^]]*\\]' | tail -1; done; echo '== flags'; ls logs/g25.done logs/g25.failed "
        "2>/dev/null; grep -c 'G25: judges done' logs/g25_multiturn.log; grep -c 'answers complete' logs/g25_multiturn.log; tail -1 /root/autostop.log; "
        "echo '== g70b'; grep 'G70B:' logs/g70b.log 2>/dev/null | tail -1; ls logs/g70b.done logs/g70b.failed 2>/dev/null; echo '== gpu'; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader")
 PST = dt.timezone(dt.timedelta(hours=-8))
@@ -58,7 +58,7 @@ def main():
         secs = [int(re.search(r"(\d+)s", x).group(1)) for x in lines if x.startswith("answered in")]
         prog = next((x for x in lines if x.startswith("vllm")), "")
         k = len(secs)
-        if k == n:
+        if k == n or gen_done:   # a rerun finds every answer saved and logs no timings
             rows.append((name, f"done ({n} of {n} models)", "done"))
             lane_ends.append((now, now))
             continue
@@ -80,19 +80,25 @@ def main():
         rows.append((name, status, span(a, b) + " (plan, no rate yet)"))
     g_a = max(a for a, _ in lane_ends)
     g_b = max(b for _, b in lane_ends)
+    judge_ends = []
     for j, label in (("judge_llama", "Llama judge"), ("judge_qwen14", "Qwen-14B judge")):
         t = sec.get(j, [])
-        m = re.search(r"(\d+)/(\d+) \[[^<]*<([0-9:]+)", t[0]) if t else None
+        m = re.search(r"(\d+)/(\d+) \[[^<]*<([0-9:]+), *([0-9.]+)s/arm", t[0]) if t else None
         if judges_done:
             rows.append((label, "done", "done"))
+            judge_ends.append((now, now))
         elif m:
             h, mm, s = ([0] * 3 + [int(x) for x in m.group(3).split(":")])[-3:]
-            end = now + dt.timedelta(hours=h, minutes=mm, seconds=s)
-            rows.append((label, f"running, {m.group(1)} of {m.group(2)} arms", when(end)))
+            end = now + dt.timedelta(hours=h, minutes=mm, seconds=s)   # tqdm's estimate at its last arm, at most one arm ago
+            a = max(now, end - dt.timedelta(seconds=float(m.group(4))))
+            judge_ends.append((a, end))
+            rows.append((label, f"running, {m.group(1)} of {m.group(2)} arms", span(a, end) + " (measured)"))
         else:
             rows.append((label, "queued" if not gen_done else "starting", span(g_a + dt.timedelta(hours=PLAN_JUDGE_H[0]),
                                                                               g_b + dt.timedelta(hours=PLAN_JUDGE_H[1])) + " (plan)"))
     j_a, j_b = g_a + dt.timedelta(hours=PLAN_JUDGE_H[0]), g_b + dt.timedelta(hours=PLAN_JUDGE_H[1])
+    if len(judge_ends) == 2:   # both judges measured or done: the rest of the timeline follows them
+        j_a, j_b = max(a for a, _ in judge_ends), max(b for _, b in judge_ends)
     rows.append(("Summary", "done" if done else "queued", "done" if done else span(j_a + dt.timedelta(hours=0.1), j_b + dt.timedelta(hours=0.1))))
     g70 = sec.get("g70b", [])
     g70_done = any("g70b.done" in x for x in g70)
