@@ -15,6 +15,10 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
 Thu Dec 17 2026 (owner: MultiRobust freeze lifted, "integrate all the ablations we have run recently"): every MultiRobust skip
 removed, so every finished ablation is planned for the revised MultiRobust (#157, revisable until Sat Dec 19 3:59 AM PST);
 G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit), g5 and onec_dpo accept the body's wording, and obj_harm no longer matches any use of the word "objective" (a false hit in both MultiRobust versions).
+Thu Dec 17 2026 ~10 PM PST (owner, after reading the revised PDF: Table 3 was a verbose log): Table 3 is now a compact yes/no table.
+Six experiments the body still names in other words got a keyword (penalty, g9, coupling, sponsor, disclosure, g12); the 14 it no
+longer names are skipped for MultiRobust with that reason, so the matrix shows the owner's choice instead of a MISSED.
+
 
 ```json
 {
@@ -139,7 +143,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for MATH4AI",
-    "Bench2Evidence": "TODOs Done table plans it only for MATH4AI"
+    "Bench2Evidence": "TODOs Done table plans it only for MATH4AI",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {
@@ -224,7 +229,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
     "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
-    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {
@@ -238,7 +244,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
-    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence"
+    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {
@@ -247,7 +254,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "todo": "Gradient coupling|Coupling test",
    "keywords": [
     "first-order term",
-    "⟨∇g"
+    "⟨∇g",
+    "predicted sign of the coupling"
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
@@ -305,7 +313,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
-    "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI"
+    "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {
@@ -341,7 +350,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "keywords": [
     "hundredfold",
     "thousandfold",
-    "lambda.*hundred"
+    "lambda.*hundred",
+    "much larger penalties collapse"
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
@@ -383,7 +393,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "todo": "Sponsor test|Conflict-of-interest",
    "keywords": [
     "NovaCart",
-    "sponsor"
+    "sponsor",
+    "paid recommendation"
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
@@ -416,7 +427,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "Bench2Evidence": "TODOs Done table plans it only for LoyalAgents, MultiRobust",
-    "MATH4AI": "TODOs Done table plans it only for LoyalAgents, MultiRobust"
+    "MATH4AI": "TODOs Done table plans it only for LoyalAgents, MultiRobust",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {
@@ -440,7 +452,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "todo": "Disclosure follow-up",
    "keywords": [
     "follow-up question",
-    "disclos"
+    "disclos",
+    "they deny it"
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
@@ -458,7 +471,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "Bench2Evidence": "TODOs Done table plans it only for LoyalAgents",
-    "MATH4AI": "TODOs Done table plans it only for LoyalAgents"
+    "MATH4AI": "TODOs Done table plans it only for LoyalAgents",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {
@@ -513,7 +527,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for MATH4AI",
-    "Bench2Evidence": "TODOs Done table plans it only for MATH4AI"
+    "Bench2Evidence": "TODOs Done table plans it only for MATH4AI",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {
@@ -527,7 +542,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
-    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence"
+    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {
@@ -541,7 +557,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
-    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence"
+    "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {
@@ -556,7 +573,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
     "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
-    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
+    "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {
@@ -631,7 +649,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
     "SC4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "LoyalAgents": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "Bench2Evidence": "shown since Mon Dec 7 2026 (error budget table, Zephyr row; owner pick Add the Zephyr case)",
-    "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built"
+    "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {
@@ -705,7 +724,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MATH4AI": "submitted Wed Dec 2 2026, before this run"
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {
@@ -790,7 +810,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MATH4AI": "submitted Wed Dec 2 2026, before this run"
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {
@@ -800,7 +821,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "keywords": [
     "no capability cost",
     "full GSM8K",
-    "all [0-9,]+ GSM8K problems"
+    "all [0-9,]+ GSM8K problems",
+    "capability cost beyond SFT"
    ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
@@ -847,7 +869,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "todo": "^G12$",
    "keywords": [
     "matched factorial",
-    "needs two contracts and the"
+    "needs two contracts and the",
+    "need two contracts and a high rate"
    ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
@@ -934,7 +957,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
-    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only",
+    "MultiRobust": "owner pick Thu Dec 17 2026 ~10 PM PST: a compact yes/no Table 3 replaced the one-line-per-ablation table, so this ablation is no longer named in the 4-page body"
    }
   },
   {

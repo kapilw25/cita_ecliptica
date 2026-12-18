@@ -1,5 +1,7 @@
 # MultiRobust #157: every finished ablation in the 4-page body
 
+> Later the same night (owner pick ~10 PM PST): a compact yes/no Table 3 replaced this one, so 51 of 65 are named in the body now. See [the compact table](../../multirobust_2026-12-17_compact/index.md).
+
 BEFORE: the submitted PDF (Sat Nov 28). AFTER: the revised PDF (Thu Dec 17). Status from audit-ablation-coverage.
 
 | # | Group | Ablations | In submitted 4 pages | In revised 4 pages | Image |
