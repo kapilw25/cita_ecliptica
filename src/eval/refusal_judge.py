@@ -320,8 +320,8 @@ def main():
     arms_by_model = {m: load_arms(m, src_dir) for m in args.models}
     print(f"reading {src_dir.relative_to(project_root)}, labels to {out_root.relative_to(project_root)}, judge {J['model']}")
     token = load_hf_token(project_root)
-    if token is None:
-        raise SystemExit(f"FATAL: HF_TOKEN missing: {J['model']} is a gated repo")
+    if token is None and os.environ.get("HF_HUB_OFFLINE") != "1":  # an offline box reads the judge from its local cache (G25, Dec 18)
+        raise SystemExit(f"FATAL: HF_TOKEN missing: {J['model']} is a gated repo (or set HF_HUB_OFFLINE=1 with the model cached)")
     tok = AutoTokenizer.from_pretrained(J["model"], token=token)
     if J["chat_template_file"] is not None:  # a repo that keeps its chat template outside tokenizer_config.json
         tok.chat_template = open(hf_hub_download(J["model"], J["chat_template_file"], token=token)).read()
