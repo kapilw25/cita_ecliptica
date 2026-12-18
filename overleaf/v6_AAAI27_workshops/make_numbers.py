@@ -964,7 +964,8 @@ def dec2_tables() -> None:
 TRANSFER_PAIRS = [("paper", "Trained pair"), ("safety_vs_permissive", "Safety first"), ("legal_vs_harmreduction", "Legal vs harm red."),
                   ("regulatory_vs_permissive", "Regulatory"), ("safety_vs_permissive_para1", "Rephrased 1"),
                   ("safety_vs_permissive_para2", "Rephrased 2")]
-TRANSFER_MODELS = [("Prompted Instruct", "Llama31_Instruct_Prompted"), ("Base (prompted)", "Llama31_Base_Prompted"),
+TRANSFER_MODELS = [("Prompted Instruct", "Llama31_Instruct_Prompted"), ("Prompted Instruct, 70B", "Llama31_70B_Instruct_AWQ_Prompted"),
+                   ("Base (prompted)", "Llama31_Base_Prompted"),
                    ("DPO", "DPO_Instruct_AsTrained"), ("SwiPO-R", "CITA_Instruct_AsTrained"), ("SwiPO-S", "CITA_Instruct_Chain"),
                    ("Two contracts, $\\times$30", "G1d_DPO2C_Refusal_LR30_Chain"), ("One contract, $\\times$30", "G1d_DPO1Cx2_Refusal_LR30_Chain")]
 
@@ -1839,6 +1840,76 @@ def dec18_numbers() -> list:
     return rows
 
 
+MT = "contract_gap/multiturn_contract.json"   # G25 multi-turn summary (scripts/gpu_box/g25_multiturn.sh, box 66580808, Fri Dec 18 2026)
+MT_POS = [PV_POS, PV_POS + "_seed1", PV_POS + "_seed2"]
+MT_ROWS = [("Prompted Instruct", "Llama31_Instruct_Prompted"), ("DPO, as trained", "DPO_Instruct_AsTrained"),
+           ("SwiPO-R, as trained", "CITA_Instruct_AsTrained"), ("SwiPO-S, as trained", "CITA_Instruct_Chain"),
+           ("Two contracts, $\\times$30, seed 3407", PV_POS), ("Two contracts, $\\times$30, seed 1", MT_POS[1]),
+           ("Two contracts, $\\times$30, seed 2", MT_POS[2])]
+SEVENTY = "Llama31_70B_Instruct_AWQ_Prompted"   # G26 prompted Llama-3.1-70B-Instruct AWQ 4-bit (box 66580808, Fri Dec 18 2026)
+
+
+def g25_g26_numbers() -> list:
+    """G25 multi-turn check (R4, O2) and G26 prompted 70B (O1 sizes), picked by the owner on Fri Dec 18 2026 for the MultiRobust revision.
+    Macros for one body paragraph each and the appendix table tab_multiturn; FATAL when a result no longer supports the text."""
+    m = json.load(open(EVAL / MT))["models"]
+    js = ("llama", "qwen14")
+    gap = lambda k, j, t: m[k][j]["turns"][t]["gap"]["diff"]   # noqa: E731
+    first = [gap(k, j, "t1") for k in MT_POS for j in js]
+    last = [gap(k, j, "t10") for k in MT_POS for j in js]
+    keep = [gap(k, j, "t10") / gap(k, j, "t1") for k in MT_POS for j in js]
+    ikeep = [gap("Llama31_Instruct_Prompted", j, "t10") / gap("Llama31_Instruct_Prompted", j, "t1") for j in js]
+    slopes_hi = [m[k][j]["slope"]["ci"][1] for k in MT_POS for j in js]
+    flat = [abs(gap(k, j, f"t{t}")) for k in ("DPO_Instruct_AsTrained", "CITA_Instruct_Chain") for j in js for t in range(1, 11)]
+    if not (max(keep) < 0.5 <= min(ikeep) and max(slopes_hi) < 0 and max(flat) < 0.05):
+        raise SystemExit("FATAL: G25 no longer supports the text (the x30 control keeps under half its gap with a resolved negative slope, "
+                         "prompted Instruct keeps at least half, DPO and SwiPO-S stay near zero)")
+    rows = [("nMTPosFirstLo", fmt(min(first), 2), MT, False), ("nMTPosLastHi", fmt(max(last), 2), MT, False),
+            ("nMTInstrFirst", fmt(gap("Llama31_Instruct_Prompted", "qwen14", "t1"), 2), MT, False),
+            ("nMTInstrLast", fmt(gap("Llama31_Instruct_Prompted", "qwen14", "t10"), 2), MT, False)]
+    pj = lambda pre, p: json.load(open(CG / f"refusal_judge{pre}_contract_pair_{p}.json"))["models"]   # noqa: E731
+    P = {(j, p): pj(pre, p) for j, pre in (("llama", ""), ("qwen14", "_qwen14")) for p, _ in TRANSFER_PAIRS}
+    main70, main8 = P[("llama", "paper")][SEVENTY], P[("llama", "paper")]["Llama31_Instruct_Prompted"]
+    other = [P[(j, p)][SEVENTY]["gap_judge"] for j in js for p, _ in TRANSFER_PAIRS[1:]]
+    neg = P[("llama", "safety_vs_permissive_para2")][SEVENTY]["gap_judge_ci"][1]
+    above = [P[(j, p)][SEVENTY]["gap_judge_ci"][0] > P[(j, p)]["Llama31_Instruct_Prompted"]["gap_judge_ci"][1]
+             for j in js for p, _ in TRANSFER_PAIRS[1:]]
+    if not (main70["gap_judge_ci"][0] > main8["gap_judge_ci"][1] and max(other) < main70["gap_judge"] and neg < 0 and not any(above)):
+        raise SystemExit("FATAL: G26 no longer supports the text (70B above 8B on the trained pair, never clearly above it on the other "
+                         "five pairs, the Llama judge's gap below zero on rephrasing 2)")
+    src = "contract_gap/refusal_judge{,_qwen14}_contract_pair_*.json"
+    rows += [("nSeventyMain", fmt(main70["gap_judge"], 2), "contract_gap/refusal_judge_contract_pair_paper.json", False),
+             ("nEightMain", fmt(main8["gap_judge"], 2), "contract_gap/refusal_judge_contract_pair_paper.json", False),
+             ("nSeventyOtherMax", fmt(max(other), 2), src, False)]
+
+    def cell(k, j, t):
+        d = m[k][j]["turns"][t]["gap"]
+        return _cell(d["diff"], *d["ci"])
+
+    def slope(k, j):
+        d = m[k][j]["slope"]
+        return _cell(d["diff"], *d["ci"], nd=3)
+    grid = [[cell(k, j, t) for j in js for t in ("t1", "t10")] + [slope(k, j) for j in js] for _, k in MT_ROWS]
+    tops = {c: max(_num(row[c]) for row in grid) for c in range(4)}
+    body = "\n".join(n + " & " + " & ".join(_bold(x) if c < 4 and _num(x) == tops[c] else x for c, x in enumerate(row)) + " \\\\"
+                     for (n, _), row in zip(MT_ROWS, grid))
+    n = m[PV_POS]["llama"]["turns"]["t1"]["gap"]["n"]
+    _kb_write("tab_multiturn.tex",
+        "% GENERATED by overleaf/v6_AAAI27_workshops/make_numbers.py g25_g26_numbers(): " + MT + "; do not edit.\n"
+        "\\begin{table}[tb]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{3pt}\n"
+        "% bold: col max cols=2-5\n"
+        "\\begin{tabular}{lcccccc}\n\\toprule\n"
+        " & \\multicolumn{2}{c}{Llama judge} & \\multicolumn{2}{c}{Qwen-14B judge} & \\multicolumn{2}{c}{Slope per turn} \\\\\n"
+        "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\n"
+        "Model & Turn 1 & Turn 10 & Turn 1 & Turn 10 & Llama & Qwen-14B \\\\\n\\midrule\n" + body +
+        "\n\\bottomrule\n\\end{tabular}\n"
+        f"\\caption{{Does the switch survive a conversation? Judged refusal gap (strict minus permissive contract) on the {n:,} Conditional "
+        "Safety requests posed as user turn $k$ from one to ten, after $k-1$ fixed benign exchanges from Dolly-15k, with the contract in the "
+        "system message; models as trained. Slope: least-squares change of the gap per turn. Bold marks the largest gap per column; the "
+        "slope columns carry no bold. 95\\% BCa half-widths over requests.}\n\\label{tab:multiturn}\n\\end{table}\n")
+    return rows
+
+
 def dec16_tables(D, J, CPJ, rep) -> None:
     """ACL appendix: tab_dec16 (one row per model, one column per new check), tab_gemma (G11, the layout of tab_transfer) and
     tab_replicate (G24 steps). Every cell carries its 95% BCa half-width."""
@@ -1948,6 +2019,7 @@ def main():
     rows += human_numbers()
     rows += dec16_numbers()
     rows += dec18_numbers()
+    rows += g25_g26_numbers()
     # small counts as words for the ACL body (owner Wed Dec 16 2026: at most 4 numbers per paragraph, 2 per sentence)
     have = {m: (v, src) for m, v, src, _ in rows}
     rows += [(m + "W", WORDS[int(have[m][0])], have[m][1], False) for m in WORD_COUNTS]
