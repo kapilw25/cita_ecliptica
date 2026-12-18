@@ -26,7 +26,7 @@ PST = dt.timezone(dt.timedelta(hours=-8))
 
 
 def when(t):
-    return f"{t.astimezone(PST):%a %-I:%M %p} PST / {t:%H:%M} UTC"
+    return f"{t.astimezone(PST):%a %-I:%M %p} PST"   # owner Fri Dec 18 2026: PST only, no UTC
 
 
 def span(a, b):
@@ -51,7 +51,7 @@ def main():
     done, failed = any("g25.done" in x for x in flags), any("g25.failed" in x for x in flags)
     nums = [x for x in flags if x.isdigit()]
     judges_done, gen_done = (nums + ["0", "0"])[0] != "0", (nums + ["0", "0"])[1] != "0"
-    rows, lane_ends = [("Setup: envs, Llama copy, downloads", "done", "Fri 1:03 AM PST / 09:03 UTC")], []
+    rows, lane_ends = [("Setup: envs, Llama copy, downloads", "done", "Fri 1:03 AM PST")], []
     for i, (name, n) in enumerate(LANES):
         lines = sec.get(f"lane{i}", [])
         secs = [int(re.search(r"(\d+)s", x).group(1)) for x in lines if x.startswith("answered in")]
@@ -94,7 +94,7 @@ def main():
         rows.append(("RUN", "FAILED: see logs/g25_*.log", "fixing; self-stop paused with /root/autostop_hold"))
     gpu = (sec.get("gpu") or ["unknown"])[0]
     hours = (now - START).total_seconds() / 3600
-    foot = f"GPU {gpu} | {hours:.1f} h since 08:43 UTC | ${hours * RATE:.2f} spent of ${BUDGET:.0f} at ${RATE}/hr"
+    foot = f"GPU {gpu} | {hours:.1f} h since 12:43 AM PST | ${hours * RATE:.2f} spent of ${BUDGET:.0f} at ${RATE}/hr"
     F = "/usr/share/fonts/truetype/dejavu/DejaVuSans{}.ttf"
     T, fb, f = (ImageFont.truetype(F.format(s), n) for s, n in (("-Bold", 24), ("-Bold", 18), ("", 17)))
     W, H = 1700, 140 + 50 * len(rows) + 60
@@ -113,7 +113,7 @@ def main():
     d.text((30, H - 55), foot, font=fb, fill="#1d2b33")
     im.save(ap.parse_args().out)
     phase = "FAILED" if failed else "done" if done else "judging" if gen_done else "generating"
-    print(f"G25 {now:%H:%M} UTC: {phase}; ETA {rows[-1][2] if not failed else 'paused'}; {foot}")
+    print(f"G25 {now.astimezone(PST):%-I:%M %p} PST: {phase}; ETA {rows[-1][2] if not failed else 'paused'}; {foot}")
 
 
 if __name__ == "__main__":
