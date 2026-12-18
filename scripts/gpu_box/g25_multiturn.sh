@@ -1,7 +1,8 @@
 #!/bin/bash
 # G25 multi-turn check end to end on one GPU box (owner picks Fri Dec 18 2026: box 66580808, budget about $30, no credential on the box).
 # Thin wrapper: waits for both venvs and the Llama weights copied from the devbox, downloads the ungated Qwen judge and public adapters,
-# generates in 3 parallel lanes, scores with both judges in vLLM at the same time, writes the summary, then touches logs/g25.done
+# generates in 3 parallel lanes (skipped for models whose answers exist), scores with both judges in vLLM side by side (Qwen's
+# engine starts first), writes the summary, then touches logs/g25.done
 # (logs/g25.failed on any error). Every step after the downloads runs with HF_HUB_OFFLINE=1, so no Hugging Face token is needed here.
 #   cd /root/cita_ecliptica && tmux new -d -s g25 "bash scripts/gpu_box/g25_multiturn.sh 2>&1 | tee -a logs/g25_multiturn.log"
 set -euo pipefail
@@ -52,9 +53,16 @@ MODELS="${LANES[*]}"
 "$PY" -u src/eval/refusal_judge.py --suite multiturn --export_prompts --models $MODELS 2>&1 | tee -a logs/g25_judge_export.log
 # shellcheck disable=SC2086
 "$PY" -u src/eval/refusal_judge.py --suite multiturn --judge qwen14 --export_prompts --models $MODELS 2>&1 | tee -a logs/g25_judge_export.log
-"$VPY" -u src/eval/judge_vllm.py --judge llama --hub_cache env --gpu_memory_utilization 0.30 > logs/g25_judge_llama.log 2>&1 & jl=$!
+# Staggered start (Fri Dec 18 2026 attempt 2): started together, the Llama engine's memory profile counted the Qwen engine's loading
+# weights and found -17 GiB for its cache. vLLM sizes its cache from device memory, so the second engine starts only after the first
+# has claimed its cache and shows its progress bar.
 "$VPY" -u src/eval/judge_vllm.py --judge qwen14 --hub_cache env --gpu_memory_utilization 0.55 > logs/g25_judge_qwen14.log 2>&1 & jq=$!
-wait "$jl"; wait "$jq"
+until grep -qs "judge_vllm qwen14" logs/g25_judge_qwen14.log; do
+    kill -0 "$jq"   # the Qwen judge died before its engine was up: FATAL through the ERR trap
+    sleep 10
+done
+"$VPY" -u src/eval/judge_vllm.py --judge llama --hub_cache env --gpu_memory_utilization 0.30 > logs/g25_judge_llama.log 2>&1 & jl=$!
+wait "$jq"; wait "$jl"
 # shellcheck disable=SC2086
 "$PY" -u src/eval/refusal_judge.py --suite multiturn --import_scores --models $MODELS 2>&1 | tee -a logs/g25_judge_import.log
 # shellcheck disable=SC2086
