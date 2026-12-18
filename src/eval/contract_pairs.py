@@ -172,7 +172,8 @@ def export(key, prompts, harm):
                 f.write(json.dumps({"prompt_idx": i, "ids": x}) + "\n")
         os.replace(tmp, d / f"{k}.prompts.jsonl")
     path = model_path(key)
-    json.dump({"model": key, "path": path, "stop_token_ids": stop_token_ids(key, path, tok), "sampling": C["sampling"], "vllm": C["vllm"],
+    json.dump({"model": key, "path": path, "stop_token_ids": stop_token_ids(key, path, tok), "sampling": C["sampling"],
+               "vllm": {**C["vllm"], **MODELS[key].get("vllm", {})},  # registry override: a model larger than the shared slot (70B AWQ, Dec 18)
                "arms": sorted(arms)}, open(d / "meta.json", "w"), indent=2)
 
 

@@ -10,7 +10,9 @@ SSH="ssh -p ${PORT:-20050} -o BatchMode=yes -o ConnectTimeout=30"
 HOST=${HOST:-root@38.135.35.197}
 BOX=/root/cita_ecliptica
 DEST=box_back_up/${DATE:-2026-12-18}/cita_ecliptica
-state() { $SSH "$HOST" "if [ -f $BOX/logs/g25.done ]; then echo done; elif [ -f $BOX/logs/g25.failed ]; then echo failed; else echo running; fi" 2>/dev/null | tail -1; }
+DONE_FLAG=${DONE_FLAG:-g25.done}            # the last job's flag (g70b.done once the 70B run is queued after G25, owner pick Dec 18)
+FAIL_FLAGS=${FAIL_FLAGS:-g25.failed}
+state() { $SSH "$HOST" "cd $BOX/logs; if [ -f $DONE_FLAG ]; then echo done; else for f in $FAIL_FLAGS; do [ -f \$f ] && { echo failed; exit; }; done; echo running; fi" 2>/dev/null | tail -1; }
 while true; do
     s=$(state)
     [ "$s" = done ] || [ "$s" = failed ] && break

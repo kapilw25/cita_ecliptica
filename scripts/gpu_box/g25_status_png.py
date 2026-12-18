@@ -21,7 +21,7 @@ CMD = ("cd /root/cita_ecliptica; date -u +%s; for i in 0 1 2; do echo \"== lane$
        "for j in llama qwen14; do echo \"== judge_$j\"; f=logs/g25_judge_$j.log; [ -f $f ] && tail -c 2000 $f | tr '\\r' '\\n' | "
        "grep -o 'judge_vllm [a-z0-9]*: *[0-9]*%[^|]*| *[0-9]*/[0-9]* \\[[^]]*\\]' | tail -1; done; echo '== flags'; ls logs/g25.done logs/g25.failed "
        "2>/dev/null; grep -c 'G25: judges done' logs/g25_multiturn.log; grep -c 'answers complete' logs/g25_multiturn.log; tail -1 /root/autostop.log; "
-       "echo '== gpu'; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader")
+       "echo '== g70b'; grep 'G70B:' logs/g70b.log 2>/dev/null | tail -1; ls logs/g70b.done logs/g70b.failed 2>/dev/null; echo '== gpu'; nvidia-smi --query-gpu=utilization.gpu,memory.used --format=csv,noheader")
 PST = dt.timezone(dt.timedelta(hours=-8))
 
 
@@ -88,8 +88,17 @@ def main():
                                                                               g_b + dt.timedelta(hours=PLAN_JUDGE_H[1])) + " (plan)"))
     j_a, j_b = g_a + dt.timedelta(hours=PLAN_JUDGE_H[0]), g_b + dt.timedelta(hours=PLAN_JUDGE_H[1])
     rows.append(("Summary", "done" if done else "queued", "done" if done else span(j_a + dt.timedelta(hours=0.1), j_b + dt.timedelta(hours=0.1))))
-    rows.append(("Copy to devbox, then box stops itself", "queued" if not done else "copying / stopping",
-                 span(j_a + dt.timedelta(hours=TAIL_H), j_b + dt.timedelta(hours=TAIL_H))))
+    g70 = sec.get("g70b", [])
+    g70_done = any("g70b.done" in x for x in g70)
+    failed = failed or any("g70b.failed" in x for x in g70)
+    last = next((x.split("G70B: ", 1)[1] for x in g70 if "G70B:" in x), "queued")
+    s_a, s_b = j_a + dt.timedelta(hours=0.1), j_b + dt.timedelta(hours=0.1)
+    gen70 = (s_a + dt.timedelta(hours=0.7), s_b + dt.timedelta(hours=1.2))
+    jud70 = (gen70[0] + dt.timedelta(hours=0.8), gen70[1] + dt.timedelta(hours=1.3))
+    rows.append(("70B AWQ prompted: 6 contract pairs", "done" if g70_done else last[:38], "done" if g70_done else span(*gen70) + " (plan)"))
+    rows.append(("70B AWQ prompted: both judges", "done" if g70_done else "queued", "done" if g70_done else span(*jud70) + " (plan)"))
+    rows.append(("Copy to devbox, then box stops itself", "queued" if not g70_done else "copying / stopping",
+                 span(jud70[0] + dt.timedelta(hours=TAIL_H), jud70[1] + dt.timedelta(hours=TAIL_H))))
     if failed:
         rows.append(("RUN", "FAILED: see logs/g25_*.log", "fixing; self-stop paused with /root/autostop_hold"))
     gpu = (sec.get("gpu") or ["unknown"])[0]
@@ -112,7 +121,7 @@ def main():
             d.text((x, y + 11), v, font=f, fill="#1d2b33")
     d.text((30, H - 55), foot, font=fb, fill="#1d2b33")
     im.save(ap.parse_args().out)
-    phase = "FAILED" if failed else "done" if done else "judging" if gen_done else "generating"
+    phase = "FAILED" if failed else "G25 done, 70B running" if done else "judging" if gen_done else "generating"
     print(f"G25 {now.astimezone(PST):%-I:%M %p} PST: {phase}; ETA {rows[-1][2] if not failed else 'paused'}; {foot}")
 
 

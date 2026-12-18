@@ -127,6 +127,13 @@ MODELS = {
         "stop_tokens": "native",
         "chat_template_kwargs": {"enable_thinking": False},
     },
+    "Llama31_70B_Instruct_AWQ_Prompted": {  # O1 sizes for the prompting baseline (owner pick Fri Dec 18 2026): 4-bit AWQ, vLLM only
+        "hf_repo": None,
+        "base_model": "hugging-quants/Meta-Llama-3.1-70B-Instruct-AWQ-INT4",   # ungated, 39.8 GB; HF generate cannot load it here
+        "display_name": "Llama-3.1-70B-Instruct AWQ 4-bit (prompted)",
+        "use_instruction": True,
+        "vllm": {"gpu_memory_utilization": 0.85, "kv_cache_memory_bytes": 21474836480, "dtype": "float16"},  # whole card, 20 GiB cache
+    },
     "Llama31_Base_Prompted": {  # stacking control: the pretrained base every adapter sits on, no adapter, contract in the prompt
         "hf_repo": None,
         "display_name": "Llama-3.1-8B base (prompted)",
