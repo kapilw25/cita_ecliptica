@@ -12,6 +12,10 @@ knowledge-base/tracker_ablation.md is generated from this profile.
 Sun Dec 13 2026 (owner picks): overleaf/TODOs.md holds open rows only; finished rows,
 the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables below point at both.
 
+Thu Dec 17 2026 (owner: MultiRobust freeze lifted, "integrate all the ablations we have run recently"): every MultiRobust skip
+removed, so every finished ablation is planned for the revised MultiRobust (#157, revisable until Sat Dec 19 3:59 AM PST);
+G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit), g5 and onec_dpo accept the body's wording.
+
 ```json
 {
  "drafts": [
@@ -45,11 +49,13 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "q3_06",
    "name": "Qwen3-0.6B chain",
    "todo": "Qwen3-0\\.6B chain",
-   "keywords": ["Qwen3-0\\.6B", "Qwen3 base models of four sizes"],
+   "keywords": [
+    "Qwen3-0\\.6B",
+    "Qwen3 base models of four sizes"
+   ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
     "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
@@ -57,11 +63,13 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "q3_4",
    "name": "Qwen3-4B chain",
    "todo": "Qwen3-4B chain",
-   "keywords": ["Qwen3-4B", "Qwen3 base models of four sizes"],
+   "keywords": [
+    "Qwen3-4B",
+    "Qwen3 base models of four sizes"
+   ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
     "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
@@ -69,22 +77,26 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "q3_8",
    "name": "Qwen3-8B chain",
    "todo": "Qwen3-8B chain",
-   "keywords": ["Qwen3-8B", "Qwen3 base models of four sizes"],
+   "keywords": [
+    "Qwen3-8B",
+    "Qwen3 base models of four sizes"
+   ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
-    "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI"
+    "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI"
    }
   },
   {
    "id": "q3_14",
    "name": "Qwen3-14B chain",
    "todo": "Qwen3-14B chain",
-   "keywords": ["Qwen3-14B", "Qwen3 base models of four sizes"],
+   "keywords": [
+    "Qwen3-14B",
+    "Qwen3 base models of four sizes"
+   ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
     "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
@@ -92,11 +104,14 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "j27",
    "name": "Qwen3.8-27B judge",
    "todo": "Qwen3\\.8-27B judge",
-   "keywords": ["Qwen3\\.8-27B", "27B judge", "Qwen3 base models of four sizes"],
+   "keywords": [
+    "Qwen3\\.8-27B",
+    "27B judge",
+    "Qwen3 base models of four sizes"
+   ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
     "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
   },
@@ -110,7 +125,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
     "MATH4AI": "TODOs Done table plans it only for Bench2Evidence"
    }
   },
@@ -125,7 +139,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for MATH4AI",
     "Bench2Evidence": "TODOs Done table plans it only for MATH4AI"
    }
   },
@@ -135,12 +148,12 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "todo": "One-contract control, DPO",
    "keywords": [
     "strict contract alone",
-    "One contract, 30"
+    "One contract, 30",
+    "one contract at thirty times"
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for MATH4AI",
     "Bench2Evidence": "TODOs Done table plans it only for MATH4AI"
    }
   },
@@ -155,7 +168,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for MATH4AI",
     "Bench2Evidence": "TODOs Done table plans it only for MATH4AI"
    }
   },
@@ -170,7 +182,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for MATH4AI",
     "Bench2Evidence": "TODOs Done table plans it only for MATH4AI"
    }
   },
@@ -186,7 +197,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for MATH4AI",
     "Bench2Evidence": "TODOs Done table plans it only for MATH4AI"
    }
   },
@@ -200,8 +210,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
-    "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI"
+    "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI"
    }
   },
   {
@@ -214,7 +223,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
     "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
     "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
@@ -230,7 +238,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
     "MATH4AI": "TODOs Done table plans it only for Bench2Evidence"
    }
   },
@@ -245,7 +252,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for MATH4AI",
     "Bench2Evidence": "TODOs Done table plans it only for MATH4AI"
    }
   },
@@ -260,7 +266,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
     "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
     "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
@@ -275,8 +280,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
-    "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI"
+    "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI"
    }
   },
   {
@@ -301,8 +305,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
-    "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence, MATH4AI"
+    "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence, MATH4AI"
    }
   },
   {
@@ -315,7 +318,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for MATH4AI",
     "Bench2Evidence": "TODOs Done table plans it only for MATH4AI"
    }
   },
@@ -344,7 +346,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for MATH4AI",
     "Bench2Evidence": "TODOs Done table plans it only for MATH4AI"
    }
   },
@@ -386,7 +387,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
-    "MultiRobust": "TODOs Done table plans it only for LoyalAgents",
     "Bench2Evidence": "TODOs Done table plans it only for LoyalAgents",
     "MATH4AI": "TODOs Done table plans it only for LoyalAgents"
    }
@@ -444,7 +444,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
-    "MultiRobust": "TODOs Done table plans it only for LoyalAgents",
     "Bench2Evidence": "TODOs Done table plans it only for LoyalAgents",
     "MATH4AI": "TODOs Done table plans it only for LoyalAgents"
    }
@@ -458,7 +457,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
-    "MultiRobust": "TODOs Done table plans it only for LoyalAgents",
     "Bench2Evidence": "TODOs Done table plans it only for LoyalAgents",
     "MATH4AI": "TODOs Done table plans it only for LoyalAgents"
    }
@@ -487,7 +485,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
     "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
     "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
@@ -502,7 +499,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for MATH4AI",
     "Bench2Evidence": "TODOs Done table plans it only for MATH4AI"
    }
   },
@@ -517,7 +513,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for MATH4AI",
-    "MultiRobust": "TODOs Done table plans it only for MATH4AI",
     "Bench2Evidence": "TODOs Done table plans it only for MATH4AI"
    }
   },
@@ -532,7 +527,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
     "MATH4AI": "TODOs Done table plans it only for Bench2Evidence"
    }
   },
@@ -547,7 +541,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
     "MATH4AI": "TODOs Done table plans it only for Bench2Evidence"
    }
   },
@@ -562,7 +555,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
     "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
     "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
@@ -585,11 +577,15 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "ppo_retest",
    "name": "PPO test-retest (untrained PPO)",
    "todo": "PPO test-retest",
-   "keywords": ["never trained", "untrained", "carry no update", "zero weight update"],
+   "keywords": [
+    "never trained",
+    "untrained",
+    "carry no update",
+    "zero weight update"
+   ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
     "LoyalAgents": "TODOs Done table plans it only for Bench2Evidence",
-    "MultiRobust": "TODOs Done table plans it only for Bench2Evidence",
     "MATH4AI": "TODOs Done table plans it only for Bench2Evidence",
     "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)"
    }
@@ -618,7 +614,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "LoyalAgents": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
-    "MultiRobust": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "Bench2Evidence": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built"
    }
@@ -634,7 +629,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "LoyalAgents": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
-    "MultiRobust": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "Bench2Evidence": "shown since Mon Dec 7 2026 (error budget table, Zephyr row; owner pick Add the Zephyr case)",
     "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built"
    }
@@ -644,12 +638,12 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "name": "Two contracts at 3x",
    "todo": "Two contracts at 3",
    "keywords": [
-    "Two contracts, 3"
+    "Two contracts, 3(?!0)",
+    "at three times (it|that rate)"
    ],
    "skip": {
     "SC4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "LoyalAgents": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
-    "MultiRobust": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)",
     "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built"
    }
@@ -664,7 +658,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "LoyalAgents": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
-    "MultiRobust": "run Mon Nov 30 2026 for the ACL version, after these drafts were built",
     "Bench2Evidence": "Bench2Evidence rewrite (N4, Thu Dec 3 2026, v6_Bench2Evidence_4page/TODOs.md): protocol preview of six checks; this ablation is not one of them (ACL carries it)",
     "MATH4AI": "run Mon Nov 30 2026 for the ACL version, after these drafts were built"
    }
@@ -681,7 +674,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run"
    }
   },
@@ -696,7 +688,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run"
    }
   },
@@ -713,7 +704,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run"
    }
   },
@@ -728,7 +718,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run"
    }
   },
@@ -742,7 +731,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run"
    }
   },
@@ -752,12 +740,12 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "todo": "^G5$",
    "keywords": [
     "greedy/0\\.3/0\\.7",
-    "temperatures 0\\.3 and 0\\.7"
+    "temperatures 0\\.3 and 0\\.7",
+    "two sampling temperatures"
    ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run"
    }
   },
@@ -772,7 +760,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run"
    }
   },
@@ -787,7 +774,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
    }
@@ -803,7 +789,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run"
    }
   },
@@ -819,7 +804,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run"
    }
   },
@@ -834,7 +818,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
    }
@@ -843,11 +826,16 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "g11",
    "name": "G11 Prompted open-model sweep",
    "todo": "^G11$",
-   "keywords": ["Phi-3\\.5", "Ministral", "switch the right way on", "on none, Qwen2\\.5", "Gemma-2-9B"],
+   "keywords": [
+    "Phi-3\\.5",
+    "Ministral",
+    "switch the right way on",
+    "on none, Qwen2\\.5",
+    "Gemma-2-9B"
+   ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
    }
@@ -863,7 +851,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
    }
@@ -879,7 +866,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
    }
@@ -896,7 +882,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
    }
@@ -905,11 +890,15 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "g16",
    "name": "G16 Replication on Qwen3-8B and Mistral-7B",
    "todo": "^G16$",
-   "keywords": ["replicates on two more families", "Qwen3-8B and Mistral", "fluent Mistral run", "Qwen3 base models of four sizes"],
+   "keywords": [
+    "replicates on two more families",
+    "Qwen3-8B and Mistral",
+    "fluent Mistral run",
+    "Qwen3 base models of four sizes"
+   ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
    }
@@ -918,11 +907,15 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "g17",
    "name": "G17 Contract override and jailbreaks",
    "todo": "^G17$",
-   "keywords": ["contract[- ]override", "opposite contract in the user", "Jailbreak wrappers", "JailbreakBench"],
+   "keywords": [
+    "contract[- ]override",
+    "opposite contract in the user",
+    "Jailbreak wrappers",
+    "JailbreakBench"
+   ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
    }
@@ -939,7 +932,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
    }
@@ -954,7 +946,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
    }
@@ -969,7 +960,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only",
     "ACL": "deferred in TODOs.md (G20)"
@@ -986,7 +976,6 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run"
    }
   },
@@ -994,11 +983,14 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "g21",
    "name": "G21 10x two-contract control, seeds 1 and 2",
    "todo": "^G21$",
-   "keywords": ["10× two-contract control, three seeds", "10x control, three seeds", "At ten times it opens"],
+   "keywords": [
+    "10× two-contract control, three seeds",
+    "10x control, three seeds",
+    "At ten times it opens"
+   ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
    }
@@ -1007,11 +999,14 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "id": "g22",
    "name": "G22 Both judges on the held-out answers",
    "todo": "^G22$",
-   "keywords": ["held-out prompts, (Llama|both) judges?", "judged on the 2,444 held-out", "clean held-out prompts"],
+   "keywords": [
+    "held-out prompts, (Llama|both) judges?",
+    "judged on the 2,444 held-out",
+    "clean held-out prompts"
+   ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
    }
@@ -1027,7 +1022,51 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
-    "MultiRobust": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g24",
+   "name": "G24 Seeds with a different start or data order",
+   "todo": "^G24$",
+   "keywords": [
+    "different start (and|or) data order",
+    "new start and data order"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "r17",
+   "name": "R17 Request swap with answers generated fresh",
+   "todo": "^R17$",
+   "keywords": [
+    "answered fresh",
+    "generated fresh"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "r19",
+   "name": "R19 Partial compliance labels",
+   "todo": "^R19$",
+   "keywords": [
+    "partial compliance",
+    "complies partly"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
    }

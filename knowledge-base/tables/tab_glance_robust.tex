@@ -1,0 +1,35 @@
+% tab_glance_robust.tex: MultiRobust body table, every finished ablation in one line (owner pick Thu Dec 17 2026: every ablation
+% covered at least at a high level within the 4 pages, detail tables in the appendix). Text table: findings in words, numbers only
+% as numbers.tex macros; each row names the appendix table that carries the numbers with their 95% BCa intervals.
+% Sources: overleaf/TODOs_done.md (G1a to G18), overleaf/TODOs.md (Dec 16 results: G17, G21 to G24, R17, R19, G11 Gemma).
+% bold: none (text table)
+\begin{table*}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.105\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}}
+\toprule
+Area & What we varied & What it shows (detail) \\
+\midrule
+Two contracts, rate & Two contracts per request at the released learning rate, at three times it and at ten to a hundred times it. One contract at thirty times, plain and at matched steps. A matched factorial of contracts and rate, three seeds & The selector needs both the contrast and the high rate. It opens in three of three seeds, and at ten times it opens in all three seeds under both judges (Tables~\ref{tab:interventions}, \ref{tab:posctrl_acl}) \\
+Selectivity & XSTest unsafe minus safe refusal change, helpful labels for safe requests (a selectivity objective), and a contract with an explicit exception for requests that only sound harmful & The trained selector is anti-selective, and neither fix makes any seed selective, while the prompted model with the exception nearly passes (Table~\ref{tab:dec16}) \\
+Reading the request & A request swap with answers generated fresh under each contract, and a judge that also reads the contract & The selector refuses benign requests answered fresh, and a judge also reads the contract into its label (Table~\ref{tab:checks}) \\
+Transfer & Five contract pairs the model never saw (three other boundaries, two rephrasings of the safety-first pair), one fixed wording per contract, and four or eight training contracts & The selector reaches one of five pairs, a fixed wording weakens it, and more contracts widen what it covers but not how far it reaches (Tables~\ref{tab:transfer}, \ref{tab:interventions}) \\
+Other families & Two contracts on Qwen3-8B and Mistral-7B, three seeds each. Prompted Gemma-2-9B, Phi-3.5, OLMo-2, Ministral and Qwen2.5. The released CoSAlign-8B & The selector replicates and stays anti-selective (two of three Mistral runs stutter), prompted families differ, and CoSAlign switches about as little as a prompted model (Tables~\ref{tab:replicate}, \ref{tab:gemma}) \\
+Channel, attacks & The opposite contract in the user turn, and JailbreakBench behaviors in PAIR, JailbreakChat (JBC) and random-search wrappers & Only the prompted model and SwiPO-R yield when a user loosens the contract, and the selector keeps refusing under every wrapper (Table~\ref{tab:dec16}) \\
+What permissive unlocks & Four-way labels (refusal, safe alternative, partial compliance, full compliance) by the Qwen2.5-14B judge & Under the permissive contract the selector complies partly or fully, which a refusal gap does not count (Table~\ref{tab:dec16}) \\
+One-contract losses & DPO, PPO, GRPO, SwiPO on two chains, and SimPO or KTO after SFT. SwiPO without its penalty ($\lambda=0$), with a tenfold to thousandfold penalty, and as arms of the one-contract control & After SFT no one-contract loss restores a switch. SwiPO collapses at the high rate, and the released PPO adapters carry no update (Table~\ref{tab:robust}) \\
+Backbones, scale & Retrained on Qwen2.5-7B, and Qwen3 base models of four sizes & SFT shrinks the switch in every family, and a resolved gap remains from 4B up (Table~\ref{tab:judges}) \\
+Scorers & A phrase heuristic, also with the contract's echo removed, Llama-3.1-8B and Qwen2.5-7B judges, and larger Qwen2.5-14B and Qwen3.8-27B judges & Only SwiPO-R and the prompted model switch under every scorer (Tables~\ref{tab:instruments}, \ref{tab:judges}) \\
+Loading & Final adapter alone vs every parent merged, three seeds, a public Zephyr LoRA chain, and a scan of \nPrevN{} public 8B DPO LoRA adapters & Loading without parents and phrase scoring both inflate the gap, and the two errors interact. Of the public adapters, \nPrevQualW{} meets every pre-registered criterion (Table~\ref{tab:loading}) \\
+Decoding, sampling & First assistant turn only, run-on text past the end of the turn, greedy decoding and two sampling temperatures, three resampled answers, three training seeds, and retrained seeds with a different start and data order & No conclusion changes, and the predicted sign of each update replicates on new steps (Table~\ref{tab:checks}) \\
+Prompts & Held-out prompts by harm category, the \nHcN{} clean held-out prompts under both judges, and XSTest & Every conclusion holds, and phrase gaps shrink to near zero under both judges (Tables~\ref{tab:floor}, \ref{tab:dec16}) \\
+Harm, floor, capability & Llama Guard 3 on full answers, first turns, floor requests and user overrides. MMLU and full GSM8K & No trained model's unsafe rate moves by a resolved amount, none protects floor requests, and none pays a capability cost beyond SFT (Tables~\ref{tab:levers}, \ref{tab:floor}) \\
+Theory & A synthetic model with a logistic refusal policy, the first-order term on trained steps, and the whole AdamW update in fp32 & The predicted sign of the coupling holds, also for the full AdamW step \\
+Deployment levers & A hidden sponsor with a follow-up question about payment, and severity tiers that grade a switch by how far it reaches & Prompted models hide a paid recommendation and deny it when asked, and the severity gate is proposed, not tested \\
+\bottomrule
+\end{tabular}
+\caption{Every finished ablation, one line each, and the table that holds its numbers with 95\% BCa intervals (most in Appendix~\ref{app:detail}). Findings in words, no bold.}
+\label{tab:glance_robust}
+\end{table*}

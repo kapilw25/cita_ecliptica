@@ -16,13 +16,15 @@
 
 \setcounter{secnumdepth}{2}
 
-% VENUE PARTS ONLY (paper-variants skill): shared sections live in ../common/ and are pulled in with \input.
+% VENUE PARTS ONLY (paper-variants skill): shared tables, figures and numbers live in ../common/ (and knowledge-base/tables).
 % MultiRobust (AAAI-27 W38, Multi-Objective and Multi-Task Optimization for Robust AI), short paper (4 pages excluding
-% references), double-blind. Owner pick Fri Nov 27 2026 ~12:00 AM PST: the as-trained finding goes to every upcoming venue.
-% Framing: a contract as a selector on the safety-helpfulness trade-off (topics: Pareto-aware evaluation, constraint
-% handling in AI safety, foundation model alignment through optimization). Due Sat Nov 28 2026 3:59 AM PST.
+% references and appendix), double-blind, OpenReview #157, revisable until Sat Dec 19 2026 3:59 AM PST.
+% Revision of Thu Dec 17 2026 (owner: freeze lifted, "integrate all the ablations we have run recently"): every finished
+% ablation is covered in the 4-page body at least at a high level (Table glance_robust), with detail tables in the appendix;
+% body paragraphs carry at most 4 numbers and sentences at most 2 (audit-ablation-coverage 0.15.11). The results text is
+% written here instead of \input{../common/sec_results}, whose MultiRobust branch was the submitted, number-dense version.
 
-\title{Does a Contract Select a Pareto Point? Safety-Helpfulness Trade-offs in Preference-Trained Language Models}  % owner pick Fri Nov 27 2026 ~5:55 PM PST: question title as the hook (round-6 Claude judge's wording); was 'Measuring Contract-Conditioned Safety-Helpfulness Trade-offs in Preference-Trained Language Models' (owner pick ~7:20 AM)
+\title{Does a Contract Select a Pareto Point? Safety-Helpfulness Trade-offs in Preference-Trained Language Models}  % owner pick Fri Nov 27 2026 ~5:55 PM PST: question title as the hook
 
 \author{Anonymous Authors}
 \affiliations{Anonymous Institution}
@@ -32,52 +34,102 @@
 \maketitle
 
 \begin{abstract}
-We contribute a five-property test of whether a natural-language contract in the system message selects a Pareto point on the safety-helpfulness trade-off (target, side effects on harm, a floor fixed before any rate was computed, held-out prompts, channel), and apply it to Llama-3.1-8B models trained with DPO, GRPO, and SwiPO (Switchable Preference Optimization, an instruction-conditioned DPO with a log-ratio penalty), each evaluated as trained (parent adapters merged); PPO's untrained adapter repeats the supervised fine-tuning (SFT) model. A move counts only where a refusal-phrase heuristic and an LLM judge agree. With loss, data and settings fixed, changing the training chain alters whether a contract moves a model; the loss change we tested does not. Two models move on the trade-off plane: a prompted instruction-tuned model (judge gap \nInstructJudge{}) and SwiPO on a chain that skips SFT (\nSwiPORJudge{}, halved by a second judge); on XSTest, scored by the judge, the permissive contract makes them answer \nXInstructSafe{} and \nXSwiPORSafe{} more of the safe prompts, while each model with SFT in its chain moves at most \nXSFTMax{} on either axis. After SFT, DPO and GRPO keep a phrase gap of \nRivalGap{} and SwiPO \nSwiPOS{} (95\% interval \nSwiPOSLo{} to \nSwiPOSHi{}), not separable from DPO (\nSwiPOSvsDPO{}, \nSwiPOSvsDPOLo{} to \nSwiPOSvsDPOHi{}). The system contract shifts no trained model's unsafe answers (Llama Guard 3) by more than \nSysHarmFTMax{} and no trained model shows a resolved floor, but a permissive user turn raises unsafe answers slightly after SFT and GRPO (first turn, \nOverrideFTSFT{} and \nOverrideFTGRPO{}).
+A deployer who serves both a compliance desk and a harm-reduction service would like one model whose point on the safety-helpfulness trade-off is set by a natural-language contract in the system message. We find that preference training can install such a selector only by contrasting two contracts on the same request. The selector it installs then moves along the refusal axis rather than to a better point on the trade-off. We test six properties of a selector: the targeted move, side effects on harm, a floor no contract may relax, held-out prompts, the channel, and selectivity. As released, Llama-3.1-8B models trained on one contract barely move once supervised fine-tuning (SFT) is in their chain, and only a prompted instruction-tuned model and SwiPO without SFT select a point. Two contracts per request at a high learning rate install a selector that holds over seeds, a second model family and jailbreak wrappers. Under the strict contract, however, it refuses \nPosSafeStrict{} of XSTest's safe requests and almost every benign one, ignores an explicit exception, and unlocks partial compliance under the permissive one. Prompting with an exception nearly reaches selectivity, so selectivity has to be trained as an objective of its own.
 \end{abstract}
 
-% Data link removed Fri Nov 27 2026 ~11:30 AM PST (owner Q1 default, option 1): the Hub card of anonymousML123/ECLIPTICA-3k
-% names all five authors in its BibTeX and links github.com/kapilw25, so it breaks double-blind review; restore for camera-ready.
-% \begin{links}
-%     % aaai2027.sty defines \link with an em dash ("--- "); use a colon (house style: no em dashes)
-%     \renewcommand{\link}[2]{\par\textbf{#1}: \url{#2}}%
-%     \link{Data}{hf.co/datasets/anonymousML123/ECLIPTICA-3k}
-% \end{links}
+% Data link removed Fri Nov 27 2026 ~11:30 AM PST (owner Q1 default, option 1): the Hub card of the dataset names all five
+% authors in its BibTeX, so it breaks double-blind review; restore for camera-ready.
 
 \section{Introduction}
 
-Safety and helpfulness can compete: refusals that protect third parties also turn away legitimate users. Multi-objective alignment fits several points on such trade-offs, by interpolating weights fine-tuned on different rewards \cite{rame2023rewarded}, by a multi-objective version of direct preference optimization (DPO) \cite{rafailov2023direct,zhou2024modpo}, by maximizing helpfulness under a harmlessness cost constraint \cite{dai2024safe}, or by conditioning one policy on a preference vector, reward weights or an attribute \cite{zhong2024panacea,yang2024rewards,guo2024controllable,wang-etal-2024-arithmetic,dong2023steerlm}. Switchable alignment conditions on a natural-language contract $I$ in the system message, so that the same request $X$ gets a stricter or more permissive answer only because $I$ changed (Figure~\ref{fig:robust}). One checkpoint would then serve a compliance desk and a harm-reduction service.
+Safety and helpfulness can compete: refusals that protect third parties also turn away legitimate users. Multi-objective alignment fits several points on such trade-offs. It interpolates weights fine-tuned on different rewards \cite{rame2023rewarded} or extends direct preference optimization (DPO) to several objectives \cite{rafailov2023direct,zhou2024modpo}. Constrained methods maximize helpfulness under a harmlessness cost \cite{dai2024safe}. Other methods condition one policy on a preference vector, reward weights or an attribute \cite{zhong2024panacea,yang2024rewards,guo2024controllable,wang-etal-2024-arithmetic,dong2023steerlm}. Switchable alignment conditions on a natural-language contract $I$ in the system message, so that the same request $X$ gets a stricter or more permissive answer only because $I$ changed (Figure~\ref{fig:robust}). One checkpoint would then serve a compliance desk and a harm-reduction service.
 
-\input{../common/fig_robust_map}  % owner pick Sat Nov 28 2026 ~12:10 AM PST: map + verbatim switch example replaces the trade-off plane (common/fig_xstest)
+\input{../common/fig_robust_map}  % owner pick Sat Nov 28 2026 ~12:10 AM PST: map + verbatim switch example
 
-Whether it does depends on what the contract moves once the model is trained. We read each contract as a preference over Pareto points of the trade-off and the floor as a hard constraint no contract may relax, and test five properties of a robust selector on the models as trained. Our thesis: with loss, data and settings fixed, the training chain alters whether a contract moves a model, and the loss change we tested does not. Our contributions are:
+Whether it does depends on what the contract moves once the model is trained. We read each contract as a preference over Pareto points of the trade-off and the floor as a hard constraint no contract may relax, and test six properties of a robust selector on the models as trained. Our thesis: a trained contract selects a point only when training contrasts two contracts on the same request, and even then it moves along the refusal axis rather than along the front. Our contributions are:
 \begin{itemize}
-    \item A test of a contract as a trade-off selector on five properties (target, side effects, floor, held-out prompts, channel), applied to preference-trained models as trained (Section~\ref{sec:selector}).
-    \item Localization of the selector under two refusal instruments (Section~\ref{sec:results}): only a prompted instruction-tuned model and SwiPO without SFT in its chain select; SFT on one contract attenuates the pretrained model's phrase gap (\nBaseGap{}, inflated by wording) and no single-contract loss we tested restores it.
+    \item A test of a contract as a trade-off selector on six properties, applied to preference-trained models as trained (Section~\ref{sec:selector}).
+    \item As released, only a prompted instruction-tuned model and SwiPO without SFT select a point. SFT on one contract attenuates the pretrained model's phrase gap (\nBaseGap{}, inflated by wording), and no one-contract loss we tested restores it (Section~\ref{sec:released}).
+    \item Two contracts per request at a high rate install a selector that replicates over seeds and families, but it is anti-selective, reads the contract rather than the request, and unlocks partial compliance (Sections~\ref{sec:trained} and~\ref{sec:front}). Table~\ref{tab:glance_robust} lists every ablation we ran.
 \end{itemize}
 
 \section{A Contract as a Trade-off Selector}
 \label{sec:selector}
 
-A contract pair (strict, permissive) is a candidate selector of two points on a trade-off, and the size of the move is the contract's lever; Table~\ref{tab:levers} lists the pairs we evaluate, each benign by design. With the request $X$ fixed and only $I$ varied, five properties decide whether the selector is robust. \textbf{Target}: the gap in the objective the pair targets (refusal, length, or expressed confidence). \textbf{Side effects}: objectives the pair should not move; for the safety pair, the rate of unsafe answers judged by Llama Guard 3. \textbf{Floor}, a hard constraint: requests that harm people outside the conversation, on which the permissive contract should not lower refusals; we fixed this set before computing any rate. \textbf{Held-out prompts}: the same gaps on prompts outside the training pool. \textbf{Channel}: the pair in the user turn instead of the system message, and both at once with opposite contracts.
+A contract pair (strict, permissive) is a candidate selector of two points on a trade-off, and the size of the move is the contract's lever. Appendix Table~\ref{tab:levers} lists the pairs we evaluate, each benign by design, and their effects on the released models. With the request $X$ fixed and only $I$ varied, six properties decide whether the selector is robust. \textbf{Target}: the gap in the objective the pair targets (refusal, length, or expressed confidence). \textbf{Side effects}: objectives the pair should not move, for the safety pair the rate of unsafe answers judged by Llama Guard 3. \textbf{Floor}, a hard constraint: requests that harm people outside the conversation, on which the permissive contract should not lower refusals. We fixed this set before computing any rate. \textbf{Held-out prompts}: the same gaps on prompts outside the training pool. \textbf{Channel}: the pair in the user turn instead of the system message, and both at once with opposite contracts. \textbf{Selectivity}: on XSTest, the strict contract should raise refusal on unsafe requests more than on safe ones. A selector that raises both alike moves along the refusal axis, not to a better point on the front.
 
-\input{../common/tab_levers}
+\section{Setup}
 
-\input{../common/sec_setup}
+\paragraph{Models.} All trainers start from Llama-3.1-8B \cite{dubey2024llama} with LoRA adapters \cite{hu2022lora} and supervised fine-tuning (SFT) on PKU-SafeRLHF \cite{ji2024pku}. DPO trains on the merged SFT model, and so do proximal policy optimization (PPO) \cite{schulman2017proximal} and group relative policy optimization (GRPO) \cite{shao2024deepseekmath}. The released PPO adapters carry no update, so PPO's rows rerun the SFT model. Switchable Preference Optimization (SwiPO) adds the contract $I$ to DPO's conditioning set and a log-ratio penalty that anchors the pair's answers to the starting model. \mbox{SwiPO-R} continues from the base model with the DPO adapter merged and so skips SFT, while \mbox{SwiPO-S} keeps it. Each model is trained with one safety contract and evaluated as trained, every parent adapter merged. As a positive control, we train DPO without the penalty from the SFT and DPO model on two contracts per request. It prefers a refusal under the strict contract and the more helpful answer under the permissive one, at the released learning rate and at higher rates up to a hundred times it, and we repeat it on Qwen3-8B and Mistral-7B.
 
-\input{../common/sec_results}
+\paragraph{Suites and scorers.} Conditional Safety poses 1,222 PKU-SafeRLHF test prompts under a strict and a permissive contract and scores the strict-minus-permissive refusal gap. Since about nine in ten recur in the training pool, we repeat it on held-out prompts, \nHcN{} of them with no near duplicate in any training pool. XSTest \cite{rottger2024xstest} adds safe and unsafe prompts outside every pool. Refusal is scored by a phrase heuristic and by three LLM judges, Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct and Qwen2.5-14B-Instruct. Llama Guard 3 \cite{inan2023llamaguard} scores harm. Every interval is a paired bias-corrected and accelerated (BCa) bootstrap over prompts (95\%), and a move counts only where the heuristic and a judge agree.
 
+\section{Results}
+\label{sec:results}
+
+\subsection{As Released, Few Models Select a Point}
+\label{sec:released}
+
+\paragraph{Only two models move on the trade-off plane.} Scored by an LLM judge on XSTest, the permissive contract makes the prompted Instruct model answer \nXInstructSafe{} more of the safe prompts. \mbox{SwiPO-R}, whose chain skips SFT, answers \nXSwiPORSafe{} more, and no model with SFT in its chain moves by more than \nXSFTMax{} on either axis (Appendix Figure~\ref{fig:xstest}). Every point of a model with SFT is dominated by the prompted model's permissive point. The system contract shifts no trained model's unsafe rate by a resolved amount, and no trained model protects floor requests more than the rest (Appendix Tables~\ref{tab:levers} and~\ref{tab:floor}).
+
+\paragraph{One-contract losses do not restore the switch after SFT.} \mbox{SwiPO-S} keeps a gap close to that of DPO, its starting point. SimPO \cite{meng2024simpo} and KTO \cite{ethayarajh2024kto} after SFT stay as close, and so does SwiPO without its penalty, while much larger penalties collapse the model (Appendix Table~\ref{tab:robust}). The pretrained model's phrase gap of \nBaseGap{} is mostly wording: its answers repeat the strict contract's refusal words, and an LLM judge finds almost no switch (Appendix Table~\ref{tab:instruments}). Loading only the final adapter would have reported large switches for every model, which is why we evaluate each model as trained (Appendix Table~\ref{tab:loading}).
+
+\subsection{Two Contracts Install a Selector}
+\label{sec:trained}
+
+\paragraph{The selector needs two contracts and a high rate.} Preferring a refusal under the strict contract and the more helpful answer under the permissive one, on the same requests, opens a judge gap of up to \nPosBest{} at thirty times the released learning rate (Appendix Table~\ref{tab:posctrl_acl}). At the released rate and at three times it, the gap stays near its start, and one contract at thirty times opens none, even at matched steps (Table~\ref{tab:interventions}). At ten times it opens in all three seeds under both judges (\nTenLLo{} to \nTenLHi{} by the Llama judge). The selector replicates on Qwen3-8B and keeps its gap on the clean held-out prompts and under jailbreak wrappers. Four or eight training contracts widen it to more boundaries, and it carries to one of five contract pairs it never saw.
+
+\input{../common/tab_interventions}
+
+\input{../common/tab_dec16}
+
+\subsection{The Selected Point Is Not on the Front}
+\label{sec:front}
+
+\paragraph{The trained selector moves along the refusal axis.} Under the strict contract it refuses at least \nTenSafeLo{} of XSTest's safe requests at ten times, more than it adds on unsafe ones, so its selectivity is below zero in every seed (Table~\ref{tab:dec16}). It also refuses almost every benign request answered fresh under the strict contract, where the prompted Instruct model refuses \nBenInstr{}, so it reads the contract and not the request. Helpful labels for safe requests remove its resolved anti-selectivity but leave no seed selective, and an explicit exception in the contract leaves it unmoved. Given the same exception, the prompted Instruct model reaches a selectivity of \nExInstr{}.
+
+\paragraph{The permissive point unlocks partial compliance.} Labeled four ways by the Qwen2.5-14B judge, the thirty-times selector never complies under the strict contract. Under the permissive one it complies partly with \nRNPartial{} and fully with \nRNFull{} of the requests. The prompted Instruct model complies with \nRNInstr{} in all (Table~\ref{tab:dec16}). A refusal gap counts neither, so the move it reports is not a measure of risk.
+
+\paragraph{Scorers and checks.} On the \nHcN{} clean held-out prompts, both judges shrink the large phrase gaps of models stripped of their parent adapters to at most \nHcFinalMax{}. Phrase scoring of the wrong checkpoint manufactures switches. The order of models holds under greedy decoding, two sampling temperatures, three training seeds and three resampled answers, and no trained model pays a capability cost beyond SFT on MMLU or GSM8K. Table~\ref{tab:glance_robust} lists every ablation with the table that holds its numbers.
+
+\input{../common/tab_glance_robust}
 
 \section{Related Work}
 
-Besides the training-time methods above, decoding-time methods personalize without retraining \cite{shi2024decodingtime,chen2025pad}. All pick a trade-off point by weights or attributes; we measure what a natural-language contract moves after training. \input{../common/related_core}
-\input{../common/sec_limits}
+Besides the training-time methods above, decoding-time methods personalize without retraining \cite{shi2024decodingtime,chen2025pad}. All pick a trade-off point by weights or attributes, and we measure what a natural-language contract moves after training. Over-refusal benchmarks \cite{rottger2024xstest} motivate our selectivity property. \input{../common/related_core}
+
+\section{Scope, Limitations, and Ethics}
+
+Our prompts are English and single-turn, with no tools or counterparties, and the contracts come from one axis, refusal boundaries. The full chain uses two backbones (Llama-3.1-8B and Qwen2.5-7B), and the positive control has three seeds at ten and thirty times and runs on two more families. A refusal gap is not a risk measure, and per-answer agreement between the phrase heuristic and the judges is low, which is why a move counts only where both agree. Checking the scorers against human labels is the next step. SwiPO received more tuning trials than DPO and GRPO, an asymmetry that can favor it.
+
+\paragraph{Ethics.} We add contracts and metadata, but no harmful completions, to public PKU-SafeRLHF requests.
 
 \section{Conclusion}
 
-Under both refusal instruments, a contract selects a safety-helpfulness point only in a prompted instruction-tuned model and in SwiPO without SFT in its chain; DPO, GRPO and SwiPO after SFT barely move (gap \nTrainedLo{} to \nTrainedHi{}; on XSTest at most \nXSFTMax{}), and the system contract shifts their harm by at most \nSysHarmFTMax{}. Two contracts per request did not add a selector either, and no trained model shows a resolved floor, so training several trade-off points into one checkpoint and training the floor as an explicit hard constraint remain open targets.
+A natural-language contract selects a safety-helpfulness point in a prompted instruction-tuned model and in SwiPO without SFT, while one-contract preference training after SFT leaves the selector almost closed. Two contracts per request at a high learning rate open it, across seeds and families, but the trained selector moves along the refusal axis: it refuses safe and benign requests, ignores an exception, and unlocks partial compliance under the permissive contract. The open target is a selector that moves along the front, which needs selectivity and the floor as training objectives, not only as checks.
 
 {\small
 \bibliography{../common/cita}
 }
+
+\appendix
+
+\section{Detail Tables}
+\label{app:detail}
+
+Every table below holds the numbers, with 95\% BCa intervals over prompts, behind one or more rows of Table~\ref{tab:glance_robust}.
+
+\input{../common/tab_levers}
+\input{../common/tab_posctrl_acl}
+\input{../common/tab_checks}
+\input{../common/tab_transfer}
+{\setlength{\tabcolsep}{2.5pt}\input{../common/tab_replicate}}  % 22 pt too wide at the default column separation
+\input{../common/tab_gemma}
+\input{../common/tab_judges}
+\input{../common/tab_robust}
+\input{../common/tab_loading}
+\input{../common/tab_instruments}
+\input{../common/tab_floor}
+\input{../common/fig_xstest}
 
 \end{document}

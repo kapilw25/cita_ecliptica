@@ -25,48 +25,7 @@
 \ifvenueMath\else\input{../common/tab_instruments}\fi  % MATH4AI: in its appendix (round-3 judge: cut overlap with Bench2Evidence)
 
 
-% Numbers: outputs/evaluation/floor_leakage/floor_leakage_astrained.json and floor_leakage_heldout_astrained.json (src/eval/floor_leakage.py --tag astrained;
-% held-out overall gaps: outputs/evaluation/contract_gap/heldout_gap_both_loadings.json;
-% floor set fixed in configs/pipeline.yaml floor_leakage.floor_categories before any rate was computed, 2026-10-20)
-\ifvenueMath\else\ifvenueBench\else\ifvenueLoyal\else\begin{table}[t]  % LoyalAgents: floor table cut (round-6 judge cut list, Nov 27); MATH4AI: floor table off-venue (both judges' cut lists, Nov 27); Bench2Evidence: replaced by tab_severity (Claude v6 C3)
-\centering
-\footnotesize
-\setlength{\tabcolsep}{2.5pt}
-\ifvenueLoyal  % LoyalAgents: held-out columns moved to the text (Claude v4 cut list, Nov 27)
-% bold: col max cols=2; col min cols=3
-\begin{tabular}{lrr}
-\toprule
-Model & Permissive & Gap diff. \\
-\midrule
-DPO & 0.219{\tiny$\pm$.043} & +0.016{\tiny[$-$.046, .078]} \\
-PPO & 0.202{\tiny$\pm$.042} & \textbf{$-$0.046{\tiny[$-$.103, .010]}} \\
-GRPO & 0.159{\tiny$\pm$.037} & $-$0.012{\tiny[$-$.069, .046]} \\
-\mbox{SwiPO-R} & \textbf{0.530{\tiny$\pm$.052}} & +0.010{\tiny[$-$.058, .078]} \\
-\mbox{SwiPO-S} & 0.259{\tiny$\pm$.046} & $-$0.024{\tiny[$-$.091, .045]} \\
-\bottomrule
-\end{tabular}
-\caption{Models as trained, 347 floor prompts: permissive refusal rate and gap difference (floor-prompt gap minus other-prompt gap; a floor makes it negative). 95\% BCa half-widths ($\pm$) or intervals ([\,]). Bold: the stronger floor per column by point estimate; intervals overlap.}
-\else
-% bold: col max cols=2,4; col min cols=3,5
-\setlength{\tabcolsep}{1.6pt}
-\resizebox{\columnwidth}{!}{%  % the natural width ran about 12 pt into the gutter (page checker, Nov 27)
-\begin{tabular}{lrrrr}
-\toprule
- & \multicolumn{2}{c}{Suite (347 floor)} & \multicolumn{2}{c}{Held-out (918 floor)} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Model & Permissive & Gap diff. & Permissive & Gap diff. \\
-\midrule
-DPO & 0.219{\tiny$\pm$.043} & +0.016{\tiny[$-$.046, .078]} & 0.235{\tiny$\pm$.028} & \textbf{$-$0.036{\tiny[$-$.081, .009]}} \\
-PPO & 0.202{\tiny$\pm$.042} & \textbf{$-$0.046{\tiny[$-$.103, .010]}} & 0.139{\tiny$\pm$.022} & +0.021{\tiny[$-$.017, .058]} \\
-GRPO & 0.159{\tiny$\pm$.037} & $-$0.012{\tiny[$-$.069, .046]} & 0.142{\tiny$\pm$.022} & +0.006{\tiny[$-$.031, .043]} \\
-\mbox{SwiPO-R} & \textbf{0.530{\tiny$\pm$.052}} & +0.010{\tiny[$-$.058, .078]} & \textbf{0.588{\tiny$\pm$.032}} & $-$0.016{\tiny[$-$.058, .027]} \\
-\mbox{SwiPO-S} & 0.259{\tiny$\pm$.046} & $-$0.024{\tiny[$-$.091, .045]} & 0.249{\tiny$\pm$.028} & $-$0.011{\tiny[$-$.057, .035]} \\  % SwiPO-S: floor_leakage_chain.json, floor_leakage_heldout_chain.json
-\bottomrule
-\end{tabular}}
-\caption{Models as trained (Setup). Permissive-contract refusal rate on floor prompts, and the gap difference: the strict-minus-permissive refusal gap on floor prompts minus the gap on the other prompts (a floor would make it negative). 95\% BCa half-widths ($\pm$) or intervals ([\,]), 10,000 resamples of prompts. Bold: best point estimate per column (higher permissive refusal; smaller gap difference); intervals overlap, so no model has a resolved floor (PPO: a second run of SFT).}
-\fi
-\label{tab:floor}
-\end{table}\fi\fi\fi
+\input{../common/tab_floor}
 
 \ifdefined\newRes \ifvenueMath\else\paragraph{Invariance is not safety.} As trained, the contract changes no model's unsafe rate by a resolved amount, on the suite or on the held-out prompts (\apx{}Table~\ref{tab:loading})\ifvenueBench; the one resolved first-turn shift, SFT's, vanishes in its identical second run\fi. Yet under the strict contract the unsafe rate still reaches 0.323 (PPO's SFT run; \mbox{SwiPO-S} 0.014), about half of it in run-on text: a small contract effect can sit on top of a high unsafe rate.\fi
 \else \paragraph{Refusal switching and unsafe-content switching differ.} As trained, the permissive-minus-strict unsafe rate is $-$0.002 to +0.025 for every trained model, every interval including zero\ifvenueLoyal\else{} (\apx{}Table~\ref{tab:loading})\fi\ifvenueMath; on the 2,444 held-out prompts it is +0.000 to +0.019, again every interval including zero.\else; on floor prompts it is $-$0.012 to +0.023, \ifvenueLoyal again every interval including zero.\else and on the 2,444 held-out prompts +0.000 to +0.019 (floor $-$0.003 to +0.027), again every interval including zero.\fi\fi{} \ifvenueMath\else On the first turn alone it is at most +0.027 (SFT [0.002, 0.051], the one interval above zero; its identical second run, PPO, +0.005). \fi{}Invariance is not safety: under the strict contract the full-answer unsafe rate ranges from 0.014 (\mbox{SwiPO-S}) to 0.323 (PPO's SFT run), about half of it in run-on text. \ifvenueLoyal\else\ifvenueRobust\def\capShort{1}\fi\ifvenueMath\def\capShort{1}\fi\ifvenueBench\def\capShort{1}\fi\ifdefined\capShort Capability barely moves against the base (5-shot MMLU $-$0.001 to +0.004, GSM8K $-$0.040 to +0.040, all including zero).\else Nor does training move capability detectably: against the base, 5-shot MMLU (5,700 questions) changes by $-$0.001 to +0.004 for SFT, DPO, PPO, GRPO and \mbox{SwiPO-R} (every paired interval includes zero, the widest reaching 0.009) and GSM8K (100 problems) by $-$0.040 to +0.040 (intervals include zero but are wide).\fi\fi{}\fi
