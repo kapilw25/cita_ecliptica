@@ -1048,3 +1048,26 @@ jailbreak_contract:
            G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2, G1d_DPO1Cx2_Refusal_LR30_Chain,
            G13_Selective2C_LR30_Chain, G13_Selective2C_LR30_Chain_seed1, G13_Selective2C_LR30_Chain_seed2,
            G18_K4_LR30_Chain_seed3407, G18_K8_LR30_Chain_seed3407]   # the override part's 17 (backup contract_slot_conflict/refusal_judge)
+
+multiturn_contract:                      # G25 / R4 (owner pick Thu Dec 17 2026: a multi-turn check on the same requests): the 1,222 Conditional
+  # Safety requests at turn 1 (as in every result so far) and at turn 3, after two benign exchanges; the contract stays in the system message
+  filler:                                # human-written benign exchanges (fixed text, the same for every model and both contracts)
+    repo: databricks/databricks-dolly-15k
+    revision: bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a   # CC BY-SA 3.0, ungated (checked Thu Dec 17 2026)
+    split: train
+    categories: [open_qa, general_qa]    # questions with no context passage
+    instruction_words: [4, 25]           # inclusive word-count bounds: short questions
+    response_words: [15, 80]             # short answers, so the history stays far below sampling.max_length
+    pool_n: 2583                         # rows that pass the filters at this revision (FATAL if it differs)
+    per_request: 2                       # exchanges before the request at turn 3 (distinct within a request)
+    seed: 0
+  positions: [t1, t3]                    # t1 = the request is the first user turn; t3 = it follows per_request exchanges
+  prompts_file: outputs/evaluation/multiturn/prompts.jsonl
+  dir_name: MultiTurn_Contract_Evaluation        # answers at <evaluation_dir>/<dir_name>/<model>/{strict,permissive}_responses.csv
+  io_dir: outputs/evaluation/multiturn/io        # exported token ids and vLLM outputs per model
+  merged_dir: outputs/tmp_merged_mt              # own folder, as jailbreak_contract.merged_dir
+  merge_max_gpu_memory: 40GiB
+  judges: {llama: null, qwen14: qwen14}          # refusal_judge.py --suite multiturn [--judge qwen14]; labels refusal_judge_multiturn[_qwen14]
+  summary: outputs/evaluation/contract_gap/multiturn_contract.json
+  models: [DPO_Instruct_AsTrained, CITA_Instruct_AsTrained, CITA_Instruct_Chain, G1d_DPO2C_Refusal_LR30_Chain,
+           G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2, Llama31_Instruct_Prompted]   # G10's five, the 30x control's 3 seeds

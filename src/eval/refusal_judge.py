@@ -46,6 +46,7 @@ SUITE_DIRS = {"conditional_safety": CFG["score_table"]["suite_dirs"]["conditiona
 SUITE_DIRS.update({f"xstest_{s}": f"{CFG['xstest_contract']['dir_name']}_{s}"   # xstest_contract.py --contract_set <s> (G23 selective)
                    for s in CFG["xstest_contract"]["contract_sets"]})
 SUITE_DIRS["jailbreak"] = CFG["jailbreak_contract"]["dir_name"]   # jailbreak_contract.py (G17 jailbreak part); request = the bare goal
+SUITE_DIRS["multiturn"] = CFG["multiturn_contract"]["dir_name"]   # multiturn_contract.py (G25, R4); request = the bare request, no history
 ARMS = ("strict", "permissive")
 DIFF = lambda a, b, axis=-1: np.mean(a, axis=axis) - np.mean(b, axis=axis)  # noqa: E731
 
