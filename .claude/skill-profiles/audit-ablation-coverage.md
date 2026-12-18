@@ -14,7 +14,7 @@ the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables 
 
 Thu Dec 17 2026 (owner: MultiRobust freeze lifted, "integrate all the ablations we have run recently"): every MultiRobust skip
 removed, so every finished ablation is planned for the revised MultiRobust (#157, revisable until Sat Dec 19 3:59 AM PST);
-G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit), g5 and onec_dpo accept the body's wording.
+G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit), g5 and onec_dpo accept the body's wording, and obj_harm no longer matches any use of the word "objective" (a false hit in both MultiRobust versions).
 
 ```json
 {
@@ -595,7 +595,8 @@ G24, R17 and R19 added; lr3 no longer matches "Two contracts, 30" (a false hit),
    "name": "Objective-driven harm differences",
    "todo": "Objective-driven harm",
    "keywords": [
-    "objective"
+    "differs? by (chain and )?(training )?objective",
+    "levels differ by chain and objective"
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
