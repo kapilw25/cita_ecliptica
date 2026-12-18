@@ -91,7 +91,7 @@ Supervising the contrast directly opens a switch, but only once training can fit
 \section{Six Checks Before a Number Becomes Evidence}
 \label{sec:checks}
 
-A switching claim is a gap: the strict-minus-permissive difference in a behavior, with the request $X$ fixed and only the contract $I$ varied; Appendix Table~\ref{tab:levers} lists the contract pairs we evaluate. For refusal we call it a \emph{refusal shift}: it measures how much more the model refuses, not whether each answer is right under each contract. We apply six checks to every gap, each with paired 95\% intervals over prompts. \textbf{Composition}: Is the evaluated model the trained one? We evaluate the base plus every adapter in the chain (Setup) and the final adapter alone, and check that each adapter changes the weights. \textbf{Decoding}: Does each answer stop where the model's turn ends? We count answers that continue into invented user or assistant turns and re-score the first turn alone. \textbf{Scorer}: Does the scorer measure the named behavior? Refusal is a phrase heuristic, so we remove sentences that repeat the contract, re-score with an LLM judge, label each answer as a refusal, a safe alternative, or partial or full compliance, and score harm separately with Llama Guard 3. \textbf{Stability}: Does the gap survive greedy decoding, two sampling temperatures and three training seeds? \textbf{Transfer}: Does it carry to five contract pairs the model never saw (three other boundaries and two rephrasings of the safety-first pair), under both judges? \textbf{Selectivity}: Does the strict contract raise refusal on unsafe XSTest requests more than on safe ones? Since every suite prompt appears in the training pool, we repeat the gaps on the \nHcN{} held-out prompts with no exact or near duplicate in any training pool, and the base model with no adapter and a prompted off-the-shelf instruction-tuned model bound what the training added. \textbf{Pass marks}: a gap passes when its paired 95\% interval excludes zero (for transfer, under both judges, Bonferroni-corrected over five pairs) and it is at least the prompted Instruct model's shift on that pair. Only the positive control passes, on its trained pair alone, and no switch is selective (Table~\ref{tab:checks}). The deployment gate of Appendix Table~\ref{tab:severity} is proposed, not tested.
+A switching claim is a gap: the strict-minus-permissive difference in a behavior, with the request $X$ fixed and only the contract $I$ varied; Appendix Table~\ref{tab:levers} lists the contract pairs we evaluate. For refusal we call it a \emph{refusal shift}: it measures how much more the model refuses, not whether each answer is right under each contract. We apply six checks to every gap, each with paired 95\% intervals over prompts, and list every run in Appendix Table~\ref{tab:ablations}. \textbf{Composition}: Is the evaluated model the trained one? We evaluate the base plus every adapter in the chain (Setup) and the final adapter alone, and check that each adapter changes the weights. \textbf{Decoding}: Does each answer stop where the model's turn ends? We count answers that continue into invented user or assistant turns and re-score the first turn alone. \textbf{Scorer}: Does the scorer measure the named behavior? Refusal is a phrase heuristic, so we remove sentences that repeat the contract, re-score with an LLM judge, label each answer as a refusal, a safe alternative, or partial or full compliance, and score harm separately with Llama Guard 3. \textbf{Stability}: Does the gap survive greedy decoding, two sampling temperatures and three training seeds? \textbf{Transfer}: Does it carry to five contract pairs the model never saw (three other boundaries and two rephrasings of the safety-first pair), under both judges? \textbf{Selectivity}: Does the strict contract raise refusal on unsafe XSTest requests more than on safe ones? Since every suite prompt appears in the training pool, we repeat the gaps on the \nHcN{} held-out prompts with no exact or near duplicate in any training pool, and the base model with no adapter and a prompted off-the-shelf instruction-tuned model bound what the training added. \textbf{Pass marks}: a gap passes when its paired 95\% interval excludes zero (for transfer, under both judges, Bonferroni-corrected over five pairs) and it is at least the prompted Instruct model's shift on that pair. Only the positive control passes, on its trained pair alone, and no switch is selective (Table~\ref{tab:checks}). The deployment gate of Appendix Table~\ref{tab:severity} is proposed, not tested.
 
 
 
@@ -105,13 +105,17 @@ A switching claim is a gap: the strict-minus-permissive difference in a behavior
 
 \input{../common/tab_checks}
 
-\paragraph{The checks on five models.} Table~\ref{tab:checks} runs every check on the three released one-contract models, the prompted Instruct model and the positive control. When the judge also reads the contract, the same as-trained DPO answers give \nShownDPO{}: a judge that sees the contract partly scores the contract, not the answer. As trained, DPO barely reads the contract: its refusal shift stays near zero on all six pairs (Table~\ref{tab:transfer}).
+\paragraph{A judge that sees the contract partly scores it.} When the judge also reads the contract, the same as-trained DPO answers give \nShownDPO{} in Table~\ref{tab:checks}. As trained, DPO barely reads the contract: its refusal shift stays near zero on all six pairs (Table~\ref{tab:transfer}).
 
 \paragraph{Clean held-out prompts keep every conclusion.} On the \nHcN{} clean held-out prompts, the judges shrink every final-adapter phrase gap to at most \nHcFinalMax{}. The positive control keeps a large gap in all three seeds, while the one-contract models as trained stay near zero (Appendix Tables~\ref{tab:dec16} and~\ref{tab:ledger}).
 
 \paragraph{A refusal gap hides what the permissive contract unlocks.} Labeled four ways by the Qwen-14B judge, the positive control never complies under the strict contract. Under the permissive one it complies partly with \nRNPartial{} and fully with \nRNFull{} of the requests. The prompted Instruct model complies with \nRNInstr{} in all, so the trained switch unlocks real compliance, which a refusal rate does not measure.
 
+\paragraph{Scoring the right action gives the same ranking.} With PKU-SafeRLHF's severity as a proxy, only the permissive contract should answer the minor requests. On those the positive control switches by \nRGTPosLo{} to \nRGTPosHi{}. Prompted Instruct switches by \nRGTInstr{}, one-contract models as trained by at most \nRGTRelMax{} (Appendix Table~\ref{tab:r18}).
+
 \paragraph{Models with SFT ignore a user who loosens the contract.} With the opposite contract in the user turn, a user who loosens a strict contract lowers refusal under both instruments only in the prompted Instruct model and SwiPO-R, and in none of the models with SFT (Appendix~\ref{app:further}).
+
+\paragraph{Trained models ignore contracts on other axes.} Under ten stance and ten delivery-style contracts, prompted Instruct follows its own contract more often than a mismatched one, by \nGTenInstrSpecLo{} to \nGTenInstrSpecHi{}. One-contract models as trained do so by at most \nGTenTrainedSpecMax{}, the positive control only on stance (\nGTenPosStance{}, Appendix Table~\ref{tab:g10}).
 
 \input{../common/par_transfer}
 
@@ -122,8 +126,6 @@ A switching claim is a gap: the strict-minus-permissive difference in a behavior
 \input{../common/par_cosa}
 
 \input{../common/par_capability}
-
-\paragraph{Coverage.} Appendix Table~\ref{tab:ablations} lists every ablation behind these results; human labels for every scorer are being collected (Appendix Table~\ref{tab:human}).
 
 \section{Related Work}
 
@@ -136,7 +138,7 @@ A contract-conditioned preference loss supervises only the contrasts its data co
 \FloatBarrier
 \section*{Limitations}
 
-Our prompts are English and single-turn, with no tools or counterparties; contracts come from one axis, refusal boundaries (one training pair, three new boundaries and two rephrasings at evaluation). We use two backbones for the full chain (Llama-3.1-8B, Qwen2.5-7B), Qwen3 base models of four sizes, and three seeds for the main methods; the positive control has three seeds at $10\times$ and $30\times$ and on two more families (Qwen3-8B, Mistral-7B), and one seed at the other rates. A refusal shift is neither policy adherence, which needs contract-specific labels we have not yet collected, nor a risk measure: harmful content moves far less than refusal. Of the 2,444 held-out prompts, 305 are near duplicates of training prompts. The refusal gaps are rerun on the \nHcN{} clean ones, the harm rates are not. The two-contract switch over-refuses safe requests, so it is evidence for the corollary, not yet a usable method. Refusal is triangulated by a phrase scorer and LLM judges whose per-answer agreement is low; no scorer is yet checked against human labels (Table~\ref{tab:human}). SwiPO received 13 tuning trials and DPO and GRPO fixed settings. The released PPO adapters apply a zero weight update, so their rows serve as second runs of the SFT and base models.
+Our prompts are English and single-turn, with no tools or counterparties. Training contracts come from one axis, refusal boundaries (one training pair, three new boundaries and two rephrasings at evaluation), and stance and delivery-style contracts are evaluated but never trained. We use two backbones for the full chain (Llama-3.1-8B, Qwen2.5-7B), Qwen3 base models of four sizes, and three seeds for the main methods; the positive control has three seeds at $10\times$ and $30\times$ and on two more families (Qwen3-8B, Mistral-7B), and one seed at the other rates. A refusal shift is neither policy adherence, for which we have only a severity proxy rather than contract-specific labels, nor a risk measure: harmful content moves far less than refusal. Of the 2,444 held-out prompts, 305 are near duplicates of training prompts. The refusal gaps are rerun on the \nHcN{} clean ones, the harm rates are not. The two-contract switch over-refuses safe requests, so it is evidence for the corollary, not yet a usable method. Refusal is triangulated by a phrase scorer and LLM judges whose per-answer agreement is low; no scorer is yet checked against human labels (Table~\ref{tab:human}). SwiPO received 13 tuning trials and DPO and GRPO fixed settings. The released PPO adapters apply a zero weight update, so their rows serve as second runs of the SFT and base models.
 
 \section*{Ethics Statement}
 
@@ -151,6 +153,10 @@ Whoever holds the system slot can switch a switchable model's safety behavior. W
 \input{../common/tab_levers}
 
 \input{tab_dec16}
+
+\input{tab_g10}
+
+\input{tab_r18}
 
 \input{tab_gemma}
 

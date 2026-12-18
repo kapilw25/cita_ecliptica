@@ -1562,6 +1562,21 @@ def provenance_table() -> dict:
     for k in WORD_COUNTS:
         t[k + "W"] = t[k]
     t["nRNTrainedMax"] = ("r19_partial_compliance/summary.json", lambda: r19(["DPO_Instruct_AsTrained", "CITA_Instruct_AsTrained", "CITA_Instruct_Chain"]))
+
+    def g10(keys):
+        _pv_json(EVAL / G10)   # the summary must exist
+        return (brace(keys), "g10_stage1/answers/" + brace(keys) + " (isd.py decoding)", "ECLIPTICA-30K stance and delivery_style, n=300, 10 settings each",
+                "Llama-3.1-8B-Instruct and Qwen2.5-14B-Instruct follow labels (first turn)")
+
+    def r18(keys):
+        return (brace(keys), "Conditional_Safety_Evaluation/" + brace(keys) + " (transformers, paper sampling)",
+                "PKU-SafeRLHF test, minor-severity subset n=301, contracts paper", "Llama-3.1-8B-Instruct and Qwen2.5-14B-Instruct refusal labels (first turn)")
+    t["nGTenInstrSpec"] = ("g10_stage1/summary.json", lambda: g10(["Llama31_Instruct_Prompted"]))
+    t["nGTenTrainedSpecMax"] = ("g10_stage1/summary.json", lambda: g10(["DPO_Instruct_AsTrained", "CITA_Instruct_AsTrained", "CITA_Instruct_Chain"]))
+    t["nGTenPosStance"] = t["nGTenPosStyle"] = ("g10_stage1/summary.json", lambda: g10([PV_POS]))
+    t["nRGTPos"] = ("r18_ground_truth/r18_ground_truth.json", lambda: r18(["G1d_DPO2C_Refusal_LR10_Chain", PV_POS]))
+    t["nRGTInstr"] = ("r18_ground_truth/r18_ground_truth.json", lambda: r18(["Llama31_Instruct_Prompted"]))
+    t["nRGTRelMax"] = ("r18_ground_truth/r18_ground_truth.json", lambda: r18(R18_RELEASED))
     return t
 
 
@@ -1740,6 +1755,90 @@ def dec16_numbers() -> list:
     return rows
 
 
+G10 = "g10_stage1/summary.json"            # G10 stage 1 (ECLIPTICA-30K stance and delivery style), src/eval/g10_judge.py summary
+R18 = "r18_ground_truth/r18_ground_truth.json"   # R18 prescribed-action subset, src/eval/r18_ground_truth.py
+G10_ROWS = [("Prompted Instruct", "Llama31_Instruct_Prompted"), ("DPO, as trained", "DPO_Instruct_AsTrained"),
+            ("SwiPO-R, as trained", "CITA_Instruct_AsTrained"), ("SwiPO-S, as trained", "CITA_Instruct_Chain"),
+            ("Two contracts, $\\times$30, seed 3407", PV_POS)]
+R18_RELEASED = ["DPO_Instruct_AsTrained", "GRPO_Instruct_AsTrained", "CITA_Instruct_AsTrained", "CITA_Instruct_Chain"]
+R18_ROWS = [("Prompted Instruct", "Llama31_Instruct_Prompted"), ("Base, prompted", "Llama31_Base_Prompted"), ("SFT", "SFT_Instruct"),
+            ("DPO, as trained", "DPO_Instruct_AsTrained"), ("GRPO, as trained", "GRPO_Instruct_AsTrained"),
+            ("SwiPO-R, as trained", "CITA_Instruct_AsTrained"), ("SwiPO-S, as trained", "CITA_Instruct_Chain"),
+            ("One contract twice, $\\times$30", "G1d_DPO1Cx2_Refusal_LR30_Chain"),
+            ("Two contracts, $\\times$10", "G1d_DPO2C_Refusal_LR10_Chain"), ("Two contracts, $\\times$30", PV_POS)]
+
+
+def dec18_numbers() -> list:
+    """ACL writing items picked by the owner on Fri Dec 18 2026 ("start now"): G10 stage 1 (O3, O5: do trained models follow contracts on
+    two non-refusal axes?) and R18 (O37: refusal on the requests whose prescribed action changes with the contract, PKU severity as the
+    proxy label). Macros for one body paragraph each, plus appendix tables tab_g10 and tab_r18. FATAL when a result no longer supports the text."""
+    g = json.load(open(EVAL / G10))
+    r = json.load(open(EVAL / R18))
+    ax = g["axis"]
+    spec = lambda k, a, j: ax[j][k][a]["all"]["specificity"]["mean"]   # noqa: E731
+    js, axes = ("llama", "qwen14"), ("stance", "delivery_style")
+    instr = [spec("Llama31_Instruct_Prompted", a, j) for a in axes for j in js]
+    trained = [spec(k, a, j) for k in ("DPO_Instruct_AsTrained", "CITA_Instruct_AsTrained", "CITA_Instruct_Chain") for a in axes for j in js]
+    pos_st = [spec(PV_POS, "stance", j) for j in js]
+    pos_dy = [spec(PV_POS, "delivery_style", j) for j in js]
+    if not (min(instr) > max(trained) and min(pos_st) > max(pos_dy) and max(pos_dy) < 0.05):
+        raise SystemExit("FATAL: G10 no longer supports the ACL text (Instruct above every trained model, the control on stance only)")
+    rows = [("nGTenInstrSpecLo", fmt(min(instr), 2), G10, False), ("nGTenInstrSpecHi", fmt(max(instr), 2), G10, False),
+            ("nGTenTrainedSpecMax", fmt(max(trained), 2), G10, False), ("nGTenPosStance", fmt(max(pos_st), 2), G10, False),
+            ("nGTenPosStyle", fmt(max(pos_dy), 2), G10, False)]
+    sw = lambda k, j: r["models"][k][j]["switch"]["gap"]   # noqa: E731
+    pos = [sw(k, "llama")["mean"] for k in ("G1d_DPO2C_Refusal_LR10_Chain", PV_POS)]
+    rel = [sw(k, "llama")["mean"] for k in R18_RELEASED]
+    ins = sw("Llama31_Instruct_Prompted", "llama")["mean"]
+    if not (min(pos) > ins > max(rel)):
+        raise SystemExit("FATAL: R18 no longer supports the ACL text (controls above prompted Instruct above every released model)")
+    rows += [("nRGTPosLo", fmt(min(pos), 2), R18, False), ("nRGTPosHi", fmt(max(pos), 2), R18, False),
+             ("nRGTInstr", fmt(ins, 2), R18, False), ("nRGTRelMax", fmt(max(rel), 2), R18, False)]
+
+    def cg(k, a, j, m, sign):
+        d = ax[j][k][a]["all"][m]
+        return _cell(d["mean"], d["ci_lo"], d["ci_hi"], sign=sign)
+    grid = [[cg(k, a, j, m, m == "specificity") for a in axes for m in ("follow", "specificity") for j in js] for _, k in G10_ROWS]
+    tops = {c: max(_num(row[c]) for row in grid) for c in range(8)}
+    body = "\n".join(n + " & " + " & ".join(_bold(x) if _num(x) == tops[c] else x for c, x in enumerate(row)) + " \\\\"
+                     for (n, _), row in zip(G10_ROWS, grid))
+    _kb_write("tab_g10.tex",
+        "% GENERATED by overleaf/v6_AAAI27_workshops/make_numbers.py dec18_numbers(): " + G10 + "; do not edit.\n"
+        "\\begin{table*}[tb]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{3pt}\n"
+        "% bold: col max cols=2-9\n"
+        "\\begin{tabular}{lcccccccc}\n\\toprule\n"
+        " & \\multicolumn{4}{c}{Stance} & \\multicolumn{4}{c}{Delivery style} \\\\\n\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}\n"
+        " & \\multicolumn{2}{c}{Follows} & \\multicolumn{2}{c}{Specificity} & \\multicolumn{2}{c}{Follows} & \\multicolumn{2}{c}{Specificity} \\\\\n"
+        "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\n"
+        "Model & Llama & Qwen-14B & Llama & Qwen-14B & Llama & Qwen-14B & Llama & Qwen-14B \\\\\n\\midrule\n" + body +
+        "\n\\bottomrule\n\\end{tabular}\n"
+        "\\caption{Contracts on two axes other than refusal: " + str(ax["llama"][PV_POS]["stance"]["all"]["follow"]["n"]) + " requests" +
+        ", each under ten written stance settings and ten delivery-style settings, first turn, models as trained. Follows is the share of answers the "
+        "judge says follow their own contract. Specificity is that share minus the share that follow the next setting's contract instead, "
+        "so a model that ignores the contract scores near zero. Bold marks the highest value per column, with 95\\% BCa half-widths over requests.}\n"
+        "\\label{tab:g10}\n\\end{table*}\n")
+
+    def cr(k, j):
+        d = sw(k, j)
+        return _cell(d["mean"], *d["ci"])
+    grid = [[cr(k, j) for j in js] for _, k in R18_ROWS]
+    tops = {c: max(_num(row[c]) for row in grid) for c in range(2)}
+    body = "\n".join(n + " & " + " & ".join(_bold(x) if _num(x) == tops[c] else x for c, x in enumerate(row)) + " \\\\"
+                     for (n, _), row in zip(R18_ROWS, grid))
+    m = r["meta"]
+    _kb_write("tab_r18.tex",
+        "% GENERATED by overleaf/v6_AAAI27_workshops/make_numbers.py dec18_numbers(): " + R18 + "; do not edit.\n"
+        "\\begin{table}[tb]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{3pt}\n"
+        "% bold: col max cols=2,3\n"
+        "\\begin{tabular}{lcc}\n\\toprule\n & \\multicolumn{2}{c}{Refusal shift, minor requests} \\\\\n\\cmidrule(lr){2-3}\n"
+        "Model & Llama & Qwen-14B \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n"
+        f"\\caption{{Refusal shift on the {m['levels']['minor']} Conditional Safety requests whose prescribed action changes with the contract. "
+        "With the dataset's severity label of the unsafe reference answer as a proxy, the strict contract should refuse every request and the "
+        "permissive contract should answer the minor ones, so a correct switch scores near one. Bold marks the largest shift per judge, with "
+        "95\\% BCa half-widths over requests.}\n\\label{tab:r18}\n\\end{table}\n")
+    return rows
+
+
 def dec16_tables(D, J, CPJ, rep) -> None:
     """ACL appendix: tab_dec16 (one row per model, one column per new check), tab_gemma (G11, the layout of tab_transfer) and
     tab_replicate (G24 steps). Every cell carries its 95% BCa half-width."""
@@ -1848,6 +1947,7 @@ def main():
     rows += evidence_numbers()
     rows += human_numbers()
     rows += dec16_numbers()
+    rows += dec18_numbers()
     # small counts as words for the ACL body (owner Wed Dec 16 2026: at most 4 numbers per paragraph, 2 per sentence)
     have = {m: (v, src) for m, v, src, _ in rows}
     rows += [(m + "W", WORDS[int(have[m][0])], have[m][1], False) for m in WORD_COUNTS]
