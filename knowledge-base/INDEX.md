@@ -1,6 +1,6 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (101 files: 20 figure files, 81 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Thu Dec 17 2026, 7:07 PM PST.
+Folder: `knowledge-base/` (101 files: 20 figure files, 81 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Thu Dec 17 2026, 10:22 PM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
@@ -61,8 +61,8 @@ Folder: `knowledge-base/` (101 files: 20 figure files, 81 tables, number files a
 - ⚪ [tables/tab_glance.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_glance.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_glance_bench.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_glance_bench.pdf) · 84 KB · read by no open draft
 - ⚪ [tables/tab_glance_bench.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_glance_bench.tex) · 3 KB · read by no open draft
-- ⚪ [tables/tab_glance_robust.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_glance_robust.pdf) · 92 KB · read by no open draft
-- ⚪ [tables/tab_glance_robust.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_glance_robust.tex) · 6 KB · read by no open draft
+- ⚪ [tables/tab_glance_robust.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_glance_robust.pdf) · 73 KB · read by no open draft
+- ⚪ [tables/tab_glance_robust.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_glance_robust.tex) · 3 KB · read by no open draft
 - ⚪ [tables/tab_human.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_human.pdf) · 74 KB · read by no open draft
 - 📝 [tables/tab_human.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_human.tex) · 1 KB · ACL 2027
 - ⚪ [tables/tab_instruments.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_instruments.pdf) · 89 KB · read by no open draft
