@@ -17,7 +17,7 @@ LANES = [("Generation lane 0: prompted Instruct, DPO, SwiPO-R", 3), ("Generation
 GEN_START = dt.datetime(2026, 12, 18, 9, 4, tzinfo=dt.timezone.utc)
 PLAN_GEN_H, PLAN_JUDGE_H, TAIL_H = (3.3, 6.5), (3.0, 5.5), 0.3
 CMD = ("cd /root/cita_ecliptica; date -u +%s; for i in 0 1 2; do echo \"== lane$i\"; f=logs/g25_gen_lane$i.log; [ -f $f ] && "
-       "{ grep -o 'answered in [0-9]*s' $f; tail -c 2000 $f | tr '\\r' '\\n' | grep -o 'vllm [A-Za-z0-9_]*: *[0-9]*/[0-9]*' | tail -1; }; done; "
+       "{ grep -o 'answered in [0-9]*s' $f; grep -o 'answers, [0-9]* tokens in [0-9]*s' $f; tail -c 2000 $f | tr '\\r' '\\n' | grep -o 'vllm [A-Za-z0-9_]*:[^|]*|[^|]*| *[0-9]*/[0-9]*' | tail -1; }; done; "
        "for j in llama qwen14; do echo \"== judge_$j\"; f=logs/g25_judge_$j.log; [ -f $f ] && tail -c 2000 $f | tr '\\r' '\\n' | "
        "grep -o 'judge_vllm [a-z0-9]*: *[0-9]*%[^|]*| *[0-9]*/[0-9]* \\[[^]]*\\]' | tail -1; done; echo '== flags'; ls logs/g25.done logs/g25.failed "
        "2>/dev/null; grep -c 'G25: judges done' logs/g25_multiturn.log; grep -c 'answers complete' logs/g25_multiturn.log; tail -1 /root/autostop.log; "
@@ -52,6 +52,7 @@ def main():
     nums = [x for x in flags if x.isdigit()]
     judges_done, gen_done = (nums + ["0", "0"])[0] != "0", (nums + ["0", "0"])[1] != "0"
     rows, lane_ends = [("Setup: envs, Llama copy, downloads", "done", "Fri 1:03 AM PST")], []
+    arms_all = [tuple(int(v) for v in re.search(r"answers, (\d+) tokens in (\d+)s", x).groups()) for i in range(3) for x in sec.get(f"lane{i}", []) if x.startswith("answers,")]
     for i, (name, n) in enumerate(LANES):
         lines = sec.get(f"lane{i}", [])
         secs = [int(re.search(r"(\d+)s", x).group(1)) for x in lines if x.startswith("answered in")]
@@ -61,17 +62,22 @@ def main():
             rows.append((name, f"done ({n} of {n} models)", "done"))
             lane_ends.append((now, now))
             continue
-        status = f"running, model {k + 1} of {n}" + (f" ({prog.split(':')[1].strip()} answers)" if prog else "")
-        if k:
-            per = sum(secs) / k
-            end = now + dt.timedelta(seconds=max(per * (n - k) - (now - GEN_START).total_seconds() + sum(secs), per * 0.1 * (n - k)))
+        pm = re.search(r"(\d+)/(\d+)\s*$", prog)
+        status = f"running, model {k + 1} of {n}" + (f", {int(pm.group(1)):,} of {int(pm.group(2)):,} answers" if pm else "")
+        trained = sorted(sec_ for tok, sec_ in arms_all if tok > 1_000_000)   # trained models run to the 256-token cap
+        if trained:
+            per = 2 * trained[len(trained) // 2] + 180          # two contract arms plus a merge, measured on this box
+            end = GEN_START + dt.timedelta(minutes=i, seconds=sum(secs) + per * (n - k))
+            note = f" (measured, {per / 60:.0f} min per trained model)"
+            if end < now:
+                end, note = now + dt.timedelta(minutes=10), " (running past the measured pace)"
             lane_ends.append((end, end))
-            rows.append((name, status, when(end) + f" (measured {per / 60:.0f} min per model)"))
-        else:
-            f = n / 3
-            a, b = (GEN_START + dt.timedelta(hours=h * f) for h in PLAN_GEN_H)
-            lane_ends.append((a, b))
-            rows.append((name, status, span(a, b) + " (plan, no rate yet)"))
+            rows.append((name, status, when(end) + note))
+            continue
+        f = n / 3
+        a, b = (GEN_START + dt.timedelta(hours=h * f) for h in PLAN_GEN_H)
+        lane_ends.append((a, b))
+        rows.append((name, status, span(a, b) + " (plan, no rate yet)"))
     g_a = max(a for a, _ in lane_ends)
     g_b = max(b for _, b in lane_ends)
     for j, label in (("judge_llama", "Llama judge"), ("judge_qwen14", "Qwen-14B judge")):
@@ -106,11 +112,11 @@ def main():
     foot = f"GPU {gpu} | {hours:.1f} h since 12:43 AM PST | ${hours * RATE:.2f} spent of ${BUDGET:.0f} at ${RATE}/hr"
     F = "/usr/share/fonts/truetype/dejavu/DejaVuSans{}.ttf"
     T, fb, f = (ImageFont.truetype(F.format(s), n) for s, n in (("-Bold", 24), ("-Bold", 18), ("", 17)))
-    W, H = 1700, 140 + 50 * len(rows) + 60
+    W, H = 1760, 140 + 50 * len(rows) + 60
     im = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(im)
     d.text((30, 18), f"G25 on box 66580808 at {when(now)}", font=T, fill="#1d2b33")
-    xs = [30, 560, 960]
+    xs = [30, 520, 1010]
     for x, h in zip(xs, ["Job", "Status", "Estimated completion"]):
         d.text((x, 70), h, font=fb, fill="#6f8089")
     col = {"done": "#2e9e44", "runn": "#e0a800", "queu": "#2f6fd6", "star": "#2f6fd6", "FAIL": "#d23c3c", "copy": "#e0a800"}
