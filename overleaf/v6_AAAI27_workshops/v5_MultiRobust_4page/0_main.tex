@@ -112,9 +112,19 @@ A natural-language contract selects a safety-helpfulness point in a prompted ins
 \bibliography{../common/cita}
 }
 
+\clearpage
+\onecolumn  % owner Thu Dec 17 2026: the call excludes references and appendices from the 4 pages ("short papers (4 pages) ... excluding
+% references and appendices", robust-ai-2027.github.io/aaai27_workshop); detail tables on their own pages in one column, as in MATH4AI
+\raggedbottom  % no stretched gaps between the non-floating appendix tables
 \appendix
+% appendix tables and figures stay in reading order under the heading (no floating): each becomes a non-floating block
+\makeatletter
+\renewenvironment{table}[1][]{\par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{table}\centering}{\end{minipage}\par\medskip}
+\renewenvironment{table*}[1][]{\par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{table}\centering}{\end{minipage}\par\medskip}
+\renewenvironment{figure}[1][]{\par\medskip\noindent\begin{minipage}{\linewidth}\def\@captype{figure}\centering}{\end{minipage}\par\medskip}
+\makeatother
 
-\section{Detail Tables}
+\section{Detail Tables for Every Ablation}
 \label{app:detail}
 
 Every table below holds the numbers, with 95\% BCa intervals over prompts, behind one or more rows of Table~\ref{tab:glance_robust}.
@@ -129,7 +139,7 @@ Every table below holds the numbers, with 95\% BCa intervals over prompts, behin
 \input{../common/tab_robust}
 \input{../common/tab_loading}
 \input{../common/tab_instruments}
-\input{../common/tab_floor}
-\input{../common/fig_xstest}
+{\centering\setlength{\linewidth}{0.6\textwidth}\input{../common/tab_floor}\par}  % sized for one AAAI column, not the full one-column page
+{\centering\setlength{\linewidth}{0.6\textwidth}\input{../common/fig_xstest}\par}  % same: keep the plane at about its body size
 
 \end{document}
