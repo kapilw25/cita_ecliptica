@@ -84,8 +84,8 @@ def main():
     for j, label in (("judge_llama", "Llama judge"), ("judge_qwen14", "Qwen-14B judge")):
         t = sec.get(j, [])
         m = re.search(r"(\d+)/(\d+) \[[^<]*<([0-9:]+), *([0-9.]+)s/arm", t[0]) if t else None
-        if judges_done:
-            rows.append((label, "done", "done"))
+        if judges_done or (m and m.group(1) == m.group(2)):
+            rows.append((label, f"done ({m.group(2)} of {m.group(2)} arms)" if m else "done", "done"))
             judge_ends.append((now, now))
         elif m:
             h, mm, s = ([0] * 3 + [int(x) for x in m.group(3).split(":")])[-3:]
