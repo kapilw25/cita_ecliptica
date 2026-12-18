@@ -17,8 +17,12 @@ stamp() { echo "$(date -u +%FT%TZ) G25: $*"; }
 stamp "waiting for venv_CITA, venv_vllm and the Llama weights"
 for f in logs/setup_env_gpu.log logs/setup_vllm.log; do
     until grep -q "^EXIT=" "$f" 2>/dev/null; do sleep 30; done
-    grep -q "^EXIT=0$" "$f" || { stamp "$f did not end with EXIT=0"; false; }
 done
+grep -q "^EXIT=0$" logs/setup_vllm.log || { stamp "logs/setup_vllm.log did not end with EXIT=0"; false; }
+# venv_CITA: setup_env_uv.sh exits 1 when the prebuilt sm_120 Flash-Attention wheel does not import (Dec 18 box: torch 2.15.0+cu132).
+# G25 never uses Flash-Attention (merges load with attn_implementation="sdpa"; generation and judges run in venv_vllm), so the
+# check here is the stack G25 imports, on the GPU: any missing piece still fails the run.
+"$PY" -c "import torch, transformers, peft, datasets, scipy, yaml, pandas; assert torch.cuda.is_available(), 'no CUDA'; print('venv_CITA ok: torch', torch.__version__, 'transformers', transformers.__version__, 'peft', peft.__version__)"
 until [ -f logs/llama_weights.copied ]; do sleep 30; done
 stamp "venvs and Llama weights ready"
 
