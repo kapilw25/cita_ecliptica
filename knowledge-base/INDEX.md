@@ -1,13 +1,13 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (121 files: 22 figure files, 99 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Dec 18 2026, 10:37 PM PST.
+Folder: `knowledge-base/` (123 files: 22 figure files, 101 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Dec 18 2026, 11:07 PM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
 | 🧩 Kind | 🔢 Files |
 |---|---|
 | 🖼️ figures | 22 |
-| 📊 tables, numbers | 99 |
+| 📊 tables, numbers | 101 |
 
 🧒 ELI5: this is the drawer's label: one line per thing inside, with a link to look at it.
 
@@ -70,6 +70,8 @@ Folder: `knowledge-base/` (121 files: 22 figure files, 99 tables, number files a
 - ⚪ [tables/tab_glance_bench.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_glance_bench.tex) · 3 KB · read by no open draft
 - ⚪ [tables/tab_glance_robust.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_glance_robust.pdf) · 73 KB · read by no open draft
 - ⚪ [tables/tab_glance_robust.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_glance_robust.tex) · 3 KB · read by no open draft
+- ⚪ [tables/tab_h1_robust.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_h1_robust.pdf) · 85 KB · read by no open draft
+- ⚪ [tables/tab_h1_robust.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_h1_robust.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_human.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_human.pdf) · 74 KB · read by no open draft
 - 📝 [tables/tab_human.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_human.tex) · 1 KB · ACL 2027
 - ⚪ [tables/tab_instruments.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_instruments.pdf) · 89 KB · read by no open draft
