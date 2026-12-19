@@ -124,7 +124,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "70B AWQ judge",
    "todo": "70B AWQ",
    "keywords": [
-    "70B"
+    "70B (AWQ )?judge"
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
@@ -1094,6 +1094,37 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "TODOs.md (GPU table, B2E column) plans it for ACL only"
+   }
+  },
+  {
+   "id": "g25",
+   "name": "G25 Multi-turn check",
+   "todo": "^G25$",
+   "keywords": [
+    "multi-turn",
+    "survive a conversation"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "submitted Tue Dec 8 2026, before this run"
+   }
+  },
+  {
+   "id": "g26",
+   "name": "G26 Prompted Llama-3.1-70B",
+   "todo": "^G26$",
+   "keywords": [
+    "Llama-3\\.1-70B",
+    "70B prompted model",
+    "70B Llama"
+   ],
+   "skip": {
+    "SC4AI": "submitted Oct 20 2026, before this run",
+    "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
+    "MATH4AI": "submitted Wed Dec 2 2026, before this run",
+    "Bench2Evidence": "submitted Tue Dec 8 2026, before this run"
    }
   }
  ],
