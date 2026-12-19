@@ -24,11 +24,17 @@ lines in both PDFs, pages unchanged (4 and 10).
   "update": [
     "cd overleaf/v6_AAAI27_workshops && ../../venv_CITA/bin/python make_numbers.py",
     "cd overleaf/v7_ACL_2027/draft && ../../../venv_CITA/bin/python make_acl_tables.py",
+    "cd overleaf/v6_AAAI27_workshops && ../../venv_CITA/bin/python make_robust_tables.py",
     "python3 knowledge-base/kb_tex_pdf.py",
     "python3 knowledge-base/kb_lists.py"
   ],
   "pinned": {},
   "aliases": [
+    "overleaf/v6_AAAI27_workshops/common/tab_interventions_robust.tex",
+    "overleaf/v6_AAAI27_workshops/common/tab_dec16_robust.tex",
+    "overleaf/v6_AAAI27_workshops/common/tab_posctrl_acl_robust.tex",
+    "overleaf/v6_AAAI27_workshops/common/tab_checks_robust.tex",
+    "overleaf/v6_AAAI27_workshops/common/tab_judges_robust.tex",
     "overleaf/v6_AAAI27_workshops/common/numbers.tex",
     "overleaf/v6_AAAI27_workshops/common/tab_anchor.tex",
     "overleaf/v6_AAAI27_workshops/common/tab_budget.tex",

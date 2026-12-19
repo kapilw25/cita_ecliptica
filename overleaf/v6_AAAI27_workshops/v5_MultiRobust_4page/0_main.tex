@@ -81,9 +81,9 @@ A contract pair (strict, permissive) is a candidate selector of two points on a 
 
 \paragraph{The selector needs two contracts and a high rate.} Preferring a refusal under the strict contract and the more helpful answer under the permissive one, on the same requests, opens a judge gap of up to \nPosBest{} at thirty times the released learning rate (Appendix Table~\ref{tab:posctrl_acl}). At the released rate and at three times it, the gap stays near its start, and one contract at thirty times opens none, even at matched steps (Table~\ref{tab:interventions}). At ten times it opens in all three seeds under both judges (\nTenLLo{} to \nTenLHi{} by the Llama judge). The selector replicates on Qwen3-8B and keeps its gap on the clean held-out prompts and under jailbreak wrappers. Four or eight training contracts widen it to more boundaries, and it carries to one of five contract pairs it never saw.
 
-\input{../common/tab_interventions}
+\input{../common/tab_interventions_robust}
 
-\input{../common/tab_dec16}
+\input{../common/tab_dec16_robust}
 
 \subsection{The Selected Point Is Not on the Front}
 \label{sec:front}
@@ -134,13 +134,13 @@ A natural-language contract selects a safety-helpfulness point in a prompted ins
 Every table below holds the numbers, with 95\% BCa intervals over prompts, behind one or more rows of Table~\ref{tab:glance_robust}.
 
 \input{../common/tab_levers}
-\input{../common/tab_posctrl_acl}
-\input{../common/tab_checks}
+\input{../common/tab_posctrl_acl_robust}
+\input{../common/tab_checks_robust}
 \input{../common/tab_transfer}
 \input{../common/tab_multiturn}
 {\setlength{\tabcolsep}{2.5pt}\input{../common/tab_replicate}}  % 22 pt too wide at the default column separation
 \input{../common/tab_gemma}
-\input{../common/tab_judges}
+\input{../common/tab_judges_robust}
 \input{../common/fig_qwen3_scale}
 \input{../common/tab_robust}
 \input{../common/tab_loading}

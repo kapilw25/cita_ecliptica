@@ -9,6 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import make_numbers  # noqa: E402
+import make_robust_tables  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -45,6 +46,7 @@ def venue_info(venue: Path) -> dict:
 
 def main():
     make_numbers.main()  # regenerate common/numbers.tex; exits if an abstract or conclusion number is missing from the body
+    make_robust_tables.main()  # MultiRobust-only cuts of five generated tables, so no cell is blank (owner Fri Dec 18 2026)
     drafts = sorted(d for d in HERE.glob("v*_*") if (d / "0_main.tex").exists())
     rows, failed = [], 0
     for d in drafts:
