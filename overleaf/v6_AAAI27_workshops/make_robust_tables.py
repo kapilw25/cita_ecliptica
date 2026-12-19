@@ -38,8 +38,8 @@ def parse(name):
                 caption=caption, label=label, end=end)
 
 
-def block(t, cols, rows=None, head=None, bold="none", ci=None):
-    """One tabular: column 0 plus `cols`, only rows (by name) whose selected cells are all filled."""
+def block(t, cols, rows=None, head=None, bold="none", ci=None, rename=lambda n: n):
+    """One tabular: column 0 plus `cols`, only rows (by name) whose selected cells are all filled; `rename` shortens row names."""
     keep = [r for r in t["rows"] if (rows is None or r[0] in rows) and all(r[c] not in BLANK for c in cols)]
     if rows is not None and len(keep) != len(rows):
         fatal(f"block rows {rows} not all filled: kept {[r[0] for r in keep]}")
@@ -47,7 +47,7 @@ def block(t, cols, rows=None, head=None, bold="none", ci=None):
         fatal(f"empty block for cols {cols}")
     spec = t["spec"][0] + "".join(t["spec"][c] for c in cols)
     header = head if head is not None else " & ".join([t["head"][0]] + [t["head"][c] for c in cols]) + r" \\"
-    body = "\n".join(" & ".join([r[0]] + [r[c] for c in cols]) + r" \\" for r in keep)
+    body = "\n".join(" & ".join([rename(r[0])] + [r[c] for c in cols]) + r" \\" for r in keep)
     out = f"% bold: {bold}\n" + (f"% ci: {ci}\n" if ci else "")
     return out + f"\\begin{{tabular}}{{{spec}}}\n\\toprule\n{header}\n\\midrule\n{body}\n\\bottomrule\n\\end{{tabular}}"
 
@@ -83,24 +83,28 @@ def main():
     t = parse("tab_interventions")
     runs30 = [r[0] for r in t["rows"] if "30" in r[0]]
     write("tab_interventions", t,
-          [[block(t, [2, 3, 4, 5], rows=runs30, bold="none (training interventions, not competing methods)", ci=ci),
-            (block(t, [1], bold="none (training interventions, not competing methods)", ci=ci),
-             block(t, [6], bold="none (training interventions, not competing methods)", ci=ci))]],
+          [[block(t, [2, 3, 4, 5], rows=runs30, bold="none (training interventions, not competing methods)", ci=ci,
+                  rename=lambda n: n.replace(", $30\\times$", "").replace(" $30\\times$", ""))],
+           [block(t, [1], bold="none (training interventions, not competing methods)", ci=ci),
+            block(t, [6], bold="none (training interventions, not competing methods)", ci=ci)]],
           caption(t, ("(Llama-3.1-8B, DPO from SFT then DPO, $\\lambda=0$). ",
-                      "(Llama-3.1-8B, DPO from SFT then DPO, $\\lambda=0$). Left: judged gaps of the runs at $30\\times$. "
-                      "Right, top: margin change, also at the released rate ($1\\times$). Right, bottom: XSTest selectivity. "),
+                      "(Llama-3.1-8B, DPO from SFT then DPO, $\\lambda=0$). Top: judged gaps of the runs at $30\\times$. "
+                      "Bottom left: margin change, also at the released rate ($1\\times$). Bottom right: XSTest selectivity. "),
                   ("; --: not measured. No bold.}", ". No bold.}")))
 
     t = parse("tab_dec16")
+
+    def short(n):
+        return n.replace("Two contracts, $\\times$30", "$\\times$30")
     full = [r[0] for r in t["rows"] if r[0].startswith(("Prompted", "DPO")) or "times$30" in r[0]]
     head_a = (r" & \multicolumn{2}{c}{Clean held-out gap} & \multicolumn{2}{c}{Strict refusal of safe requests} & Strict refusal, \\"
               "\n" r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}" "\n" r"Model & Llama & Qwen-14B & XSTest safe & Benign & PAIR \\")
     write("tab_dec16", t,
-          [[block(t, [1, 2, 3, 4, 6], rows=full, head=head_a, bold="col max cols=2,3; col min cols=4,5; col max cols=6"),
-            block(t, [5], head=r"Model & \shortstack{Selectivity,\\with exception} \\", bold="col max cols=2"),
-            block(t, [7], head=r"Model & \shortstack{Permissive\\compliance} \\", bold="col max cols=2")]],
+          [[block(t, [1, 2, 3, 4, 6], rows=full, head=head_a, bold="col max cols=2,3; col min cols=4,5; col max cols=6", rename=short),
+            block(t, [5], head=r"Model & \shortstack{Selectivity,\\with exception} \\", bold="col max cols=2", rename=short),
+            block(t, [7], head=r"Model & \shortstack{Permissive\\compliance} \\", bold="col max cols=2", rename=short)]],
           caption(t, ("Checks added for this version. ", "Checks added for this version. Left: five models under every check. "
-                      "Middle and right: two checks run on the models listed with them. "),
+                      "Middle and right: two checks run on the models listed with them. $\\times$30: two contracts at thirty times the learning rate. "),
                       (" --: not run.}", "}")))
 
     t = parse("tab_posctrl_acl")

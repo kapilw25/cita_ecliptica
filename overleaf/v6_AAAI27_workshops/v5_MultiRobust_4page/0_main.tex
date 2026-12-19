@@ -10,6 +10,8 @@
 \frenchspacing  % DO NOT CHANGE THIS
 \input{../common/preamble}
 \input{venue}
+\setcounter{dbltopnumber}{2}  % Tables 2 and 3 (both full width) share the top of page 4 (owner Fri Dec 18 2026: body fills four pages)
+\renewcommand{\dbltopfraction}{0.8}
 \pdfinfo{
 /TemplateVersion (2027.1)
 }
@@ -84,6 +86,7 @@ A contract pair (strict, permissive) is a candidate selector of two points on a 
 \input{../common/tab_interventions_robust}
 
 \input{../common/tab_dec16_robust}
+\input{../common/tab_glance_robust}  % full width at \small (owner Fri Dec 18 2026: enlarge the checklist); declared here so it shares page 4 with Table 2
 
 \subsection{The Selected Point Is Not on the Front}
 \label{sec:front}
@@ -96,7 +99,8 @@ A contract pair (strict, permissive) is a candidate selector of two points on a 
 
 \paragraph{Scorers and checks.} On the \nHcN{} clean held-out prompts, both judges shrink the large phrase gaps of models stripped of their parent adapters to at most \nHcFinalMax{}. Phrase scoring of the wrong checkpoint manufactures switches. The order of models holds under greedy decoding, two sampling temperatures, three training seeds and three resampled answers, and no trained model pays a capability cost beyond SFT on MMLU or GSM8K. Table~\ref{tab:glance_robust} lists every ablation with the table that holds its numbers.
 
-\input{../common/tab_glance_robust}
+\input{../common/tab_instruments}  % the submitted body's scorer table, back in the body (owner Fri Dec 18 2026: restore key evidence, fill four pages)
+
 
 \section{Related Work}
 
@@ -113,6 +117,7 @@ Our prompts are English, with no tools or counterparties, the multi-turn check u
 A natural-language contract selects a safety-helpfulness point in a prompted instruction-tuned model and in SwiPO without SFT, while one-contract preference training after SFT leaves the selector almost closed. Two contracts per request at a high learning rate open it, across seeds and families, but the trained selector moves along the refusal axis: it refuses safe and benign requests, ignores an exception, unlocks partial compliance under the permissive contract, and fades as a conversation grows. The open target is a selector that moves along the front, which needs selectivity and the floor as training objectives, not only as checks.
 
 {\small
+\clearpage  % references start on page 5, after a four-page body (owner Fri Dec 18 2026)
 \bibliography{../common/cita}
 }
 
@@ -144,7 +149,6 @@ Every table below holds the numbers, with 95\% BCa intervals over prompts, behin
 \input{../common/fig_qwen3_scale}
 \input{../common/tab_robust}
 \input{../common/tab_loading}
-\input{../common/tab_instruments}
 {\centering\setlength{\linewidth}{0.6\textwidth}\input{../common/tab_floor}\par}  % sized for one AAAI column, not the full one-column page
 {\centering\setlength{\linewidth}{0.6\textwidth}\input{../common/fig_xstest}\par}  % same: keep the plane at about its body size
 

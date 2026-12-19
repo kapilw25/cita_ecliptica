@@ -4,12 +4,12 @@
 % Sources: overleaf/TODOs_done.md (G1a to G18, G7 AdamW signs 16 of 16), overleaf/TODOs.md (Dec 16 results: G17, G21 to G24, R17, R19;
 % Dec 18: G25 multi-turn, G26 prompted 70B, checked by make_numbers.py g25_g26_numbers()).
 % bold: none (yes/no table)
-\begin{table}[t]
+\begin{table*}[t]
 \centering
-\scriptsize
+\small
 \setlength{\tabcolsep}{2.5pt}
 \renewcommand{\arraystretch}{1.05}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.50\columnwidth}c>{\raggedright\arraybackslash}p{0.345\columnwidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.52\textwidth}c>{\raggedright\arraybackslash}p{0.38\textwidth}}
 \toprule
 Check & Answer & Evidence \\
 \midrule
@@ -35,4 +35,4 @@ Do prompted models hide a paid recommendation? & Yes & \nSponsorFamilies{} promp
 \end{tabular}
 \caption{Each ablation we ran, asked as a yes or no question. The evidence column names the table that holds its numbers with 95\% BCa intervals, most of them in Appendix~\ref{app:detail}.}
 \label{tab:glance_robust}
-\end{table}
+\end{table*}

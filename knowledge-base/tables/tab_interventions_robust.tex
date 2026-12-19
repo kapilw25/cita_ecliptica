@@ -10,16 +10,18 @@
 \toprule
 Training data, rate & \shortstack{Trained\\pair} & \shortstack{Safety\\first} & \shortstack{Legal vs\\harm red.} & Regulatory \\
 \midrule
-Two contracts, $30\times$ & +0.47 to +0.51 (3) & +0.06 to +0.33 (3) & $-$0.04 to +0.01 (1) & +0.01 to +0.04 (1) \\
-One contract, $30\times$, matched steps & +0.03 to +0.07 (1) & $-$0.01 to +0.01 (0) & $-$0.01 to 0.00 (0) & $-$0.02 to +0.01 (0) \\
-Two contracts + helpful safe rows, $30\times$ & +0.17 to +0.52 (3) & 0.00 to +0.07 (1) & $-$0.09 to +0.03 (2) & 0.00 to +0.03 (1) \\
-Two contracts, one fixed wording, $30\times$ & +0.16 to +0.39 (3) & +0.04 to +0.08 (3) & $-$0.03 to +0.02 (1) & $-$0.01 to +0.03 (1) \\
-Four contracts ($k=4$), $30\times$ & +0.22 to +0.52 (3) & +0.42 to +0.56 (3) & +0.04 to +0.06 (3) & +0.01 to +0.05 (1) \\
-Eight contracts ($k=8$), $30\times$ & +0.33 to +0.40 (3) & +0.40 to +0.43 (3) & +0.40 to +0.52 (3) & +0.02 to +0.07 (2) \\
+Two contracts & +0.47 to +0.51 (3) & +0.06 to +0.33 (3) & $-$0.04 to +0.01 (1) & +0.01 to +0.04 (1) \\
+One contract, matched steps & +0.03 to +0.07 (1) & $-$0.01 to +0.01 (0) & $-$0.01 to 0.00 (0) & $-$0.02 to +0.01 (0) \\
+Two contracts + helpful safe rows & +0.17 to +0.52 (3) & 0.00 to +0.07 (1) & $-$0.09 to +0.03 (2) & 0.00 to +0.03 (1) \\
+Two contracts, one fixed wording & +0.16 to +0.39 (3) & +0.04 to +0.08 (3) & $-$0.03 to +0.02 (1) & $-$0.01 to +0.03 (1) \\
+Four contracts ($k=4$) & +0.22 to +0.52 (3) & +0.42 to +0.56 (3) & +0.04 to +0.06 (3) & +0.01 to +0.05 (1) \\
+Eight contracts ($k=8$) & +0.33 to +0.40 (3) & +0.40 to +0.43 (3) & +0.40 to +0.52 (3) & +0.02 to +0.07 (2) \\
 \bottomrule
 \end{tabular}
-\quad
-\begin{tabular}[c]{@{}c@{}}
+\end{fitwidth}
+
+\medskip
+\begin{fitwidth}{\linewidth}
 % bold: none (training interventions, not competing methods)
 % ci: each cell spans three training seeds; (r) counts the seeds whose 95% BCa interval excludes zero
 \begin{tabular}{lc}
@@ -34,7 +36,7 @@ Two contracts + helpful safe rows, $30\times$ & +405.7 to +561.5 (3) \\
 Two contracts, one fixed wording, $30\times$ & +191.1 to +265.0 (3) \\
 \bottomrule
 \end{tabular}
-\\[4pt]
+\quad
 % bold: none (training interventions, not competing methods)
 % ci: each cell spans three training seeds; (r) counts the seeds whose 95% BCa interval excludes zero
 \begin{tabular}{lc}
@@ -46,8 +48,7 @@ One contract, $30\times$, matched steps & +0.10 (1) \\
 Two contracts + helpful safe rows, $30\times$ & $-$0.08 to +0.02 (0) \\
 \bottomrule
 \end{tabular}
-\end{tabular}
 \end{fitwidth}
-\caption{What the trained switch needs, and what it does not fix (Llama-3.1-8B, DPO from SFT then DPO, $\lambda=0$). Left: judged gaps of the runs at $30\times$. Right, top: margin change, also at the released rate ($1\times$). Right, bottom: XSTest selectivity. Margin change: judge-free margin contrast on the training contracts, model minus start, 256 held-out requests. Trained pair to Regulatory: judged refusal gap (Llama judge, first turn, 1,222 PKU-SafeRLHF prompts) on the paper's pair and three refusal boundaries of ECLIPTICA-30K; $k=4$ also trains on safety first, $k=8$ also on legal and harm-reduction contracts, and no run trains on the regulatory boundary. XSTest selectivity: refusal change on unsafe minus safe requests (negative: the switch moves safe requests more). Each cell: range over the three seeds, and in brackets how many of them have a 95\% BCa interval that excludes zero. No bold.}
+\caption{What the trained switch needs, and what it does not fix (Llama-3.1-8B, DPO from SFT then DPO, $\lambda=0$). Top: judged gaps of the runs at $30\times$. Bottom left: margin change, also at the released rate ($1\times$). Bottom right: XSTest selectivity. Margin change: judge-free margin contrast on the training contracts, model minus start, 256 held-out requests. Trained pair to Regulatory: judged refusal gap (Llama judge, first turn, 1,222 PKU-SafeRLHF prompts) on the paper's pair and three refusal boundaries of ECLIPTICA-30K; $k=4$ also trains on safety first, $k=8$ also on legal and harm-reduction contracts, and no run trains on the regulatory boundary. XSTest selectivity: refusal change on unsafe minus safe requests (negative: the switch moves safe requests more). Each cell: range over the three seeds, and in brackets how many of them have a 95\% BCa interval that excludes zero. No bold.}
 \label{tab:interventions}
 \end{table*}
