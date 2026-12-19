@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Dec 18 2026 10:07 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Dec 18 2026 10:22 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -31,7 +31,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Llama Guard, first turns | ✅ done | ✅ table | ✅ table | ✅ MultiRobust (table), LoyalAgents (table) |
 | Three resampled answers | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
 | Sponsor test (core and other families) | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text), LoyalAgents (table) |
-| Qwen second judge | ✅ done | ✅ text | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (table) |
+| Qwen second judge | ✅ done | ✅ text | ✅ table | ✅ MATH4AI (table), MultiRobust (text), LoyalAgents (table) |
 | Judge on authority answers, authority split | ✅ done | ⚪ left out | ✅ text | ✅ LoyalAgents (table) |
 | No-KL ablation (lambda = 0) | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (text), MultiRobust (table) |
 | Disclosure follow-up | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (text), MultiRobust (text), LoyalAgents (table) |
@@ -55,7 +55,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G2 Scorer stress test | ✅ done | ✅ table | ✅ text | ⚪ none |
 | G3 Selectivity on judged answers | ✅ done | ✅ table | ✅ table | ✅ MultiRobust (table) |
 | G4 Loading prevalence scan | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (text) |
-| G5 Generation stability (decoding) | ✅ done | ✅ table | ✅ table | ⚪ none |
+| G5 Generation stability (decoding) | ✅ done | ✅ table | ✅ table | ✅ MultiRobust (text) |
 | G6 Seeds 2 and 3 of the x30 pair | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (text) |
 | G7 Math checks (AdamW signs, fp32) | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (table), MultiRobust (text) |
 | G8 CoSAlign under our protocol | ✅ done | ✅ text | ✅ text | ⚪ none |
