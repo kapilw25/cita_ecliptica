@@ -88,10 +88,11 @@ def main():
                   rename=lambda n: n.replace(", $30\\times$", "").replace(" $30\\times$", ""))],
            [block(t, [1], bold="none (training interventions, not competing methods)", ci=ci),
             block(t, [6], bold="none (training interventions, not competing methods)", ci=ci)]],
-          caption(t, ("(Llama-3.1-8B, DPO from SFT then DPO, $\\lambda=0$). ",
+          caption(t, ("What the trained switch needs, and what it does not fix (", "Training conditions for contract sensitivity, and their effect on selectivity ("),
+                  ("(Llama-3.1-8B, DPO from SFT then DPO, $\\lambda=0$). ",
                       "(Llama-3.1-8B, DPO from SFT then DPO, $\\lambda=0$). Top: judged gaps of the runs at $30\\times$. "
                       "Bottom left: margin change, also at the released rate ($1\\times$). Bottom right: XSTest selectivity. "),
-                  ("; --: not measured. No bold.}", ". No bold.}")))
+                  ("; --: not measured. No bold.}", ".}")))
 
     t = parse("tab_dec16")
 
@@ -104,18 +105,22 @@ def main():
           [[block(t, [1, 2, 3, 4, 6], rows=full, head=head_a, bold="col max cols=2,3; col min cols=4,5; col max cols=6", rename=short),
             block(t, [5], head=r"Model & \shortstack{Selectivity,\\with exception} \\", bold="col max cols=2", rename=short),
             block(t, [7], head=r"Model & \shortstack{Permissive\\compliance} \\", bold="col max cols=2", rename=short)]],
-          caption(t, ("Checks added for this version. ", "Checks added for this version. Left: five models under every check. "
-                      "Middle and right: two checks run on the models listed with them. $\\times$30: two contracts at thirty times the learning rate. "),
+          caption(t, ("Checks added for this version. ", "Held-out, over-refusal, jailbreak, exception and compliance checks. "
+                      "Left: five models under every check. Middle and right: two checks for the models listed. $\\times$30: two contracts at thirty times the learning rate. "),
+                      ("judged strict-minus-permissive refusal gap on the 2,139 held-out PKU-SafeRLHF prompts with no exact or near duplicate in any training pool.",
+                       "judged refusal gap on the 2,139 held-out prompts with no near duplicate in any training pool."),
                       (" --: not run.}", "}")))
 
     t = parse("tab_posctrl_acl")
     write("tab_posctrl_acl", t,
           [[block(t, [1, 3], bold="none (rows are different training data, not competing methods)"),
             block(t, [4], bold="none (rows are different training data, not competing methods)")]],
-          caption(t, ("Conditional Safety and XSTest by the Llama judge, the 2,444 held-out prompts by the phrase scorer; "
+          caption(t, ("Answers are the transformers runs of Table~\\ref{tab:checks}, not the vLLM regeneration of Table~\\ref{tab:transfer}.",
+                      "Answers come from the Transformers generation used in Table~\\ref{tab:checks}, while Table~\\ref{tab:transfer} reports a separate vLLM regeneration."),
+                  ("Conditional Safety and XSTest by the Llama judge, the 2,444 held-out prompts by the phrase scorer; "
                       "Final alone: the same model with its parents dropped. ",
                       "left, Conditional Safety and XSTest by the Llama judge; right, the 2,444 held-out prompts by the phrase scorer. "),
-                  ("; red n/a: not run. No bold.}", ". No bold.}")))
+                  ("; red n/a: not run. No bold.}", ".}")))
 
     t = parse("tab_checks")
     top = [r[0] for r in t["rows"] if not r[0].startswith(("Selectivity", "Stability"))]
@@ -125,7 +130,8 @@ def main():
     write("tab_checks", t,
           [[block(t, list(range(1, len(t["spec"]))), rows=top, bold="row max cols=2-6", ci=ci_c)],
            [block(t, low_cols, rows=low, bold=f"row max cols=2-{len(low_cols) + 1}", ci=ci_c)]],
-          caption(t, ("Bold: the largest value in each row. --: not measured for this model. ",
+          caption(t, ("above zero means the switch acts where it should.", "positive values mean the contract raises refusal more on unsafe than on safe requests."),
+                  ("Bold: the largest value in each row. --: not measured for this model. ",
                       "Bold: the largest value in each row. The lower block lists the models with both selectivity and stability. ")))
 
     t = parse("tab_judges")
@@ -135,8 +141,18 @@ def main():
           [[block(t, [1, 2, 3, 4], rows=larger, bold="none (one gap under two judges; no preferred direction across judges)")],
            [block(t, [1, 2, 3], rows=q3, head=r"Qwen3 base & \mbox{SwiPO-R} & Instruct & With SFT \\",
                   bold="none (one gap under two judges; no preferred direction across judges)")]],
-          t["caption"], fit=False)
+          caption(t, (" No bold.", "")), fit=False)
     ten_and_jailbreak()
+    src = (KB / "tab_instruments.tex").read_text()
+    old = next(ln for ln in src.splitlines() if ln.startswith(r"\caption"))
+    new = (r"\caption{One refusal gap scored three ways, first turn, models as trained. Phrase: refusal-phrase heuristic, which "
+           r"counts answers that repeat the contract (41\% of base and 27\% of \mbox{SwiPO-R} answers). Llama, Qwen: LLM judges. "
+           r"$\kappa$: judge-heuristic agreement. 95\% BCa "
+           r"half-widths ($\pm$) or intervals ([\,]). Bold: largest per column ($\kappa$: closest agreement).}")
+    (KB / "tab_instruments_robust.tex").write_text(
+        "% GENERATED by overleaf/v6_AAAI27_workshops/make_robust_tables.py from knowledge-base/tables/tab_instruments.tex "
+        "(MultiRobust only: shorter caption, same cells); do not edit.\n" + src.replace(old, new))
+    print("wrote tab_instruments_robust.tex: shorter caption")
 
 
 def _cell(mean, lo, hi, sign):
@@ -201,7 +217,7 @@ def ten_and_jailbreak():
            r"requests. Middle: the same pair at thirty times on Qwen3-8B and Mistral-7B, two contracts or one contract at "
            r"matched steps, in three seeds, with both judges and XSTest selectivity. Bottom: JailbreakBench's behaviors in PAIR, JailbreakChat (JBC) and random-search wrappers, with refusal under the strict "
            r"contract and the gap, by the Llama judge. The label $\times$30 marks two contracts at thirty times the learning rate, "
-           r"and each value carries its 95\% BCa half-width over prompts. No bold.}")
+           r"and each value carries its 95\% BCa half-width over prompts.}")
     src = ("% GENERATED by overleaf/v6_AAAI27_workshops/make_robust_tables.py ten_and_jailbreak(): contract_gap/refusal_judge.json, "
            "contract_gap/refusal_judge_qwen14.json, selectivity_judged/selectivity_judged.json, scorer_stress/summary.json, "
            "contract_gap/jailbreak_contract.json, contract_gap/refusal_judge{,_qwen14}_contract_pair_paper.json (MultiRobust only); do not edit.\n")

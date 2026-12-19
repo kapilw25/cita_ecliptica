@@ -822,7 +822,8 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
     "no capability cost",
     "full GSM8K",
     "all [0-9,]+ GSM8K problems",
-    "capability cost beyond SFT"
+    "capability cost beyond SFT",
+    "loses capability beyond what SFT costs"
    ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",

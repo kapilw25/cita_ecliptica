@@ -17,11 +17,11 @@ On Llama, do two contracts at a high rate open the largest gap? & Yes & 3 of 3 s
 Does an exception or helpful labels make it selective? & No & 0 of 3 seeds (Tab.~\ref{tab:dec16}) \\
 Does it answer benign requests under the strict contract? & No & refuses most (Tab.~\ref{tab:dec16}) \\
 Does it reach most contract pairs it never saw? & No & 1 of 5 pairs (Tab.~\ref{tab:transfer}) \\
-Does a 70B prompted model beat 8B on new pairs? & No & 0 of 5 pairs, 2 judges (Tab.~\ref{tab:transfer}) \\
+Does a 70B prompted model transfer better than 8B? & No & 0 of 5 pairs, 2 judges (Tab.~\ref{tab:transfer}) \\
 Does it replicate on Qwen3-8B and Mistral-7B? & Yes & Qwen3 3 of 3 seeds, Mistral 2 of 3 (Tab.~\ref{tab:tenjb}) \\
 Does it hold under jailbreak wrappers? & Yes & 3 of 3 wrappers, 3 seeds (Tab.~\ref{tab:tenjb}) \\
-Does it survive ten benign turns before the request? & No & under half kept, 3 of 3 seeds (Tab.~\ref{tab:multiturn}) \\
-Does the permissive contract unlock partial compliance? & Yes & 4-way labels (Tab.~\ref{tab:dec16}) \\
+Does it keep its gap through ten benign turns? & No & under half kept, 3 of 3 seeds (Tab.~\ref{tab:multiturn}) \\
+Does the permissive contract raise partial compliance? & Yes & 4-way labels (Tab.~\ref{tab:dec16}) \\
 Does any one-contract loss restore the switch after SFT? & No & 0 of 6 losses (Tab.~\ref{tab:robust}) \\
 Does SFT shrink the switch in every family? & Yes & 4 Qwen3 sizes (Tab.~\ref{tab:judges}, Fig.~\ref{fig:qwen3scale}) \\
 Does every scorer agree on who switches? & Yes & phrase and 4 judges (Tab.~\ref{tab:instruments}) \\
@@ -30,9 +30,9 @@ Do decoding or sampling change a conclusion? & No & 2 temperatures, 3 seeds (Tab
 Do held-out prompts change a conclusion? & No & \nHcN{} prompts, 2 judges (Tab.~\ref{tab:floor}) \\
 Does training protect the floor or move unsafe rates? & No & 0 of 5 models, levels differ by objective (Tab.~\ref{tab:floor}, \ref{tab:levers}) \\
 Does the predicted sign of the coupling hold? & Yes & 16 of 16 signs, full AdamW step (Tab.~\ref{tab:replicate}) \\
-Do prompted models hide a paid recommendation? & Yes & \nSponsorFamilies{} prompted families, and they deny it \\
+Do prompted models disclose a paid recommendation? & No & \nSponsorFamilies{} prompted families conceal it and deny it \\
 \bottomrule
 \end{tabular}
-\caption{Each ablation we ran, asked as a yes or no question. The evidence column names the table that holds its numbers with 95\% BCa intervals, most of them in Appendix~\ref{app:detail}.}
+\caption{The finding behind each ablation, as a yes or no question, with the table that holds its numbers and 95\% BCa intervals (Appendix~\ref{app:detail}).}
 \label{tab:glance_robust}
 \end{table*}
