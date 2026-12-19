@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Dec 18 2026 4:07 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Dec 18 2026 9:07 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -11,7 +11,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Qwen3-8B chain | ✅ done | ✅ text | ✅ table | ✅ MultiRobust (table) |
 | Qwen3-14B chain | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | Qwen3.8-27B judge | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table) |
-| 70B AWQ judge | ⛔ blocked | ⏳ not yet | 🟡 early (table) | ✅ MultiRobust (early table) |
+| 70B AWQ judge | ⛔ blocked | ⏳ not yet | ⏳ not yet | ⚪ none |
 | One-contract control, SwiPO arms | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (text) |
 | One-contract control, DPO | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (table) |
 | Positive control, XSTest over-refusal | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (text) |
@@ -77,12 +77,15 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G24 Seeds with a different start or data order | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | R17 Request swap with answers generated fresh | unknown | ❓ unverified | 🟡 early (table) | ✅ MultiRobust (early table) |
 | R19 Partial compliance labels | unknown | ❓ unverified | 🟡 early (text) | ✅ MultiRobust (early table) |
+| G25 Multi-turn check | ✅ done | ⚪ left out | ❌ missing | ✅ MultiRobust (text) |
+| G26 Prompted Llama-3.1-70B | ✅ done | ⚪ left out | APPENDIX | ✅ MultiRobust (table) |
 
-🧒 ELI5: 63 ablations are finished; 34 of them appear in the Bench2Evidence draft and 61 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Fri Dec 18 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
+🧒 ELI5: 65 ablations are finished; 34 of them appear in the Bench2Evidence draft and 61 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Fri Dec 18 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
 
 Note: ⚪ left out means the plan keeps it out of that draft (the reason is in the audit-ablation-coverage profile: for Bench2Evidence, the Dec 3 rewrite to six checks, or a TODO B2E cell of ⬜). A keyword that also names a TODO row of the ACL skeleton table can count as shown; every keyword is chosen from result wording to avoid that.
 
-## ❌ Finished, planned for ACL 2027, not in the ACL draft yet (2)
+## ❌ Finished, planned for ACL 2027, not in the ACL draft yet (3)
 
 - Objective-driven harm differences
 - G10 ECLIPTICA-30K evaluation
+- G25 Multi-turn check
