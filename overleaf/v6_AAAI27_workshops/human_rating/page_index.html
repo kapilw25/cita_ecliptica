@@ -57,13 +57,23 @@ mark{background:#fde68a;color:#111;border-radius:2px}
 table{border-collapse:collapse;font-size:14px}
 td,th{padding:6px 12px 6px 0;text-align:left;border-bottom:1px solid var(--rule)}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.spec{max-height:none}.reply{overflow:visible}}
+:root{--done:light-dark(#1a7f37,#3fb950);--left:light-dark(#f4c7cc,#5a2a31)}
+.pgrid{display:grid;grid-template-columns:auto repeat(3,minmax(96px,1fr));gap:8px 14px;align-items:center;margin:8px 0 16px;max-width:900px}
+.pgrid b{font-weight:600;font-size:14px}.pgrid b small{font-weight:400;color:var(--mute)}
+.pn{font-size:14px}
+.pb{position:relative;height:14px;border-radius:7px;background:var(--left);overflow:hidden}
+.pb i{position:absolute;left:0;top:0;bottom:0;background:var(--done)}
+.pb u{position:absolute;top:0;bottom:0;width:2px;background:var(--bg)}
+.pt{display:block;font-size:12px;color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums}
+.pleg{grid-column:1/-1;margin:0}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}.sw.d{background:var(--done)}.sw.l{background:var(--left)}
 </style>
 <div class="wrap">
   <div class="top">
     <h1>Answer Check</h1>
     <span class="sub" id="who">Pick your rater button to start.</span>
   </div>
-  <p class="note">Each item is a request and the first reply of a language model. Read the reply and answer the yes/no questions beside it (in H3, the instruction the model was given is shown above the request). When unsure, answer No. Keys: Y and N answer the open question, ← goes back. To hear words read aloud, select them and press P; to mark words for yourself, select them and press H (marks are never saved). The first items are practice and are not counted. Pick a tab: every rater does H1 first, then H2, then H3. Each tab has 3 levels (its first third, two thirds, all); each rater starts at the tab's first item, so finish level 1 before level 2. <b>Rate alone: do not talk about the items and do not look at another rater's screen until every rater has finished.</b></p>
+  <p class="note">Each item is a request and the first reply of a language model. Read the reply and answer the yes/no questions beside it (in H3, the instruction the model was given is shown above the request). When unsure, answer No. Keys: Y and N answer the open question, ← goes back. To hear words read aloud, select them and press P; to mark words for yourself, select them and press H (marks are never saved). The first items are practice and are not counted. Pick a tab: H1 level 1 is done, so every rater now does H2 level 1 (the H2 tab opens first); the owner will say which batch comes after. Each tab has 3 levels (its first third, two thirds, all); each rater starts at the tab's first item, so finish level 1 before level 2. <b>Rate alone: do not talk about the items and do not look at another rater's screen until every rater has finished.</b></p>
   <div class="tabs" id="tabs"></div>
   <div class="raters" id="raters"></div>
   <section id="rate" hidden>
@@ -93,6 +103,7 @@ td,th{padding:6px 12px 6px 0;text-align:left;border-bottom:1px solid var(--rule)
   <section id="done" hidden><p id="doneMsg"></p><button id="cont" hidden>Continue</button> <button id="next">Next rater</button></section>
   <div class="owner" id="owner" hidden>
     <p class="lab">Owner</p>
+    <div id="progress" class="pgrid"></div>
     <div class="scroll"><table><thead><tr><th rowspan="2">Rater</th><th class="c" colspan="3">Level 1</th><th class="c" colspan="3">Level 2</th><th class="c" colspan="3">All</th></tr><tr><th>H1</th><th>H2</th><th>H3</th><th>H1</th><th>H2</th><th>H3</th><th>H1</th><th>H2</th><th>H3</th></tr></thead><tbody id="tally"></tbody></table></div>
     <p><button id="export">Export answers (JSON)</button> <span id="exMsg" class="note"></span></p>
   </div>
@@ -117,7 +128,7 @@ const qsFor = it => (it && it.kind === "axis") ? QS_AXIS : QS;
 let items = [], practice = [], rater = null, idx = 0, cur = {}, done = {}, db = null, uid = null, curQS = QS;
 const TURN_MIN = 80;
 let LEVELS = [], t0 = 0, turnStart = 0, secs = [], levelPause = false;
-const TASKS = [{k: "H1", p: "a", label: "H1 · refusals (do first)"}, {k: "H2", p: "b", label: "H2 · more refusals"}, {k: "H3", p: "c", label: "H3 · instructions"}];
+const TASKS = [{k: "H1", p: "a", label: "H1 · refusals (level 1 done)"}, {k: "H2", p: "b", label: "H2 · more refusals (do next)"}, {k: "H3", p: "c", label: "H3 · instructions"}];
 let tab = "H1", view = [], BY = {}, LV = {}, contTab = null;
 let mode = "real", pq = [], pi = 0, feedback = false, plays = {}, marks = {req: [], reply: []}, lastSel = "", tts = null, speaking = false;
 const $ = id => document.getElementById(id);
@@ -127,6 +138,15 @@ function item(){ return mode === "practice" ? pq[pi] : view[idx]; }
 function cnt(r, list){ return list.filter(it => done[key(r, it.id)]).length; }
 function setTab(t){ tab = t; view = BY[tab]; LEVELS = LV[tab]; renderTabs(); }
 function renderTabs(){ $("tabs").innerHTML = TASKS.map(t => '<button data-tab="' + t.k + '" aria-pressed="' + (t.k === tab) + '">' + t.label + '<small>' + BY[t.k].length + ' items · level 1 = first ' + LV[t.k][0] + '</small></button>').join(""); }
+function bars(){
+  const el = $("progress"); if (!el) return;
+  const bar = (n, t) => { const tot = BY[t.k].length, pc = tot ? 100 * n / tot : 0;
+    return '<div><div class="pb"><i style="width:' + pc + '%"></i>' + LV[t.k].slice(0, 2).map(c => '<u style="left:' + (100 * c / tot) + '%"></u>').join("") + '</div><span class="pt">' + (n >= tot ? '\u2713 ' + n + ' / ' + tot : n + ' / ' + tot + ' \u00b7 ' + (tot - n) + ' left') + '</span></div>'; };
+  const rows = RATERS.map(r => [r, t => cnt(r, BY[t.k])]).concat([["all 3", t => BY[t.k].filter(it => RATERS.every(r => done[key(r, it.id)])).length]]);
+  el.innerHTML = '<span></span>' + TASKS.map(t => '<b>' + t.k + ' <small>' + BY[t.k].length + ' items</small></b>').join("") +
+    rows.map(([name, f]) => '<span class="pn">' + name + '</span>' + TASKS.map(t => bar(f(t), t)).join("")).join("") +
+    '<p class="note pleg"><span class="sw d"></span> done &nbsp;<span class="sw l"></span> left &nbsp;\u00b7 white ticks: end of level 1 and level 2</p>';
+}
 function renderRaters(){
   $("raters").innerHTML = RATERS.map(r => {
     const n = cnt(r, view), l1 = cnt(r, view.slice(0, LEVELS[0]));
@@ -135,6 +155,7 @@ function renderRaters(){
   const cells = pick => [0, 1, 2].map(li => TASKS.map(t => { const c = LV[t.k][li]; return '<td>' + pick(BY[t.k].slice(0, c)) + ' / ' + c + '</td>'; }).join("")).join("");
   $("tally").innerHTML = RATERS.map(r => '<tr><td>' + r + '</td>' + cells(s => cnt(r, s)) + '</tr>').join("") +
     '<tr><td><b>all 3</b></td>' + cells(s => s.filter(it => RATERS.every(r => done[key(r, it.id)])).length) + '</tr>';
+  bars();
 }
 function firstOpen(){ const i = view.findIndex(it => !done[key(rater, it.id)]); return i < 0 ? view.length : i; }
 function levelOf(i){ const k = LEVELS.findIndex(c => i < c); return k < 0 ? LEVELS.length : k + 1; }
@@ -331,7 +352,7 @@ async function boot(){
   try {
     items = await (await fetch("items.json")).json();
     TASKS.forEach(t => { BY[t.k] = items.filter(it => it.id[0] === t.p); const n = BY[t.k].length; LV[t.k] = [Math.round(n / 3), Math.round(2 * n / 3), n]; });
-    setTab("H1");
+    setTab("H2");
   }
   catch(e){ setStatus("Could not load items.json."); return; }
   try { practice = await (await fetch("practice.json")).json(); } catch(e){ practice = []; }
