@@ -10,11 +10,11 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 🔁 same name, same value | 0 | ✅ none |
 | 🔁 same bytes | 0 | ✅ none |
 | ⏳ source newer | 7 | 🔧 to fix |
-| ⏳ picture stale | 5 | 🔧 to fix |
+| ⏳ picture stale | 7 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
-| ⚪ unused by open drafts | 11 | ⚪ shown |
+| ⚪ unused by open drafts | 16 | ⚪ shown |
 
-🧒 ELI5: 12 things to tidy; each row below says what and where.
+🧒 ELI5: 14 things to tidy; each row below says what and where.
 
 ## ⏳ source newer (7)
 
@@ -30,29 +30,36 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: the data changed after this table was made, so the table may be old.
 
-## ⏳ picture stale (5)
+## ⏳ picture stale (7)
 
 | 🖼️ PDF | ⏳ Why |
 |---|---|
 | tab_checks.pdf | older than its inputs |
+| tab_checks_robust.pdf | missing |
 | tab_judges.pdf | older than its inputs |
+| tab_judges_robust.pdf | missing |
 | tab_loading.pdf | older than its inputs |
 | tab_transfer.pdf | older than its inputs |
 | tab_update.pdf | older than its inputs |
 
 🧒 ELI5: the picture of the table is older than the table.
 
-## ⚪ unused by open drafts (11)
+## ⚪ unused by open drafts (16)
 
 | 📄 File |
 |---|
 | tab_anchor.tex |
+| tab_checks_robust.tex |
+| tab_dec16_robust.tex |
 | tab_generality.tex |
 | tab_glance.tex |
 | tab_glance_robust.tex |
+| tab_interventions_robust.tex |
+| tab_judges_robust.tex |
 | tab_margins.tex |
 | tab_multiturn.tex |
 | tab_posctrl.tex |
+| tab_posctrl_acl_robust.tex |
 | tab_public_chain.tex |
 | tab_robust.tex |
 | tab_selectivity.tex |
