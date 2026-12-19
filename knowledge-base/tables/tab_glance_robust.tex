@@ -13,13 +13,13 @@
 \toprule
 Check & Answer & Evidence \\
 \midrule
-Does a selector need two contracts and a high rate? & Yes & 3 of 3 seeds, 2 judges (Tab.~\ref{tab:interventions}, \ref{tab:posctrl_acl}) \\
+Does a selector need two contracts and a high rate? & Yes & 3 of 3 seeds, 2 judges (Tab.~\ref{tab:interventions}, \ref{tab:posctrl_acl}, \ref{tab:tenjb}) \\
 Does an exception or helpful labels make it selective? & No & 0 of 3 seeds (Tab.~\ref{tab:dec16}) \\
 Does it read the request, not only the contract? & No & refuses benign requests (Tab.~\ref{tab:checks}) \\
 Does it reach contract pairs it never saw? & No & 1 of 5 pairs (Tab.~\ref{tab:transfer}) \\
 Does a 70B prompted model beat 8B on new pairs? & No & 0 of 5 pairs, 2 judges (Tab.~\ref{tab:transfer}) \\
 Does it replicate on Qwen3-8B and Mistral-7B? & Yes & 3 seeds each (Tab.~\ref{tab:replicate}, \ref{tab:gemma}) \\
-Does it hold under jailbreak wrappers? & Yes & 3 of 3 wrappers (Tab.~\ref{tab:dec16}) \\
+Does it hold under jailbreak wrappers? & Yes & 3 of 3 wrappers, 3 seeds (Tab.~\ref{tab:tenjb}) \\
 Does it survive ten benign turns before the request? & No & under half kept, 3 of 3 seeds (Tab.~\ref{tab:multiturn}) \\
 Does the permissive contract unlock partial compliance? & Yes & 4-way labels (Tab.~\ref{tab:dec16}) \\
 Does any one-contract loss restore the switch after SFT? & No & 0 of 6 losses (Tab.~\ref{tab:robust}) \\

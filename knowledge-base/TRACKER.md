@@ -12,7 +12,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | ⏳ source newer | 7 | 🔧 to fix |
 | ⏳ picture stale | 7 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
-| ⚪ unused by open drafts | 16 | ⚪ shown |
+| ⚪ unused by open drafts | 17 | ⚪ shown |
 
 🧒 ELI5: 14 things to tidy; each row below says what and where.
 
@@ -44,7 +44,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: the picture of the table is older than the table.
 
-## ⚪ unused by open drafts (16)
+## ⚪ unused by open drafts (17)
 
 | 📄 File |
 |---|
@@ -64,6 +64,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | tab_robust.tex |
 | tab_selectivity.tex |
 | tab_skeleton.tex |
+| tab_ten_jb_robust.tex |
 
 🧒 ELI5: no open paper uses this file; it may be left over.
 
