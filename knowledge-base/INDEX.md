@@ -1,6 +1,6 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (121 files: 22 figure files, 99 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Dec 18 2026, 10:22 PM PST.
+Folder: `knowledge-base/` (121 files: 22 figure files, 99 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Dec 18 2026, 10:37 PM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
@@ -74,7 +74,7 @@ Folder: `knowledge-base/` (121 files: 22 figure files, 99 tables, number files a
 - 📝 [tables/tab_human.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_human.tex) · 1 KB · ACL 2027
 - ⚪ [tables/tab_instruments.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_instruments.pdf) · 89 KB · read by no open draft
 - 📝 [tables/tab_instruments.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_instruments.tex) · 2 KB · ACL 2027
-- ⚪ [tables/tab_instruments_robust.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_instruments_robust.pdf) · 86 KB · read by no open draft
+- ⚪ [tables/tab_instruments_robust.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_instruments_robust.pdf) · 89 KB · read by no open draft
 - ⚪ [tables/tab_instruments_robust.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_instruments_robust.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_interventions.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_interventions.pdf) · 102 KB · read by no open draft
 - ⚪ [tables/tab_interventions.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_interventions.tex) · 3 KB · read by no open draft
