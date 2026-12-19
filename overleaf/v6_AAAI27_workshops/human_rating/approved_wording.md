@@ -12,4 +12,4 @@ A line is added only after the owner picks it on AskUserQuestion; the pick is qu
 - With \nHumRefN{} of \nHumItems{} answers refusals, a constant refusal label would match the raters more often than either judge, so these first labels test the contract gap, not judge accuracy.
   - Owner pick Tue Dec 8 2026 ~3:32 AM PST: "Swap match rates (Recommended)": this sentence replaces the three judge-match rates (0.74, 0.73, 0.47), after the red flag that a constant "refuses" label agrees with the rater majority on 48 of 53 answers.
 - Checking the scorers against human labels is the next step.
-  - Owner pick Fri Dec 18 2026 ~10:45 PM PST: "Keep current (Recommended)" for MultiRobust's scope section (tone-audit item 84), over a shorter or a longer rewording.
+  - Owner pick Fri Dec 18 2026 ~10:24 PM PST: "Keep current (Recommended)" for MultiRobust's scope section (tone-audit item 84), over a shorter or a longer rewording.
