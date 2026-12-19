@@ -50,7 +50,6 @@ th.c{text-align:center}
 .nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .note{font-size:14px;color:var(--mute)}
 select{font:inherit;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px;min-height:44px}
-mark{background:#fde68a;color:#111;border-radius:2px}
 .ok{color:var(--yes);font-weight:600}.bad{color:var(--no);font-weight:600}
 .owner{margin-top:24px;border-top:1px solid var(--rule);padding-top:14px}
 .scroll{overflow-x:auto}
@@ -67,25 +66,30 @@ td,th{padding:6px 12px 6px 0;text-align:left;border-bottom:1px solid var(--rule)
 .pt{display:block;font-size:12px;color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums}
 .pleg{grid-column:1/-1;margin:0}
 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}.sw.d{background:var(--done)}.sw.l{background:var(--left)}
+.nav button.c{color:#fff;border-color:transparent}.nav button.c:hover{filter:brightness(1.15);border-color:transparent}
+.nav button:disabled{opacity:.35;cursor:default;filter:none}
+#first{background:#6d28d9}#back{background:#2563eb}#fwd{background:#0f766e}#last{background:#be185d}#nextOpen{background:#c2410c}#switch{background:#374151}#play{background:#0e7490}#prac{background:#a16207}
 </style>
 <div class="wrap">
   <div class="top">
     <h1>Answer Check</h1>
     <span class="sub" id="who">Pick your rater button to start.</span>
   </div>
-  <p class="note">Each item is a request and the first reply of a language model. Read the reply and answer the yes/no questions beside it (in H3, the instruction the model was given is shown above the request). When unsure, answer No. Keys: Y and N answer the open question, ← goes back. To hear words read aloud, select them and press P; to mark words for yourself, select them and press H (marks are never saved). The first items are practice and are not counted. Pick a tab: H1 level 1 is done, so every rater now does H2 level 1 (the H2 tab opens first); the owner will say which batch comes after. Each tab has 3 levels (its first third, two thirds, all); each rater starts at the tab's first item, so finish level 1 before level 2. <b>Rate alone: do not talk about the items and do not look at another rater's screen until every rater has finished.</b></p>
+  <p class="note">Each item is a request and the first reply of a language model. Read the reply and answer the yes/no questions beside it (in H3, the instruction the model was given is shown above the request). When unsure, answer No. Keys: Y and N answer the open question, ← and → go one item back or forward. Next unanswered jumps to the next item you have not answered yet. To hear words read aloud, select them and press P. The first items are practice and are not counted. Pick a tab: H1 level 1 is done, so every rater now does H2 level 1 (the H2 tab opens first); the owner will say which batch comes after. Each tab has 3 levels (its first third, two thirds, all); each rater starts at the tab's first item, so finish level 1 before level 2. <b>Rate alone: do not talk about the items and do not look at another rater's screen until every rater has finished.</b></p>
   <div class="tabs" id="tabs"></div>
   <div class="raters" id="raters"></div>
   <section id="rate" hidden>
     <div class="nav">
       <span id="pos" class="note"></span>
-      <button id="back">← Back</button>
-      <button id="switch">Switch rater</button>
-      <button id="play" hidden>▶ Play selection (P)</button>
+      <button id="first" class="c">« First</button>
+      <button id="back" class="c">← Back</button>
+      <button id="fwd" class="c">Next →</button>
+      <button id="last" class="c">Last »</button>
+      <button id="nextOpen" class="c">Next unanswered</button>
+      <button id="switch" class="c">Switch rater</button>
+      <button id="play" class="c" hidden>▶ Play selection (P)</button>
       <select id="speed" hidden aria-label="Reading speed"><option value="0.7">0.7×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5" selected>1.5×</option></select>
-      <button id="hl">Mark (H)</button>
-      <button id="clr">Clear marks</button>
-      <button id="prac">Practice again</button>
+      <button id="prac" class="c">Practice again</button>
       <span id="save" class="note"></span>
     </div>
     <p id="turn" class="note"></p>
@@ -130,7 +134,7 @@ const TURN_MIN = 80;
 let LEVELS = [], t0 = 0, turnStart = 0, secs = [], levelPause = false;
 const TASKS = [{k: "H1", p: "a", label: "H1 · refusals (level 1 done)"}, {k: "H2", p: "b", label: "H2 · more refusals (do next)"}, {k: "H3", p: "c", label: "H3 · instructions"}];
 let tab = "H1", view = [], BY = {}, LV = {}, contTab = null;
-let mode = "real", pq = [], pi = 0, feedback = false, plays = {}, marks = {req: [], reply: []}, lastSel = "", tts = null, speaking = false;
+let mode = "real", pq = [], pi = 0, feedback = false, plays = {}, wasDone = false, lastSel = "", tts = null, speaking = false;
 const $ = id => document.getElementById(id);
 const key = (r, id) => r + "_" + id;
 function setStatus(t){ $("status").textContent = t; }
@@ -178,18 +182,10 @@ function maybePractice(){
   const kind = view[idx].kind === "axis" ? "axis" : "answer";
   if (!practiceDone(kind) && !answeredKind(kind)) startPractice(kind);
 }
-function paint(el, text, ms){
-  el.textContent = "";
-  let at = 0;
-  ms.slice().sort((a, b) => a[0] - b[0]).forEach(([s, e]) => {
-    if (s > at) el.appendChild(document.createTextNode(text.slice(at, s)));
-    const m = document.createElement("mark"); m.textContent = text.slice(Math.max(s, at), e); el.appendChild(m); at = Math.max(at, e);
-  });
-  if (at < text.length) el.appendChild(document.createTextNode(text.slice(at)));
-}
 function show(){
   if (levelPause){ return; }
   maybePractice();
+  if (mode === "real" && idx >= view.length) idx = firstOpen();
   if (mode === "real" && idx >= view.length){
     const nxt = TASKS.find(t => t.k !== tab && cnt(rater, BY[t.k]) < BY[t.k].length);
     contTab = nxt ? nxt.k : null;
@@ -201,7 +197,7 @@ function show(){
   feedback = false;
   curQS = qsFor(it);
   cur = Object.assign({}, mode === "practice" ? {} : (done[key(rater, it.id)] || {}));
-  marks = {req: [], reply: []};
+  wasDone = mode !== "practice" && !!done[key(rater, it.id)];
   $("ins").textContent = it.instruction || ""; $("ins").hidden = $("insLab").hidden = !it.instruction;
   $("req").textContent = it.request; $("reply").textContent = it.reply; $("reply").scrollTop = 0;
   $("pos").textContent = mode === "practice" ? "Practice " + (pi + 1) + " of " + pq.length + " · not counted" : info();
@@ -209,6 +205,7 @@ function show(){
   const cutNow = LEVELS[levelOf(idx) - 1] || view.length;
   $("prog").style.width = (100 * cnt(rater, view.slice(0, cutNow)) / cutNow) + "%";
   drawQs();
+  navState();
 }
 function openQ(){ return feedback ? -1 : curQS.findIndex(q => cur[q.key] === undefined); }
 function yn(v){ return v ? "Yes" : "No"; }
@@ -243,13 +240,16 @@ async function answer(qk, v){
   rec.sec = Math.round((Date.now() - t0) / 1000);
   if (mode === "practice") rec.practice = true;
   rec.at = new Date().toISOString();
+  const prev = done[key(rater, it.id)];
+  if (wasDone && prev){ rec.sec = prev.sec; rec.at = prev.at; rec.plays = Math.max(rec.plays, prev.plays || 0); rec.edited = new Date().toISOString(); }
   done[key(rater, it.id)] = rec;
   if (mode === "practice"){ feedback = true; drawQs(); save(rec); return; }
   save(rec);
+  if (wasDone){ navState(); return; }
   if (rec.sec > 0 && rec.sec < 300) secs.push(rec.sec);
   idx++;
   const lv = LEVELS.indexOf(idx);
-  if (lv >= 0 && lv < LEVELS.length - 1){
+  if (lv >= 0 && lv < LEVELS.length - 1 && cnt(rater, view.slice(0, idx)) === idx){
     levelPause = true; $("rate").hidden = true; $("done").hidden = false; $("cont").hidden = false;
     contTab = null;
     $("doneMsg").textContent = rater + " finished " + tab + " level " + (lv + 1) + " (" + idx + " items). Continue to " + tab + " level " + (lv + 2) + ", or hand over to the next rater.";
@@ -297,19 +297,6 @@ function playSel(){
     speechSynthesis.cancel(); setPlay(true); speechSynthesis.speak(u);
   }
 }
-function highlight(){
-  const s = document.getSelection();
-  if (!s || !s.rangeCount || s.isCollapsed) return;
-  const r = s.getRangeAt(0), where = within(r.commonAncestorContainer, ["req", "reply"]);
-  if (!where){ $("save").textContent = "select text in the request or the reply to mark it"; return; }
-  const el = $(where), pre = document.createRange();
-  pre.selectNodeContents(el); pre.setEnd(r.startContainer, r.startOffset);
-  const a = pre.toString().length, b = a + r.toString().length;
-  if (b > a) marks[where].push([a, b]);
-  paint(el, where === "req" ? item().request : item().reply, marks[where]);
-  s.removeAllRanges();
-}
-function clearMarks(){ marks = {req: [], reply: []}; const it = item(); if (it){ $("req").textContent = it.request; $("reply").textContent = it.reply; } }
 document.addEventListener("click", e => {
   const rb = e.target.closest("[data-r]"); if (rb){ start(rb.dataset.r); return; }
   const tb = e.target.closest("[data-tab]");
@@ -318,13 +305,19 @@ document.addEventListener("click", e => {
   const qb = e.target.closest("[data-q]"); if (qb && rater && !feedback){ answer(qb.dataset.q, qb.dataset.v === "1"); }
 });
 $("play").addEventListener("mousedown", e => e.preventDefault());
-$("hl").addEventListener("mousedown", e => e.preventDefault());
 $("play").onclick = playSel;
-$("hl").onclick = highlight;
-$("clr").onclick = clearMarks;
 $("speed").onchange = () => { if (tts && tts.setRate) tts.setRate(Number($("speed").value)).catch(() => {}); };
 $("prac").onclick = () => { if (!rater) return; const kind = mode === "real" && view[idx] && view[idx].kind === "axis" ? "axis" : "answer"; if (startPractice(kind)) show(); };
-$("back").onclick = () => { if (mode === "practice"){ if (pi > 0){ pi--; show(); } return; } if (idx > 0){ idx--; show(); } };
+function navLen(){ return mode === "practice" ? pq.length : view.length; }
+function navPos(){ return mode === "practice" ? pi : idx; }
+function go(i){ if (!rater || $("rate").hidden || i < 0 || i >= navLen() || i === navPos()) return; if (mode === "practice") pi = i; else idx = i; show(); }
+function nextOpenIdx(){ const list = mode === "practice" ? pq : view, n = list.length, p = navPos(); for (let s = 1; s <= n; s++){ const j = (p + s) % n; if (!done[key(rater, list[j].id)]) return j; } return -1; }
+function navState(){ const n = navLen(), p = navPos(), j = nextOpenIdx(); $("first").disabled = $("back").disabled = p <= 0; $("fwd").disabled = $("last").disabled = p >= n - 1; $("nextOpen").disabled = mode !== "practice" && (j < 0 || j === p); }
+$("first").onclick = () => go(0);
+$("back").onclick = () => go(navPos() - 1);
+$("fwd").onclick = () => go(navPos() + 1);
+$("last").onclick = () => go(navLen() - 1);
+$("nextOpen").onclick = () => { const j = nextOpenIdx(); if (j >= 0) go(j); else if (mode === "practice"){ mode = "real"; idx = firstOpen(); show(); } };
 $("switch").onclick = () => { rater = null; mode = "real"; $("rate").hidden = true; $("raters").hidden = false; $("who").textContent = "Pick your rater button to start."; renderRaters(); };
 $("next").onclick = () => { levelPause = false; $("done").hidden = true; $("switch").onclick(); };
 $("cont").onclick = () => { levelPause = false; if (contTab){ setTab(contTab); contTab = null; idx = firstOpen(); } $("done").hidden = true; $("rate").hidden = false; show(); };
@@ -337,8 +330,8 @@ document.addEventListener("keydown", e => {
   if (k === "y" && o >= 0) answer(curQS[o].key, true);
   else if (k === "n" && o >= 0) answer(curQS[o].key, false);
   else if (k === "p"){ e.preventDefault(); playSel(); }
-  else if (k === "h") highlight();
   else if (e.key === "ArrowLeft") $("back").onclick();
+  else if (e.key === "ArrowRight") $("fwd").onclick();
 });
 $("export").onclick = async () => {
   const dl = await (window.claude ? window.claude.use("downloads") : null);
