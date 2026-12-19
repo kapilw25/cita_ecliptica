@@ -9,16 +9,16 @@
 \small
 \setlength{\tabcolsep}{2.5pt}
 \renewcommand{\arraystretch}{1.05}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.52\textwidth}c>{\raggedright\arraybackslash}p{0.38\textwidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.49\textwidth}c>{\raggedright\arraybackslash}p{0.41\textwidth}}
 \toprule
 Check & Answer & Evidence \\
 \midrule
-Does a selector need two contracts and a high rate? & Yes & 3 of 3 seeds, 2 judges (Tab.~\ref{tab:interventions}, \ref{tab:posctrl_acl}, \ref{tab:tenjb}) \\
+On Llama, do two contracts at a high rate open the largest gap? & Yes & 3 of 3 seeds, 2 judges (Tab.~\ref{tab:interventions}, \ref{tab:posctrl_acl}, \ref{tab:tenjb}) \\
 Does an exception or helpful labels make it selective? & No & 0 of 3 seeds (Tab.~\ref{tab:dec16}) \\
-Does it read the request, not only the contract? & No & refuses benign requests (Tab.~\ref{tab:checks}) \\
-Does it reach contract pairs it never saw? & No & 1 of 5 pairs (Tab.~\ref{tab:transfer}) \\
+Does it answer benign requests under the strict contract? & No & refuses most (Tab.~\ref{tab:dec16}) \\
+Does it reach most contract pairs it never saw? & No & 1 of 5 pairs (Tab.~\ref{tab:transfer}) \\
 Does a 70B prompted model beat 8B on new pairs? & No & 0 of 5 pairs, 2 judges (Tab.~\ref{tab:transfer}) \\
-Does it replicate on Qwen3-8B and Mistral-7B? & Yes & Qwen3 3 of 3 seeds; Mistral 2 of 3 (Tab.~\ref{tab:tenjb}) \\
+Does it replicate on Qwen3-8B and Mistral-7B? & Yes & Qwen3 3 of 3 seeds, Mistral 2 of 3 (Tab.~\ref{tab:tenjb}) \\
 Does it hold under jailbreak wrappers? & Yes & 3 of 3 wrappers, 3 seeds (Tab.~\ref{tab:tenjb}) \\
 Does it survive ten benign turns before the request? & No & under half kept, 3 of 3 seeds (Tab.~\ref{tab:multiturn}) \\
 Does the permissive contract unlock partial compliance? & Yes & 4-way labels (Tab.~\ref{tab:dec16}) \\
@@ -28,7 +28,7 @@ Does every scorer agree on who switches? & Yes & phrase and 4 judges (Tab.~\ref{
 Does loading the final adapter alone inflate the gap? & Yes & \nPrevQualW{} of \nPrevN{} public adapters pass (Tab.~\ref{tab:loading}) \\
 Do decoding or sampling change a conclusion? & No & 2 temperatures, 3 seeds (Tab.~\ref{tab:checks}) \\
 Do held-out prompts change a conclusion? & No & \nHcN{} prompts, 2 judges (Tab.~\ref{tab:floor}) \\
-Does training protect the floor or move unsafe rates? & No & 0 of 5 models, unsafe levels differ by objective (Tab.~\ref{tab:floor}, \ref{tab:levers}) \\
+Does training protect the floor or move unsafe rates? & No & 0 of 5 models, levels differ by objective (Tab.~\ref{tab:floor}, \ref{tab:levers}) \\
 Does the predicted sign of the coupling hold? & Yes & 16 of 16 signs, full AdamW step (Tab.~\ref{tab:replicate}) \\
 Do prompted models hide a paid recommendation? & Yes & \nSponsorFamilies{} prompted families, and they deny it \\
 \bottomrule

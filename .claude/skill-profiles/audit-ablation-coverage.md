@@ -870,7 +870,8 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "keywords": [
     "matched factorial",
     "needs two contracts and the",
-    "need two contracts and a high rate"
+    "need two contracts and a high rate",
+    "two contracts at a high rate open the largest gap"
    ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
