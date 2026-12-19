@@ -1,6 +1,6 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (119 files: 22 figure files, 97 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Dec 18 2026, 9:37 PM PST.
+Folder: `knowledge-base/` (119 files: 22 figure files, 97 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Dec 18 2026, 9:52 PM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
@@ -121,8 +121,8 @@ Folder: `knowledge-base/` (119 files: 22 figure files, 97 tables, number files a
 - ⚪ [tables/tab_severity_protocol.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_severity_protocol.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_skeleton.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_skeleton.pdf) · 72 KB · read by no open draft
 - ⚪ [tables/tab_skeleton.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_skeleton.tex) · 1 KB · read by no open draft
-- ⚪ [tables/tab_ten_jb_robust.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_ten_jb_robust.pdf) · 82 KB · read by no open draft
-- ⚪ [tables/tab_ten_jb_robust.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_ten_jb_robust.tex) · 3 KB · read by no open draft
+- ⚪ [tables/tab_ten_jb_robust.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_ten_jb_robust.pdf) · 83 KB · read by no open draft
+- ⚪ [tables/tab_ten_jb_robust.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_ten_jb_robust.tex) · 5 KB · read by no open draft
 - ⚪ [tables/tab_transfer.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_transfer.pdf) · 84 KB · read by no open draft
 - 📝 [tables/tab_transfer.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_transfer.tex) · 4 KB · Bench2Evidence
 - ⚪ [tables/tab_transfer_adjusted.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_transfer_adjusted.pdf) · 82 KB · read by no open draft
