@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Dec 18 2026 11:07 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Dec 18 2026 4:07 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -11,7 +11,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Qwen3-8B chain | ✅ done | ✅ text | ✅ table | ✅ MultiRobust (table) |
 | Qwen3-14B chain | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | Qwen3.8-27B judge | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table) |
-| 70B AWQ judge | ⛔ blocked | ⏳ not yet | ⏳ not yet | ✅ MultiRobust (early table) |
+| 70B AWQ judge | ⛔ blocked | ⏳ not yet | 🟡 early (table) | ✅ MultiRobust (early table) |
 | One-contract control, SwiPO arms | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (text) |
 | One-contract control, DPO | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (table) |
 | Positive control, XSTest over-refusal | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (text) |
