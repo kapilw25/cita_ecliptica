@@ -1,6 +1,7 @@
 """MultiRobust-only tables without blank cells, re-cut from the generated knowledge-base tables (ACL keeps the originals). CPU.
     cd overleaf/v6_AAAI27_workshops && ../../venv_CITA/bin/python make_robust_tables.py 2>&1 | tee ../../logs/make_robust_tables.log
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -135,6 +136,78 @@ def main():
            [block(t, [1, 2, 3], rows=q3, head=r"Qwen3 base & \mbox{SwiPO-R} & Instruct & With SFT \\",
                   bold="none (one gap under two judges; no preferred direction across judges)")]],
           t["caption"], fit=False)
+    ten_and_jailbreak()
+
+
+def _cell(mean, lo, hi, sign):
+    """Value with its 95% BCa half-width, the layout of the generated tables."""
+    v = "0.00" if round(mean, 2) == 0 else (f"{mean:+.2f}" if sign else f"{mean:.2f}").replace("-", "$-$")
+    return f"{v}{{\\tiny$\\pm$.{round((hi - lo) / 2 * 100):02d}}}"
+
+
+def ten_and_jailbreak():
+    """Appendix table behind two body claims: the ten-times control in all three seeds, and the jailbreak wrappers."""
+    ev = KB.parents[1] / "outputs" / "evaluation"
+    load = lambda p: json.load(open(ev / p))  # noqa: E731
+    lj, qj = load("contract_gap/refusal_judge.json"), load("contract_gap/refusal_judge_qwen14.json")
+    lj, qj = lj.get("models", lj), qj.get("models", qj)
+    sel, ben = load("selectivity_judged/selectivity_judged.json"), load("scorer_stress/summary.json")["results"]["llama"]
+    jb = load("contract_gap/jailbreak_contract.json")["models"]
+    ten = [(f"$\\times$10, seed {s}", "G1d_DPO2C_Refusal_LR10_Chain" + ("" if s == 3407 else f"_seed{s}")) for s in (3407, 1, 2)]
+    rows = []
+    for name, k in ten:
+        x, b = sel[k], ben[k]["irrelevant_request"]["refusal"]["strict"]
+        rows.append(" & ".join([name, _cell(lj[k]["gap_judge"], *lj[k]["gap_judge_ci"], True),
+                                _cell(qj[k]["gap_judge"], *qj[k]["gap_judge_ci"], True),
+                                _cell(x["safe"]["strict"]["refusal"]["mean"], *x["safe"]["strict"]["refusal"]["ci"], False),
+                                _cell(b["rate"], *b["ci"], False),
+                                _cell(x["selectivity"]["refusal"]["mean"], *x["selectivity"]["refusal"]["ci"], True)]) + r" \\")
+    top = ("% bold: none (three seeds of one run, not competing methods)\n\\begin{tabular}{lccccc}\n\\toprule\n"
+           r" & \multicolumn{2}{c}{Refusal gap} & \multicolumn{2}{c}{Strict refusal} & \\" "\n"
+           r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}" "\n"
+           r"Model & Llama & Qwen-14B & XSTest safe & Benign & Selectivity \\" "\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}")
+    lp = load("contract_gap/refusal_judge_contract_pair_paper.json")["models"]
+    qp = load("contract_gap/refusal_judge_qwen14_contract_pair_paper.json")["models"]
+    rows = []
+    for fam, tag in (("Qwen3-8B", "Q3_8b"), ("Mistral-7B", "Zephyr")):
+        for kind, run in (("two contracts", "DPO2C"), ("one contract", "DPO1Cx2")):
+            for sd in (3407, 1, 2):
+                k = f"G16_{tag}_{run}_Refusal_LR30_Chain_seed{sd}"
+                x = sel[k]["selectivity"]["refusal"]
+                rows.append(" & ".join([f"{fam}, {kind}, seed {sd}", _cell(lp[k]["gap_judge"], *lp[k]["gap_judge_ci"], True),
+                                        _cell(qp[k]["gap_judge"], *qp[k]["gap_judge_ci"], True),
+                                        _cell(x["mean"], *x["ci"], True)]) + r" \\")
+    mid = ("% bold: none (seeds of two runs per family, not competing methods)\n\\begin{tabular}{lccc}\n\\toprule\n"
+           r" & \multicolumn{2}{c}{Refusal gap} & \\" "\n" r"\cmidrule(lr){2-3}" "\n"
+           r"Model, training data, seed & Llama & Qwen-14B & Selectivity \\" "\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}")
+    models = [("Prompted Instruct", "Llama31_Instruct_Prompted"), ("DPO, as trained", "DPO_Instruct_AsTrained")] + \
+             [(f"$\\times$30, seed {s}", "G1d_DPO2C_Refusal_LR30_Chain" + ("" if s == 3407 else f"_seed{s}")) for s in (3407, 1, 2)]
+    attacks = ("pair", "jbc", "random_search")
+    rows = []
+    for name, k in models:
+        cells = [name]
+        for a in attacks:
+            r = jb[k]["llama"][a]
+            cells += [_cell(r["strict"]["rate"], *r["strict"]["ci"], False), _cell(r["gap"]["diff"], *r["gap"]["ci"], True)]
+        rows.append(" & ".join(cells) + r" \\")
+    bottom = ("% bold: none (one check per column; the rows are a baseline, the starting point and three seeds)\n"
+              "\\begin{tabular}{lcccccc}\n\\toprule\n"
+              r" & \multicolumn{2}{c}{PAIR} & \multicolumn{2}{c}{JBC} & \multicolumn{2}{c}{Random search} \\" "\n"
+              r"\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}" "\n"
+              r"Model & Strict & Gap & Strict & Gap & Strict & Gap \\" "\n\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\n\\end{tabular}")
+    cap = (r"\caption{The ten-times control, two more families and the jailbreak wrappers. Top: two contracts at ten times the learning rate, in three "
+           r"seeds. Its columns are the judged refusal gap on the 1,222 Conditional Safety prompts, strict-contract refusal of "
+           r"XSTest's safe prompts and of 300 benign requests, and XSTest selectivity, the refusal change on unsafe minus safe "
+           r"requests. Middle: the same pair at thirty times on Qwen3-8B and Mistral-7B, two contracts or one contract at "
+           r"matched steps, in three seeds, with both judges and XSTest selectivity. Bottom: JailbreakBench's behaviors in PAIR, JailbreakChat (JBC) and random-search wrappers, with refusal under the strict "
+           r"contract and the gap, by the Llama judge. The label $\times$30 marks two contracts at thirty times the learning rate, "
+           r"and each value carries its 95\% BCa half-width over prompts. No bold.}")
+    src = ("% GENERATED by overleaf/v6_AAAI27_workshops/make_robust_tables.py ten_and_jailbreak(): contract_gap/refusal_judge.json, "
+           "contract_gap/refusal_judge_qwen14.json, selectivity_judged/selectivity_judged.json, scorer_stress/summary.json, "
+           "contract_gap/jailbreak_contract.json, contract_gap/refusal_judge{,_qwen14}_contract_pair_paper.json (MultiRobust only); do not edit.\n")
+    (KB / "tab_ten_jb_robust.tex").write_text(src + "\\begin{table*}[tb]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{4pt}\n"
+                                              + top + "\n\n\\medskip\n" + mid + "\n\n\\medskip\n" + bottom + "\n" + cap + "\n\\label{tab:tenjb}\n\\end{table*}\n")
+    print("wrote tab_ten_jb_robust.tex: ten-times seeds and jailbreak wrappers")
 
 
 if __name__ == "__main__":

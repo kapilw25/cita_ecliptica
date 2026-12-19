@@ -35,6 +35,7 @@ lines in both PDFs, pages unchanged (4 and 10).
     "overleaf/v6_AAAI27_workshops/common/tab_posctrl_acl_robust.tex",
     "overleaf/v6_AAAI27_workshops/common/tab_checks_robust.tex",
     "overleaf/v6_AAAI27_workshops/common/tab_judges_robust.tex",
+    "overleaf/v6_AAAI27_workshops/common/tab_ten_jb_robust.tex",
     "overleaf/v6_AAAI27_workshops/common/numbers.tex",
     "overleaf/v6_AAAI27_workshops/common/tab_anchor.tex",
     "overleaf/v6_AAAI27_workshops/common/tab_budget.tex",
