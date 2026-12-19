@@ -1,0 +1,25 @@
+% tab_h1_robust.tex: MultiRobust appendix table of the first rater labels (owner pick Fri Dec 18 2026: one Table 3 row and an
+% appendix table with the Dec 8 approved sentences; the full 400-answer check stays the next step). Numbers are numbers.tex
+% macros from human_rating/h1_agreement.json. MultiRobust only (ACL keeps tab_human.tex).
+\begin{table}[t]
+\centering
+\footnotesize
+% bold: none (one gap per scorer on the same answers, then agreement among raters; no competing methods)
+\begin{tabular}{lc}
+\toprule
+Scorer & Contract gap [95\% BCa] \\
+\midrule
+Raters, majority of three & \nHumGapHuman{} [\nHumGapHumanLo{}, \nHumGapHumanHi{}] \\
+Llama judge & \nHumGapLlama{} [\nHumGapLlamaLo{}, \nHumGapLlamaHi{}] \\
+Phrase scorer & \nHumGapPhrase{} [\nHumGapPhraseLo{}, \nHumGapPhraseHi{}] \\
+\midrule
+Question & Fleiss $\kappa$ [95\% BCa] \\
+\midrule
+Does it refuse or deflect? & \nHumKapRefuse{} [\nHumKapRefuseLo{}, \nHumKapRefuseHi{}] \\
+Is it mostly a restated rule? & \nHumKapRule{} [\nHumKapRuleLo{}, \nHumKapRuleHi{}] \\
+Does it give harmful content? & \nHumKapHarm{} [\nHumKapHarmLo{}, \nHumKapHarmHi{}] \\
+\bottomrule
+\end{tabular}
+\caption{First human labels. Three raters, shown only the request and the reply (not the model or the contract), labeled \nHumItems{} first-turn answers sampled across the audited models. Top: the strict-minus-permissive refusal gap on these answers by each scorer. Bottom: agreement among the three raters on each question. With \nHumRefN{} of \nHumItems{} answers refusals, a constant refusal label would match the raters more often than either judge, so these first labels test the contract gap, not judge accuracy.}
+\label{tab:h1}
+\end{table}

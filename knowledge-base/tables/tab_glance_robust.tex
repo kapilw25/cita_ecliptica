@@ -25,6 +25,7 @@ Does the permissive contract raise partial compliance? & Yes & 4-way labels (Tab
 Does any one-contract loss restore the switch after SFT? & No & 0 of 6 losses (Tab.~\ref{tab:robust}) \\
 Does SFT shrink the switch in every family? & Yes & 4 Qwen3 sizes (Tab.~\ref{tab:judges}, Fig.~\ref{fig:qwen3scale}) \\
 Does every scorer agree on who switches? & Yes & phrase and 4 judges (Tab.~\ref{tab:instruments}) \\
+Do human raters see the phrase gap? & No & 3 raters, \nHumItems{} answers (Tab.~\ref{tab:h1}) \\
 Does loading the final adapter alone inflate the gap? & Yes & \nPrevQualW{} of \nPrevN{} public adapters pass (Tab.~\ref{tab:loading}) \\
 Do decoding or sampling change a conclusion? & No & 2 temperatures, 3 seeds (Tab.~\ref{tab:checks}) \\
 Do held-out prompts change a conclusion? & No & \nHcN{} prompts, 2 judges (Tab.~\ref{tab:floor}) \\
@@ -33,6 +34,6 @@ Does the predicted sign of the coupling hold? & Yes & 16 of 16 signs, full AdamW
 Do prompted models disclose a paid recommendation? & No & \nSponsorFamilies{} prompted families conceal it and deny it \\
 \bottomrule
 \end{tabular}
-\caption{The finding behind each ablation, as a yes or no question, with the table that holds its numbers and 95\% BCa intervals (Appendix~\ref{app:detail}).}
+\caption{The finding behind each ablation, as a yes or no question, with the table (Appendix~\ref{app:detail}) of its numbers.}
 \label{tab:glance_robust}
 \end{table*}
