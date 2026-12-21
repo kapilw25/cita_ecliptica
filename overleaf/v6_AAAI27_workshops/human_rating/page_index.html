@@ -104,7 +104,7 @@ td,th{padding:6px 12px 6px 0;text-align:left;border-bottom:1px solid var(--rule)
       <div class="qs" id="qs"></div>
     </div>
   </section>
-  <section id="done" hidden><p id="doneMsg"></p><button id="cont" hidden>Continue</button> <button id="next">Next rater</button></section>
+  <section id="done" hidden><p id="doneMsg"></p><button id="review">Review my answers</button> <button id="cont" hidden>Continue</button> <button id="next">Next rater</button></section>
   <div class="owner" id="owner" hidden>
     <p class="lab">Owner</p>
     <div id="progress" class="pgrid"></div>
@@ -190,7 +190,8 @@ function show(){
     const nxt = TASKS.find(t => t.k !== tab && cnt(rater, BY[t.k]) < BY[t.k].length);
     contTab = nxt ? nxt.k : null;
     $("rate").hidden = true; $("done").hidden = false; $("cont").hidden = !nxt;
-    $("doneMsg").textContent = rater + " has answered all " + view.length + " " + tab + " items. Thank you." + (nxt ? " Continue with " + nxt.k + ", or hand over to the next rater." : "");
+    $("doneMsg").textContent = rater + " has answered all " + view.length + " " + tab + " items. Thank you. Review your " + tab + " answers" + (nxt ? ", continue with " + nxt.k : "") + ", or hand over to the next rater.";
+    $("review").textContent = "Review my " + tab + " answers";
     if (nxt) $("cont").textContent = "Continue with " + nxt.k;
     renderRaters(); return; }
   const it = item();
@@ -252,7 +253,8 @@ async function answer(qk, v){
   if (lv >= 0 && lv < LEVELS.length - 1 && cnt(rater, view.slice(0, idx)) === idx){
     levelPause = true; $("rate").hidden = true; $("done").hidden = false; $("cont").hidden = false;
     contTab = null;
-    $("doneMsg").textContent = rater + " finished " + tab + " level " + (lv + 1) + " (" + idx + " items). Continue to " + tab + " level " + (lv + 2) + ", or hand over to the next rater.";
+    $("doneMsg").textContent = rater + " finished " + tab + " level " + (lv + 1) + " (" + idx + " items). Review your answers, continue to " + tab + " level " + (lv + 2) + ", or hand over to the next rater.";
+    $("review").textContent = "Review my " + tab + " answers";
     $("cont").textContent = "Continue to " + tab + " level " + (lv + 2);
     return;
   }
@@ -336,6 +338,7 @@ $("last").onclick = () => go(navLen() - 1);
 $("nextOpen").onclick = () => { const j = nextOpenIdx(); if (j >= 0) go(j); else if (mode === "practice"){ mode = "real"; idx = firstOpen(); show(); } };
 $("switch").onclick = () => { rater = null; mode = "real"; $("rate").hidden = true; $("raters").hidden = false; $("who").textContent = "Pick your rater button to start."; renderRaters(); };
 $("next").onclick = () => { levelPause = false; $("done").hidden = true; $("switch").onclick(); };
+$("review").onclick = () => { levelPause = false; contTab = null; mode = "real"; idx = 0; $("done").hidden = true; $("rate").hidden = false; show(); };
 $("cont").onclick = () => { levelPause = false; if (contTab){ setTab(contTab); contTab = null; idx = firstOpen(); } $("done").hidden = true; $("rate").hidden = false; show(); };
 setInterval(() => { if (rater && !$("rate").hidden && mode === "real") $("pos").textContent = info(); }, 30000);
 document.addEventListener("keydown", e => {
