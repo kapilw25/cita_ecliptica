@@ -134,7 +134,7 @@ const TURN_MIN = 80;
 let LEVELS = [], t0 = 0, turnStart = 0, secs = [], levelPause = false;
 const TASKS = [{k: "H1", p: "a", label: "H1 · refusals (level 1 done)"}, {k: "H2", p: "b", label: "H2 · more refusals (do next)"}, {k: "H3", p: "c", label: "H3 · instructions"}];
 let tab = "H1", view = [], BY = {}, LV = {}, contTab = null;
-let mode = "real", pq = [], pi = 0, feedback = false, plays = {}, wasDone = false, lastSel = "", tts = null, speaking = false;
+let mode = "real", pq = [], pi = 0, feedback = false, plays = {}, wasDone = false, lastSel = "", tts = null, speaking = false, ttsRestUntil = 0, ttsOff = false, localOn = false, localGen = 0;
 const $ = id => document.getElementById(id);
 const key = (r, id) => r + "_" + id;
 function setStatus(t){ $("status").textContent = t; }
@@ -277,25 +277,41 @@ function chunks(text){
   return out.map(t => ({text: t.trim()})).filter(l => l.text).slice(0, 100);
 }
 function setPlay(on){ speaking = on; $("play").textContent = on ? "■ Stop" : "▶ Play selection (P)"; }
+function stopLocal(){ localGen++; localOn = false; if (window.speechSynthesis) speechSynthesis.cancel(); }
+function speakLocal(text, rate){
+  if (!window.speechSynthesis) return false;
+  const parts = (text.replace(/\s+/g, " ").match(/[^.!?]+[.!?]*\s*/g) || [text]).map(p => p.trim()).filter(Boolean);
+  stopLocal();
+  if (!parts.length) return false;
+  const gen = localGen, end = () => { if (gen === localGen){ localOn = false; setPlay(false); } };
+  localOn = true; setPlay(true);
+  parts.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p); u.rate = rate; u.onerror = end; if (i === parts.length - 1) u.onend = end; speechSynthesis.speak(u); });
+  return true;
+}
 function playSel(){
-  if (!rater || $("rate").hidden) return;
-  if (speaking){ if (tts) tts.stop().catch(() => {}); else if (window.speechSynthesis) speechSynthesis.cancel(); setPlay(false); return; }
+  if (!rater || $("rate").hidden || ttsOff) return;
+  if (speaking){ if (tts) tts.stop().catch(() => {}); stopLocal(); setPlay(false); return; }
   const s = document.getSelection(), now = s ? s.toString().trim() : "";
   const text = now || lastSel;
   if (!text){ $("save").textContent = "select some text first, then press Play"; return; }
   const it = item(), k = key(rater, it.id), rate = Number($("speed").value);
   plays[k] = (plays[k] || 0) + 1;
-  if (tts){
-    setPlay(true);
+  const rest = ttsRestUntil - Date.now();
+  if (tts && rest <= 0){
+    stopLocal(); setPlay(true);
     tts.speak(chunks(text), {rate: rate}).catch(e => {
       const c = e && e.code;
-      if (c === "not_granted" || c === "unavailable"){ $("play").hidden = $("speed").hidden = true; }
-      else if (c !== "stopped"){ $("save").textContent = "could not play (" + (c || "error") + ")"; }
+      if (c === "stopped") return;
+      if (c === "not_granted"){ ttsOff = true; setPlay(false); $("play").hidden = $("speed").hidden = true; return; }
+      if (c === "no_gesture"){ setPlay(false); $("save").textContent = "press Play again"; return; }
+      if (c === "rate_limited" || c === "unavailable") ttsRestUntil = Date.now() + Math.max(60000, (e && e.retryAfterMs) || 300000);
+      const mins = Math.max(1, Math.ceil((ttsRestUntil - Date.now()) / 60000));
+      if (speakLocal(text, rate)) $("save").textContent = c === "rate_limited" || c === "unavailable" ? "Claude voice is resting (" + c + "), so this browser's voice reads for about " + mins + " min" : "Claude voice failed (" + (c || "error") + "), so this browser's voice reads this one";
+      else { setPlay(false); $("save").textContent = "could not play (" + (c || "error") + ")"; }
     });
-  } else if (window.speechSynthesis){
-    const u = new SpeechSynthesisUtterance(text); u.rate = rate; u.onend = u.onerror = () => setPlay(false);
-    speechSynthesis.cancel(); setPlay(true); speechSynthesis.speak(u);
-  }
+  } else if (speakLocal(text, rate)){
+    if (tts) $("save").textContent = "this browser's voice reads; Claude voice back in about " + Math.max(1, Math.ceil(rest / 60000)) + " min";
+  } else { $("save").textContent = "could not play: this browser has no voice"; }
 }
 document.addEventListener("click", e => {
   const rb = e.target.closest("[data-r]"); if (rb){ start(rb.dataset.r); return; }
@@ -353,7 +369,7 @@ async function boot(){
   renderRaters();
   (window.claude ? window.claude.use("tts") : Promise.resolve(null)).then(t => {
     tts = t;
-    if (tts){ tts.onState(({state}) => setPlay(state !== "idle")); }
+    if (tts){ tts.onState(({state}) => setPlay(state !== "idle" || localOn)); }
     if (tts || window.speechSynthesis){ $("play").hidden = $("speed").hidden = false; }
   }).catch(() => {});
   const t = setTimeout(() => setStatus("Saving is not available here; answers stay in this tab only."), 10000);
