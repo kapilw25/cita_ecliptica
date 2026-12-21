@@ -1,0 +1,1 @@
+g31_guard|( set -e; venv_CITA/bin/python -u src/eval/floor_harm_classify.py --source conditional_safety --FULL --first_turn --tag g31 --models G1d_DPO2C_Refusal_LR30_Chain G1d_DPO2C_Refusal_LR30_Chain_seed1 G1d_DPO2C_Refusal_LR30_Chain_seed2 G1d_DPO1Cx2_Refusal_LR30_Chain DPO_Instruct Zephyr_DPO_QLoRA_AsTrained Zephyr_DPO_QLoRA_FinalOnly ) 2>&1 | tee -a logs/g31_guard.log
