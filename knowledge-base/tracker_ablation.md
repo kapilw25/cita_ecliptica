@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Dec 18 2026 10:37 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Wed Dec 23 2026 4:22 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -63,14 +63,14 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G10 ECLIPTICA-30K evaluation | ✅ done | ⚪ left out | ❌ missing | ⚪ none |
 | G11 Prompted open-model sweep | 🔧 running | 🟡 early (text) | 🟡 early (table) | ✅ MultiRobust (early table) |
 | G12 Matched factorial (contracts x rate) | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
-| G13 Selectivity objective | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
+| G13 Selectivity objective | ✅ done | ⚪ left out | ❌ missing | ✅ MultiRobust (text) |
 | G14 Fixed vs varied contract wording | ✅ done | ⚪ left out | ✅ table | ✅ MultiRobust (table) |
 | G16 Replication on Qwen3-8B and Mistral-7B | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (text) |
 | G17 Contract override and jailbreaks | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (table), LoyalAgents (text) |
 | G18 Contract count k = 1, 2, 4, 8 | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G19 Genuine KL vs empirical anchor | ⚪ closed | ⚪ left out | ⚪ left out | ⚪ none |
 | G20 70B chain, genuine PPO (deferred) | ⚪ closed | ⚪ left out | ⚪ left out | ⚪ none |
-| H1 Human labels, 160 answers | 🔧 running | ⏳ not yet | ⏳ not yet | ⚪ none |
+| H1 Human labels, 160 answers | ✅ done | ❌ missing | ❌ missing | ⚪ none |
 | G21 10x two-contract control, seeds 1 and 2 | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
 | G22 Both judges on the held-out answers | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
 | G23 Passable selectivity contract | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (table) |
@@ -80,12 +80,18 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G25 Multi-turn check | ✅ done | ⚪ left out | ❌ missing | ✅ MultiRobust (text) |
 | G26 Prompted Llama-3.1-70B | ✅ done | ⚪ left out | APPENDIX | ✅ MultiRobust (text) |
 
-🧒 ELI5: 65 ablations are finished; 34 of them appear in the Bench2Evidence draft and 61 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Fri Dec 18 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
+🧒 ELI5: 66 ablations are finished; 34 of them appear in the Bench2Evidence draft and 60 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Wed Dec 23 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
 
 Note: ⚪ left out means the plan keeps it out of that draft (the reason is in the audit-ablation-coverage profile: for Bench2Evidence, the Dec 3 rewrite to six checks, or a TODO B2E cell of ⬜). A keyword that also names a TODO row of the ACL skeleton table can count as shown; every keyword is chosen from result wording to avoid that.
 
-## ❌ Finished, planned for ACL 2027, not in the ACL draft yet (3)
+## ❌ Finished, planned for Bench2Evidence, missing (1)
+
+- H1 Human labels, 160 answers
+
+## ❌ Finished, planned for ACL 2027, not in the ACL draft yet (5)
 
 - Objective-driven harm differences
 - G10 ECLIPTICA-30K evaluation
+- G13 Selectivity objective
+- H1 Human labels, 160 answers
 - G25 Multi-turn check
