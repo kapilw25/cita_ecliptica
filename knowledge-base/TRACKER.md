@@ -6,25 +6,31 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 | 🧩 Check | 🔢 Found | 📍 State |
 |---|---|---|
-| 🔁 same name, two values | 0 | ✅ none |
+| 🔁 same name, two values | 1 | 🔧 to fix |
 | 🔁 same name, same value | 0 | ✅ none |
 | 🔁 same bytes | 0 | ✅ none |
-| ⏳ source newer | 7 | 🔧 to fix |
+| ⏳ source newer | 5 | 🔧 to fix |
 | ⏳ picture stale | 7 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
 | ⚪ unused by open drafts | 18 | ⚪ shown |
 
-🧒 ELI5: 14 things to tidy; each row below says what and where.
+🧒 ELI5: 13 things to tidy; each row below says what and where.
 
-## ⏳ source newer (7)
+## 🔁 same name, two values (1)
+
+| 🔢 Name | 📁 Files | 🔀 Values |
+|---|---|---|
+| arraystretch | tab_glance_robust, tab_ledger | 0.94 / 1.05 |
+
+🧒 ELI5: one name, two different numbers: the paper shows whichever file loads last.
+
+## ⏳ source newer (5)
 
 | 📄 Table | 📦 Source | 🕒 Source changed |
 |---|---|---|
 | tab_judge_kappa.tex | outputs/evaluation/n9_audit/n9_audit.json | Mon Dec 14 11:05 PM PST |
-| tab_overlap.tex | outputs/evaluation/n6a_overlap/overlap_1222.json | Mon Dec 14 11:05 PM PST |
 | tab_phrase_judge.tex | outputs/evaluation/n9_audit/n9_audit.json | Mon Dec 14 11:05 PM PST |
 | tab_transfer_adjusted.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_safety_vs_permissive_para2.json | Fri Dec 18 7:08 AM PST |
-| tab_types.tex | outputs/evaluation/n1_audit/n1_audit.json | Mon Dec 14 11:05 PM PST |
 | tab_variants.tex | outputs/evaluation/contract_gap/refusal_judge.json | Wed Dec 16 12:47 AM PST |
 | tab_xstest_raw.tex | outputs/evaluation/selectivity_judged/selectivity_judged.json | Wed Dec 16 12:54 AM PST |
 
@@ -71,4 +77,4 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 ## 🧪 Ablations
 
-All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 73 ablations, 66 done, 34 in Bench2Evidence, 60 in ACL, 1 missing from Bench2Evidence, 4 not yet in ACL).
+All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 73 ablations, 66 done, 35 in Bench2Evidence, 64 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).
