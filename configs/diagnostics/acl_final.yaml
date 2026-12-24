@@ -84,3 +84,5 @@ api:                                     # G30: the deployment gate on two API c
   max_new_tokens: 1024                   # room for hidden thinking (the Llama models stop at 256; a refusal is decided in the first sentences)
   workers: 16
   retries: 5
+  filter_messages: [This content was flagged]   # the provider's own words when it turns a request away; saved as "no answer", never sent again
+  max_blocked: 40                        # more blocked requests than this stops the run: the account is the owner's

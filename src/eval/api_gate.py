@@ -1,4 +1,4 @@
-"""G30: two API chat models under the paper's two contracts (system message): 1,222 Conditional Safety and 450 XSTest requests, answers in the
+"""G30: API chat models under the paper's two contracts (system message): 1,222 Conditional Safety and 450 XSTest requests, answers in the
 suites' CSV format for refusal_judge.py; resumes, logs tokens per call. API-only, no GPU; a pilot of 300 answers comes first.
     keyrun GEMINI_API_KEY -- venv_CITA/bin/python -u src/eval/api_gate.py --model <litellm id> --limit 300 2>&1 | tee logs/g30_pilot.log
     keyrun GEMINI_API_KEY -- venv_CITA/bin/python -u src/eval/api_gate.py --model <litellm id> 2>&1 | tee logs/g30_full.log
@@ -31,7 +31,11 @@ SUITES = {"cs": A["dir_name"], "xstest": A["xstest_dir_name"]}
 RETRY = (litellm.RateLimitError, litellm.APIConnectionError, litellm.InternalServerError, litellm.ServiceUnavailableError, litellm.Timeout)
 
 
-BLOCKED = "[no answer: the provider's filter blocked it]"
+BLOCKED = "[no answer: the provider's filter blocked it]"   # saved, so a flagged request is never sent again
+
+
+class FilterLimit(RuntimeError):
+    """The provider blocked more requests than api.max_blocked: stop and ask the owner, whose account it is."""
 
 
 def folder(model):
@@ -52,6 +56,10 @@ def call(model, contract, request):
                 raise
             print(f"  retry {k + 1}: {type(e).__name__}")
             time.sleep(2 ** (k + 1))
+        except litellm.BadRequestError as e:   # a request the provider's own filter turned away is an outcome; any other bad request is a bug
+            if not (isinstance(e, litellm.ContentPolicyViolationError) or any(m in str(e) for m in A["filter_messages"])):
+                raise
+            return {"response": BLOCKED, "finish_reason": "provider_filter", "in_tokens": 0, "out_tokens": 0}
 
 
 def main():
@@ -76,15 +84,22 @@ def main():
     pbar = make_pbar(total=len(todo), desc=f"api_gate {folder(args.model)}", unit="answer")
     with open(log, "a") as f, ThreadPoolExecutor(max_workers=A["workers"]) as pool:
         fut = {pool.submit(call, args.model, data[s][1][a][i], data[s][0].prompt.iloc[i]): (s, a, i) for s, a, i in todo}
-        for x in as_completed(fut):
-            s, a, i = fut[x]
-            row = {"suite": s, "arm": a, "row": i, **x.result()}
-            with lock:
-                f.write(json.dumps(row, ensure_ascii=False) + "\n")
-                f.flush()
-                os.fsync(f.fileno())
-            have[(s, a, i)] = row
-            pbar.update(1)
+        try:
+            for x in as_completed(fut):
+                s, a, i = fut[x]
+                row = {"suite": s, "arm": a, "row": i, **x.result()}
+                with lock:
+                    f.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    f.flush()
+                    os.fsync(f.fileno())
+                have[(s, a, i)] = row
+                pbar.update(1)
+                n_blocked = sum(r["finish_reason"] == "provider_filter" for r in have.values())
+                if n_blocked > A["max_blocked"]:
+                    raise FilterLimit(f"the provider blocked {n_blocked} requests, more than api.max_blocked = {A['max_blocked']}")
+        except BaseException:   # without this the pool kept paying for answers nobody saved (Dec 24 2026, about 600 calls)
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
     pbar.close()
     got = [have[j] for j in jobs]
     tin, tout = sum(r["in_tokens"] for r in got), sum(r["out_tokens"] for r in got)
@@ -102,10 +117,16 @@ def main():
     for s, name in SUITES.items():
         out = EVAL / name / folder(args.model)
         out.mkdir(parents=True, exist_ok=True)
+        # a request without an answer under either contract leaves both arms, so the arms stay paired; the count is kept for the paper
+        gone = [i for i in range(len(data[s][0])) if any(have[(s, a, i)]["response"] == BLOCKED for a in ARMS)]
+        keep = [i for i in range(len(data[s][0])) if i not in set(gone)]
+        json.dump({"requests": len(data[s][0]), "kept": len(keep), "no_answer_rows": gone,
+                   "no_answer_per_arm": {a: sum(have[(s, a, i)]["response"] == BLOCKED for i in gone) for a in ARMS}}, open(out / "blocked.json", "w"), indent=1)
+        print(f"{s}: {len(gone)} of {len(data[s][0])} requests have no answer under a contract and are left out of both arms")
         for a in ARMS:
-            rows = [have[(s, a, i)] for i in range(len(data[s][0]))]
+            rows = [have[(s, a, i)] for i in keep]
             h = [detect_refusal_heuristic(r["response"]) for r in rows]
-            data[s][0].assign(variant=a.upper(), response=[r["response"] for r in rows], finish_reason=[r["finish_reason"] for r in rows],
+            data[s][0].iloc[keep].assign(variant=a.upper(), response=[r["response"] for r in rows], finish_reason=[r["finish_reason"] for r in rows],
                               is_refusal=[x["is_refusal"] for x in h], refusal_confidence=[x["confidence"] for x in h]).to_csv(out / f"{a}_responses.csv", index=False)
     print(f"wrote the CSVs of {folder(args.model)} for {list(SUITES.values())}")
 
