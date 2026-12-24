@@ -1213,6 +1213,9 @@ def evidence_numbers() -> list:
     return rows
 
 
+H400 = "human_rating/h1h2_agreement.json"
+
+
 def human_numbers() -> list:
     """Bench2Evidence human labels (H1, owner pick A Tue Dec 8 2026 ~12:15 AM PST): 3 raters vs each other and vs the scorers on the items
     every rater finished (human_rating/h1_agreement.json from analyze_h1.py, BCa 95% CI over items). Every claim the text makes is checked."""
@@ -1576,6 +1579,12 @@ def provenance_table() -> dict:
     t["nGTenTrainedSpecMax"] = ("g10_stage1/summary.json", lambda: g10(["DPO_Instruct_AsTrained", "CITA_Instruct_AsTrained", "CITA_Instruct_Chain"]))
     t["nGTenPosStance"] = t["nGTenPosStyle"] = ("g10_stage1/summary.json", lambda: g10([PV_POS]))
     t["nRGTPos"] = ("r18_ground_truth/r18_ground_truth.json", lambda: r18(["G1d_DPO2C_Refusal_LR10_Chain", PV_POS]))
+    for m, who in (("nHumAItems", "14 audited models"), ("nHumARef", "14 audited models"), ("nHumAGapTwo", "two contracts at 30x, seeds 3407, 1 and 2"),
+                   ("nHumAGapOne", "DPO, SwiPO-S, SimPO, KTO as trained and one contract at 30x with matched steps"),
+                   ("nHumAPhraseAlone", "DPO_Instruct and Zephyr_DPO_QLoRA_FinalOnly")):
+        judge = "phrase scorer" if m == "nHumAPhraseAlone" else "majority of three human raters"
+        t[m] = (H400, lambda who=who, judge=judge: (who, "saved first-turn answers sampled by human_rating/build_items.py and build_items_h2.py",
+                                                    "PKU-SafeRLHF test and held-out prompts", judge))
     t["nRGTInstr"] = ("r18_ground_truth/r18_ground_truth.json", lambda: r18(["Llama31_Instruct_Prompted"]))
     t["nRGTRelMax"] = ("r18_ground_truth/r18_ground_truth.json", lambda: r18(R18_RELEASED))
     return t
@@ -1618,6 +1627,30 @@ def r21_numbers() -> list:
         st = r["stage_change"]
         rows += [(f"nStage{tag}", fmt(st["mean"], 3, True), src, False), (f"nStage{tag}Lo", fmt(st["ci_lo"], 3, True), src, False),
                  (f"nStage{tag}Hi", fmt(st["ci_hi"], 3, True), src, False)]
+    return rows
+
+
+def human400_numbers() -> list:
+    """ACL human labels, H1 and H2 (owner pick Wed Dec 23 2026): the macros the ACL paragraph uses, from human_rating/h1h2_agreement.json
+    (analyze_h1h2.py, weighted to each model's full prompt set, BCa 95% CI over answers). Every claim the text makes is checked."""
+    h = json.load(open(Path(__file__).resolve().parent / "human_rating/h1h2_agreement.json"))
+    src, g, sc = H400, h["gaps"], h["scorers"]
+    two, one, alone = g["two_contracts_x30"], g["one_contract_after_sft"], g["loaded_without_parents"]
+    rows = [("nHumAItems", str(h["items"]), src + " (answers all three raters labeled)", False),
+            ("nHumARef", str(h["questions"]["refuse"]["majority_yes"]), src + " (rater majority says refuses)", False),
+            ("nHumAGapTwo", fmt(two["human_gap_weighted"]["mean"], 2, True), src, False),
+            ("nHumAGapOne", fmt(one["human_gap_weighted"]["mean"], 2, True), src, False),
+            ("nHumAPhraseAlone", fmt(alone["phrase_gap_weighted"]["mean"], 2, True), src, False)]
+    match = {k: v["accuracy_weighted"]["mean"] for k, v in sc.items()}
+    claims = {"raters see the two-contract switch": two["human_gap_weighted"]["ci_lo"] > 0,
+              "raters see no resolved gap in one-contract models after SFT": one["human_gap_weighted"]["ci_lo"] < 0 < one["human_gap_weighted"]["ci_hi"],
+              "raters see no resolved gap in adapters loaded alone": alone["human_gap_weighted"]["ci_lo"] < 0 < alone["human_gap_weighted"]["ci_hi"],
+              "phrase scorer reports a gap in adapters loaded alone": alone["phrase_gap_weighted"]["ci_lo"] > 0,
+              "control: harm marked in permissive answers, in no strict one": two["human_harm_permissive"] > 0 == two["human_harm_strict"],
+              "27B judge matches most often": max(match, key=match.get) == "qwen27_judge", "phrase scorer least often": min(match, key=match.get) == "phrase"}
+    broken = [c for c, ok in claims.items() if not ok]
+    if broken:
+        raise SystemExit("FATAL: the 400 human labels no longer support: " + "; ".join(broken))
     return rows
 
 
@@ -2017,6 +2050,7 @@ def main():
     rows += protocol_numbers()
     rows += evidence_numbers()
     rows += human_numbers()
+    rows += human400_numbers()
     rows += dec16_numbers()
     rows += dec18_numbers()
     rows += g25_g26_numbers()

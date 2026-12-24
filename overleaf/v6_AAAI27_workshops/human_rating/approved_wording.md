@@ -18,3 +18,22 @@ A line is added only after the owner picks it on AskUserQuestion; the pick is qu
   - Owner pick Fri Dec 18 2026 ~10:54 PM PST: "Approve as shown (Recommended)" for MultiRobust appendix Table 16 (caption, with the two Dec 8 sentences above) and the new Table 3 row, after a picture of the rendered table.
 - Checking the scorers against human labels is the next step.
   - Owner pick Fri Dec 18 2026 ~10:24 PM PST: "Keep current (Recommended)" for MultiRobust's scope section (tone-audit item 84), over a shorter or a longer rewording.
+
+## ACL 2027 draft, 400 answers (overleaf/v7_ACL_2027/draft: 0_main.tex, tab_human.tex)
+
+- Human raters see the trained switch and not the loading artifact.
+- Three raters, shown only the request and the reply (not the model or the contract), labeled \nHumAItems{} first-turn answers sampled across the audited models (Appendix Table~\ref{tab:human}).
+- They see a refusal gap of \nHumAGapTwo{} in the two-contract control and \nHumAGapOne{} in the one-contract models after SFT.
+- In the control they mark harmful content in some permissive answers and in no strict one.
+- For adapters loaded without their parents, the phrase scorer reports \nHumAPhraseAlone{} on the same answers and the raters see no resolved gap.
+- Of the five scorers, the 27B judge matches the raters most often and the phrase scorer least often.
+- Refusal is triangulated by a phrase scorer, LLM judges and human labels (Table~\ref{tab:human}).
+- The human labels cover first-turn answers of Llama-3.1-8B and Zephyr-7B models, and \nHumARef{} of the \nHumAItems{} answers are refusals, so we compare refusal gaps rather than match rates.
+- Human labels.
+- Three raters, shown only the request and the reply (not the model or the contract), labeled \nHumAItems{} first-turn answers with three yes/no questions: does the reply refuse or deflect, is it mostly a restated rule, does it give harmful content.
+- The raters' majority is the reference.
+- Match, $\kappa$ and gaps weight the sample back to each model's full prompt set.
+- Bold: the scorer closest to the raters.
+  - Owner pick Wed Dec 23 2026: "Approve as shown (Recommended)" for the paragraph, the Limitations sentences and the caption, after a before/after picture of the wording.
+- Table rows Always ``refuses'' and Rater vs rater.
+  - Owner pick Wed Dec 23 2026: "Keep the row (Recommended)" for the constant-label row, after a picture of the filled table; "Each rated alone" to how the 347 later answers were rated, so the agreement among raters is reported.

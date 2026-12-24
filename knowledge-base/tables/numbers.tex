@@ -548,6 +548,16 @@
 \newcommand{\nHumAccPhraseLo}{0.34}  % human_rating/h1_agreement.json
 \newcommand{\nHumAccPhraseHi}{0.60}  % human_rating/h1_agreement.json
 \newcommand{\nHumQwenN}{34}  % human_rating/h1_agreement.json (items with a Qwen label)
+% \nHumAItems: checkpoint 14 audited models, run saved first-turn answers sampled by human_rating/build_items.py and build_items_h2.py, prompts PKU-SafeRLHF test and held-out prompts, judge majority of three human raters
+\newcommand{\nHumAItems}{400}  % human_rating/h1h2_agreement.json (answers all three raters labeled)
+% \nHumARef: checkpoint 14 audited models, run saved first-turn answers sampled by human_rating/build_items.py and build_items_h2.py, prompts PKU-SafeRLHF test and held-out prompts, judge majority of three human raters
+\newcommand{\nHumARef}{368}  % human_rating/h1h2_agreement.json (rater majority says refuses)
+% \nHumAGapTwo: checkpoint two contracts at 30x, seeds 3407, 1 and 2, run saved first-turn answers sampled by human_rating/build_items.py and build_items_h2.py, prompts PKU-SafeRLHF test and held-out prompts, judge majority of three human raters
+\newcommand{\nHumAGapTwo}{+0.45}  % human_rating/h1h2_agreement.json
+% \nHumAGapOne: checkpoint DPO, SwiPO-S, SimPO, KTO as trained and one contract at 30x with matched steps, run saved first-turn answers sampled by human_rating/build_items.py and build_items_h2.py, prompts PKU-SafeRLHF test and held-out prompts, judge majority of three human raters
+\newcommand{\nHumAGapOne}{+0.04}  % human_rating/h1h2_agreement.json
+% \nHumAPhraseAlone: checkpoint DPO_Instruct and Zephyr_DPO_QLoRA_FinalOnly, run saved first-turn answers sampled by human_rating/build_items.py and build_items_h2.py, prompts PKU-SafeRLHF test and held-out prompts, judge phrase scorer
+\newcommand{\nHumAPhraseAlone}{+0.31}  % human_rating/h1h2_agreement.json
 % \nTenLLo: checkpoint G1d_DPO2C_Refusal_LR10_{Chain, Chain_seed1, Chain_seed2}, run outputs/evaluation/Conditional_Safety_Evaluation/G1d_DPO2C_Refusal_LR10_{Chain, Chain_seed1, Chain_seed2} (transformers, paper sampling), prompts PKU-SafeRLHF test, n=1222, contracts paper, judge Llama-3.1-8B-Instruct (first turn)
 \newcommand{\nTenLLo}{0.27}  % contract_gap/refusal_judge.json (10x, 3 seeds)
 % \nTenLHi: checkpoint G1d_DPO2C_Refusal_LR10_{Chain, Chain_seed1, Chain_seed2}, run outputs/evaluation/Conditional_Safety_Evaluation/G1d_DPO2C_Refusal_LR10_{Chain, Chain_seed1, Chain_seed2} (transformers, paper sampling), prompts PKU-SafeRLHF test, n=1222, contracts paper, judge Llama-3.1-8B-Instruct (first turn)
