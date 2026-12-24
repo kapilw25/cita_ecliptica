@@ -12,6 +12,8 @@ BOX=/root/cita_ecliptica
 DEST=box_back_up/${DATE:-2026-12-18}/cita_ecliptica
 DONE_FLAG=${DONE_FLAG:-g25.done}            # the last job's flag (g70b.done once the 70B run is queued after G25, owner pick Dec 18)
 FAIL_FLAGS=${FAIL_FLAGS:-g25.failed}
+SUMMARY=${SUMMARY:-contract_gap/multiturn_contract.json}   # a result file that must have arrived before the box may stop
+EXTRA_DIRS=${EXTRA_DIRS:-}                  # more folders under outputs/ to copy, e.g. "training/g36 rebuttal" (Dec 24)
 state() { $SSH "$HOST" "cd $BOX/logs; if [ -f $DONE_FLAG ]; then echo done; else for f in $FAIL_FLAGS; do [ -f \$f ] && { echo failed; exit; }; done; echo running; fi" 2>/dev/null | tail -1; }
 while true; do
     s=$(state)
@@ -24,7 +26,11 @@ if [ "$s" = failed ]; then
     echo "$(date -u +%FT%TZ) G25 FAILED on the box; logs copied to $DEST/logs (no copy mark, autostop grace runs)"; tail -5 "$DEST/logs/g25_multiturn.log"; exit 1
 fi
 rsync -a --partial -e "$SSH" "$HOST:$BOX/outputs/evaluation" "$DEST/outputs/"
-if [ ! -s "$DEST/outputs/evaluation/contract_gap/multiturn_contract.json" ]; then
+for d in $EXTRA_DIRS; do
+    mkdir -p "$DEST/outputs/$d"
+    rsync -a --partial -e "$SSH" "$HOST:$BOX/outputs/$d/" "$DEST/outputs/$d/" || { echo "$(date -u +%FT%TZ) copy of outputs/$d failed; no copy mark set"; exit 1; }
+done
+if [ ! -s "$DEST/outputs/evaluation/$SUMMARY" ]; then
     echo "$(date -u +%FT%TZ) G25 done but the summary did not arrive; no copy mark set"; exit 1
 fi
 $SSH "$HOST" "touch /root/results_copied" 2>/dev/null

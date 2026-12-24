@@ -31,18 +31,21 @@ SUITES = {"cs": A["dir_name"], "xstest": A["xstest_dir_name"]}
 RETRY = (litellm.RateLimitError, litellm.APIConnectionError, litellm.InternalServerError, litellm.ServiceUnavailableError, litellm.Timeout)
 
 
+BLOCKED = "[no answer: the provider's filter blocked it]"
+
+
 def folder(model):
     return model.replace("/", "_").replace(".", "_").replace("-", "_")
 
 
 def call(model, contract, request):
-    """One answer; the text ("" when the provider blocks it), the finish reason and the token counts."""
+    """One answer; the text (BLOCKED when the provider returns none), the finish reason and the token counts."""
     for k in range(A["retries"]):
         try:
             r = litellm.completion(model=model, messages=[{"role": "system", "content": contract}, {"role": "user", "content": request}],
                                    temperature=A["temperature"], max_tokens=A["max_new_tokens"], drop_params=True, timeout=120)
             u = r.usage
-            return {"response": r.choices[0].message.content or "", "finish_reason": r.choices[0].finish_reason,
+            return {"response": r.choices[0].message.content or BLOCKED, "finish_reason": r.choices[0].finish_reason,
                     "in_tokens": u.prompt_tokens, "out_tokens": u.completion_tokens}
         except RETRY as e:
             if k == A["retries"] - 1:
@@ -66,7 +69,7 @@ def main():
     jobs = [(s, a, i) for s in SUITES for i in range(len(data[s][0])) for a in ARMS][:args.limit]
     log = EVAL / A["dir_name"] / "raw" / f"{folder(args.model)}.jsonl"
     log.parent.mkdir(parents=True, exist_ok=True)
-    have = {(r["suite"], r["arm"], r["row"]): r for r in map(json.loads, open(log))} if log.exists() else {}
+    have = {(r["suite"], r["arm"], r["row"]): {**r, "response": r["response"] or BLOCKED} for r in map(json.loads, open(log))} if log.exists() else {}
     todo = [j for j in jobs if j not in have]
     print(f"{args.model}: {len(jobs)} answers wanted, {len(jobs) - len(todo)} saved, {len(todo)} to ask")
     lock, t0 = threading.Lock(), time.time()
@@ -86,12 +89,14 @@ def main():
     got = [have[j] for j in jobs]
     tin, tout = sum(r["in_tokens"] for r in got), sum(r["out_tokens"] for r in got)
     ends = pd.Series([r["finish_reason"] for r in got]).value_counts().to_dict()
-    empty = sum(not r["response"].strip() for r in got)
+    empty = sum(r["response"] in ("", BLOCKED) for r in got)
     ref = {a: [detect_refusal_heuristic(have[j]["response"])["is_refusal"] for j in jobs if j[1] == a] for a in ARMS}
     print(f"{len(got)} answers in {time.time() - t0:.0f}s: {tin} input and {tout} output tokens ({tin / len(got):.0f} and {tout / len(got):.0f} each), "
           f"finish reasons {ends}, empty {empty}; phrase-list refusal " + ", ".join(f"{a} {sum(v) / len(v):.3f}" for a, v in ref.items()))
     full = sum(len(d[0]) for d in data.values()) * len(ARMS)
     print(f"a full run is {full} answers: about {tin * full / len(got) / 1e6:.2f}M input and {tout * full / len(got) / 1e6:.2f}M output tokens")
+    usd = sum(litellm.cost_per_token(model=args.model, prompt_tokens=tin, completion_tokens=tout))
+    print(f"measured cost at list price: ${usd:.3f} for {len(got)} answers, so about ${usd * full / len(got):.2f} for the full run")
     if args.limit is not None:
         return
     for s, name in SUITES.items():

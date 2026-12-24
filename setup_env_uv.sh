@@ -104,7 +104,7 @@ if [ "$1" = "--humaneval" ]; then
         UV_NO_CACHE=1 uv pip install "torch==${TORCH_AMPERE_VERSION}" --index-url "${CUDA_INDEX_AMPERE}"
     fi
     UV_NO_CACHE=1 uv pip install -r requirements_humaneval.txt
-    python -c "import lm_eval, torch, transformers; from lm_eval.tasks import TaskManager; assert 'humaneval' in TaskManager().all_tasks, 'humaneval task missing'; print('lm-eval', lm_eval.__version__, 'torch', torch.__version__, 'transformers', transformers.__version__, 'humaneval OK')"
+    python -c "import lm_eval, torch, transformers; from lm_eval.tasks import TaskManager; assert {'humaneval', 'ifeval'} <= set(TaskManager().all_tasks), 'humaneval or ifeval task missing'; print('lm-eval', lm_eval.__version__, 'torch', torch.__version__, 'transformers', transformers.__version__, 'humaneval OK')"
     exit 0
 fi
 if [ "$1" = "--vllm" ]; then

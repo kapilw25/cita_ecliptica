@@ -13,6 +13,9 @@ accelerate==1.11.0
 datasets==4.2.0
 fsspec==2025.9.0
 evaluate               # code_eval metric used by the humaneval task
+langdetect             # langdetect, immutabledict, nltk: the ifeval task (lm_eval[ifeval] extra, G27)
+immutabledict
+nltk>=3.9.1
 pyyaml
 python-dotenv
 huggingface_hub
