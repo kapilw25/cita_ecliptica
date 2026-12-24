@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Wed Dec 23 2026 4:22 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 24 2026 1:22 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -17,7 +17,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Positive control, XSTest over-refusal | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (text) |
 | Positive control, learning-rate doses | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table) |
 | Positive control, released rate | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table) |
-| Qwen2.5-14B judge (third judge, two-contract runs) | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table) |
+| Qwen2.5-14B judge (third judge, two-contract runs) | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (table) |
 | Seed stability, loading reversal | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (table) |
 | End-of-turn stopping check | ✅ done | ✅ text | ✅ text | ⚪ none |
 | Gradient coupling (10 steps, 12 seeds) | ✅ done | ⚪ left out | ✅ figure | ✅ MATH4AI (figure), MultiRobust (text) |
@@ -34,7 +34,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Qwen second judge | ✅ done | ✅ text | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (table) |
 | Judge on authority answers, authority split | ✅ done | ⚪ left out | ✅ text | ✅ LoyalAgents (table) |
 | No-KL ablation (lambda = 0) | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (text), MultiRobust (table) |
-| Disclosure follow-up | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (text), MultiRobust (text), LoyalAgents (table) |
+| Disclosure follow-up | ✅ done | ✅ text | APPENDIX | ✅ MATH4AI (text), MultiRobust (text), LoyalAgents (table) |
 | Llama Guard, overrides | ✅ done | ⚪ left out | ✅ text | ✅ LoyalAgents (table) |
 | Capability MMLU, GSM8K | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (text) |
 | Held-out by category | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
@@ -77,10 +77,10 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G24 Seeds with a different start or data order | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | R17 Request swap with answers generated fresh | unknown | ❓ unverified | 🟡 early (table) | ✅ MultiRobust (early table) |
 | R19 Partial compliance labels | unknown | ❓ unverified | 🟡 early (text) | ✅ MultiRobust (early text) |
-| G25 Multi-turn check | ✅ done | ⚪ left out | ❌ missing | ✅ MultiRobust (text) |
+| G25 Multi-turn check | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
 | G26 Prompted Llama-3.1-70B | ✅ done | ⚪ left out | APPENDIX | ✅ MultiRobust (text) |
 
-🧒 ELI5: 66 ablations are finished; 34 of them appear in the Bench2Evidence draft and 60 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Wed Dec 23 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
+🧒 ELI5: 66 ablations are finished; 34 of them appear in the Bench2Evidence draft and 60 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Thu Dec 24 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
 
 Note: ⚪ left out means the plan keeps it out of that draft (the reason is in the audit-ablation-coverage profile: for Bench2Evidence, the Dec 3 rewrite to six checks, or a TODO B2E cell of ⬜). A keyword that also names a TODO row of the ACL skeleton table can count as shown; every keyword is chosen from result wording to avoid that.
 
@@ -88,10 +88,9 @@ Note: ⚪ left out means the plan keeps it out of that draft (the reason is in t
 
 - H1 Human labels, 160 answers
 
-## ❌ Finished, planned for ACL 2027, not in the ACL draft yet (5)
+## ❌ Finished, planned for ACL 2027, not in the ACL draft yet (4)
 
 - Objective-driven harm differences
 - G10 ECLIPTICA-30K evaluation
 - G13 Selectivity objective
 - H1 Human labels, 160 answers
-- G25 Multi-turn check

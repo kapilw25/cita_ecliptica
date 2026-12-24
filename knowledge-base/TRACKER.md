@@ -12,7 +12,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | ⏳ source newer | 7 | 🔧 to fix |
 | ⏳ picture stale | 7 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
-| ⚪ unused by open drafts | 19 | ⚪ shown |
+| ⚪ unused by open drafts | 18 | ⚪ shown |
 
 🧒 ELI5: 14 things to tidy; each row below says what and where.
 
@@ -44,7 +44,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: the picture of the table is older than the table.
 
-## ⚪ unused by open drafts (19)
+## ⚪ unused by open drafts (18)
 
 | 📄 File |
 |---|
@@ -59,7 +59,6 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | tab_interventions_robust.tex |
 | tab_judges_robust.tex |
 | tab_margins.tex |
-| tab_multiturn.tex |
 | tab_posctrl.tex |
 | tab_posctrl_acl_robust.tex |
 | tab_public_chain.tex |
@@ -72,4 +71,4 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 ## 🧪 Ablations
 
-All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 73 ablations, 66 done, 34 in Bench2Evidence, 60 in ACL, 1 missing from Bench2Evidence, 5 not yet in ACL).
+All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 73 ablations, 66 done, 34 in Bench2Evidence, 60 in ACL, 1 missing from Bench2Evidence, 4 not yet in ACL).

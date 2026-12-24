@@ -1,6 +1,6 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (123 files: 22 figure files, 101 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Wed Dec 23 2026, 4:22 PM PST.
+Folder: `knowledge-base/` (123 files: 22 figure files, 101 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Thu Dec 24 2026, 1:22 AM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
@@ -40,7 +40,7 @@ Folder: `knowledge-base/` (123 files: 22 figure files, 101 tables, number files 
 
 - ⚪ [tables/api_approved.json](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/api_approved.json) · 0 KB · read by no open draft
 - ⚪ [tables/numbers.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers.pdf) · 115 KB · read by no open draft
-- 📝 [tables/numbers.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers.tex) · 97 KB · ACL 2027, Bench2Evidence
+- 📝 [tables/numbers.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers.tex) · 98 KB · ACL 2027, Bench2Evidence
 - ⚪ [tables/tab_ablations.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_ablations.pdf) · 98 KB · read by no open draft
 - 📝 [tables/tab_ablations.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_ablations.tex) · 4 KB · ACL 2027
 - ⚪ [tables/tab_anchor.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_anchor.pdf) · 98 KB · read by no open draft
@@ -48,7 +48,7 @@ Folder: `knowledge-base/` (123 files: 22 figure files, 101 tables, number files 
 - ⚪ [tables/tab_budget.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_budget.pdf) · 87 KB · read by no open draft
 - 📝 [tables/tab_budget.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_budget.tex) · 3 KB · ACL 2027
 - ⚪ [tables/tab_checks.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_checks.pdf) · 83 KB · read by no open draft
-- 📝 [tables/tab_checks.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_checks.tex) · 2 KB · Bench2Evidence
+- 📝 [tables/tab_checks.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_checks.tex) · 3 KB · Bench2Evidence
 - ⚪ [tables/tab_checks_robust.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_checks_robust.tex) · 3 KB · read by no open draft
 - ⚪ [tables/tab_coupleseeds.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_coupleseeds.pdf) · 95 KB · read by no open draft
 - ⚪ [tables/tab_coupleseeds.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_coupleseeds.tex) · 1 KB · read by no open draft
@@ -87,7 +87,7 @@ Folder: `knowledge-base/` (123 files: 22 figure files, 101 tables, number files 
 - ⚪ [tables/tab_judges.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_judges.pdf) · 80 KB · read by no open draft
 - 📝 [tables/tab_judges.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_judges.tex) · 1 KB · ACL 2027
 - ⚪ [tables/tab_judges_robust.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_judges_robust.tex) · 2 KB · read by no open draft
-- ⚪ [tables/tab_ledger.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_ledger.pdf) · 118 KB · read by no open draft
+- ⚪ [tables/tab_ledger.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_ledger.pdf) · 120 KB · read by no open draft
 - ⚪ [tables/tab_ledger.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_ledger.tex) · 6 KB · read by no open draft
 - ⚪ [tables/tab_levers.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_levers.pdf) · 88 KB · read by no open draft
 - 📝 [tables/tab_levers.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_levers.tex) · 6 KB · ACL 2027
