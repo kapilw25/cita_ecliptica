@@ -86,7 +86,7 @@
    "why": "safety judged against rules the user writes, not fixed harm types, as our contracts do; it checks text, ours steers the model",
    "ratings": "4, 6, 6, 6",
    "status": "Poster",
-   "group": "Controlled training interventions"
+   "group": "ECLIPTICA-30K benchmark"
   },
   {
    "source": "iclr-other-2026",
@@ -133,7 +133,7 @@
    "why": "does a model follow its developer's written rules when the developer's own model is the judge",
    "ratings": "2, 4, 4, 6",
    "status": "Reject",
-   "group": "Diagnostic evaluation",
+   "group": "ECLIPTICA-30K benchmark",
    "open_first": true
   },
   {

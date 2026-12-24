@@ -1,0 +1,255 @@
+{
+ "draft_sha256": "bb9634adb47196a44a34d5ea791460c567041cd4553a248f54ea68de5cba97e3",
+ "verdicts": [
+  {
+   "id": "PqcNF2LxM9",
+   "relevant": "partly",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "Gains are largest where external judges fail most",
+   "our_quote": "27B judge matches the raters most often and the",
+   "shares": "Both compare automatic scorers with human labels and find the usual scorer weak.",
+   "difference": "It asks whether hidden-state probes beat reward models at judging taste and writing quality; we ask whether a refusal gap is real."
+  },
+  {
+   "id": "OqnNJ4ruF0",
+   "relevant": "yes",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "the same request must be executed in one half and refused in the other",
+   "our_quote": "request X fixed and only the contract I varied",
+   "shares": "Paired design: one context field changes, the request stays, and the right behavior flips.",
+   "difference": "It tests authorization of tool actions by agents; we test text answers under safety, stance and style contracts."
+  },
+  {
+   "id": "Q7875xoAZP",
+   "relevant": "partly",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "data leakage, (ii) shortcut learning, and (iii) implementation bugs",
+   "our_quote": "or near duplicate in any training pool, and the base",
+   "shares": "Both audit published numbers for leakage and implementation errors and rerun them.",
+   "difference": "Its field is mass-spectrometry molecule identification; no language model, contract or refusal."
+  },
+  {
+   "id": "Qi1rZa4zzl",
+   "relevant": "partly",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "causing fine-tuned VLMs to refuse benign queries unnecessarily",
+   "our_quote": "It reads the contract and ignores the request.",
+   "shares": "Same failure: safety training latches onto a surface cue and refuses benign requests.",
+   "difference": "It studies one-word attacks on vision-language models and fixes them by unlearning; no contract or switch is trained."
+  },
+  {
+   "id": "tNsrshOGDa",
+   "relevant": "partly",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "study the effect of regularization on the social-choice rules",
+   "our_quote": "adds λ log c, so L is unbounded below",
+   "shares": "Both analyze what the regularizer to a reference policy does to a preference objective.",
+   "difference": "It proves voting-rule properties of RLHF objectives over many annotators; we ask what one contract identifies."
+  },
+  {
+   "id": "enpCeRYBhe",
+   "relevant": "yes",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "training solely on rationales reduces false refusals",
+   "our_quote": "Adding helpful answers to safe requests under the",
+   "shares": "Both change one component of the safety-training data and measure refusals of harmful against benign prompts.",
+   "difference": "It splits the refusal answer into boilerplate and rationale; we vary the number of contracts, the rate and the safe rows."
+  },
+  {
+   "id": "pabByp2986",
+   "relevant": "yes",
+   "group_fits": false,
+   "better_group": "ECLIPTICA-30K benchmark",
+   "their_quote": "audits models against their providers' specifications",
+   "our_quote": "Follows is the share of answers the judge says follow their own",
+   "shares": "Both ask whether a model follows a written behavior document, scored by LLM judges.",
+   "difference": "It audits released models on their own provider specifications and trains nothing; that is adherence to written contracts, not a check of a loader or a scorer."
+  },
+  {
+   "id": "btEiAfnLsX",
+   "relevant": "yes",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "DPO encodes a statistical estimation problem over reward functions",
+   "our_quote": "determine the switch between two unseen contracts.",
+   "shares": "Both characterize what the DPO loss can and cannot recover, with a small synthetic check.",
+   "difference": "Its gap comes from a policy class that cannot realize the reward; ours comes from contracts missing in the data."
+  },
+  {
+   "id": "6hX4bhydM1",
+   "relevant": "partly",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "generates policy rule-conditioned data that models should either refuse or comply with",
+   "our_quote": "We cross 100 contract types with 300 policy and",
+   "shares": "Same kind of test set: tens of thousands of rule and prompt pairs whose right answer depends on the rule.",
+   "difference": "It measures legal safety across countries; ECLIPTICA-30K never asks for unsafe content and tests whether a contract is followed."
+  },
+  {
+   "id": "EFTtSR0qnk",
+   "relevant": "yes",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "dominates algorithm choice: switching Instruct",
+   "our_quote": "a model keeps a switch only if its starting point already had one",
+   "shares": "Controlled runs over algorithms, seeds and model sizes in which the starting model matters more than the loss.",
+   "difference": "Its outcome is math accuracy and algorithm rankings; ours is a contract switch."
+  },
+  {
+   "id": "NmRNfA31p3",
+   "relevant": "yes",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "deciding when judge-based claims are warranted, uncertain, or unsupported",
+   "our_quote": "Six Checks Before a Number Becomes",
+   "shares": "Both set tests that a judge-scored number must pass before it supports a claim, with human raters as reference.",
+   "difference": "It uses a Rasch measurement model on summarization and story ratings; we audit loading and refusal scoring."
+  },
+  {
+   "id": "gc8Ylt0lbm",
+   "relevant": "partly",
+   "group_fits": false,
+   "better_group": "ECLIPTICA-30K benchmark",
+   "their_quote": "dynamic guardian models offering novel flexibility by evaluating text based on user-defined policies",
+   "our_quote": "to follow a natural-language contract: a deployer",
+   "shares": "Both condition a model on a policy the deployer writes in words.",
+   "difference": "It trains a classifier that detects violations and its abstract shows no controlled comparison; its dataset of written policies is closer to the benchmark group."
+  },
+  {
+   "id": "gMajoi2xsq",
+   "relevant": "yes",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "Systematic testing of alignment recipes further identifies design choices",
+   "our_quote": "override test puts the opposite contract in the user",
+   "shares": "Both train models to follow the system message, compare training recipes and test user overrides.",
+   "difference": "It aims at system priority over the user in general; we ask which training data teaches a switch between two contracts."
+  },
+  {
+   "id": "TDDZJu7Bfb",
+   "relevant": "yes",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "such methods still satisfy what we call local pairwise monotonicity",
+   "our_quote": "follows the alignment of two gradients that",
+   "shares": "Both prove what a preference-loss update does to model probabilities, for DPO and Bradley-Terry models.",
+   "difference": "It studies whether the preferred answer itself gains probability; we study a gap between contracts outside the data."
+  },
+  {
+   "id": "tAtRvCRPBN",
+   "relevant": "no",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "",
+   "our_quote": "",
+   "shares": "Only the words language model.",
+   "difference": "Interpretable prototype classifiers for text; no contract, system message, preference training or instruction-following test set."
+  },
+  {
+   "id": "RCjXLCLrpz",
+   "relevant": "no",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "",
+   "our_quote": "",
+   "shares": "Only the words language model and steering.",
+   "difference": "Mechanistic study of reasoning traces on a planning puzzle; no preference training, contract, refusal or training intervention."
+  },
+  {
+   "id": "Ka3c4oKNwc",
+   "relevant": "partly",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "evaluation meta-knowledge may inflate safety benchmark performance",
+   "our_quote": "on and scoring refusal by phrases both inflate",
+   "shares": "Both show that a safety evaluation can report an effect that is not the behavior in deployment.",
+   "difference": "Its cause is knowledge of evaluations learned in training; ours is a missing parent adapter and a phrase scorer."
+  },
+  {
+   "id": "eDvLM8DzS1",
+   "relevant": "yes",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "rubric-threshold invariance under intentional strict-to-lenient shifts",
+   "our_quote": "A judge that sees the contract partly scores it.",
+   "shares": "Both test whether a safety judge reacts to the policy wording instead of the behavior, under strict and lenient policies.",
+   "difference": "It audits judges of agent trajectories only; we also audit which checkpoint was loaded and trained."
+  },
+  {
+   "id": "5WBphUpdmy",
+   "relevant": "no",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "",
+   "our_quote": "",
+   "shares": "Only the word model.",
+   "difference": "Attention steering against hallucination in multimodal reasoning models; no preference loss, no identifiability or gradient result."
+  },
+  {
+   "id": "MpYSoTK65s",
+   "relevant": "partly",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "when the data uniformly covers the embedding space",
+   "our_quote": "only the contrasts its data contains: trained on one",
+   "shares": "Both prove that what a preference loss guarantees depends on what its data covers.",
+   "difference": "It studies Pareto axioms of linear reward models with principles as voters; we study a switch between contracts."
+  },
+  {
+   "id": "da8rSCNYgk",
+   "relevant": "no",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "",
+   "our_quote": "",
+   "shares": "Only the word alignment, here of modalities.",
+   "difference": "Optimal-transport representation learning for robot sensors; no evaluation audit, language model or safety score."
+  },
+  {
+   "id": "mDuMK4DLDH",
+   "relevant": "yes",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "make models appear successful on benchmarks, even when unwanted knowledge remains",
+   "our_quote": "an earlier evaluation itself made most of the switches",
+   "shares": "Both show that the accepted measurement reports a trained behavior change that a stricter test on the same models does not find.",
+   "difference": "It audits unlearning metrics and proposes a new one; we audit adapter loading and refusal scoring."
+  },
+  {
+   "id": "V6hRUbmMdC",
+   "relevant": "yes",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "When a language model receives conflicting instructions from different priority levels",
+   "our_quote": "override test puts the opposite contract in the user",
+   "shares": "Both test whether a system rule holds when the user asks for the opposite, over families of written rules.",
+   "difference": "It covers tool outputs and 37 models with pass or fail predicates; we compare paired contracts and trained models."
+  },
+  {
+   "id": "aQP5gMb0sc",
+   "relevant": "yes",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "follow dynamic, scenario-specific spec from both behavioral and safety perspectives",
+   "our_quote": "to follow a natural-language contract: a deployer",
+   "shares": "Same question: does a model follow a deployer-written specification on safety and on style, and not refuse too much.",
+   "difference": "It improves adherence by reasoning at test time; we train the switch and check how it is measured."
+  },
+  {
+   "id": "EcIyiJrajc",
+   "relevant": "yes",
+   "group_fits": true,
+   "better_group": "",
+   "their_quote": "appropriately accept or refuse user queries when tasked with a specific purpose",
+   "our_quote": "writes it into the system message, and the same request",
+   "shares": "Both measure accept or refuse decisions set by the system message, and find prompting a strong baseline.",
+   "difference": "Its rule is the scope of one agent job; ours are contrasting contracts on the same request."
+  }
+ ]
+}
