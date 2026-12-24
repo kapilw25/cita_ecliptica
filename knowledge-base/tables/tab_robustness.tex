@@ -4,6 +4,7 @@
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
 % bold: none (robustness checks)
+\begin{fitwidth}{\linewidth}
 \begin{tabular}{llrr}
 \toprule
 Ablation & Model & Judge gap & Resolved \\
@@ -26,6 +27,7 @@ Stop at end of turn & SwiPO-R & 0.142{\tiny$\pm$.034} & yes \\
  & DPO & 0.033{\tiny$\pm$.030} & yes \\
 \bottomrule
 \end{tabular}
+\end{fitwidth}
 \caption{Robustness of the main result: refusal gap by the Llama judge, as trained, first turn. Rows with three seeds give the range of the three gaps and how many 95\% BCa intervals exclude zero; single rows give the gap and its half-width. Without SFT the switch is resolved in every seed; with SFT every gap stays below 0.05, though a few small ones are resolved. No bold.}
 \label{tab:robust}
 \end{table}

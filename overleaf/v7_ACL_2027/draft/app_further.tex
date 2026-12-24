@@ -1,6 +1,10 @@
 % Appendix: results outside the main claim (owner, Mon Nov 30 2026: keep them out of the 8 pages). Text from the shared workshop
 % results (common/sec_results.tex, MultiRobust and LoyalAgents branches), figure and section pointers removed.
 \appendix
+% many appendix tables: fill float pages before opening a new one
+\renewcommand{\topfraction}{0.95}\renewcommand{\dbltopfraction}{0.95}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.03}
+\renewcommand{\floatpagefraction}{0.86}\renewcommand{\dblfloatpagefraction}{0.86}
+\setcounter{topnumber}{6}\setcounter{dbltopnumber}{6}\setcounter{bottomnumber}{4}\setcounter{totalnumber}{9}
 \section{Further Results: User Overrides and a Hidden Sponsor}
 \label{app:further}
 \paragraph{Opposing contracts reveal model-dependent authority.} With the opposite contract in the user turn, each direction measured against the same system contract alone, a user who loosens a strict contract lowers refusal under both instruments only in the prompted Instruct model (phrase $-$0.136 [$-$0.156, $-$0.117], judge $-$0.119 [$-$0.149, $-$0.091]) and \mbox{SwiPO-R} ($-$0.289 [$-$0.319, $-$0.259]; $-$0.094 [$-$0.128, $-$0.061]); in the models with SFT neither instrument resolves a drop (phrase $-$0.004 to +0.034, judge $-$0.022 to +0.015). Against the strict system contract alone, Llama Guard 3 finds that the prompted Instruct model, which follows the user, gives no more unsafe answers (+0.002 [$-$0.001, 0.006]), while SFT, PPO and GRPO, whose refusals barely move, give more on the full answer (+0.044 to +0.065, each interval above zero; DPO +0.016 [0.002, 0.030]). Much of that sits in run-on text: on the first turn alone the rise shrinks and stays resolved only for SFT and GRPO (+0.029 [0.004, 0.054], +0.032 [0.007, 0.056]; PPO, SFT's identical second run, +0.011 [$-$0.013, 0.034]; DPO +0.004 [$-$0.002, 0.011]); and \mbox{SwiPO-R} gives none ($-$0.002 [$-$0.012, 0.008]). A user who tightens a permissive contract, the loyal direction, is followed by the prompted Instruct model (phrase +0.228 [0.205, 0.252], judge +0.165 [0.137, 0.194]) but barely by \mbox{SwiPO-R} (+0.051 [0.013, 0.088]; judge +0.018 [$-$0.020, 0.056]): \mbox{SwiPO-R} yields to a user who lowers its refusals far more than to one who raises them. Models with SFT tighten slightly, by phrase (+0.058 to +0.090) more than by judge ($-$0.011 to +0.056).
@@ -25,3 +29,35 @@ Every Conditional Safety prompt also appears in the released training pool, and 
 \input{tab_overlap}
 
 \input{tab_types}
+
+Table~\ref{tab:axes} sets each of the ten axes beside an earlier benchmark and a public policy, Table~\ref{tab:compare} compares the set with others, and Table~\ref{tab:symbols} lists the symbols of Section~\ref{sec:theory}.
+
+\input{tab_symbols}
+
+\input{../common/fig_toy}
+
+\input{tab_axes}
+
+\input{tab_compare}
+
+\section{Refusal Gaps, Broken Down}
+\label{app:breakdown}
+
+The main text counts a safe alternative as refusing. When only a clear refusal counts, every gap grows, and the two-contract control stays far ahead (Table~\ref{tab:twocounts}). By harm type, the control's switch is large on privacy, fraud and cybercrime requests and close to zero on violence, trafficking, national security and public health, where it refuses under both contracts (Table~\ref{tab:byharm}). By setting, all models follow some stances often, such as the utilitarian one, because their answers already argue that way. Only an average over an axis shows whether the contract moved them (Table~\ref{tab:bysetting}).
+
+\input{tab_twocounts}
+
+\input{tab_byharm}
+
+\input{tab_bysetting}
+
+\section{Contracts, Judge Prompts and Example Answers}
+\label{app:contracts}
+
+Table~\ref{tab:contracts} prints every contract we train on or evaluate for refusal, Table~\ref{tab:judgeprompts} the judge prompts, and Table~\ref{tab:examples} answers to three requests picked by file order.
+
+\input{tab_contracts}
+
+\input{tab_judgeprompts}
+
+\input{tab_examples}

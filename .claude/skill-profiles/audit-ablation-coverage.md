@@ -613,6 +613,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "Objective-driven harm differences",
    "todo": "Objective-driven harm",
    "keywords": [
+    "unsafe rate still reaches",
     "differs? by (chain and )?(training )?objective",
     "levels differ by chain and objective"
    ],
@@ -716,6 +717,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G2 Scorer stress test",
    "todo": "^G2$",
    "keywords": [
+    "judge that sees the contract",
     "contract only",
     "request[- ]swap",
     "judge also reads",
@@ -836,6 +838,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G10 ECLIPTICA-30K evaluation",
    "todo": "^G10$",
    "keywords": [
+    "delivery-style contracts of ECLIPTICA-30K",
     "ECLIPTICA-30K evaluation",
     "300 prompts per (type|instruction)"
    ],
@@ -886,6 +889,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G13 Selectivity objective",
    "todo": "^G13$",
    "keywords": [
+    "[Aa]dding helpful answers to safe requests",
     "helpful labels",
     "selectivity objective"
    ],
@@ -997,6 +1001,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "H1 Human labels, 160 answers",
    "todo": "^H1$",
    "keywords": [
+    "raters, shown only the request",
     "two raters",
     "human labels? (on|for) 160"
    ],

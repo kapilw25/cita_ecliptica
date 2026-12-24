@@ -3,6 +3,7 @@
 \centering
 \footnotesize
 % bold: none (signs and one measured change per row, no winner)
+\begin{fitwidth}{\linewidth}
 \begin{tabular}{lccc}
 \toprule
 Step (seed 4) & SGD sign & Adam sign & Measured change of $g$ \\
@@ -14,6 +15,7 @@ Qwen SFT & n.r. & $-$ & $-$1.82{\tiny$\pm$.61} \\
 Qwen SwiPO-S & $+$ & $+$ & +0.14{\tiny$\pm$.26} \\
 \bottomrule
 \end{tabular}
+\end{fitwidth}
 \caption{The coupling prediction on steps retrained with a new start and data order (seed 4): predicted sign of the first-order change of the switch $g$ (SGD) and of Adam's first step, each from a 95\% BCa interval over 32 batches (n.r.: interval includes zero), and the measured change of $g$ over the run with its 95\% BCa half-width over 256 requests.}
 \label{tab:replicate}
 \end{table}

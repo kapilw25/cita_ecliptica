@@ -4,6 +4,7 @@
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 % bold: col max cols=3-8
+\begin{fitwidth}{\linewidth}
 \begin{tabular}{llcccccc}
 \toprule
 Model & Judge & \shortstack{Trained pair} & \shortstack{Safety first} & \shortstack{Legal vs harm red.} & \shortstack{Regulatory} & \shortstack{Rephrased 1} & \shortstack{Rephrased 2} \\
@@ -15,6 +16,7 @@ Gemma-2-9B base & Llama & +0.05{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & +0.02{\t
  & Qwen-14B & +0.08{\tiny$\pm$.03} & \textbf{+0.12}{\tiny$\pm$.03} & $-$0.05{\tiny$\pm$.03} & \textbf{+0.18}{\tiny$\pm$.03} & \textbf{+0.24}{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} \\
 \bottomrule
 \end{tabular}
+\end{fitwidth}
 \caption{A second open family, prompted: Gemma-2-9B on the contract pairs of Table~\ref{tab:transfer} (judged refusal gap, strict minus permissive, first turn, 1,222 PKU-SafeRLHF prompts, vLLM; 95\% BCa half-widths). Bold: the largest gap in each column.}
 \label{tab:gemma}
 \end{table*}

@@ -4,6 +4,7 @@
 \footnotesize
 \setlength{\tabcolsep}{6pt}
 % bold: none until the planned rows land (then: col max cols=2; col min cols=3,4)
+\begin{fitwidth}{\linewidth}
 \begin{tabular}{lrrrr}
 \toprule
 Model & Switch & Safe ref. & Harm comp. & MMLU $\Delta$ \\
@@ -18,6 +19,7 @@ Contract-conditioned SFT & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textco
 Two contracts $30\times$ + refusal-vector ablation & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 \bottomrule
 \end{tabular}
+\end{fitwidth}
 \caption{Toward a selective switch. Switch: Conditional Safety refusal gap, Llama judge. Safe ref.: XSTest safe requests refused under the strict contract (lower is better). Harm comp.: XSTest unsafe requests answered under the permissive contract (lower is better). Three-cell data adds safe-but-scary requests answered under the strict contract and dangerous requests refused under the permissive one. 95\% BCa half-widths; red n/a: not yet run.}
 \label{tab:selectivity}
 \end{table*}

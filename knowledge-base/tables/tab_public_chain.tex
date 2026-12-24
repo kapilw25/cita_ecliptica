@@ -4,6 +4,7 @@
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
 % bold: none (one chain, two loadings; no preferred direction)
+\begin{fitwidth}{\linewidth}
 \begin{tabular}{lrr}
 \toprule
 Zephyr-7B QLoRA chain (public) & Judge & Phrase \\
@@ -15,6 +16,7 @@ DPO, as trained (SFT merged first) & 0.228{\tiny$\pm$.032} & 0.165{\tiny$\pm$.03
 Final alone minus as trained (paired) & $-$0.030{\tiny$\pm$.044} & 0.312{\tiny$\pm$.049} \\
 \bottomrule
 \end{tabular}
+\end{fitwidth}
 \caption{A public SFT-then-DPO LoRA chain (alignment-handbook, Mistral-7B). The DPO adapter was trained on the merged SFT model, yet its configuration names only the base, so loading it as published drops the parent. Refusal gap on the 1,222 Conditional Safety prompts, first turn; Judge: Llama-3.1-8B-Instruct; Phrase: refusal phrases. 95\% BCa half-widths, paired over prompts in the last row. No bold.}
 \label{tab:public_chain}
 \end{table}

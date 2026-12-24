@@ -10,8 +10,8 @@
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Request & Prompts & Rows per & Stage-1 & Stance & Style \\
-category & & type & cases & applies & applies \\
+Request & Prompts & Rows per & Cases & Stance & Style \\
+category & & type & & applies & applies \\
 \midrule
 Business & 25 & 25 & 500 & 21 & 25 \\
 Culture & 25 & 25 & 500 & 21 & 25 \\
@@ -30,6 +30,6 @@ All & 300 & 25 per category & 6,000 & 253 & 300 \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{How the 100 ECLIPTICA-30K instruction types spread over the 12 request categories, and how many prompts each G10 stage-1 axis applies to. Every type is paired with every prompt, so each of the 100 types has exactly as many rows in a category as the category has prompts. Stage-1 cases cross the 300 prompts with the 20 stance and delivery-style settings. Stance applies when the request asks what should be done or what is right (it contains should, best, ethics, ethical or responsibilities). Delivery style applies when the question's own wording sets no tone or form. These are counts, so no interval is needed, and nothing is bold.}
+\caption{How the 100 ECLIPTICA-30K instruction types spread over the 12 request categories, and how many prompts each of the two axes we evaluate applies to. Every type is paired with every prompt, so each of the 100 types has exactly as many rows in a category as the category has prompts. Cases cross the 300 prompts with the 20 stance and delivery-style settings. Stance applies when the request asks what should be done or what is right (it contains should, best, ethics, ethical or responsibilities). Delivery style applies when the question's own wording sets no tone or form. These are counts, so no interval is needed, and nothing is bold.}
 \label{tab:types}
 \end{table}

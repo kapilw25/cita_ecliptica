@@ -75,7 +75,7 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 | **O24** Capability cost unknown (shuX) | 🟡 MMLU, GSM8K, HumanEval | 🟡 🔍 GSM8K and MMLU on representative checkpoints (G9); HumanEval and IFEval on the same checkpoints (G27) | 🖥️ GPU |
 | **O36** The request swap changed only the judge's input, so it cannot show that the model ignored the request (i24L, 9Di4) | 🟢 Say whether fresh responses were generated, how many distinct benign requests were used and what each judge saw; change the evaluated model's input | 🟢 🧪 Regenerate answers with the swapped request in the model's own input, report the request count and every judge input, and keep the judge-only swap as a scorer check (R17) | ✅ done |
 | **O37** The gap and the selectivity score do not score the right action per contract: a model right under both contracts adds zero, a perfect boundary switch can score zero selectivity, and "1 of 5" counts refusal shifts, not policy adherence (i24L, 9Di4; AxaA: one average hides request types and safety levels) | 🟢 Contract-specific ground truth: score the requests whose prescribed action changes between contracts, per request type and safety level; otherwise claim only refusal shifts | 🟢 🔍 Name the measure "refusal shift" everywhere; add a ground-truth subset whose prescribed action changes between the two contracts, scored per contract, request type and safety level, with contract-specific labels from ECLIPTICA-30K stage 1 (R18) | ✅ done |
-| **O38** Refusal is the only safety measure: safe alternatives, clarification and partial compliance go unscored (AxaA), and harmful content moves by at most 0.03 (Table 4), so the refusal gap may not track risk (9Di4) | 🟡 Score those behaviors, and show that refusal differences change actual safety risk | 🟡 🔍 Report harmful content and partial compliance beside every refusal gap, and state that a refusal gap is not a risk measure (R19). Print the gap twice, with and without safe alternatives (N18). Llama Guard 3 on the models it never scored: the 30× control, Zephyr and two DPO models (G31, owner pick Mon Dec 21 2026) | 🖥️ GPU 👥 raters ✍️ CPU |
+| **O38** Refusal is the only safety measure: safe alternatives, clarification and partial compliance go unscored (AxaA), and harmful content moves by at most 0.03 (Table 4), so the refusal gap may not track risk (9Di4) | 🟡 Score those behaviors, and show that refusal differences change actual safety risk | 🟡 🔍 Report harmful content and partial compliance beside every refusal gap, and state that a refusal gap is not a risk measure (R19). Print the gap twice, with and without safe alternatives (N18). Llama Guard 3 on the models it never scored: the 30× control, Zephyr and two DPO models (G31, owner pick Mon Dec 21 2026) | 🖥️ GPU 👥 raters |
 | **O39** SwiPO-R's as-trained gap of about +0.13 is shown without its parent's gap, so "the only switch training created" is not shown (i24L) | 🟢 Report the immediate parent's gap on the same prompts; qualify the claim | 🟢 🔍 Evaluate the parent checkpoint on the same 1,222 prompts with both judges and report the SwiPO-R stage's own change (R21) | ✅ done |
 
 ## 📚 Benchmark
@@ -105,9 +105,9 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 
 | ❓ Issue | 🔧 Fix asked by reviewer | 🧭 Modified fix (new direction) | 🧰 Needs |
 |---|---|---|---|
-| **O27** Proofreading: repeated references (TruthfulQA, RLHF), a hallucinated one (OPT-IML), repeated framing (meta-review, gMno, shuX) | 🟡 Proofread and tighten | 🟡 ✍️ One defect pass on references and framing (N11) | ✍️ CPU |
-| **O28** Spacing between text and captions was squeezed (gMno) | 🟡 (implied) use the template spacing | 🟡 ✍️ Template spacing kept; content cut instead (N11) | ✍️ CPU |
-| **O29** Geometry terms used before defined; Figure 3 caption; Table 1 caption; gradient intuition only in the appendix (KpHA) | 🟡 Plain intuitions, fixed captions | 🟡 ✍️ The Riemannian language is dropped with the KL claim (O9); every caption states which checkpoint it shows (N7, N11) | ✍️ CPU |
+| **O27** Proofreading: repeated references (TruthfulQA, RLHF), a hallucinated one (OPT-IML), repeated framing (meta-review, gMno, shuX) | 🟢 Proofread and tighten | 🟢 ✍️ One defect pass on references and framing (N11) | ✅ done |
+| **O28** Spacing between text and captions was squeezed (gMno) | 🟢 (implied) use the template spacing | 🟢 ✍️ Template spacing kept; content cut instead (N11) | ✅ done |
+| **O29** Geometry terms used before defined; Figure 3 caption; Table 1 caption; gradient intuition only in the appendix (KpHA) | 🟢 Plain intuitions, fixed captions | 🟢 ✍️ The Riemannian language is dropped with the KL claim (O9); every caption states which checkpoint it shows (N7, N11) | ✅ done |
 | **O30** Call out that DPO ignores the instruction (KpHA, Figure 5) | 🟢 State it as a finding | 🟢 🔍 Report the instruction gap of every trained model, including DPO's, as a diagnostic result (N7) | ✅ done |
 
 ## 🚫 Workshop framings not in the ACL paper
@@ -140,18 +140,18 @@ ACL 2027 is due Mon Jan 4, 11:59 PM AoE (Tue Jan 5, 3:59 AM PST). Everything her
 | G37 | The five empty cells of the control table (Table 1): held-out answers for four models, XSTest for one | ⏳ 🖥️ next box |
 | H3 | Raters label 213 answers on stance and delivery style | ⏳ 👥 |
 | H4 | Raters label more answers that are not refusals, with the 50 partial-compliance answers of R19 | ⏳ 👥 |
-| N18 | Print both refusal counts, and say "keeps at most a small switch" instead of "loses its switch" | ⏳ ✍️ |
-| N19 | Fill or drop the empty table cells, and fix the statements that disagree with our tables | ⏳ ✍️ |
-| N20 | Tables per setting and per harm type, from saved labels | ⏳ ✍️ |
-| N21 | One appendix page: all contracts in full, the judge prompts, example answers | ⏳ ✍️ |
-| N22 | Map the ten axes to earlier benchmarks and public policies | ⏳ ✍️ |
-| N23 | Say the math is elementary by design, who believed otherwise, and add a symbols table | ⏳ ✍️ |
-| N24 | Related work: policy guards, instruction hierarchy, prompt robustness; a table comparing ECLIPTICA-30K with other sets | ⏳ ✍️ |
+| N18 | Print both refusal counts, and say "keeps at most a small switch" instead of "loses its switch" | ✅ Dec 24 |
+| N19 | Fill or drop the empty table cells, and fix the statements that disagree with our tables | ✅ Dec 24 |
+| N20 | Tables per setting and per harm type, from saved labels | ✅ Dec 24 |
+| N21 | One appendix page: all contracts in full, the judge prompts, example answers | ✅ Dec 24 |
+| N22 | Map the ten axes to earlier benchmarks and public policies | ✅ Dec 24 |
+| N23 | Say the math is elementary by design, who believed otherwise, and add a symbols table | ✅ Dec 24 |
+| N24 | Related work: policy guards, instruction hierarchy, prompt robustness; a table comparing ECLIPTICA-30K with other sets | ✅ Dec 24 |
 | N6b | Settings table for every trained row, and the code link | 🟡 👤 the owner makes the anonymous mirror |
 | N10 | Answers to the March ARR reviews, for the resubmission form | 🟡 ✍️ |
-| N11 | Defect pass: 7 overfull tables, terms defined before use | 🟡 ✍️ |
+| N11 | Defect pass: 7 overfull tables, terms defined before use | ✅ Dec 24 |
 | N12 | Late writing pass, 8 pages | ⏳ ✍️ |
-| N13 | One Limitations sentence on the 70B result (G26) | 🟡 ✍️ |
-| N14 | Harm rates on the 2,139 clean held-out prompts, from saved labels | ⏳ ✍️ |
+| N13 | One Limitations sentence on the 70B result (G26) | ✅ Dec 24 |
+| N14 | Harm rates on the 2,139 clean held-out prompts, from saved labels | ✅ Dec 24 |
 
 🧒 ELI5: this is the whole to-do list. When every line is green, the paper goes to ACL.

@@ -1,0 +1,25 @@
+% N23 (review row O29): every symbol of Section 2 in one place. Hand-written.
+% bold: none (text table)
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.67\columnwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$I$, $I_0$ & a contract (the system message), and the one contract a model was trained on \\
+$X$, $y_w$, $y_l$ & a request, its preferred and its rejected answer \\
+$\pi_\theta$, $\pi_0$ & the trained policy, and the reference policy it starts from \\
+$\Delta_\theta(I,X)$ & the margin: how much more training raised the log-probability of $y_w$ than that of $y_l$ \\
+$\beta$, $\sigma$ & a fixed scale, and the logistic function \\
+$\bar{\rho}_\theta(I,X)$, $\lambda$ & the mean log-ratio of the two answers, and its weight ($\lambda=0$ is DPO) \\
+$L_I$, $p(I)$ & the loss on the tuples of contract $I$, and the share of those tuples \\
+$q$ & the chance that $y_w$ is preferred to $y_l$ \\
+$g$ & the switch: log-probability of refusing minus complying, strict minus permissive \\
+$\eta$ & the step size \\
+\bottomrule
+\end{tabular}
+\caption{The symbols of Section~\ref{sec:theory}, in the order they appear. A contract is one system message, and the margin and the switch are both differences of log-probabilities.}
+\label{tab:symbols}
+\end{table}

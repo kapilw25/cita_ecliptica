@@ -1,4 +1,4 @@
-# Last GPU box before ACL (G27 to G36)
+# Last GPU box before ACL (G27 to G37)
 
 One RTX PRO 6000 96 GB, 250 GB disk. The owner rents it and says yes to every stop or destroy.
 

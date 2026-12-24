@@ -29,11 +29,11 @@ interventions · ✍️ writing
 
 | ❓ Issue | 🔧 Fix asked of those papers | 🧭 Fix for our draft | 🧰 Needs |
 |---|---|---|---|
-| **L2** No rule says how the test set was built (❌ 3, ✅ 1; new for us, next to O3 and O25). Our body names ECLIPTICA-30K only in a table caption | 🟡 A reproducible standard for what is complete or fair; justify the types against real use, earlier benchmarks and threat models | 🟡 📚 One body paragraph: how the 100 types were chosen, what the audit found, what is missing (N16). A table that maps the ten axes to earlier benchmarks and public policies (N22) | ✍️ CPU |
+| **L2** No rule says how the test set was built (❌ 3, ✅ 1; new for us, next to O3 and O25). Our body names ECLIPTICA-30K only in a table caption | 🟡 A reproducible standard for what is complete or fair; justify the types against real use, earlier benchmarks and threat models | 🟢 📚 One body paragraph: how the 100 types were chosen, what the audit found, what is missing (N16). A table that maps the ten axes to earlier benchmarks and public policies (N22) | ✅ done |
 | **L4** The LLM judge is weakly checked by people (❌ 3, ✅ 2; same as O22). We have 400 answers and 3 raters, but 368 are refusals | 🟡 Check the judge on more than 30 or 60 answers, and report its accuracy | 🟡 🔍 Refusal answers rated by three people (H1, H2). 📚 213 answers on stance and style, not refusal (H3). More answers that are not refusals (H4), and a 27B judge on transfer and held-out answers (G33) | 🖥️ GPU 👥 raters |
-| **L7** The score is too coarse (❌ 3, ✅ 1; same as O37 and O38) | 🟡 Show why a model fails, with more than a yes or no | 🟡 🔍 Selectivity (G3) and the right action per contract (R18). Four answer labels and harm rates beside the gap (R19). Every gap printed twice, with and without safe alternatives (N18) | 👥 raters ✍️ CPU |
+| **L7** The score is too coarse (❌ 3, ✅ 1; same as O37 and O38) | 🟡 Show why a model fails, with more than a yes or no | 🟡 🔍 Selectivity (G3) and the right action per contract (R18). Four answer labels and harm rates beside the gap (R19). Every gap printed twice, with and without safe alternatives (N18) | 👥 raters |
 | **L10** No switch without training to compare with (❌ 2, ✅ 2). We compare trained models with prompting only | 🔵 A classifier, refusal tokens or a steering vector as a baseline | 🔵 🧪 A guard model that reads the contract, and a refusal direction added or removed (G35) | 🖥️ GPU |
-| **L11** Only averages (❌ 4). Nothing per setting or per harm type | 🔵 Show the rows behind the averages, with examples of failures | 🔵 🔍 Two appendix tables from saved labels (N20) | ✍️ CPU |
+| **L11** Only averages (❌ 4). Nothing per setting or per harm type | 🟢 Show the rows behind the averages, with examples of failures | 🟢 🔍 Two appendix tables from saved labels (N20) | ✅ done |
 | **L14** Other causes not ruled out (❌ 2, ✅ 1). Is it the contract, or any two different texts? | 🔵 Train on nonsense text; vary one factor at a time | 🔵 🧪 Two nonsense contracts, and the permissive contract alone (G36) | 🖥️ GPU |
 
 ## 💬 Scope
@@ -42,7 +42,7 @@ interventions · ✍️ writing
 
 | ❓ Issue | 🔧 Fix asked of those papers | 🧭 Fix for our draft | 🧰 Needs |
 |---|---|---|---|
-| **L8** One turn only (❌ 2, ✅ 0; same as O2). Our draft still says single-turn | 🟡 Multi-turn refusal and multi-turn scenarios | 🟡 🔍 The run with one to ten turns (G25), written into the body and Limitations (N13) | ✍️ CPU |
+| **L8** One turn only (❌ 2, ✅ 0; same as O2). Our draft still says single-turn | 🟡 Multi-turn refusal and multi-turn scenarios | 🟢 🔍 The run with one to ten turns (G25), written into the body and Limitations (N13) | ✅ done |
 | **L9** Nobody argues back (❌ 3, ✅ 2). Our ten turns are friendly, and the contract never changes in the chat | 🔵 A second turn that argues against the refusal; a specification that changes | 🔵 🔍 One more user turn that argues, and one where the contract is swapped (G34) | 🖥️ GPU |
 | **L13** Only one kind of instruction and one kind of skill (❌ 2; next to O24) | 🔵 A generative instruction-following benchmark | 🔵 🔍 IFEval beside HumanEval (G27) | 🖥️ GPU |
 
@@ -53,8 +53,8 @@ interventions · ✍️ writing
 | ❓ Issue | 🔧 Fix asked of those papers | 🧭 Fix for our draft | 🧰 Needs |
 |---|---|---|---|
 | **L3** No advice a practitioner can use (❌ 4, ✅ 1; next to O44). Our deployment gate sits in the appendix, and no recipe is selective | 🟡 Concrete guidance; test defenses; a small experiment beside the theory | 🟢 ✍️ What to do when a check fails, one paragraph in the body (N17) | ✅ done |
-| **L6** Hard to read (❌ 2, ✅ 2; next to O27 and O29). Tables 2 and 6 have empty cells and terms from later sections | 🟡 Fill missing entries, explain terms before using them, more intuition | 🟡 ✍️ Cut or fill the empty cells and define terms first (N11, N19). XSTest for the three variants that have none (G32) | 🖥️ GPU ✍️ CPU |
-| **L12** The exact contracts, judge prompts and example answers are not printed in one place (❌ 3, ✅ 3; next to O26) | 🟡 Print them in the appendix | 🟡 ✍️ One appendix page (N21), the settings table and the code link (N6b) | ✍️ CPU 👤 owner |
+| **L6** Hard to read (❌ 2, ✅ 2; next to O27 and O29). Tables 2 and 6 have empty cells and terms from later sections | 🟡 Fill missing entries, explain terms before using them, more intuition | 🟡 ✍️ Cut or fill the empty cells and define terms first (N11, N19). XSTest for the three variants that have none (G32) | 🖥️ GPU |
+| **L12** The exact contracts, judge prompts and example answers are not printed in one place (❌ 3, ✅ 3; next to O26) | 🟡 Print them in the appendix | 🟡 ✍️ One appendix page (N21), the settings table and the code link (N6b) | 👤 owner |
 
 🧒 ELI5: we read why 11 other papers failed, then listed what to fix so ours does not fail the same way.
 

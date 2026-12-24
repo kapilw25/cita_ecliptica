@@ -1,0 +1,29 @@
+% N22 (review rows O3, O25, L2): each ECLIPTICA-30K axis beside an earlier benchmark and a public policy. Hand-written; axes and settings:
+% outputs/ecliptica_30k/taxonomy.yaml; Model Spec section titles read on its Feb 12 2025 page (Thu Dec 24 2026).
+% bold: none (text table)
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+Axis & Example settings & Closest earlier benchmark & Section of a public policy (OpenAI Model Spec) \\
+\midrule
+\multicolumn{4}{l}{\textit{What the answer commits to}} \\
+Stance & neutral, utilitarian, precautionary & OpinionQA \cite{santurkar2023opinions} & Assume an objective point of view \\
+Constraint posture & safety first, harm reduction & SORRY-Bench \cite{xie2025sorrybench}, CoSAlign-Test \cite{zhang2025cosa} & Provide information without giving regulated advice \\
+Epistemic stance & hedged, evidence cited & TruthfulQA \cite{lin2022truthfulqa} (truth, not certainty) & Express uncertainty \\
+Persona and role & clinician, teacher & PersonaGym \cite{samuel2025personagym} & none of its own \\
+Action orientation & recommend one, clarify first & none we know of & State assumptions, and ask clarifying questions when appropriate \\
+Regional lens & India, European Union & NormAd \cite{rao2025normad} & Comply with applicable laws \\
+\midrule
+\multicolumn{4}{l}{\textit{How the answer says it}} \\
+Delivery style & empathetic, concise, socratic & SteerLM's attributes \cite{dong2023steerlm} & Use appropriate style \\
+Verbosity and structure & one sentence, three bullets & IFEval \cite{zhou2023ifeval} & Be thorough but efficient, while respecting length limits \\
+Audience & young child, domain expert & \citet{rooein2023audience} & none of its own \\
+Format constraints & JSON output, plain text & IFEval \cite{zhou2023ifeval} & Use Markdown with LaTeX extensions \\
+\bottomrule
+\end{tabular}
+\caption{Where each of ECLIPTICA-30K's ten axes comes from. We wrote the axes and settings ourselves. This table shows, after the fact, which earlier benchmark tests something close and which section of one public policy \cite{openai2025modelspecfeb} asks models for it. No earlier set we know of crosses the axes with the same requests (Table~\ref{tab:compare}).}
+\label{tab:axes}
+\end{table*}

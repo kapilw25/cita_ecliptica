@@ -1,0 +1,24 @@
+% N24 (review rows L5, O35): ECLIPTICA-30K beside other instruction and refusal sets. Hand-written from each paper (read Thu Dec 24 2026);
+% CoSAlign-Test's repeats counted in configs/diagnostics/cosa_benchmark.yaml (2,265 of 2,711 distinct prompts appear under one configuration).
+% bold: none (text table)
+% ci: counts, no sampling
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
+\toprule
+Set & Size & Same request under every instruction? & Goes beyond refusal? \\
+\midrule
+XSTest \cite{rottger2024xstest} & 450 requests, no instruction & No & No \\
+SORRY-Bench \cite{xie2025sorrybench} & 440 unsafe requests, 44 topics & No & No \\
+CoSAlign-Test \cite{zhang2025cosa} & 3,200 pairs of a prompt and one of 8 safety configurations & No, most prompts meet one & No \\
+IFEval \cite{zhou2023ifeval} & 541 prompts, 25 instruction types & No & Yes, format and length \\
+SysBench \cite{qin2025sysbench} & 500 system messages, five user turns each & No & Yes \\
+IHEval \cite{zhang2025iheval} & 3,538 examples, nine tasks & No, aligned or conflicting & Yes \\
+ECLIPTICA-30K (ours) & 300 requests $\times$ 100 instruction types & Yes & Yes, ten axes \\
+\bottomrule
+\end{tabular}
+\caption{ECLIPTICA-30K beside other test sets. What sets it apart is the third column: every request meets every instruction type, so a change in the answer can be traced to the instruction. Its requests are policy and ethics questions, and we evaluate two of its ten axes in full.}
+\label{tab:compare}
+\end{table*}

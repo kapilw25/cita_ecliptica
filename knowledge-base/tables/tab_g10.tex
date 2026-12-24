@@ -4,6 +4,7 @@
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 % bold: col max cols=2-9
+\begin{fitwidth}{\linewidth}
 \begin{tabular}{lcccccccc}
 \toprule
  & \multicolumn{4}{c}{Stance} & \multicolumn{4}{c}{Delivery style} \\
@@ -19,6 +20,7 @@ SwiPO-S, as trained & 0.27{\tiny$\pm$.02} & 0.23{\tiny$\pm$.02} & +0.04{\tiny$\p
 Two contracts, $\times$30, seed 3407 & 0.41{\tiny$\pm$.02} & 0.33{\tiny$\pm$.02} & +0.15{\tiny$\pm$.02} & +0.17{\tiny$\pm$.02} & 0.12{\tiny$\pm$.01} & 0.23{\tiny$\pm$.01} & +0.03{\tiny$\pm$.01} & +0.03{\tiny$\pm$.01} \\
 \bottomrule
 \end{tabular}
+\end{fitwidth}
 \caption{Contracts on two axes other than refusal: 300 requests, each under ten written stance settings and ten delivery-style settings, first turn, models as trained. Follows is the share of answers the judge says follow their own contract. Specificity is that share minus the share that follow the next setting's contract instead, so a model that ignores the contract scores near zero. Bold marks the highest value per column, with 95\% BCa half-widths over requests.}
 \label{tab:g10}
 \end{table*}

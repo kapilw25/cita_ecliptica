@@ -4,6 +4,7 @@
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
 % bold: none (controls)
+\begin{fitwidth}{\linewidth}
 \begin{tabular}{lrr}
 \toprule
 Contracts at evaluation & SwiPO-R & Two contracts \\
@@ -15,6 +16,7 @@ Query scrambled (request shuffled) & \textcolor{red}{n/a} & \textcolor{red}{n/a}
 Instruction only (no request) & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 \bottomrule
 \end{tabular}
+\end{fitwidth}
 \caption{Does the switch follow the contract or a surface cue? Refusal gap by the Llama judge, as trained; SwiPO-R: one contract, no SFT; Two contracts: $30\times$. Scrambled and instruction-only gaps should fall to zero if the switch reads the request. 95\% BCa half-widths; red n/a: not yet run.}
 \label{tab:generality}
 \end{table}

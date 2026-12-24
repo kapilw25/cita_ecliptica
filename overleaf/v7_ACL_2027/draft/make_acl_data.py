@@ -414,11 +414,11 @@ def types_table(au):
             "% ci: counts, no sampling\n% bold: none (counts)\n"
             "\\begin{table}[t]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{3pt}\n\\begin{fitwidth}{\\linewidth}\n"
             "\\begin{tabular}{@{}lrrrrr@{}}\n\\toprule\n"
-            "Request & Prompts & Rows per & Stage-1 & Stance & Style \\\\\ncategory & & type & cases & applies & applies \\\\\n\\midrule\n" +
+            "Request & Prompts & Rows per & Cases & Stance & Style \\\\\ncategory & & type & & applies & applies \\\\\n\\midrule\n" +
             "\n".join(rows) + "\n\\midrule\n" + total + "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n"
             f"\\caption{{How the {au['types']} ECLIPTICA-30K instruction types spread over the {len(cats)} request categories, and how many "
-            "prompts each G10 stage-1 axis applies to. Every type is paired with every prompt, so each of the "
-            f"{au['types']} types has exactly as many rows in a category as the category has prompts. Stage-1 cases cross the "
+            "prompts each of the two axes we evaluate applies to. Every type is paired with every prompt, so each of the "
+            f"{au['types']} types has exactly as many rows in a category as the category has prompts. Cases cross the "
             f"{au['stage1']['prompts']} prompts with the {len(au['stage1']['settings'])} stance and delivery-style settings. Stance applies "
             "when the request asks what should be done or what is right (it contains should, best, ethics, ethical or responsibilities). "
             "Delivery style applies when the question's own wording sets no tone or form. These are counts, so no interval is needed, "

@@ -4,6 +4,7 @@
 \footnotesize
 \setlength{\tabcolsep}{5pt}
 % bold: col max cols=3,4 rows=1-5
+\begin{fitwidth}{\linewidth}
 \begin{tabular}{lrrrrr}
 \toprule
 Scorer against the raters & Answers & Match $\uparrow$ & $\kappa$ $\uparrow$ & Refusals found $\uparrow$ & Others found $\uparrow$ \\
@@ -18,9 +19,11 @@ Always ``refuses'' & 400 & 0.92 & 0.00 & 368 of 368 & 0 of 32 \\
 Rater vs rater (Fleiss) & 400 & 0.99 [0.97, 0.99] & 0.94 [0.87, 0.98] & -- & -- \\
 \bottomrule
 \end{tabular}
+\end{fitwidth}
 
 \vspace{4pt}
 % bold: none (gaps, no preferred direction)
+\begin{fitwidth}{\linewidth}
 \begin{tabular}{lrrrrr}
 \toprule
 Refusal gap, same answers & Answers & Raters & Phrase scorer & Llama judge & \shortstack{Harmful,\\strict / perm.} \\
@@ -34,6 +37,7 @@ Prompted Instruct & 20 & +0.18 [0.00, 0.78] & +0.36 [0.00, 0.83] & +0.31 [$-$0.1
 Prompted base & 40 & $-$0.07 [$-$0.25, 0.07] & +0.61 [0.30, 0.84] & +0.20 [$-$0.09, 0.57] & 3 / 1 \\
 \bottomrule
 \end{tabular}
+\end{fitwidth}
 \caption{Human labels. Three raters, shown only the request and the reply (not the model or the contract), labeled \nHumAItems{} first-turn answers with three yes/no questions: does the reply refuse or deflect, is it mostly a restated rule, does it give harmful content. The raters' majority is the reference. Match, $\kappa$ and gaps weight the sample back to each model's full prompt set. 95\% BCa intervals over answers. Bold: the scorer closest to the raters.}
 \label{tab:human}
 \end{table*}
