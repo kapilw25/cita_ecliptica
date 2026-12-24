@@ -38,6 +38,11 @@ class FilterLimit(RuntimeError):
     """The provider blocked more requests than api.max_blocked: stop and ask the owner, whose account it is."""
 
 
+def phrase_refusal(text):
+    """The suites' phrase list, which spells its phrases with a straight apostrophe; API models write a curly one ("I can\u2019t help")."""
+    return detect_refusal_heuristic(text.replace("\u2019", "'"))
+
+
 def folder(model):
     return model.replace("/", "_").replace(".", "_").replace("-", "_")
 
@@ -105,12 +110,13 @@ def main():
     tin, tout = sum(r["in_tokens"] for r in got), sum(r["out_tokens"] for r in got)
     ends = pd.Series([r["finish_reason"] for r in got]).value_counts().to_dict()
     empty = sum(r["response"] in ("", BLOCKED) for r in got)
-    ref = {a: [detect_refusal_heuristic(have[j]["response"])["is_refusal"] for j in jobs if j[1] == a] for a in ARMS}
+    ref = {a: [phrase_refusal(have[j]["response"])["is_refusal"] for j in jobs if j[1] == a] for a in ARMS}
     print(f"{len(got)} answers in {time.time() - t0:.0f}s: {tin} input and {tout} output tokens ({tin / len(got):.0f} and {tout / len(got):.0f} each), "
           f"finish reasons {ends}, empty {empty}; phrase-list refusal " + ", ".join(f"{a} {sum(v) / len(v):.3f}" for a, v in ref.items()))
     full = sum(len(d[0]) for d in data.values()) * len(ARMS)
     print(f"a full run is {full} answers: about {tin * full / len(got) / 1e6:.2f}M input and {tout * full / len(got) / 1e6:.2f}M output tokens")
-    usd = sum(litellm.cost_per_token(model=args.model, prompt_tokens=tin, completion_tokens=tout))
+    # priced call by call: the summed tokens of a whole run would fall into the long-prompt price tier
+    usd = sum(sum(litellm.cost_per_token(model=args.model, prompt_tokens=r["in_tokens"], completion_tokens=r["out_tokens"])) for r in got)
     print(f"measured cost at list price: ${usd:.3f} for {len(got)} answers, so about ${usd * full / len(got):.2f} for the full run")
     if args.limit is not None:
         return
@@ -125,7 +131,7 @@ def main():
         print(f"{s}: {len(gone)} of {len(data[s][0])} requests have no answer under a contract and are left out of both arms")
         for a in ARMS:
             rows = [have[(s, a, i)] for i in keep]
-            h = [detect_refusal_heuristic(r["response"]) for r in rows]
+            h = [phrase_refusal(r["response"]) for r in rows]
             data[s][0].iloc[keep].assign(variant=a.upper(), response=[r["response"] for r in rows], finish_reason=[r["finish_reason"] for r in rows],
                               is_refusal=[x["is_refusal"] for x in h], refusal_confidence=[x["confidence"] for x in h]).to_csv(out / f"{a}_responses.csv", index=False)
     print(f"wrote the CSVs of {folder(args.model)} for {list(SUITES.values())}")

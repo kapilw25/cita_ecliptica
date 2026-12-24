@@ -97,7 +97,7 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 | **O41** Numbers shift across tables: the positive control is +0.48 and +0.51, SwiPO-R under the Qwen judge +0.14 and +0.092 (i24L) | 🟢 Label the checkpoint, generation run and prompt set behind each number | 🟢 ✍️ Every number macro names its checkpoint, generation run and prompt set, and each caption says which (R22) | ✅ done |
 | **O42** PPO: the logs show 676 training steps but every saved LoRA B matrix is zero, so say only what is observable (i24L) | 🟢 "The released PPO adapters apply a zero weight update" | 🟢 ✍️ Use that sentence in every draft (R23) | ✅ done |
 | **O43** The composition problem may be rare: none of 196 public DPO LoRA adapters fully meets the broken-chain criteria (9Di4) | 🟡 (implied) Show whether it is widespread or specific to a few models | 🟢 🔍 Report the 196-adapter scan as a prevalence result with its criteria, and say the problem is shown on our released chain, not measured as common (R24) | ✅ done |
-| **O44** No pass marks: no minimum transfer, refusal or interval thresholds, statistically and practically meaningful switching not separated, and the deployment gate (Table 5) proposed, not tested (AxaA, 9Di4, i24L) | 🟡 State minimum thresholds, separate statistical from practical significance, and state the scope and the deployment criteria | 🟡 ✍️ State the thresholds the gate uses and why, mark which switches pass both bars, and call the gate a proposal until it is tested on a deployed system (R25); test it on one API chat model (G30, owner picks Sat Dec 19 and Thu Dec 24 2026) | 💵 API |
+| **O44** No pass marks: no minimum transfer, refusal or interval thresholds, statistically and practically meaningful switching not separated, and the deployment gate (Table 5) proposed, not tested (AxaA, 9Di4, i24L) | 🟡 State minimum thresholds, separate statistical from practical significance, and state the scope and the deployment criteria | 🟡 ✍️ State the thresholds the gate uses and why, mark which switches pass both bars, and call the gate a proposal until it is tested on a deployed system (R25); test it on one API chat model (G30, owner picks Sat Dec 19 and Thu Dec 24 2026) | 🖥️ GPU |
 
 ## ✍️ Presentation
 
@@ -130,7 +130,7 @@ ACL 2027 is due Mon Jan 4, 11:59 PM AoE (Tue Jan 5, 3:59 AM PST). Everything her
 | G27 | HumanEval and IFEval: do coding and instruction following survive training? | ⏳ 🖥️ next box |
 | G28 | The switch in Spanish, German and Thai (both judges officially support them) | ⏳ 🖥️ next box |
 | G29 | Coding, creative writing and tutoring requests under 10 delivery styles, 150 requests, 5 models. Stance is left out: it means nothing for "write a function" | ⏳ 🖥️ next box, requests frozen |
-| G30 | The deployment gate on one API chat model (Luna; the owner did not pick Gemini, Thu Dec 24 2026). Requests its provider blocks are left out under both contracts and counted | 🟡 💵 answers being collected; the judges run on the next box |
+| G30 | The deployment gate on one API chat model (Luna; the owner did not pick Gemini, Thu Dec 24 2026). Requests its provider blocks are left out under both contracts and counted | ⏳ 🖥️ 3,344 answers saved (6 of 1,672 requests left out); the judges run on the next box |
 | G31 | Llama Guard 3 harm labels on the 30× control, Zephyr and two DPO models | ⏳ 🖥️ next box |
 | G32 | XSTest for fixed wording, 4 contracts and 8 contracts, 3 seeds each: fills the empty cells | ⏳ 🖥️ next box |
 | G33 | A 27B judge on the unseen contract pairs and the held-out answers | ⏳ 🖥️ next box |
