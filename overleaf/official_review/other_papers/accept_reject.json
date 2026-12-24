@@ -1,5 +1,11 @@
 {
  "paper": "SwiPO, all open submissions (ranked against the ACL 2027 draft)",
+ "groups": [
+  "Diagnostic evaluation",
+  "Mathematical characterization",
+  "ECLIPTICA-30K benchmark",
+  "Controlled training interventions"
+ ],
  "accept": [
   {
    "source": "neurips-ed-2026",
@@ -7,23 +13,8 @@
    "title": "Are LLM Safety Judges Policy-Invariant? A Three-Principle Stress-Test",
    "why": "asks if a safety judge reacts to the policy's meaning or only its wording; we ask the same of models and scorers",
    "ratings": "5, 5, 5",
-   "status": "Spotlight"
-  },
-  {
-   "source": "neurips-ed-2026",
-   "id": "6hX4bhydM1",
-   "title": "CultureRed: Benchmarking Culture-Specific AI Safety Based on Global Statutes",
-   "why": "the same request must be refused or answered depending on a written policy rule; it also measures over-refusal",
-   "ratings": "4, 4, 5",
-   "status": "Poster"
-  },
-  {
-   "source": "neurips-ed-2026",
-   "id": "OqnNJ4ruF0",
-   "title": "SudoBench: A Contextual Authorization Benchmark for LLM Agents",
-   "why": "paired tests where only the context changes and the model must act in one half and refuse in the other",
-   "ratings": "3, 3, 4, 4",
-   "status": "Poster"
+   "status": "Spotlight",
+   "group": "Diagnostic evaluation"
   },
   {
    "source": "neurips-ed-2026",
@@ -31,7 +22,8 @@
    "title": "The Ruler and the Judge: Benchmark-Conditional Evaluation of LLM-as-a-Judge",
    "why": "checks LLM judges against human ratings before trusting a ranking, as our 400 human labels do",
    "ratings": "2, 5, 5",
-   "status": "Poster"
+   "status": "Poster",
+   "group": "Diagnostic evaluation"
   },
   {
    "source": "neurips-ed-2026",
@@ -39,15 +31,44 @@
    "title": "Models That Know How Evaluations Are Designed Score Safer",
    "why": "a safety gain that comes from the evaluation and not from safer behaviour, like our loading artifact",
    "ratings": "4, 5, 5",
-   "status": "Poster"
+   "status": "Poster",
+   "group": "Diagnostic evaluation"
   },
   {
    "source": "iclr-other-2026",
-   "id": "gc8Ylt0lbm",
-   "title": "DynaGuard: A Dynamic Guardian Model With User-Defined Policies",
-   "why": "safety judged against rules the user writes, not fixed harm types, as our contracts do; it checks text, ours steers the model",
-   "ratings": "4, 6, 6, 6",
+   "id": "btEiAfnLsX",
+   "title": "Why DPO is a Misspecified Estimator and How to Fix It",
+   "group": "Mathematical characterization",
+   "why": "proves when the DPO loss cannot reach the true reward and can reverse preferences; we prove what a one-contract loss leaves untaught",
+   "ratings": "6, 6, 8",
+   "status": "Oral"
+  },
+  {
+   "source": "iclr-other-2026",
+   "id": "MpYSoTK65s",
+   "title": "Enforcing Axioms for AI Alignment under Loss-Based Rules",
+   "group": "Mathematical characterization",
+   "why": "proves what a preference loss can and cannot guarantee when several principles vote; our math asks the same when contracts disagree",
+   "ratings": "2, 4, 8, 8",
    "status": "Poster"
+  },
+  {
+   "source": "neurips-ed-2026",
+   "id": "6hX4bhydM1",
+   "title": "CultureRed: Benchmarking Culture-Specific AI Safety Based on Global Statutes",
+   "why": "the same request must be refused or answered depending on a written policy rule; it also measures over-refusal",
+   "ratings": "4, 4, 5",
+   "status": "Poster",
+   "group": "ECLIPTICA-30K benchmark"
+  },
+  {
+   "source": "neurips-ed-2026",
+   "id": "OqnNJ4ruF0",
+   "title": "SudoBench: A Contextual Authorization Benchmark for LLM Agents",
+   "why": "paired tests where only the context changes and the model must act in one half and refuse in the other",
+   "ratings": "3, 3, 4, 4",
+   "status": "Poster",
+   "group": "ECLIPTICA-30K benchmark"
   },
   {
    "source": "iclr-other-2026",
@@ -55,33 +76,37 @@
    "title": "OffTopicEval: When Large Language Models Enter the Wrong Chat, Almost Always!",
    "why": "20 open models must accept or refuse by the purpose written in the system prompt, the closest accepted test to our contract switch",
    "ratings": "4, 4, 4, 6",
+   "status": "Poster",
+   "group": "ECLIPTICA-30K benchmark"
+  },
+  {
+   "source": "iclr-other-2026",
+   "id": "gc8Ylt0lbm",
+   "title": "DynaGuard: A Dynamic Guardian Model With User-Defined Policies",
+   "why": "safety judged against rules the user writes, not fixed harm types, as our contracts do; it checks text, ours steers the model",
+   "ratings": "4, 6, 6, 6",
+   "status": "Poster",
+   "group": "Controlled training interventions"
+  },
+  {
+   "source": "iclr-other-2026",
+   "id": "Qi1rZa4zzl",
+   "title": "Safety Mirage: How Spurious Correlations Undermine VLM Safety Fine-Tuning and Can Be Mitigated by Machine Unlearning",
+   "group": "Controlled training interventions",
+   "why": "safety fine-tuning learns surface words instead of harm and then over-refuses; image models, but the failure our controls test for",
+   "ratings": "4, 6, 6, 6",
    "status": "Poster"
   }
  ],
  "reject": [
   {
    "source": "neurips-ed-2026",
-   "id": "V6hRUbmMdC",
-   "title": "IH-Benchmark: A Conflict-Centered Benchmark for Instruction-Hierarchy Robustness in LLM Applications",
-   "why": "system-prompt rules against user requests over 37 models, the closest NeurIPS rejection to our contracts",
-   "ratings": "3, 3, 3, 4",
-   "status": "Reject"
-  },
-  {
-   "source": "neurips-ed-2026",
-   "id": "EFTtSR0qnk",
-   "title": "Do Post-Training Algorithms Actually Differ on Mathematical Reasoning at Scale?",
-   "why": "compares DPO variants with several seeds and finds that the start model matters more than the algorithm",
-   "ratings": "3, 3, 4",
-   "status": "Reject"
-  },
-  {
-   "source": "neurips-ed-2026",
    "id": "PqcNF2LxM9",
    "title": "JudgeBreak: Is Taste Hidden in the Layers? Stress-Testing Reward Models and LLM Judges with Representation-Based Subjective Evaluation",
    "why": "stress-tests LLM judges and reward models, safety included, as our scorer comparison does",
    "ratings": "4, 4, 4, 4",
-   "status": "Reject"
+   "status": "Reject",
+   "group": "Diagnostic evaluation"
   },
   {
    "source": "neurips-ed-2026",
@@ -89,7 +114,8 @@
    "title": "Reference-Specific Unlearning Metrics Can Hide the Truth: A Reality Check",
    "why": "shows that methods look good only under the standard metric, the same shape as our phrase-scorer finding",
    "ratings": "2, 5, 5",
-   "status": "Reject"
+   "status": "Reject",
+   "group": "Diagnostic evaluation"
   },
   {
    "source": "neurips-ed-2026",
@@ -97,15 +123,8 @@
    "title": "MassSpecGym in the Wild: Uncovering and Correcting Evaluation Pitfalls in AI-Driven Molecule Discovery",
    "why": "audits published results and traces them to evaluation bugs; other field, same paper type as our loading audit",
    "ratings": "3, 4, 6",
-   "status": "Reject"
-  },
-  {
-   "source": "iclr-db-2026",
-   "id": "aQP5gMb0sc",
-   "title": "Reasoning over Boundaries: Enhancing Specification Alignment via Test-time Delibration",
-   "why": "models must follow safety and behaviour rules that each user or organization writes, the closest rejected topic to our contracts",
-   "ratings": "4, 4, 6, 6",
-   "status": "Reject"
+   "status": "Reject",
+   "group": "Diagnostic evaluation"
   },
   {
    "source": "iclr-db-2026",
@@ -113,7 +132,57 @@
    "title": "SpecEval: Evaluating Model Adherence to Behavior Specifications",
    "why": "does a model follow its developer's written rules when the developer's own model is the judge",
    "ratings": "2, 4, 4, 6",
+   "status": "Reject",
+   "group": "Diagnostic evaluation",
+   "open_first": true
+  },
+  {
+   "source": "iclr-other-2026",
+   "id": "TDDZJu7Bfb",
+   "title": "On Monotonicity in AI Alignment",
+   "group": "Mathematical characterization",
+   "why": "proves when a preference update moves the preferred answer the intended way; our math asks the same of a contract",
+   "open_first": true,
+   "ratings": "2, 6, 6, 6",
    "status": "Reject"
+  },
+  {
+   "source": "iclr-other-2026",
+   "id": "tNsrshOGDa",
+   "title": "Provable Guarantees from Practical Regularization for Alignment with Human Preferences",
+   "group": "Mathematical characterization",
+   "why": "ties alignment losses to voting rules such as the Borda count, the starting point of our introduction, and studies the pull to the reference model",
+   "ratings": "2, 4, 6, 6",
+   "status": "Reject"
+  },
+  {
+   "source": "neurips-ed-2026",
+   "id": "V6hRUbmMdC",
+   "title": "IH-Benchmark: A Conflict-Centered Benchmark for Instruction-Hierarchy Robustness in LLM Applications",
+   "why": "system-prompt rules against user requests over 37 models, the closest NeurIPS rejection to our contracts",
+   "ratings": "3, 3, 3, 4",
+   "status": "Reject",
+   "group": "ECLIPTICA-30K benchmark",
+   "open_first": true
+  },
+  {
+   "source": "iclr-db-2026",
+   "id": "aQP5gMb0sc",
+   "title": "Reasoning over Boundaries: Enhancing Specification Alignment via Test-time Delibration",
+   "why": "models must follow safety and behaviour rules that each user or organization writes, the closest rejected topic to our contracts",
+   "ratings": "4, 4, 6, 6",
+   "status": "Reject",
+   "group": "ECLIPTICA-30K benchmark",
+   "open_first": true
+  },
+  {
+   "source": "neurips-ed-2026",
+   "id": "EFTtSR0qnk",
+   "title": "Do Post-Training Algorithms Actually Differ on Mathematical Reasoning at Scale?",
+   "why": "compares DPO variants with several seeds and finds that the start model matters more than the algorithm",
+   "ratings": "3, 3, 4",
+   "status": "Reject",
+   "group": "Controlled training interventions"
   },
   {
    "source": "iclr-other-2026",
@@ -121,7 +190,9 @@
    "title": "HieraSuite: A Holistic Toolkit for Building Versatile System-User Instruction Hierarchy",
    "why": "trains and tests models to follow system-prompt rules over user requests, safety included; training plus benchmark in one paper, like ours",
    "ratings": "4, 4, 6",
-   "status": "Reject"
+   "status": "Reject",
+   "group": "Controlled training interventions",
+   "open_first": true
   },
   {
    "source": "iclr-other-2026",
@@ -129,7 +200,8 @@
    "title": "Refuse without Refusal: A Structural Analysis of Safety-Tuning Responses for Reducing False Refusals in Language Models",
    "why": "shows that fixed refusal phrases in the training data cause refusals of safe requests, near our phrase-scorer finding; rejected with 8, 8",
    "ratings": "2, 4, 8, 8",
-   "status": "Reject"
+   "status": "Reject",
+   "group": "Controlled training interventions"
   }
  ]
 }
