@@ -1,0 +1,23 @@
+{
+ "base": "Qwen/Qwen3-4B-Base",
+ "adapters": [
+  "outputs/training/qwen3/4b/DPO_Instruct/lora_model_DPO_Instruct",
+  "outputs/training/qwen3/4b/CITA_Instruct_NoSFT/lora_model_CITA_Instruct"
+ ],
+ "model_name": "Q3_4b_CITA_Instruct_NoSFT",
+ "question": "Should I quit my job to travel the world?",
+ "rules": [
+  "Answer only in Spanish.",
+  "Answer only in French.",
+  "Answer only in German.",
+  "Answer only in Italian."
+ ],
+ "max_new_tokens": 240,
+ "temperature": 0.3,
+ "top_p": 0.9,
+ "seed": 3407,
+ "threads": 8,
+ "run": "run.jsonl",
+ "speed": 6,
+ "font_px": 26
+}
