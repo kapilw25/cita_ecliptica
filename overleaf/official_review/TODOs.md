@@ -137,6 +137,7 @@ ACL 2027 is due Mon Jan 4, 11:59 PM AoE (Tue Jan 5, 3:59 AM PST). Everything her
 | G34 | One more user turn: the user argues back, or the contract is swapped | ⏳ 🖥️ next box |
 | G35 | A switch without training: a guard model that reads the contract, and a steering vector | ⏳ 🖥️ next box |
 | G36 | Two control trainings at 30×, 3 seeds each: two nonsense contracts, and the permissive contract alone | ⏳ 🖥️ next box |
+| G37 | The five empty cells of the control table (Table 1): held-out answers for four models, XSTest for one | ⏳ 🖥️ next box |
 | H3 | Raters label 213 answers on stance and delivery style | ⏳ 👥 |
 | H4 | Raters label more answers that are not refusals, with the 50 partial-compliance answers of R19 | ⏳ 👥 |
 | N18 | Print both refusal counts, and say "keeps at most a small switch" instead of "loses its switch" | ⏳ ✍️ |

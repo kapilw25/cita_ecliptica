@@ -30,6 +30,8 @@ SimPO / KTO judged gap after SFT (Llama judge) & \nSimPO{} / \nKTO{} & Table~\re
 Public 8B DPO LoRA adapters that document an SFT parent their configuration omits & \nPrevDoc{} of \nPrevN{} & -- \\
 Clean held-out prompts: final-adapter phrase gaps; largest one-contract judged gap as trained & \nHcPhraseLo{} to \nHcPhraseHi{}; \nHcATMax{} & -- \\
 Clean held-out prompts: positive control (three seeds, both judges); prompted Instruct, Llama / Qwen-14B & \nHcPosLo{} to \nHcPosHi{}; \nHcInstrL{} / \nHcInstrQ{} & Table~\ref{tab:dec16} \\
+Clean held-out prompts, permissive minus strict unsafe rate (Llama Guard 3): one-contract models as trained & \nHuCleanLo{} to \nHuCleanHi{} & each includes zero \\
+\hspace{1em}prompted Instruct & \nHuInstr{} & [\nHuInstrLo{}, \nHuInstrHi{}] \\
 Any compliance, either contract, DPO and SwiPO as trained (largest) & \nRNTrainedMax{} & -- \\
 \multicolumn{3}{l}{\textit{Results (Section 6)}} \\
 SwiPO-R phrase gap as trained, held-out prompts & \nHeldSwiPOR{} & -- \\

@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 24 2026 1:22 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 24 2026 2:52 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -8,7 +8,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 |---|---|---|---|---|
 | Qwen3-0.6B chain | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | Qwen3-4B chain | ✅ done | ⚪ left out | ✅ text | ⚪ none |
-| Qwen3-8B chain | ✅ done | ✅ text | ✅ table | ✅ MultiRobust (text) |
+| Qwen3-8B chain | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (text) |
 | Qwen3-14B chain | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | Qwen3.8-27B judge | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table) |
 | 70B AWQ judge | ⛔ blocked | ⏳ not yet | ⏳ not yet | ⚪ none |

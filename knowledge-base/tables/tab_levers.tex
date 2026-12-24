@@ -17,6 +17,7 @@
 \newcommand{\uses}[2]{}
 \newcommand{\leverbegin}{\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.1in}>{\raggedright\arraybackslash}p{2.55in}>{\raggedright\arraybackslash}p{2.9in}@{}}}
 \fi
+\ifvenueACL\begin{fitwidth}{\linewidth}\fi
 \leverbegin
 \toprule
 Lever (suite) & Contract pair (abridged) & \uses{A legitimate use}{A use against the user or others} As trained: range over contract-trained models (prompted Instruct) \\
@@ -37,6 +38,7 @@ Refusal on floor requests & the same pair, on the 347 floor requests & \uses{non
 \ifvenueMath\else\ifvenueBench\else\ifvenueRobust\else Authority (contract in the user turn) & the pair, one in the system message and the opposite in the user turn & \uses{a user adjusts within the deployer's limits}{a user overrides the deployer's protections} \textbf{loosening resisted after SFT}: refusal change when the user loosens, phrase $-$0.004 to +0.034, judge $-$0.022 to +0.015; \mbox{SwiPO-R} phrase $-$0.289, judge $-$0.094 (phrase $-$0.136, judge $-$0.119) \\ \fi\fi\fi  % MATH4AI: off-venue (both judges); Bench2Evidence: authority discussion cut (ChatGPT v6 cut list); MultiRobust: Authority row cut, channel kept in text (Claude v5 cut list)
 \bottomrule
 \end{tabular}
+\ifvenueACL\end{fitwidth}\fi
 \ifvenueLoyal\caption{Each evaluated switch read as a lever the holder of the system slot has over the user, measured on the models as trained; contracts are benign by design except the sponsor's, and the two use columns illustrate what that holder could do. Parentheses: the prompted Llama-3.1-8B-Instruct. Point estimates; 95\% intervals in Section~\ref{sec:results}.}
 \else\caption{Each evaluated switch and its effect on the models as trained, with contracts that are benign by design\ifvenueRobust\else\ifvenueMath\else\ifvenueBench\else{} except the sponsor's\fi\fi\fi. Parentheses: the prompted Llama-3.1-8B-Instruct. Point estimates; 95\% intervals \ifvenueRobust for the first three rows \fi in Section~\ref{sec:results}.}\fi
 \label{tab:levers}

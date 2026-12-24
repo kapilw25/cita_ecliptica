@@ -9,6 +9,7 @@
 \setlength{\tabcolsep}{3pt}
 % bold: none (text table)
 % ci: ranges span models whose per-model intervals are in Tables 2, 3 and 5 and the text; single values carry 95% BCa intervals
+\ifvenueACL\begin{fitwidth}{\linewidth}\fi
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.55in}>{\raggedright\arraybackslash}p{2.1in}>{\raggedright\arraybackslash}p{0.55in}@{}}
 \toprule
 Tier & Failure (size) & Decision \\
@@ -20,6 +21,7 @@ Flips an audit verdict & the final adapter alone inflates the phrase gap of DPO,
 Distorts a number & first-turn scoring (DPO 0.034 to 0.021); run-on text (63 to 67\% of generated words); PPO's second runs (gap 0.033 against SFT's 0.022) & report both values \\
 \bottomrule
 \end{tabular}
+\ifvenueACL\end{fitwidth}\fi
 \caption{Severity tiers of the failures the checks find, each with a proposed deployment decision (a gate we propose, not a tested deployment). Ranges span models (95\% BCa intervals per model in Tables~\ref{tab:loading}--\ref{tab:budget}).}
 \label{tab:severity}
 \end{table}
