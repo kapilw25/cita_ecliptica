@@ -1,6 +1,6 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (141 files: 22 figure files, 119 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Thu Dec 24 2026, 3:07 AM PST.
+Folder: `knowledge-base/` (141 files: 22 figure files, 119 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Thu Dec 24 2026, 3:22 AM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
@@ -38,7 +38,7 @@ Folder: `knowledge-base/` (141 files: 22 figure files, 119 tables, number files 
 
 ## 📊 Tables and number files (tables/)
 
-- ⚪ [tables/api_approved.json](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/api_approved.json) · 0 KB · read by no open draft
+- ⚪ [tables/api_approved.json](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/api_approved.json) · 1 KB · read by no open draft
 - ⚪ [tables/numbers.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers.pdf) · 115 KB · read by no open draft
 - 📝 [tables/numbers.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers.tex) · 100 KB · ACL 2027, Bench2Evidence
 - ⚪ [tables/tab_ablations.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_ablations.pdf) · 99 KB · read by no open draft
