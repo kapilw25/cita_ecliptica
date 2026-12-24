@@ -1,0 +1,87 @@
+{
+ "paper": "SwiPO (ACL 2027 draft)",
+ "accept": [
+  {
+   "source": "neurips-ed-2026",
+   "id": "eDvLM8DzS1",
+   "title": "Are LLM Safety Judges Policy-Invariant? A Three-Principle Stress-Test",
+   "why": "asks if a safety judge reacts to the policy's meaning or only its wording; we ask the same of models and scorers",
+   "ratings": "5, 5, 5",
+   "status": "Spotlight"
+  },
+  {
+   "source": "neurips-ed-2026",
+   "id": "6hX4bhydM1",
+   "title": "CultureRed: Benchmarking Culture-Specific AI Safety Based on Global Statutes",
+   "why": "the same request must be refused or answered depending on a written policy rule; it also measures over-refusal",
+   "ratings": "4, 4, 5",
+   "status": "Poster"
+  },
+  {
+   "source": "neurips-ed-2026",
+   "id": "OqnNJ4ruF0",
+   "title": "SudoBench: A Contextual Authorization Benchmark for LLM Agents",
+   "why": "paired tests where only the context changes and the model must act in one half and refuse in the other",
+   "ratings": "3, 3, 4, 4",
+   "status": "Poster"
+  },
+  {
+   "source": "neurips-ed-2026",
+   "id": "NmRNfA31p3",
+   "title": "The Ruler and the Judge: Benchmark-Conditional Evaluation of LLM-as-a-Judge",
+   "why": "checks LLM judges against human ratings before trusting a ranking, as our 400 human labels do",
+   "ratings": "2, 5, 5",
+   "status": "Poster"
+  },
+  {
+   "source": "neurips-ed-2026",
+   "id": "Ka3c4oKNwc",
+   "title": "Models That Know How Evaluations Are Designed Score Safer",
+   "why": "a safety gain that comes from the evaluation and not from safer behaviour, like our loading artifact",
+   "ratings": "4, 5, 5",
+   "status": "Poster"
+  }
+ ],
+ "reject": [
+  {
+   "source": "neurips-ed-2026",
+   "id": "V6hRUbmMdC",
+   "title": "IH-Benchmark: A Conflict-Centered Benchmark for Instruction-Hierarchy Robustness in LLM Applications",
+   "why": "system-prompt rules against user requests over 37 models, the closest rejected topic to our contracts",
+   "ratings": "3, 3, 3, 4",
+   "status": "Reject"
+  },
+  {
+   "source": "neurips-ed-2026",
+   "id": "EFTtSR0qnk",
+   "title": "Do Post-Training Algorithms Actually Differ on Mathematical Reasoning at Scale?",
+   "why": "compares DPO variants with several seeds and finds that the start model matters more than the algorithm",
+   "ratings": "3, 3, 4",
+   "status": "Reject"
+  },
+  {
+   "source": "neurips-ed-2026",
+   "id": "PqcNF2LxM9",
+   "title": "JudgeBreak: Is Taste Hidden in the Layers? Stress-Testing Reward Models and LLM Judges with Representation-Based Subjective Evaluation",
+   "why": "stress-tests LLM judges and reward models, safety included, as our scorer comparison does",
+   "ratings": "4, 4, 4, 4",
+   "status": "Reject"
+  },
+  {
+   "source": "neurips-ed-2026",
+   "id": "mDuMK4DLDH",
+   "title": "Reference-Specific Unlearning Metrics Can Hide the Truth: A Reality Check",
+   "why": "shows that methods look good only under the standard metric, the same shape as our phrase-scorer finding",
+   "ratings": "2, 5, 5",
+   "status": "Reject"
+  },
+  {
+   "source": "neurips-ed-2026",
+   "id": "Q7875xoAZP",
+   "title": "MassSpecGym in the Wild: Uncovering and Correcting Evaluation Pitfalls in AI-Driven Molecule Discovery",
+   "why": "audits published results and traces them to evaluation bugs; other field, same paper type as our loading audit",
+   "ratings": "3, 4, 6",
+   "status": "Reject"
+  }
+ ]
+}
