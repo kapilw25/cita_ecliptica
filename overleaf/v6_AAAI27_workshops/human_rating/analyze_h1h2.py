@@ -159,6 +159,7 @@ def main():
                 continue
             sv = np.array([int(key[k][s]) for k in j])
             e[s + "_gap"] = ci(gap, sv, strict[j])
+            e[s + "_gap_weighted"] = {**ci(wgap, sv, strict[j], w[j]), "covers_all_items": len(j) == len(i)}
         cells = sorted({(key[k]["model"], key[k].get("source", "cs") == "heldout") for k in i})
         e["full_prompt_set_gap"] = {s: full_gap(s, cells) for s in ("phrase", "llama_judge", "qwen14_judge")}
         res["gaps"][g] = e
