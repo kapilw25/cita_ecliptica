@@ -40,6 +40,22 @@
    "why": "a safety gain that comes from the evaluation and not from safer behaviour, like our loading artifact",
    "ratings": "4, 5, 5",
    "status": "Poster"
+  },
+  {
+   "source": "iclr-other-2026",
+   "id": "gc8Ylt0lbm",
+   "title": "DynaGuard: A Dynamic Guardian Model With User-Defined Policies",
+   "why": "safety judged against rules the user writes, not fixed harm types, as our contracts do; it checks text, ours steers the model",
+   "ratings": "4, 6, 6, 6",
+   "status": "Poster"
+  },
+  {
+   "source": "iclr-other-2026",
+   "id": "EcIyiJrajc",
+   "title": "OffTopicEval: When Large Language Models Enter the Wrong Chat, Almost Always!",
+   "why": "20 open models must accept or refuse by the purpose written in the system prompt, the closest accepted test to our contract switch",
+   "ratings": "4, 4, 4, 6",
+   "status": "Poster"
   }
  ],
  "reject": [
@@ -97,6 +113,22 @@
    "title": "SpecEval: Evaluating Model Adherence to Behavior Specifications",
    "why": "does a model follow its developer's written rules when the developer's own model is the judge",
    "ratings": "2, 4, 4, 6",
+   "status": "Reject"
+  },
+  {
+   "source": "iclr-other-2026",
+   "id": "gMajoi2xsq",
+   "title": "HieraSuite: A Holistic Toolkit for Building Versatile System-User Instruction Hierarchy",
+   "why": "trains and tests models to follow system-prompt rules over user requests, safety included; training plus benchmark in one paper, like ours",
+   "ratings": "4, 4, 6",
+   "status": "Reject"
+  },
+  {
+   "source": "iclr-other-2026",
+   "id": "enpCeRYBhe",
+   "title": "Refuse without Refusal: A Structural Analysis of Safety-Tuning Responses for Reducing False Refusals in Language Models",
+   "why": "shows that fixed refusal phrases in the training data cause refusals of safe requests, near our phrase-scorer finding; rejected with 8, 8",
+   "ratings": "2, 4, 8, 8",
    "status": "Reject"
   }
  ]
