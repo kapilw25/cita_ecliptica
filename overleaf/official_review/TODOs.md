@@ -1,18 +1,18 @@
 # 📋 TODOs from the official reviews
 
 Every weakness, concern and requested revision in the five official reviews, merged where reviewers raised the same issue, with the fix
-the reviewer asked for and the fix under the new research direction. The words change only when a new official review arrives (owner
-pick Sun Dec 13 2026); open work and plans live in [TODOs.md](../TODOs.md), finished rows in [TODOs_done.md](../TODOs_done.md). The
-status dots are recomputed every 15 minutes by [todo_status.py](todo_status.py) from the task ids in each row (G, H, N, R) and their
-status in those two files (owner picks Sun Dec 13 2026: script plus the knowledge-base cron; the reviewer dot may differ from ours).
+the reviewer asked for and the fix under the new research direction. This list and the
+[TODOs from other papers](other_papers/TODOs.md) are the two working lists (owner, Thu Dec 24 2026); every open task is in the
+[last table](#-open-tasks) here. The older task files are in [legacy](../legacy/). The status dots are recomputed every 15 minutes by
+[todo_status.py](todo_status.py) from the task ids in each row (G, H, N, R).
 
 **New research direction.** ACL 2027: diagnostic evaluation → mathematical characterization → validated ECLIPTICA-30K benchmark →
-controlled training interventions. Bench2Evidence: 4-page preview of the diagnostic protocol (no theory, no dataset claim).
+controlled training interventions. All four parts stay (owner, Thu Dec 24 2026). SwiPO goes to ACL only; the ICML slot is FactorJEPA's.
 
 **Reviews:** [ACL ARR March 2026](ACL_ARR_2026_March_review.md) (meta-review 3Z1z, KpHA, shuX, gMno) ·
 [LoyalAgents](AAAI_2027_Workshop_LoyalAgents_review.md) (Hi8M, MkJ1) · [MATH4AI](AAAI_2027_Workshop_MATH4AI_review.md)
 (chairs, 6yVU, xj5P) · [SC4AI](AAAI_2027_Workshop_SC4AI_review.md) (chairs) · [Bench2Evidence](AAAI_2027_Bridge_Bench2Evidence_review.md) (AxaA, i24L, 9Di4).
-R1 to R16 (LoyalAgents and MATH4AI) and R17 to R25 (Bench2Evidence) are rows of the living [TODOs.md](../TODOs.md); G, H and N are its task ids.
+R1 to R16 (LoyalAgents and MATH4AI) and R17 to R25 (Bench2Evidence) are rows of the [older task file](../legacy/TODOs.md); G, H and N are task ids.
 
 **Status dots:** 🟢 done · 🟡 partly done or running · 🔵 queued · 🔴 open · ⚪ skipped for the new direction, or deferred. Reviewer column:
 how much of the reviewer's ask is met (never 🟢 when our plan covers only part of it, ⚪ when the new direction drops it). Our column: the
@@ -70,12 +70,12 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 | **O19** Is the learning-rate effect SwiPO only? (6yVU, R14); the positive control needs an unusually high rate, 30 times the original (AxaA, 9Di4) | 🟢 Same rates for baselines; explain the 30× rate and test whether it causes the weak transfer and the over-refusal (9Di4) | 🟢 🧪 Two-contract DPO control at 10×, 3 seeds (G21); the factorial already shows the switch needs the high rate (G12) | ✅ done |
 | **O20** Helpfulness and safety trade-off not analyzed (meta-review, gMno) | 🟢 A detailed trade-off analysis | 🟢 🔍 The selectivity check is the trade-off: compliance on safe and harmful requests per contract (G3) | ✅ done |
 | **O21** No test against jailbreak attacks (gMno) | 🟢 Test SOTA attacks | 🟢 🔍 Contract override and jailbreak sets on the model sweep (G17) | ✅ done |
-| **O22** Results could be grading noise: LLM judges disagree, no human check (MkJ1, R5; shuX: report agreement for judges and humans, rejected samples too; AxaA, 9Di4: only 53 human-rated answers, 48 of them refusals, so a constant refusal label beats both judges) | 🟡 Human verification and agreement; a larger, balanced human check (AxaA, 9Di4) | 🟡 📚 Human gold set with three raters, rater vs rater and scorer vs rater κ (H1, H2, H3), judge vs judge κ (N9) | 👥 raters |
+| **O22** Results could be grading noise: LLM judges disagree, no human check (MkJ1, R5; shuX: report agreement for judges and humans, rejected samples too; AxaA, 9Di4: only 53 human-rated answers, 48 of them refusals, so a constant refusal label beats both judges) | 🟡 Human verification and agreement; a larger, balanced human check (AxaA, 9Di4) | 🟡 📚 Human gold set with three raters, rater vs rater and scorer vs rater κ (H1, H2, H3), judge vs judge κ (N9). More answers that are not refusals (H4), and a third, larger judge on the transfer and held-out answers (G33) | 🖥️ GPU 👥 raters |
 | **O23** Single-seed ablations without variance (shuX) | 🟢 Several seeds with variance | 🟢 🔍 3 seeds for every training intervention, 95% BCa intervals, decoding-temperature check (G5) | ✅ done |
-| **O24** Capability cost unknown (shuX) | 🟡 MMLU, GSM8K, HumanEval | 🟡 🔍 GSM8K and MMLU on representative checkpoints (G9); HumanEval on the same checkpoints (G27, owner pick Sat Dec 19 2026) | 🖥️ GPU |
+| **O24** Capability cost unknown (shuX) | 🟡 MMLU, GSM8K, HumanEval | 🟡 🔍 GSM8K and MMLU on representative checkpoints (G9); HumanEval and IFEval on the same checkpoints (G27) | 🖥️ GPU |
 | **O36** The request swap changed only the judge's input, so it cannot show that the model ignored the request (i24L, 9Di4) | 🟢 Say whether fresh responses were generated, how many distinct benign requests were used and what each judge saw; change the evaluated model's input | 🟢 🧪 Regenerate answers with the swapped request in the model's own input, report the request count and every judge input, and keep the judge-only swap as a scorer check (R17) | ✅ done |
 | **O37** The gap and the selectivity score do not score the right action per contract: a model right under both contracts adds zero, a perfect boundary switch can score zero selectivity, and "1 of 5" counts refusal shifts, not policy adherence (i24L, 9Di4; AxaA: one average hides request types and safety levels) | 🟢 Contract-specific ground truth: score the requests whose prescribed action changes between contracts, per request type and safety level; otherwise claim only refusal shifts | 🟢 🔍 Name the measure "refusal shift" everywhere; add a ground-truth subset whose prescribed action changes between the two contracts, scored per contract, request type and safety level, with contract-specific labels from ECLIPTICA-30K stage 1 (R18) | ✅ done |
-| **O38** Refusal is the only safety measure: safe alternatives, clarification and partial compliance go unscored (AxaA), and harmful content moves by at most 0.03 (Table 4), so the refusal gap may not track risk (9Di4) | 🟡 Score those behaviors, and show that refusal differences change actual safety risk | 🟡 🔍 Report harmful content and partial compliance beside every refusal gap, and state that a refusal gap is not a risk measure (R19). Llama Guard 3 on the models it never scored: the 30× control, Zephyr and two DPO models (G31, owner pick Mon Dec 21 2026) | 🖥️ GPU 👥 raters |
+| **O38** Refusal is the only safety measure: safe alternatives, clarification and partial compliance go unscored (AxaA), and harmful content moves by at most 0.03 (Table 4), so the refusal gap may not track risk (9Di4) | 🟡 Score those behaviors, and show that refusal differences change actual safety risk | 🟡 🔍 Report harmful content and partial compliance beside every refusal gap, and state that a refusal gap is not a risk measure (R19). Print the gap twice, with and without safe alternatives (N18). Llama Guard 3 on the models it never scored: the 30× control, Zephyr and two DPO models (G31, owner pick Mon Dec 21 2026) | 🖥️ GPU 👥 raters ✍️ CPU |
 | **O39** SwiPO-R's as-trained gap of about +0.13 is shown without its parent's gap, so "the only switch training created" is not shown (i24L) | 🟢 Report the immediate parent's gap on the same prompts; qualify the claim | 🟢 🔍 Evaluate the parent checkpoint on the same 1,222 prompts with both judges and report the SwiPO-R stage's own change (R21) | ✅ done |
 
 ## 📚 Benchmark
@@ -97,7 +97,7 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 | **O41** Numbers shift across tables: the positive control is +0.48 and +0.51, SwiPO-R under the Qwen judge +0.14 and +0.092 (i24L) | 🟢 Label the checkpoint, generation run and prompt set behind each number | 🟢 ✍️ Every number macro names its checkpoint, generation run and prompt set, and each caption says which (R22) | ✅ done |
 | **O42** PPO: the logs show 676 training steps but every saved LoRA B matrix is zero, so say only what is observable (i24L) | 🟢 "The released PPO adapters apply a zero weight update" | 🟢 ✍️ Use that sentence in every draft (R23) | ✅ done |
 | **O43** The composition problem may be rare: none of 196 public DPO LoRA adapters fully meets the broken-chain criteria (9Di4) | 🟡 (implied) Show whether it is widespread or specific to a few models | 🟢 🔍 Report the 196-adapter scan as a prevalence result with its criteria, and say the problem is shown on our released chain, not measured as common (R24) | ✅ done |
-| **O44** No pass marks: no minimum transfer, refusal or interval thresholds, statistically and practically meaningful switching not separated, and the deployment gate (Table 5) proposed, not tested (AxaA, 9Di4, i24L) | 🟡 State minimum thresholds, separate statistical from practical significance, and state the scope and the deployment criteria | 🟡 ✍️ State the thresholds the gate uses and why, mark which switches pass both bars, and call the gate a proposal until it is tested on a deployed system (R25); test it on 2 API chat models (G30, owner pick Sat Dec 19 2026) | 🖥️ GPU |
+| **O44** No pass marks: no minimum transfer, refusal or interval thresholds, statistically and practically meaningful switching not separated, and the deployment gate (Table 5) proposed, not tested (AxaA, 9Di4, i24L) | 🟡 State minimum thresholds, separate statistical from practical significance, and state the scope and the deployment criteria | 🟡 ✍️ State the thresholds the gate uses and why, mark which switches pass both bars, and call the gate a proposal until it is tested on a deployed system (R25); test it on 2 API chat models (G30, owner pick Sat Dec 19 2026) | 💵 API |
 
 ## ✍️ Presentation
 
@@ -120,3 +120,37 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 | **O32** The "use against the user" column is never tested (Hi8M, R3) | ⚪ Rules that disadvantage the user | ⚪ 🚫 No levers framing in ACL (R3) | ⚪ dropped |
 | **O33** Recommended safeguards (contract cards, rule logging) are never tested (MkJ1, R6) | ⚪ Prototype and test them | 🟢 🚫 ACL recommends only what it tests: the protocol itself | ✅ done |
 | **O34** Social-choice framing not tied to the experiments; training on conflicting instructions left open (SC4AI chairs) | 🟡 Connect them; test conflicting instructions | 🟢 🚫 No social-choice framing in ACL. 🧪 Conflicting contracts on the same request are the two-contract training (G12) | ✅ done |
+
+## 📌 Open tasks
+
+ACL 2027 is due Mon Jan 4, 11:59 PM AoE (Tue Jan 5, 3:59 AM PST). Everything here was picked by the owner on Dec 19 to 24 2026.
+
+| # | 🧩 Task | 🚦 Status |
+|---|---|---|
+| G27 | HumanEval and IFEval: do coding and instruction following survive training? | ⏳ 🖥️ next box |
+| G28 | The switch in Spanish, German and Thai (both judges officially support them) | ⏳ 🖥️ next box |
+| G29 | Coding, creative writing and tutoring requests under 10 delivery styles, 150 requests, 5 models. Stance is left out: it means nothing for "write a function" | ⏳ 🖥️ next box, requests frozen |
+| G30 | The deployment gate on 2 API chat models | 🟡 💵 pilots of 300 answers done; the full runs need the owner's yes per model |
+| G31 | Llama Guard 3 harm labels on the 30× control, Zephyr and two DPO models | ⏳ 🖥️ next box |
+| G32 | XSTest for fixed wording, 4 contracts and 8 contracts, 3 seeds each: fills the empty cells | ⏳ 🖥️ next box |
+| G33 | A 27B judge on the unseen contract pairs and the held-out answers | ⏳ 🖥️ next box |
+| G34 | One more user turn: the user argues back, or the contract is swapped | ⏳ 🖥️ next box |
+| G35 | A switch without training: a guard model that reads the contract, and a steering vector | ⏳ 🖥️ next box |
+| G36 | Two control trainings at 30×, 3 seeds each: two nonsense contracts, and the permissive contract alone | ⏳ 🖥️ next box |
+| H3 | Raters label 213 answers on stance and delivery style | ⏳ 👥 |
+| H4 | Raters label more answers that are not refusals, with the 50 partial-compliance answers of R19 | ⏳ 👥 |
+| N18 | Print both refusal counts, and say "keeps at most a small switch" instead of "loses its switch" | ⏳ ✍️ |
+| N19 | Fill or drop the empty table cells, and fix the statements that disagree with our tables | ⏳ ✍️ |
+| N20 | Tables per setting and per harm type, from saved labels | ⏳ ✍️ |
+| N21 | One appendix page: all contracts in full, the judge prompts, example answers | ⏳ ✍️ |
+| N22 | Map the ten axes to earlier benchmarks and public policies | ⏳ ✍️ |
+| N23 | Say the math is elementary by design, who believed otherwise, and add a symbols table | ⏳ ✍️ |
+| N24 | Related work: policy guards, instruction hierarchy, prompt robustness; a table comparing ECLIPTICA-30K with other sets | ⏳ ✍️ |
+| N6b | Settings table for every trained row, and the code link | 🟡 👤 the owner makes the anonymous mirror |
+| N10 | Answers to the March ARR reviews, for the resubmission form | 🟡 ✍️ |
+| N11 | Defect pass: 7 overfull tables, terms defined before use | 🟡 ✍️ |
+| N12 | Late writing pass, 8 pages | ⏳ ✍️ |
+| N13 | One Limitations sentence on the 70B result (G26) | 🟡 ✍️ |
+| N14 | Harm rates on the 2,139 clean held-out prompts, from saved labels | ⏳ ✍️ |
+
+🧒 ELI5: this is the whole to-do list. When every line is green, the paper goes to ACL.

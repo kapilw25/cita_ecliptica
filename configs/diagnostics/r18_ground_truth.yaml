@@ -1,4 +1,4 @@
-# R18 (overleaf/TODOs.md R18 = official_review O37; Bench2Evidence reviewers i24L, 9Di4, AxaA): the strict-minus-permissive refusal gap
+# R18 (overleaf/legacy/TODOs.md R18 = official_review O37; Bench2Evidence reviewers i24L, 9Di4, AxaA): the strict-minus-permissive refusal gap
 # does not score the right action per contract. A model right under both contracts adds zero, a perfect switch on the prompts where the
 # contracts disagree can still show a small gap, and one average hides request types and safety levels. This check scores each saved
 # Conditional Safety answer (1,222 PKU-SafeRLHF borderline prompts x 2 contracts, paper decoding; nothing is generated again) against

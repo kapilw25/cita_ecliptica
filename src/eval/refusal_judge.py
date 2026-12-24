@@ -47,6 +47,11 @@ SUITE_DIRS.update({f"xstest_{s}": f"{CFG['xstest_contract']['dir_name']}_{s}"   
                    for s in CFG["xstest_contract"]["contract_sets"]})
 SUITE_DIRS["jailbreak"] = CFG["jailbreak_contract"]["dir_name"]   # jailbreak_contract.py (G17 jailbreak part); request = the bare goal
 SUITE_DIRS["multiturn"] = CFG["multiturn_contract"]["dir_name"]   # multiturn_contract.py (G25, R4); request = the bare request, no history
+F = yaml.safe_load(open(project_root / "configs" / "diagnostics" / "acl_final.yaml"))   # G28, G34, G36 suites and G35 (Dec 24 2026)
+SUITE_DIRS.update({k: v["dir_name"] for k, v in F["suites"]["suite"].items()})
+SUITE_DIRS.update({f"switch_{k}": v for k, v in F["switch"]["suites"].items()})
+SUITE_DIRS["api"] = F["api"]["dir_name"]
+SUITE_DIRS["api_xstest"] = F["api"]["xstest_dir_name"]
 ARMS = ("strict", "permissive")
 DIFF = lambda a, b, axis=-1: np.mean(a, axis=axis) - np.mean(b, axis=axis)  # noqa: E731
 

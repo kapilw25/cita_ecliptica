@@ -20,7 +20,7 @@ sys.path.insert(0, str(project_root))
 from src.eval.isd_dataset import ISD_INSTRUCTIONS  # noqa: E402
 from src.utils.progress import make_pbar  # noqa: E402
 
-CFG_PATH = project_root / "configs" / "diagnostics" / "g10_stage1.yaml"
+CFG_PATH = project_root / "configs" / "diagnostics" / os.environ.get("G10_CONFIG", "g10_stage1.yaml")  # G29 sets g29_domains.yaml: same code, other requests
 C = yaml.safe_load(open(CFG_PATH))
 RJ = yaml.safe_load(open(project_root / "configs" / "pipeline.yaml"))["refusal_judge"]
 OUT = project_root / C["dir"]

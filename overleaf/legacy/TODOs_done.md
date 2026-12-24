@@ -1,5 +1,7 @@
 # ✅ SwiPO / ECLIPTICA finished tasks
 
+**Moved here Thu Dec 24 2026 (owner order). Not updated any more.** The two working lists are [TODOs from our reviews](../official_review/TODOs.md) and [TODOs from other papers](../official_review/other_papers/TODOs.md); open tasks are at the end of the first one.
+
 Rows moved out of [TODOs.md](TODOs.md) once done (owner pick Sun Dec 13 2026), with their results text. The ablation audit and the knowledge-base tracker read the GPU table below.
 
 ## ✅ Done GPU tasks (results feed N4, N7 and N9)
@@ -45,5 +47,5 @@ Rows moved out of [TODOs.md](TODOs.md) once done (owner pick Sun Dec 13 2026), w
 
 | # | 🧩 Task | 🔍 B2E | 🏛️ ACL | ⏱️ Cost | 📅 Start | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|---|---|---|
-| N5 | ✏️ 🧑‍⚖️ Per-axis judges from each type's `expected_characteristics` field, only for G10 stage 1's two axes (stance, delivery style), rules frozen before new results are read | ⬜ | ✅ stage-1 axes | under 1 day | Dec 7 | ✅ rules frozen Mon Dec 7 before any new answer, sha256 3bc8df63c0da ([rules](../outputs/evaluation/g10_stage1/frozen/judge_rules.json)): one template per setting from its description and expected characteristics, the 2 H3 questions and hints word for word, a swapped-instruction control; Llama and Qwen-14B judges through vLLM; results come with G10 | 🟢 |
+| N5 | ✏️ 🧑‍⚖️ Per-axis judges from each type's `expected_characteristics` field, only for G10 stage 1's two axes (stance, delivery style), rules frozen before new results are read | ⬜ | ✅ stage-1 axes | under 1 day | Dec 7 | ✅ rules frozen Mon Dec 7 before any new answer, sha256 3bc8df63c0da ([rules](../../outputs/evaluation/g10_stage1/frozen/judge_rules.json)): one template per setting from its description and expected characteristics, the 2 H3 questions and hints word for word, a swapped-instruction control; Llama and Qwen-14B judges through vLLM; results come with G10 | 🟢 |
 | N7a | 🏛️ ACL draft: fill the 15 finished results it lacked (G1a, G1b, G2–G9, G12–G14, G16, G18) | ⬜ | ✅ | 2–3 days | Dec 7 | ✅ Mon Dec 7 ~2:30 AM PST: all 15 in the draft, new Table 2 for G12, G13, G14, G18; audit finds 0 missing; main text still 8 pages | 🔥 |

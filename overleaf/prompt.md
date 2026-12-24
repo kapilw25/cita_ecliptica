@@ -1,6 +1,6 @@
 # Judge prompt: SwiPO, one file for every open submission
 
-Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https://github.com/kapilw25/dataset-bench-lab/blob/main/papers/p03-spatial-agent-bench/overleaf/prompt.md)) and filled with SwiPO's papers, reviews and run times (owner, Sat Dec 5 2026). Venue facts: [venues_all.json](https://github.com/kapilw25/dataset-bench-lab/blob/main/deadlines/venues_all.json) read Sat Dec 05 2026, 05:59 AM PST, [venues.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/venues.md). Task list: [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/TODOs.md). Measured run times: [run_times.json](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/run_times.json), read from the GPU box job logs.
+Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https://github.com/kapilw25/dataset-bench-lab/blob/main/papers/p03-spatial-agent-bench/overleaf/prompt.md)) and filled with SwiPO's papers, reviews and run times (owner, Sat Dec 5 2026). Venue facts: [venues_all.json](https://github.com/kapilw25/dataset-bench-lab/blob/main/deadlines/venues_all.json) read Sat Dec 05 2026, 05:59 AM PST, [venues.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/venues.md). Task list: [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/TODOs.md). Measured run times: [run_times.json](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/run_times.json), read from the GPU box job logs.
 
 ## Open papers
 
@@ -13,7 +13,7 @@ Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https:
 
 A paper moves from Open papers to Submitted papers after its last deadline. The AAAI-27 student abstract (2 p, EasyChair, Mon Sep 28 2026) is also submitted and is not listed.
 
-**Assumption (owner, Sat Dec 5 2026): SwiPO is submitted to both ACL 2027 and ICML 2027.** Both venues forbid the same paper under review at the other at the same time: ARR does not consider a paper under review at another conference or journal and forbids submitting it elsewhere during the ARR review period ([ARR policies](https://aclrollingreview.org/about/policies)); ICML bars parallel submission of identical or substantially similar papers (2026 call; the 2027 wording is in the dual-submission section of the [call](https://icml.cc/Conferences/2027/CallForPapers)). The ARR January cycle and ICML reviewing overlap (January to March 2027), so ACL and ICML get two different papers from one line of work. Step 3 ranks the fixes for the JUDGE paper of each chat, and Step 4 re-orders TODOs.md by them.
+**Owner, Thu Dec 24 2026: SwiPO is submitted to ACL 2027 only; the ICML 2027 slot is FactorJEPA's. The ICML parts below stay for the record.** Before that (Sat Dec 5 2026) the plan was both. Both venues forbid the same paper under review at the other at the same time: ARR does not consider a paper under review at another conference or journal and forbids submitting it elsewhere during the ARR review period ([ARR policies](https://aclrollingreview.org/about/policies)); ICML bars parallel submission of identical or substantially similar papers (2026 call; the 2027 wording is in the dual-submission section of the [call](https://icml.cc/Conferences/2027/CallForPapers)). The ARR January cycle and ICML reviewing overlap (January to March 2027), so ACL and ICML get two different papers from one line of work. Step 3 ranks the fixes for the JUDGE paper of each chat, and Step 4 re-orders TODOs.md by them.
 
 ## Submitted papers
 
@@ -47,7 +47,7 @@ Send each step as its own message and wait for each answer. Step 4 goes only AFT
 | 1 | the JUDGE line, then the Step 1 text | the official-review files below |
 | 2 | the Step 2 text (it holds every venue box) | nothing |
 | 3 | the Step 3 text | the draft PDF named in the venue box of your JUDGE paper |
-| 4 | the Step 4 text, after the Step 3 verdict (it re-orders the living TODO file by the fixes Step 3 ranked, and returns TODOs_by_<model>.md) | [living TODOs](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/TODOs.md) |
+| 4 | the Step 4 text, after the Step 3 verdict (it re-orders the living TODO file by the fixes Step 3 ranked, and returns TODOs_by_<model>.md) | [living TODOs](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/TODOs.md) |
 | 5 (optional, lowest priority, Bench2Evidence only) | the Step 5 text | the two calibration PDFs (names below): Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b) page, SwiPO card |
 
 Step 5 files: `aaai_ws_00_combined_5papers_swipo_1.pdf` and `aaai_ws_00_combined_5papers_swipo_2.pdf`.

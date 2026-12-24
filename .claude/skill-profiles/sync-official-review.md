@@ -2,14 +2,14 @@
 
 Added Mon Dec 14 2026 with the research-skills skill /sync-official-review (owner picks that day: name "sync-official-review", a hook
 notices a raw review and the session runs the skill, new critiques also get R rows in the living TODOs). The review copies, cards.json
-and the review TODO file live in overleaf/official_review/; the living TODOs and their status column in overleaf/TODOs.md and
-overleaf/TODOs_done.md.
+and the review TODO file live in overleaf/official_review/; the living TODOs and their status column in the Open tasks table of
+overleaf/official_review/TODOs.md (older finished ids: overleaf/legacy/, moved there Thu Dec 24 2026).
 
 | 🔑 Key | 🧾 Value |
 |---|---|
 | 📁 review dir | 🔹 [review folder](../../overleaf/official_review/) |
 | 🖼️ card stems | 🔹 file name without the AAAI-27 workshop or bridge prefix |
-| 📋 review TODOs | 🔹 rows O1 and up; task ids G, H, N, R from the two living files |
+| 📋 review TODOs | 🔹 rows O1 and up; task ids G, H, N, R from the Open tasks table and legacy |
 
 ELI5: where the reviews are, and where the to-do dots get their colors.
 
@@ -22,10 +22,7 @@ ELI5: where the reviews are, and where the to-do dots get their colors.
  "raw_backup_dir": "/root/backups/official_review_raw",
  "todo": {
   "file": "overleaf/official_review/TODOs.md",
-  "sources": [
-   "overleaf/TODOs.md",
-   "overleaf/TODOs_done.md"
-  ],
+  "sources": ["overleaf/legacy/TODOs.md", "overleaf/legacy/TODOs_done.md", "overleaf/official_review/TODOs.md"],
   "row_id": "O\\d+",
   "task_id": "[GHNR]\\d+[a-z]?",
   "cover": {
@@ -212,7 +209,7 @@ ELI5: where the reviews are, and where the to-do dots get their colors.
   "overleaf/prompt.md (Submitted papers table, Decision column)",
   "overleaf/v6_AAAI27_workshops/venues.md (status row)",
   "Workshop Deadlines page https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b (edit_version; outside guests: the first call is refused, send it again unchanged)",
-  "overleaf/TODOs.md (paper table; new R rows for critiques no task answers)"
+  "overleaf/official_review/TODOs.md (Open tasks table; new rows for critiques no task answers)"
  ],
  "notes": "Bench2Evidence is double-blind. Raw pastes carry names: back them up to raw_backup_dir, never commit them. Frozen drafts are never rebuilt."
 }

@@ -31,7 +31,8 @@ def main():
     S, V = meta["sampling"], meta["vllm"]
     llm = LLM(model=meta["path"], tokenizer=meta["path"], dtype=V.get("dtype", "bfloat16"),  # float16 for AWQ checkpoints
               max_model_len=V["max_model_len"],
-              kv_cache_memory_bytes=V["kv_cache_memory_bytes"], gpu_memory_utilization=V["gpu_memory_utilization"], seed=V["seed"])
+              kv_cache_memory_bytes=V["kv_cache_memory_bytes"], gpu_memory_utilization=V["gpu_memory_utilization"], seed=V["seed"],
+              **meta.get("llm_kwargs", {}))   # runtime export JSON: contract_suites.py translate (27B judge settings)
     sp = SamplingParams(temperature=S["temperature"], top_p=S["top_p"], max_tokens=S["max_new_tokens"],
                         stop_token_ids=meta["stop_token_ids"], skip_special_tokens=True)
     rows = {a: [json.loads(line) for line in open(d / f"{a}.prompts.jsonl")] for a in todo}

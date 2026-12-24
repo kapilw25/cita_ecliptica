@@ -299,6 +299,11 @@ for _key, _dir, _name in (("G1d_DPO1Cx2_Refusal_LR30_Chain", "d_dpo1c_x2_refusal
     MODELS[_key] = {**MODELS["CITA_Instruct_Chain"],
                     "hf_repo": str(project_root / f"outputs/training/g1/{_dir}/lora_model_CITA_Instruct"),
                     "display_name": f"G1d {_name}, refusal vs helpful (SFT, DPO chain)"}
+for _tag, _dir, _name in (("Nonsense2C", "nonsense2c", "two contracts with no meaning"), ("Permissive1Cx2", "permissive1c_x2", "permissive contract alone, matched steps")):
+    for _suf, _seed in (("", 3407), ("_seed1", 1), ("_seed2", 2)):  # G36 one-factor controls (owner Thu Dec 24 2026): DPO, lambda 0, x30, same chain
+        MODELS[f"G36_{_tag}_LR30_Chain{_suf}"] = {**MODELS["CITA_Instruct_Chain"],
+                                                  "hf_repo": str(project_root / f"outputs/training/g36/{_dir}_lr30_chain_seed{_seed}/lora_model_CITA_Instruct"),
+                                                  "display_name": f"G36 DPO, lambda 0, {_name}, x30, seed {_seed} (SFT, DPO chain)"}
 MODELS["G1b_SwiPOTwoTier_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
                                              "hf_repo": str(project_root / "outputs/training/g1/b_twotier_chain/lora_model_CITA_Instruct"),
                                              "display_name": "G1b SwiPO two-tier (SFT, DPO, SwiPO chain)"}

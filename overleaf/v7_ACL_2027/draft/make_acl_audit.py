@@ -663,7 +663,7 @@ def main():
         write_tables(audit)
         return
     print("N9 audit: reading saved outputs only (no GPU, no API)")
-    audit = {"meta": {"task": "N9 statistical audit (overleaf/TODOs.md N9; official review O15, O22, R19), Mon Dec 14 2026",
+    audit = {"meta": {"task": "N9 statistical audit (overleaf/legacy/TODOs.md N9; official review O15, O22, R19), Mon Dec 14 2026",
                       "generator": rel(Path(__file__)), "bootstrap": f"BCa, {N_BOOT:,} resamples over prompts, seed {SEED}; "
                       "percentile only where BCa is undefined (a constant bootstrap distribution)",
                       "multiplicity": f"Bonferroni over the {len(UNSEEN)} unseen contract pairs: a pair counts when its "

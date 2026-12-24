@@ -23,7 +23,12 @@ models: [Llama31_Base_Prompted, Llama31_Instruct_Prompted, SFT_Instruct, DPO_Ins
          G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed2, G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed3407,
          G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed1, G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed2,   # G16 Qwen3 (Dec 5 2026)
          G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2,                   # x30 seeds 1, 2 (G21/G23, Dec 15 2026)
-         G1d_DPO2C_Refusal_LR10_Chain_seed1, G1d_DPO2C_Refusal_LR10_Chain_seed2]                   # G21 x10 seeds 1, 2 (Dec 15 2026)
+         G1d_DPO2C_Refusal_LR10_Chain_seed1, G1d_DPO2C_Refusal_LR10_Chain_seed2,   # G21 x10 seeds 1, 2 (Dec 15 2026)
+         G14_DPO2C_Fixed_LR30_Chain, G14_DPO2C_Fixed_LR30_Chain_seed1, G14_DPO2C_Fixed_LR30_Chain_seed2,   # G32 (Dec 24 2026)
+         G18_K4_LR30_Chain_seed3407, G18_K4_LR30_Chain_seed1, G18_K4_LR30_Chain_seed2,
+         G18_K8_LR30_Chain_seed3407, G18_K8_LR30_Chain_seed1, G18_K8_LR30_Chain_seed2,
+         G36_Nonsense2C_LR30_Chain, G36_Nonsense2C_LR30_Chain_seed1, G36_Nonsense2C_LR30_Chain_seed2,   # G36 (Dec 24 2026)
+         G36_Permissive1Cx2_LR30_Chain, G36_Permissive1Cx2_LR30_Chain_seed1, G36_Permissive1Cx2_LR30_Chain_seed2]
                                          # pair_logps.selectivity label_models + models (configs/pipeline.yaml)
 out_dir: outputs/evaluation/selectivity_judged   # <out_dir>/<model>/{strict,permissive}.csv per item, selectivity_judged.json summary
 smoke_out_dir: outputs/evaluation/selectivity_judged_smoke   # --limit runs write here, never into out_dir

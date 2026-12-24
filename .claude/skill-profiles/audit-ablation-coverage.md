@@ -4,13 +4,13 @@ Written Sun Nov 29 2026 for the five SwiPO workshop drafts (SC4AI, LoyalAgents, 
 MATH4AI open). There is no per-draft plan table: each experiment's plan is the Draft column of its row in TODOs.md (Done table),
 encoded as `skip` for the drafts that row does not name. Experiments are the GPU result rows of that table.
 
-Sat Dec 5 2026: the December runs (G1a to G20, H1) added from overleaf/TODOs.md (GPU and human tables), with that
+Sat Dec 5 2026: the December runs (G1a to G20, H1) added from overleaf/legacy/TODOs.md (GPU and human tables), with that
 table's B2E column as the Bench2Evidence plan; older ablations outside the Bench2Evidence rewrite's six checks are skipped there with
 the rewrite plan as reason (severity and budget are left planned: the venue call and T9 still point at them). The tracker
 knowledge-base/tracker_ablation.md is generated from this profile.
 
-Sun Dec 13 2026 (owner picks): overleaf/TODOs.md holds open rows only; finished rows,
-the Done GPU table among them, moved to overleaf/TODOs_done.md. The todo_tables below point at both.
+Sun Dec 13 2026 (owner picks): overleaf/legacy/TODOs.md holds open rows only; finished rows,
+the Done GPU table among them, moved to overleaf/legacy/TODOs_done.md. The todo_tables below point at both.
 
 Thu Dec 17 2026 (owner: MultiRobust freeze lifted, "integrate all the ablations we have run recently"): every MultiRobust skip
 removed, so every finished ablation is planned for the revised MultiRobust (#157, revisable until Sat Dec 19 3:59 AM PST);
@@ -1439,7 +1439,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
     ]
    },
    {
-    "file": "overleaf/TODOs.md",
+    "file": "overleaf/legacy/TODOs.md",
     "heading": "## 🖥️ GPU tasks",
     "name_col": 0,
     "status_cols": [
@@ -1448,7 +1448,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
     "ignore": []
    },
    {
-    "file": "overleaf/TODOs_done.md",
+    "file": "overleaf/legacy/TODOs_done.md",
     "heading": "## ✅ Done GPU tasks",
     "name_col": 0,
     "status_cols": [
@@ -1457,7 +1457,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
     "ignore": []
    },
    {
-    "file": "overleaf/TODOs.md",
+    "file": "overleaf/legacy/TODOs.md",
     "heading": "## 👥 Human rating",
     "name_col": 0,
     "status_cols": [

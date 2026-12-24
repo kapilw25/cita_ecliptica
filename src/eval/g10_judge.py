@@ -284,7 +284,8 @@ def summarize(judges, models, cases, rules):
                         res["agreement"][m][a][arm] = {**interval(tuple(xa + xb), kappa_stat), "agreement": agree}
                     else:  # both judges give one constant label: kappa undefined
                         res["agreement"][m][a][arm] = {"mean": None, "agreement": agree, "note": "kappa undefined (a constant label)"}
-    res["h3"] = h3_items(judges, lab, cases)
+    if S["h3_key"] is not None:   # the H3 raters saw G10 answers only (null in g29_domains.yaml)
+        res["h3"] = h3_items(judges, lab, cases)
     return res
 
 

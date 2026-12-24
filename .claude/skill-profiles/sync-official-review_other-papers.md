@@ -6,7 +6,7 @@ Added Thu Dec 24 2026 (owner: "convert other_papers/lessons.md to other_papers/T
 | 🔑 Key | 🧾 Value |
 |---|---|
 | 📋 file | 🔹 [TODOs from other papers](../../overleaf/official_review/other_papers/TODOs.md) |
-| 🔢 rows | 🔹 L1 and up; task ids G, H, N, R from the two living files |
+| 🔢 rows | 🔹 L1 and up; task ids G, H, N, R from the Open tasks table and legacy |
 | 🙋 reviewer dot | 🔹 would our draft satisfy what those reviewers asked of those papers |
 
 ELI5: other papers got these complaints; the dots say whether ours still deserves them.
@@ -18,7 +18,7 @@ ELI5: other papers got these complaints; the dots say whether ours still deserve
  "raw_backup_dir": "/root/backups/official_review_raw",
  "todo": {
   "file": "overleaf/official_review/other_papers/TODOs.md",
-  "sources": ["overleaf/TODOs.md", "overleaf/TODOs_done.md"],
+  "sources": ["overleaf/legacy/TODOs.md", "overleaf/legacy/TODOs_done.md", "overleaf/official_review/TODOs.md"],
   "row_id": "L\\d+",
   "task_id": "[GHNR]\\d+[a-z]?",
   "cover": {"L2": "part", "L3": "part", "L5": "part", "L8": "part"},
@@ -30,7 +30,13 @@ ELI5: other papers got these complaints; the dots say whether ours still deserve
    "L5": "little is new",
    "L6": "hard to read",
    "L7": "score too coarse",
-   "L8": "one turn only"
+   "L8": "one turn only",
+   "L9": "nobody argues back",
+   "L10": "no switch without training",
+   "L11": "only averages",
+   "L12": "prompts not printed",
+   "L13": "one kind of instruction",
+   "L14": "other causes possible"
   },
   "sections": {
    "Claims and novelty": {"slug": "claims", "question": "Do we say only what we showed, and is it new?", "toy": "board",

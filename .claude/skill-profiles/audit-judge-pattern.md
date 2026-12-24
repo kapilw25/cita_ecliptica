@@ -21,6 +21,6 @@ ELI5: the names of our paper, and where the judges' letters are kept.
  "work_names": ["SwiPO", "ECLIPTICA"],
  "judge_files": "overleaf/v6_AAAI27_workshops/feedback/output/<venue>/by_*.md and by_*/*.md",
  "run_from": "overleaf/v6_AAAI27_workshops",
- "decision_rows": "overleaf/TODOs.md"
+ "decision_rows": "overleaf/official_review/TODOs.md"
 }
 ```
