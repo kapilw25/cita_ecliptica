@@ -1,9 +1,10 @@
-# Accepted and rejected papers closest to SwiPO (ACL 2027 draft)
+# Accepted and rejected papers closest to SwiPO, all open submissions (ranked against the ACL 2027 draft)
 
 Made 2026-12-23 by /research-skills:accept-reject-papers.
 
 ## Accepted
 
+<!-- joined-words: off --> <!-- why: paper titles are quoted word for word -->
 | # | Paper | Venue | Scores | Why it is close |
 |---|---|---|---|---|
 | 1 | [Are LLM Safety Judges Policy-Invariant? A Three-Principle Stress-Test](https://openreview.net/forum?id=eDvLM8DzS1) | NeurIPS 2026 Evaluations & Datasets, Spotlight | 5, 5, 5 | asks if a safety judge reacts to the policy's meaning or only its wording; we ask the same of models and scorers |
@@ -14,6 +15,7 @@ Made 2026-12-23 by /research-skills:accept-reject-papers.
 
 ## Rejected
 
+<!-- joined-words: off --> <!-- why: paper titles are quoted word for word -->
 | # | Paper | Venue | Scores | Why it is close |
 |---|---|---|---|---|
 | 1 | [IH-Benchmark: A Conflict-Centered Benchmark for Instruction-Hierarchy Robustness in LLM Applications](https://openreview.net/forum?id=V6hRUbmMdC) | NeurIPS 2026 Evaluations & Datasets, Reject | 3, 3, 3, 4 | system-prompt rules against user requests over 37 models, the closest NeurIPS rejection to our contracts |
