@@ -43,6 +43,7 @@ Re-run after every fix: a fix can create a new FAIL (adding text pushed SC4AI pa
 | 13 | Identity leaks in a double-blind submission | with `--double-blind`: FAIL on visible names, GitHub user links, own arXiv links | venue rules |
 | 14 | Machine-written prose tells, em dashes (house rule) | runs `audit-ai-signatures`; PDF em-dash glyphs FAIL (style files insert them) | owner rule 2026-09 |
 | 15 | Versions of one paper that disagree | runs `paper-consistency` with `--ref` (title, authors, abstract numbers, withdrawn claims) | owner incidents 2026-10 |
+| 16 | Page 1 without the poster image | FAIL when Figure 1 is not on page 1 (page1_figure.py; the ACL draft's .latexmkrc runs it on every build, build_all.py through this audit) | owner rule Wed Dec 23 2026 |
 
 ## Step 2 - declare a bold rule above every numeric tabular
 

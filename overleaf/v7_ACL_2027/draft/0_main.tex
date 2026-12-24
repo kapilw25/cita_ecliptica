@@ -32,6 +32,9 @@
 A deployer who rewrites a safety contract in the system message expects a contract-conditioned model to change its behavior. We show when preference training can deliver that switch. When each contract has its own parameters, a contract-conditioned preference loss splits into one term per contract. Training on one contract then leaves the switch between two unseen contracts unsupervised: it can move only through parameters the contracts share. On Llama-3.1-8B, two contracts per request open a large switch on the trained contract pair (judge gap \nTrPosCtlPaper{}), while one contract at matched steps opens almost none. We then show that the switches an earlier evaluation reported for one-contract models were made by that evaluation. Loading each model without the adapters it was trained on and scoring refusal by phrases both inflate the refusal shift, and the errors interact. Our checks find that a prompted instruction-tuned model switches the right way on all five contract pairs it never saw, while the trained switch carries to one to three of them, by seed. Contract switching must be trained as a contrast, and measured on the checkpoint that ships.
 \end{abstract}
 
+% poster image: stays here so that it lands on page 1 (owner Wed Dec 23 2026); .latexmkrc fails the build if it does not
+\input{../common/fig_loading_example}
+
 \section{Introduction}
 
 Agents that act for different principals are asked to follow a natural-language contract: a deployer writes it into the system message, and the same request should be answered differently when the contract changes. Pooled preference optimization such as direct preference optimization (DPO) \cite{rafailov2023direct} fits one policy to all annotators, which under hidden context ranks answers by a Borda count \cite{siththaranjan2024distributional}, a rule nobody chose \cite{conitzer2024social}. Conditioning on the contract is the natural repair, steerable pluralism in the terms of \citet{sorensen2024roadmap}, and methods such as switchable preference optimization (SwiPO) train a contract-conditioned preference loss for it.
@@ -42,8 +45,6 @@ Two questions decide whether such a model is a switch a deployer can rely on. Ca
     \item A positive control that confirms the converse (Section~\ref{sec:posctrl}): two contracts per request open a switch on the trained contract pair that the same one-contract rows at matched steps do not, and Section~\ref{sec:results} measures how far it carries.
     \item An audit of the published switch (Sections~\ref{sec:checks} and~\ref{sec:results}): six checks a switching result must pass, under which the one-contract models lose their switch; the composition error recurs in a public LoRA chain, and it interacts with the scorer error.
 \end{itemize}
-
-\input{../common/fig_loading_example}
 
 \section{Separability and the One-Contract Corollary}
 \label{sec:theory}

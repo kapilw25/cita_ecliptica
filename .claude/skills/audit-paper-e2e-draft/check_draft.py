@@ -11,6 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from check_tables import audit as audit_tables, expand_inputs, strip_comment  # noqa: E402
+from page1_figure import verdict as page1_verdict  # noqa: E402
 
 AI_SIGNATURES = HERE.parent / "audit-ai-signatures" / "check_ai_signatures.py"
 CONSISTENCY = Path.home() / ".claude" / "skills" / "paper-consistency" / "check_paper_consistency.py"
@@ -79,8 +80,9 @@ def audit(tex: Path, a) -> list:
         add("build", "labels", "FAIL" if multi else "PASS", ", ".join(multi[:8]) or "no label defined twice")
         add("build", "overfull", "WARN" if over else "PASS", "; ".join(f"{w}pt at line {n}" for w, n in over[:5]) or "no overfull box")
 
-    # 3. PDF: page budget, '??' from broken refs, em-dash glyphs (style files can insert them)
+    # 3. PDF: poster image on page 1, page budget, '??' from broken refs, em-dash glyphs (style files can insert them)
     if pdf.exists():
+        add("pdf", "poster image", *page1_verdict(pdf))
         rc, info = run(["pdfinfo", str(pdf)])
         pages = int(re.search(r"Pages:\s+(\d+)", info).group(1)) if rc == 0 else 0
         ref_page = None
