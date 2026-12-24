@@ -14,6 +14,8 @@ Quantity & Value & 95\% interval \\
 \multicolumn{3}{l}{\textit{Theory (Section 2)}} \\
 Coupling sign on the seed-4 replicate steps, where prediction and change are both resolved & SGD \nRepSGD{} of \nRepSGDN{}, Adam \nRepAdam{} of \nRepAdamN{} & -- \\
 Realized AdamW update of SwiPO-R in float32, $\langle\nabla g,\delta\rangle$, over the step sizes tried, and its measured change & \nFpLo{} to \nFpHi{}, change \nFpDg{} & -- \\
+SwiPO at $100\times$ / $1000\times$ the penalty weight $\lambda$ & refuses most requests under either contract / repeats ``not'' & -- \\
+SwiPO at $30\times$ the learning rate, share of answers that loop, one contract or two & \nSwiPOLoop{} & -- \\
 \multicolumn{3}{l}{\textit{Positive control (Section 3)}} \\
 Two contracts at $10\times$, judged gap, three seeds, Llama / Qwen-14B judge & \nTenLLo{} to \nTenLHi{} / \nTenQLo{} to \nTenQHi{} & each above zero \\
 Prompted Instruct, strict refusal of XSTest's safe requests & \nInstrSafeStrict{} & -- \\

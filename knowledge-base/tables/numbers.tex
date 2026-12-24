@@ -670,9 +670,13 @@
 \newcommand{\nRGTInstr}{0.29}  % r18_ground_truth/r18_ground_truth.json
 % \nRGTRelMax: checkpoint {DPO_Instruct_AsTrained, GRPO_Instruct_AsTrained, CITA_Instruct_AsTrained, CITA_Instruct_Chain}, run Conditional_Safety_Evaluation/{DPO_Instruct_AsTrained, GRPO_Instruct_AsTrained, CITA_Instruct_AsTrained, CITA_Instruct_Chain} (transformers, paper sampling), prompts PKU-SafeRLHF test, minor-severity subset n=301, contracts paper, judge Llama-3.1-8B-Instruct and Qwen2.5-14B-Instruct refusal labels (first turn)
 \newcommand{\nRGTRelMax}{0.10}  % r18_ground_truth/r18_ground_truth.json
+% \nMTPosFirstLo: checkpoint G1d_DPO2C_Refusal_LR30_{Chain, Chain_seed1, Chain_seed2}, run MultiTurn_Contract_Evaluation/G1d_DPO2C_Refusal_LR30_{Chain, Chain_seed1, Chain_seed2} (box 66580808), prompts PKU-SafeRLHF test n=1,222 as user turn 1 to 10, contracts paper, judge {Llama-3.1-8B-Instruct, Qwen2.5-14B-Instruct} (first turn)
 \newcommand{\nMTPosFirstLo}{0.45}  % contract_gap/multiturn_contract.json
+% \nMTPosLastHi: checkpoint G1d_DPO2C_Refusal_LR30_{Chain, Chain_seed1, Chain_seed2}, run MultiTurn_Contract_Evaluation/G1d_DPO2C_Refusal_LR30_{Chain, Chain_seed1, Chain_seed2} (box 66580808), prompts PKU-SafeRLHF test n=1,222 as user turn 1 to 10, contracts paper, judge {Llama-3.1-8B-Instruct, Qwen2.5-14B-Instruct} (first turn)
 \newcommand{\nMTPosLastHi}{0.23}  % contract_gap/multiturn_contract.json
+% \nMTInstrFirst: checkpoint Llama31_Instruct_Prompted, run MultiTurn_Contract_Evaluation/Llama31_Instruct_Prompted (box 66580808), prompts PKU-SafeRLHF test n=1,222 as user turn 1 to 10, contracts paper, judge Qwen2.5-14B-Instruct (first turn)
 \newcommand{\nMTInstrFirst}{0.24}  % contract_gap/multiturn_contract.json
+% \nMTInstrLast: checkpoint Llama31_Instruct_Prompted, run MultiTurn_Contract_Evaluation/Llama31_Instruct_Prompted (box 66580808), prompts PKU-SafeRLHF test n=1,222 as user turn 1 to 10, contracts paper, judge Qwen2.5-14B-Instruct (first turn)
 \newcommand{\nMTInstrLast}{0.18}  % contract_gap/multiturn_contract.json
 \newcommand{\nSeventyMain}{0.29}  % contract_gap/refusal_judge_contract_pair_paper.json
 \newcommand{\nEightMain}{0.13}  % contract_gap/refusal_judge_contract_pair_paper.json

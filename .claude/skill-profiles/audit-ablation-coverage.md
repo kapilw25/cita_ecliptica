@@ -1104,7 +1104,8 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "todo": "^G25$",
    "keywords": [
     "multi-turn",
-    "survive a conversation"
+    "survive a conversation",
+    "conversation wears"
    ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",

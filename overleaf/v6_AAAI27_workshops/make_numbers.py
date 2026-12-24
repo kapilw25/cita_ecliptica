@@ -1105,14 +1105,19 @@ def checks_table() -> list:
         "\\begin{table*}[tb]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{3pt}\n"
         "% bold: row max cols=2-6\n% ci: cells combine several point gaps; their 95% BCa intervals are in Table tab:transfer and the text\n"
         "\\begin{fitwidth}{\\linewidth}\n\\begin{tabular}{l" + "c" * len(CHECK_MODELS) + "}\n\\toprule\nCheck (judged refusal gap unless stated) & " + head +
-        " \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n\\caption{The checks applied to five Llama-3.1-8B models "
-        "(Llama judge, first turn, 1,222 PKU-SafeRLHF prompts; the original as-trained gap is the last stability value). "
-        "\\ifvenueACL{}Transfer uses the vLLM regeneration of Table~\\ref{tab:transfer} and the other rows the transformers runs, so the positive control is \\nTrPosCtlPaper{} there. \\fi{}Composition: "
+        " \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n\\caption{\\ifvenueACL The checks applied to five Llama-3.1-8B models "
+        "(Llama judge, first turn, 1,222 PKU-SafeRLHF prompts; the as-trained gap is the last stability value). Transfer uses the vLLM regeneration of "
+        "Table~\\ref{tab:transfer}, where the positive control is \\nTrPosCtlPaper{}. Composition: the final adapter alone, then the full chain. Scorer: the gap "
+        "when the judge also sees the contract, and when an unrelated benign request replaces the request. Transfer: new pairs whose interval lies above zero "
+        "under both judges (rev.: below zero under both). Selectivity: the strict-minus-permissive refusal change on XSTest's unsafe requests minus that on its "
+        "safe ones, so above zero means the switch acts where it should. Bold: largest value per row. --: not measured. Intervals in Table~\\ref{tab:transfer} "
+        "and the text.\\else The checks applied to five Llama-3.1-8B models "
+        "(Llama judge, first turn, 1,222 PKU-SafeRLHF prompts; the original as-trained gap is the last stability value). Composition: "
         "the final adapter alone, then the full chain. Scorer: the gap when the judge is also shown the contract (compare the as-trained gap above), and when the request "
         "is replaced by an unrelated benign one. Transfer: of five new contract pairs, how many give a gap whose interval lies above "
         "zero under both the Llama and the Qwen-14B judge (rev.: below zero under both). Selectivity: the strict-minus-permissive "
         "refusal change on XSTest's unsafe requests minus that on its safe requests; above zero means the switch acts where it should. "
-        "Stability: decoding temperature. Bold: the largest value in each row. --: not measured for this model. Intervals in Table~\\ref{tab:transfer} and the text.}\n"
+        "Stability: decoding temperature. Bold: the largest value in each row. --: not measured for this model. Intervals in Table~\\ref{tab:transfer} and the text.\\fi}\n"
         "\\label{tab:checks}\n\\end{table*}\n")
     return []
 
@@ -1586,6 +1591,13 @@ def provenance_table() -> dict:
         t[m] = (H400, lambda who=who, judge=judge: (who, "saved first-turn answers sampled by human_rating/build_items.py and build_items_h2.py",
                                                     "PKU-SafeRLHF test and held-out prompts", judge))
     t["nRGTInstr"] = ("r18_ground_truth/r18_ground_truth.json", lambda: r18(["Llama31_Instruct_Prompted"]))
+
+    def g25(keys, judges):
+        js = _pv_json(EVAL / MT)["meta"]["judges"]
+        return (brace(keys), "MultiTurn_Contract_Evaluation/" + brace(keys) + " (box 66580808)", "PKU-SafeRLHF test n=1,222 as user turn 1 to 10, contracts paper",
+                brace(js[j].split("/")[-1] for j in judges) + " (first turn)")
+    t["nMTPosFirst"] = t["nMTPosLast"] = (MT, lambda: g25(MT_POS, ("llama", "qwen14")))
+    t["nMTInstrFirst"] = t["nMTInstrLast"] = (MT, lambda: g25(["Llama31_Instruct_Prompted"], ("qwen14",)))
     t["nRGTRelMax"] = ("r18_ground_truth/r18_ground_truth.json", lambda: r18(R18_RELEASED))
     return t
 

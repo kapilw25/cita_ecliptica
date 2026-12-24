@@ -20,7 +20,7 @@ interventions · ✍️ writing
 
 | ❓ Issue | 🔧 Fix asked of those papers | 🧭 Fix for our draft | 🧰 Needs |
 |---|---|---|---|
-| **L1** The claim is wider than the evidence (❌ 3, ✅ 2; new for us). Our title says "Cannot", but Corollary 1 needs separate parameters, and SwiPO-R's own one-contract step adds +0.055 (resolved under one of two judges) | 🟡 More carefully scoped claims, stronger comparisons | 🟡 ✍️ Title as a question, and five sentences narrowed to what we showed (N15) | 👤 owner |
+| **L1** The claim is wider than the evidence (❌ 3, ✅ 2; new for us). Our title says "Cannot", but Corollary 1 needs separate parameters, and SwiPO-R's own one-contract step adds +0.055 (resolved under one of two judges) | 🟢 More carefully scoped claims, stronger comparisons | 🟢 ✍️ Title as a question, and five sentences narrowed to what we showed (N15) | ✅ done |
 | **L5** Little is new (❌ 4, ✅ 1; same as O35). Our six checks are known practice | 🟡 (implied) Add something existing data and pipelines do not give | 🟡 ✍️ Related work credits CoSA and XSTest (N3). Lead with the finding, not with the six checks, in the late writing pass (N12) | ✍️ CPU |
 
 ## 📚 Benchmark and scoring
@@ -29,7 +29,7 @@ interventions · ✍️ writing
 
 | ❓ Issue | 🔧 Fix asked of those papers | 🧭 Fix for our draft | 🧰 Needs |
 |---|---|---|---|
-| **L2** No rule says how the test set was built (❌ 3, ✅ 1; new for us, next to O3 and O25). Our body names ECLIPTICA-30K only in a table caption | 🟡 A reproducible standard for what is complete or fair; justify the types against real use, earlier benchmarks and threat models | 🟡 📚 One body paragraph: how the 100 types were chosen, what the audit found, what is missing (N16) | 👤 owner |
+| **L2** No rule says how the test set was built (❌ 3, ✅ 1; new for us, next to O3 and O25). Our body names ECLIPTICA-30K only in a table caption | 🟡 A reproducible standard for what is complete or fair; justify the types against real use, earlier benchmarks and threat models | 🟢 📚 One body paragraph: how the 100 types were chosen, what the audit found, what is missing (N16) | ✅ done |
 | **L4** The LLM judge is weakly checked by people (❌ 3, ✅ 2; same as O22). We have 400 answers and 3 raters, but 368 are refusals | 🟡 Check the judge on more than 30 or 60 answers, and report its accuracy | 🟡 🔍 Refusal answers rated by three people (H1, H2). 📚 213 answers on stance and style, not refusal (H3) | 👥 raters |
 | **L7** The score is too coarse (❌ 3, ✅ 1; same as O37 and O38) | 🟡 Show why a model fails, with more than a yes or no | 🟡 🔍 Selectivity (G3) and the right action per contract (R18). Four answer labels and harm rates beside the gap (R19) | 👥 raters |
 
@@ -47,7 +47,7 @@ interventions · ✍️ writing
 
 | ❓ Issue | 🔧 Fix asked of those papers | 🧭 Fix for our draft | 🧰 Needs |
 |---|---|---|---|
-| **L3** No advice a practitioner can use (❌ 4, ✅ 1; next to O44). Our deployment gate sits in the appendix, and no recipe is selective | 🟡 Concrete guidance; test defenses; a small experiment beside the theory | 🟡 ✍️ What to do when a check fails, one paragraph in the body (N17) | 👤 owner |
+| **L3** No advice a practitioner can use (❌ 4, ✅ 1; next to O44). Our deployment gate sits in the appendix, and no recipe is selective | 🟡 Concrete guidance; test defenses; a small experiment beside the theory | 🟢 ✍️ What to do when a check fails, one paragraph in the body (N17) | ✅ done |
 | **L6** Hard to read (❌ 2, ✅ 2; next to O27 and O29). Tables 2 and 6 have empty cells and terms from later sections | 🟡 Fill missing entries, explain terms before using them, more intuition | 🟡 ✍️ Cut or fill the empty cells and define terms first, in the defect pass (N11) | ✍️ CPU |
 
 🧒 ELI5: we read why 11 other papers failed, then listed what to fix so ours does not fail the same way.
