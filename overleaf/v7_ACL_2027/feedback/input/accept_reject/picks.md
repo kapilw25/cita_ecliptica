@@ -16,11 +16,13 @@ Made 2026-12-23 by /research-skills:accept-reject-papers.
 
 | # | Paper | Venue | Scores | Why it is close |
 |---|---|---|---|---|
-| 1 | [IH-Benchmark: A Conflict-Centered Benchmark for Instruction-Hierarchy Robustness in LLM Applications](https://openreview.net/forum?id=V6hRUbmMdC) | NeurIPS 2026 Evaluations & Datasets, Reject | 3, 3, 3, 4 | system-prompt rules against user requests over 37 models, the closest rejected topic to our contracts |
+| 1 | [IH-Benchmark: A Conflict-Centered Benchmark for Instruction-Hierarchy Robustness in LLM Applications](https://openreview.net/forum?id=V6hRUbmMdC) | NeurIPS 2026 Evaluations & Datasets, Reject | 3, 3, 3, 4 | system-prompt rules against user requests over 37 models, the closest NeurIPS rejection to our contracts |
 | 2 | [Do Post-Training Algorithms Actually Differ on Mathematical Reasoning at Scale?](https://openreview.net/forum?id=EFTtSR0qnk) | NeurIPS 2026 Evaluations & Datasets, Reject | 3, 3, 4 | compares DPO variants with several seeds and finds that the start model matters more than the algorithm |
 | 3 | [JudgeBreak: Is Taste Hidden in the Layers? Stress-Testing Reward Models and LLM Judges with Representation-Based Subjective Evaluation](https://openreview.net/forum?id=PqcNF2LxM9) | NeurIPS 2026 Evaluations & Datasets, Reject | 4, 4, 4, 4 | stress-tests LLM judges and reward models, safety included, as our scorer comparison does |
 | 4 | [Reference-Specific Unlearning Metrics Can Hide the Truth: A Reality Check](https://openreview.net/forum?id=mDuMK4DLDH) | NeurIPS 2026 Evaluations & Datasets, Reject | 2, 5, 5 | shows that methods look good only under the standard metric, the same shape as our phrase-scorer finding |
 | 5 | [MassSpecGym in the Wild: Uncovering and Correcting Evaluation Pitfalls in AI-Driven Molecule Discovery](https://openreview.net/forum?id=Q7875xoAZP) | NeurIPS 2026 Evaluations & Datasets, Reject | 3, 4, 6 | audits published results and traces them to evaluation bugs; other field, same paper type as our loading audit |
+| 6 | [Reasoning over Boundaries: Enhancing Specification Alignment via Test-time Delibration](https://openreview.net/forum?id=aQP5gMb0sc) | ICLR 2026, area datasets and benchmarks, Reject | 4, 4, 6, 6 | models must follow safety and behaviour rules that each user or organization writes, the closest rejected topic to our contracts |
+| 7 | [SpecEval: Evaluating Model Adherence to Behavior Specifications](https://openreview.net/forum?id=pabByp2986) | ICLR 2026, area datasets and benchmarks, Reject | 2, 4, 4, 6 | does a model follow its developer's written rules when the developer's own model is the judge |
 
 Accepted papers are confirmed on the venue's own site. A rejection is known from Paper Copilot's copy of OpenReview plus the paper's
 absence from the venue's accepted list; open its link to read the decision, the reviews and the meta-review.

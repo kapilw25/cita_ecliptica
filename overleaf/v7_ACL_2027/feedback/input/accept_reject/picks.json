@@ -47,7 +47,7 @@
    "source": "neurips-ed-2026",
    "id": "V6hRUbmMdC",
    "title": "IH-Benchmark: A Conflict-Centered Benchmark for Instruction-Hierarchy Robustness in LLM Applications",
-   "why": "system-prompt rules against user requests over 37 models, the closest rejected topic to our contracts",
+   "why": "system-prompt rules against user requests over 37 models, the closest NeurIPS rejection to our contracts",
    "ratings": "3, 3, 3, 4",
    "status": "Reject"
   },
@@ -81,6 +81,22 @@
    "title": "MassSpecGym in the Wild: Uncovering and Correcting Evaluation Pitfalls in AI-Driven Molecule Discovery",
    "why": "audits published results and traces them to evaluation bugs; other field, same paper type as our loading audit",
    "ratings": "3, 4, 6",
+   "status": "Reject"
+  },
+  {
+   "source": "iclr-db-2026",
+   "id": "aQP5gMb0sc",
+   "title": "Reasoning over Boundaries: Enhancing Specification Alignment via Test-time Delibration",
+   "why": "models must follow safety and behaviour rules that each user or organization writes, the closest rejected topic to our contracts",
+   "ratings": "4, 4, 6, 6",
+   "status": "Reject"
+  },
+  {
+   "source": "iclr-db-2026",
+   "id": "pabByp2986",
+   "title": "SpecEval: Evaluating Model Adherence to Behavior Specifications",
+   "why": "does a model follow its developer's written rules when the developer's own model is the judge",
+   "ratings": "2, 4, 4, 6",
    "status": "Reject"
   }
  ]
