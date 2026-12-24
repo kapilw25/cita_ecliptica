@@ -14,7 +14,7 @@ Every step below is the research-skills skill **/research-skills:sync-official-r
 | 🏁 Venue | Record the decision and a link to the review in the venue table |
 | 🖼️ Visuals | One ELI5 card under every reviewer point (strength, weakness, suggestion, decision, scores): add its row to [cards.json](visuals/cards.json), then run the [card script](visuals/make_visuals.py) |
 
-📚 Other people's papers: [lessons](other_papers/lessons.md) says what they teach our ACL draft, and [other papers](other_papers/accept_reject.md) holds the accepted and rejected papers closest to SwiPO, one list for every open submission (owner picks Wed Dec 23 2026; made by /research-skills:accept-reject-papers). They are not our reviews.
+📚 Other people's papers: [TODOs](other_papers/TODOs.md) lists what they teach our ACL draft, and [other papers](other_papers/accept_reject.md) holds the accepted and rejected papers closest to SwiPO, one list for every open submission (owner picks Wed Dec 23 2026; made by /research-skills:accept-reject-papers). They are not our reviews.
 
 Names: `<venue>.md` and `<venue>_submitted_frozen.pdf`. Raw pastes go to /root/backups/official_review_raw/ first. Word check: `python3 -I overleaf/official_review/check_review_words.py <raw paste> <formatted .md>`. TODOs: [TODOs.md](TODOs.md) (one row per issue, repeats merged: the reviewer's fix and ours; changes only with a new review). Cards: `venv_CITA/bin/python -I overleaf/official_review/visuals/make_visuals.py` (the venv's Pillow renders the committed cards byte for byte) (renders visuals/<paper>/NN_<kind>.png, inserts each image under its point, and refuses if any review word changes).
 

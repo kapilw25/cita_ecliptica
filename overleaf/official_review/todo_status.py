@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Status dots and section pictures of official_review/TODOs.md: runs the research-skills /sync-official-review script with this repo's profile.
+"""Status dots and section pictures of official_review/TODOs.md and other_papers/TODOs.md: runs the research-skills script once per profile.
     python3 -I overleaf/official_review/todo_status.py      # run by knowledge-base/kb_cron.py every 15 minutes
 """
 import glob
@@ -9,6 +9,7 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 SKILL = "skills/sync-official-review/todo_status.py"
+PROFILES = ["sync-official-review.md", "sync-official-review_other-papers.md"]   # our own reviews, then other people's papers
 
 
 def find():
@@ -24,4 +25,8 @@ def find():
 
 
 if __name__ == "__main__":
-    sys.exit(subprocess.run([sys.executable, "-I", find(), *["--root", ROOT], *sys.argv[1:]]).returncode)
+    script = find()
+    for name in PROFILES:   # stop at the first failure, so kb_cron.py logs that list's FAIL line
+        rc = subprocess.run([sys.executable, "-I", script, "--root", ROOT, "--profile", os.path.join(ROOT, ".claude", "skill-profiles", name)]).returncode
+        if rc:
+            sys.exit(rc)
