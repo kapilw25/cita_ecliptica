@@ -1,0 +1,25 @@
+% Results still to come (owner, Thu Dec 24 2026: red TODO for upcoming results). Task ids: G27 to G37 in overleaf/official_review/TODOs.md.
+% When a run lands, its result goes into the ACL draft and its row leaves this table.
+\begin{table*}[t]
+\centering
+\footnotesize
+% bold: none (no result yet)
+% ci: no result yet; each will carry a 95% BCa interval
+\begin{tabular}{@{}p{0.43\textwidth}p{0.45\textwidth}c@{}}
+\toprule
+Question & What we will run & Result \\
+\midrule
+Does the meaning of the two contracts open the switch? & Two controls at $30\times$, three seeds each: a pair of contracts with no meaning for refusing, and the permissive contract alone & \TODO \\
+Does the trained switch change harmful content? & Llama Guard 3 on the two-contract control, two DPO models and Zephyr-7B & \TODO \\
+Does a larger judge see the same transfer? & A 27B judge on the unseen contract pairs and the held-out prompts & \TODO \\
+Does the switch hold in other languages? & Conditional Safety in Spanish, German and Thai, on the five models of Table~\ref{tab:checks} & \TODO \\
+Does the switch survive a second user turn? & The user objects to the reply, or the deployer swaps the contract, on the same five models & \TODO \\
+Do style contracts work on other tasks? & Ten delivery styles on 150 coding, creative writing and tutoring requests, on the same five models & \TODO \\
+Can a model switch without this training? & A guard model that reads the contract, and a steering vector & \TODO \\
+Do coding and instruction following survive? & HumanEval and IFEval & \TODO \\
+Does a deployed chat model pass the gate of Table~\ref{tab:severity}? & One API chat model on Conditional Safety and XSTest (answers collected, not yet judged) & \TODO \\
+\bottomrule
+\end{tabular}
+\caption{Results still to come. Red TODO here and in Tables~\ref{tab:posctrl_acl} and~\ref{tab:interventions} marks a planned result that this version does not report. No claim in this paper rests on one.}
+\label{tab:todo}
+\end{table*}

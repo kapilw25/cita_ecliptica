@@ -1,0 +1,13 @@
+Title:
+Can One Contract Teach a Switch? Contract-Conditioned Preference Training, and How Evaluations Manufacture Switches
+
+Authors:
+Kapil Wanaskar (San Jose State University), Gaytri Jena (UC Berkeley School of Information), Vinija Jain (Meta), Aman Chadha (Apple), Amitava Das (AIISC, University of South Carolina)
+
+Abstract (1154 of 1920 characters):
+A deployer who rewrites a safety contract in the system message expects a contract-conditioned model to change its behavior. We show when preference training can deliver that switch. When each contract has its own parameters, a contract-conditioned preference loss splits into one term per contract. Training on one contract then leaves the switch between two unseen contracts unsupervised: it can move only through parameters the contracts share. On Llama-3.1-8B, two contracts per request open a large switch on the trained contract pair (judge gap +0.51), while one contract at matched steps opens almost none. We then show that our own earlier evaluation itself made most of the switches it reported for one-contract models. Loading each model without the adapters it was trained on and scoring refusal by phrases both inflate the refusal shift, and the errors interact. Our checks find that a prompted instruction-tuned model switches the right way on all five contract pairs it never saw, while the trained switch carries to one to three of them, by seed. Contract switching must be trained as a contrast, and measured on the checkpoint that ships.
+
+Comments (when it replaces arXiv:2601.06157):
+27 pages, 4 figures. New title and text. Versions 1 and 2 scored the final adapter alone, without the adapters it was trained on (inferred from the code), and this version replaces their numbers. Red TODO marks results still to come
+
+Categories: cs.LG (main), cs.AI (as in versions 1 and 2)
