@@ -37,3 +37,8 @@ A line is added only after the owner picks it on AskUserQuestion; the pick is qu
   - Owner pick Wed Dec 23 2026: "Approve as shown (Recommended)" for the paragraph, the Limitations sentences and the caption, after a before/after picture of the wording.
 - Table rows Always ``refuses'' and Rater vs rater.
   - Owner pick Wed Dec 23 2026: "Keep the row (Recommended)" for the constant-label row, after a picture of the filled table; "Each rated alone" to how the 347 later answers were rated, so the agreement among raters is reported.
+
+## arXiv version of the ACL draft (overleaf/v7_ACL_2027/arxiv/tab_todo.tex)
+
+- Do people see the stance and style contracts? & Three raters label 213 answers & TODO
+  - Owner pick Thu Dec 24 2026: "Yes, add this row (Recommended)", after a picture of the table and the row's exact words.

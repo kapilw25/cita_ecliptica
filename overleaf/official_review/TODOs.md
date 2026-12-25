@@ -153,5 +153,6 @@ ACL 2027 is due Mon Jan 4, 11:59 PM AoE (Tue Jan 5, 3:59 AM PST). Everything her
 | N12 | Late writing pass, 8 pages | ⏳ ✍️ |
 | N13 | One Limitations sentence on the 70B result (G26) | ✅ Dec 24 |
 | N14 | Harm rates on the 2,139 clean held-out prompts, from saved labels | ✅ Dec 24 |
+| N25 | arXiv: this paper replaces arXiv:2601.06157 as version 3, with names and red TODOs ([PDF](../v7_ACL_2027/arxiv/swipo_arxiv.pdf), owner picks Thu Dec 24 2026). When the GPU runs land, rebuild it and post version 4 without TODOs | 🟡 👤 Vinija uploads, or gives the owner the paper password |
 
 🧒 ELI5: this is the whole to-do list. When every line is green, the paper goes to ACL.
