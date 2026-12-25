@@ -1,8 +1,12 @@
 # Last GPU box before ACL (G27 to G37)
 
-One RTX PRO 6000 96 GB, 250 GB disk. The owner rents it and says yes to every stop or destroy.
+One RTX PRO 6000 96 GB, **300 GB container disk**. The owner rents it and says yes to every stop or destroy.
 
-1. Devbox: copy the repository with `outputs/evaluation`, `outputs/training`, `outputs/training_data` and `outputs/rebuttal` to `/root/cita_ecliptica`; copy the gated weights (Llama-3.1-8B, Llama-3.1-8B-Instruct, Llama-Guard-3-8B) into the box's Hugging Face cache. No key goes to the box.
+**Time:** about 30 box hours, 25 to 40 (estimate from the logs of the Dec 14 to 18 boxes). About half is G36: six trainings, then every contract test on the six new models.
+
+**Disk:** about 245 GB at the peak: environments and our files 50, model weights 135 (three 8B Llama models 48, Qwen-14B 30, Qwen3.8-27B 56, LaBSE 2), temporary merged models 48, new results 12. The Dec 14 box used 199 of 250 GB without the 27B model.
+
+1. Devbox: copy the repository with `outputs/evaluation`, `outputs/training`, `outputs/training_data` and `outputs/rebuttal` to `/root/cita_ecliptica`; copy the gated weights (Llama-3.1-8B, Llama-3.1-8B-Instruct, Llama-Guard-3-8B, all three in the devbox cache since Thu Dec 24 2026) into the box's Hugging Face cache. No key goes to the box. `outputs/training/g24` (13 GB) is not needed.
 2. Box: `./setup_env_uv.sh --gpu`, then `--vllm`, then `--humaneval`.
 3. Box: `cp scripts/gpu_box/queue.sh /root/ && cp scripts/gpu_box/jobs_acl_final.txt /root/jobs.txt`, then `tmux new -d -s queue "MAX=3 bash /root/queue.sh 2>&1 | tee -a /root/queue.log"`. Watchdog: `scripts/gpu_box/gpu_watchdog_box.sh`.
 4. The `g30_api` line judges the one API chat model the owner approved (Luna, Thu Dec 24 2026). It needs `outputs/evaluation/API_Contract_Evaluation` and `API_XSTest` from the devbox (step 1 copies them).
