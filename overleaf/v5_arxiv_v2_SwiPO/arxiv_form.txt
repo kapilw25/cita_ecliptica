@@ -1,0 +1,15 @@
+arXiv form text for swipo_arxiv_source.zip (new version of arXiv:2601.06157)
+
+Title:
+SwiPO on ECLIPTICA-30k: Can You Trust One LLM Checkpoint to Switch Its Alignment for Every Agent Role?
+
+Authors:
+Kapil Wanaskar (San Jose State University), Gaytri Jena (UC Berkeley School of Information), Vinija Jain (Meta), Aman Chadha (Apple), Amitava Das (AIISC, University of South Carolina)
+
+Abstract (1290 of 1920 characters):
+Preference optimization such as DPO or GRPO imprints one behavioral policy into a checkpoint, so one model cannot serve every agent role without prompt hacks or re-alignment. We treat alignment as a runtime control channel in which a natural-language alignment instruction states the behavioral contract that the model must realize under an unchanged user request. ECLIPTICA-30k, 300 prompts crossed with 100 alignment-instruction types, isolates this effect; every result here is on ECLIPTICA-3k, its evaluated 10-type, 3,000-case subset. SwiPO (Switchable Preference Optimization) conditions preference optimization on the instruction under a mandatory KL anchor; in the run reported here it is trained with a single safety contract and tested on contracts it never saw. On Llama-3.1-8B across five suites (ECLIPTICA, TruthfulQA, Conditional Safety, Length Control, LITMUS), SwiPO reaches 86.7% instruction-alignment efficiency (95% interval 76.8 to 96.2), a score relative to the four trainers compared, against 56.1% (DPO), 36.1% (GRPO), and 20.4% (PPO). Its lead over PPO and GRPO survives every check we ran; its lead over DPO depends on the AQI suite, which is normalized within each model, and without AQI the two cannot be separated, while DPO switches more under safety contracts.
+
+Comments:
+65 pages, 26 figures. Method renamed from CITA to SwiPO, new title, and results rewritten with 95% intervals
+
+Categories: cs.LG (main), cs.AI (same as versions 1 and 2)
