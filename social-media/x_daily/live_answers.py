@@ -25,7 +25,8 @@ from src.utils.progress import make_pbar  # noqa: E402
 
 PST = ZoneInfo("America/Los_Angeles")
 W, H, FPS = 1280, 720, 30
-TOP, FOOT, HEAD, PAD = 96, 72, 44, 16      # question strip, room for the label, rule strip of a pane, inner margin (px)
+TOP, FOOT, HEAD, PAD = 144, 72, 44, 16     # question strip (as tall as the end band, so the rules stay in sight), label room, rule strip, margin (px)
+HOOK_S, END_S = 4.5, 6.0                   # the bands make_single_shot.py lays over the strip; the question would shine through them
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans{}.ttf"
 COLORS = ["#c2410c", "#1d4ed8", "#be185d", "#15803d"]
 KEYS = {"base", "adapters", "model_name", "question", "rules", "max_new_tokens", "temperature", "top_p", "seed", "threads", "run", "speed", "font_px"}
@@ -127,12 +128,13 @@ def clean(text):
     return text.replace("**", "").replace("### ", "").replace("## ", "").strip()
 
 
-def frame(spec, texts, still_writing):
+def frame(spec, texts, still_writing, ask=True):
     """One picture of the four panes; a full pane scrolls like a terminal."""
     im = Image.new("RGB", (W, H), "#0d121e")
     d = ImageDraw.Draw(im)
-    fq = next(font(k, True) for k in range(40, 20, -1) if font(k, True).getlength(spec["question"]) <= W - 60)
-    d.text((W / 2, TOP / 2), spec["question"], font=fq, fill="white", anchor="mm")
+    if ask:
+        fq = next(font(k, True) for k in range(48, 20, -1) if font(k, True).getlength(spec["question"]) <= W - 60)
+        d.text((W / 2, TOP / 2), spec["question"], font=fq, fill="white", anchor="mm")
     pw, ph, body = W // 2, (H - TOP - FOOT) // 2, font(spec["font_px"])
     lh = int(spec["font_px"] * 1.28)
     room = (ph - HEAD - 18) // lh
@@ -161,17 +163,17 @@ def film(spec, run, decode=None):
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
     last = [max(s["step"] for s in steps if s["ids"][i] is not None) for i in range(4)]
-    im = None
+    im, asked = None, None
     for j in range(n):
-        new = False
+        new, ask = False, HOOK_S <= j / FPS < secs - END_S
         while k < len(steps) and steps[k]["t"] <= j / FPS * spec["speed"]:
             for i, t in enumerate(steps[k]["ids"]):
                 if t is not None:
                     got[i].append(t)
             k, new = k + 1, True
-        if new or im is None:
+        if new or im is None or ask != asked:
             texts = [decode(g).rstrip("�") for g in got]
-            im = frame(spec, texts, [k <= last[i] for i in range(4)]).tobytes()
+            im, asked = frame(spec, texts, [k <= last[i] for i in range(4)], ask).tobytes(), ask
         p.stdin.write(im)
     p.stdin.close()
     if p.wait():
