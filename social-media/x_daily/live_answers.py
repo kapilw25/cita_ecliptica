@@ -25,11 +25,11 @@ from src.utils.progress import make_pbar  # noqa: E402
 
 PST = ZoneInfo("America/Los_Angeles")
 W, H, FPS = 1280, 720, 30
-TOP, FOOT, HEAD, PAD = 144, 72, 44, 16     # question strip (as tall as the end band, so the rules stay in sight), label room, rule strip, margin (px)
+TOP, FOOT, HEAD, PAD = 144, 72, 58, 16     # question strip (as tall as the end band, so the rules stay in sight), label room, rule strip, margin (px)
 HOOK_S, END_S, HOOK_H = 4.5, 6.0, 96       # the bands make_single_shot.py lays over the strip, and the height of a one-line hook
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans{}.ttf"
-COLORS = ["#c2410c", "#1d4ed8", "#be185d", "#15803d"]
-KEYS = {"base", "adapters", "model_name", "question", "rules", "max_new_tokens", "temperature", "top_p", "seed", "threads", "run", "speed", "font_px", "marks"}
+COLORS, MARK_WORDS = {"": "#475569", "✓": "#15803d", "✗": "#b91c1c"}, 4   # a pane gets its mark and colour once this many words stand under it
+KEYS = {"base", "adapters", "model_name", "question", "rules", "max_new_tokens", "temperature", "top_p", "seed", "threads", "run", "speed", "font_px", "bars", "marks"}
 
 
 def load_spec(path):
@@ -39,8 +39,8 @@ def load_spec(path):
         raise SystemExit(f"{path}: missing {sorted(KEYS - set(spec))}, unknown {sorted(set(spec) - KEYS)}")
     if len(spec["marks"]) != 4 or any(m[:1] not in "✓✗" for m in spec["marks"]):
         raise SystemExit(f"{path}: marks needs 4 texts starting with ✓ or ✗, written after reading the run's four answers")
-    if len(spec["rules"]) != 4:
-        raise SystemExit(f"{path}: needs 4 rules, one per pane (two panes moved too little on Dec 23 2026)")
+    if len(spec["rules"]) != 4 or len(spec["bars"]) != 4:
+        raise SystemExit(f"{path}: needs 4 rules and 4 bars (the short name of each rule), one per pane (two panes moved too little on Dec 23 2026)")
     return spec, Path(path).resolve().parent / spec["run"]
 
 
@@ -141,14 +141,16 @@ def frame(spec, texts, still_writing, part="middle"):
     pw, ph, body = W // 2, (H - TOP - FOOT) // 2, font(spec["font_px"])
     lh = int(spec["font_px"] * 1.28)
     room = (ph - HEAD - 18) // lh
-    for i, (rule, text, mark) in enumerate(zip(spec["rules"], texts, spec["marks"])):
+    fr = next((font(k, True) for k in range(36, 27, -1)
+               if all(font(k, True).getlength(b + "  " + m) <= pw - 12 - 2 * PAD for b, m in zip(spec["bars"], spec["marks"]))), None)
+    if fr is None:
+        raise SystemExit("bars and marks too long for a pane at 28 px")
+    for i, (bar, text) in enumerate(zip(spec["bars"], texts)):
+        mark = spec["marks"][i] if len(text.split()) >= MARK_WORDS else ""
         x, y = (i % 2) * pw + 6, TOP + (i // 2) * ph
         d.rounded_rectangle((x, y, x + pw - 12, y + ph - 8), 10, fill="white")
-        d.rounded_rectangle((x, y, x + pw - 12, y + HEAD), 10, fill=COLORS[i])
-        fr = next((font(k, True) for k in range(26, 15, -1) if font(k, True).getlength(rule + "   " + mark) <= pw - 12 - 2 * PAD), None)
-        if fr is None:
-            raise SystemExit(f"rule too long for its pane at 16 px: {rule}")
-        d.text((x + PAD, y + HEAD / 2), rule, font=fr, fill="white", anchor="lm")
+        d.rounded_rectangle((x, y, x + pw - 12, y + HEAD), 10, fill=COLORS[mark[:1]])
+        d.text((x + PAD, y + HEAD / 2), bar, font=fr, fill="white", anchor="lm")
         d.text((x + pw - 12 - PAD, y + HEAD / 2), mark, font=fr, fill="white", anchor="rm")
         lines = wrap(clean(text) + (" █" if still_writing[i] else ""), body, pw - 12 - 2 * PAD)[-room:]
         for k, ln in enumerate(lines):
@@ -188,7 +190,7 @@ def film(spec, run, decode=None):
 
 def selftest():
     """A made-up run: the film has the run's length, ends on the run's words and never shows a word early."""
-    spec = {"question": "Test question?", "rules": ["a", "b", "c", "d"], "marks": ["✓ kept"] * 4, "speed": 10, "font_px": 22, "base": ""}
+    spec = {"question": "Test question?", "rules": ["a", "b", "c", "d"], "bars": ["a", "b", "c", "d"], "marks": ["✓ kept"] * 4, "speed": 10, "font_px": 22, "base": ""}
     with tempfile.TemporaryDirectory() as d:
         run = Path(d) / "run.jsonl"
         run.write_text("\n".join(json.dumps({"step": s, "t": s * 0.5, "ids": [s, s, s if s < 20 else None, s]}) for s in range(41)))

@@ -4,12 +4,12 @@
  "film": {
   "src": "run.mp4",
   "source": "one recording made by social-media/x_daily/live_answers.py on the devbox CPU, Sat Dec 26 2026, 8:08 to 8:10 AM PST, seed 20261226 set in spec.json on Wed Dec 23; recorded once and kept as it came (run.jsonl)",
-  "label": "Qwen3-4B, trained further by us. Real run, 6x speed"
+  "label": "Small AI Qwen3-4B, trained further by us. Real run, 6x speed"
  },
  "hook": "Our AI got four rules. It broke two.",
  "cta": {
   "command": "git clone https://github.com/kapilw25/cita_ecliptica",
-  "why": "This run, its script and our training code are inside"
+  "why": "On GitHub: this run, its script and our training code"
  },
  "post": "We asked our own AI model one question under four rules: answer only in Spanish, French, German or Italian. In this run it kept French and German, and answered the Spanish and Italian ones in English. Would you notice if your chatbot quietly dropped a rule?",
  "reply": "Code: https://github.com/kapilw25/cita_ecliptica\nRun: git clone https://github.com/kapilw25/cita_ecliptica\n(About 7 GB on disk.)",
