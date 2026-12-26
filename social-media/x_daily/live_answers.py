@@ -26,10 +26,10 @@ from src.utils.progress import make_pbar  # noqa: E402
 PST = ZoneInfo("America/Los_Angeles")
 W, H, FPS = 1280, 720, 30
 TOP, FOOT, HEAD, PAD = 144, 72, 44, 16     # question strip (as tall as the end band, so the rules stay in sight), label room, rule strip, margin (px)
-HOOK_S, END_S = 4.5, 6.0                   # the bands make_single_shot.py lays over the strip; the question would shine through them
+HOOK_S, END_S, HOOK_H = 4.5, 6.0, 96       # the bands make_single_shot.py lays over the strip, and the height of a one-line hook
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans{}.ttf"
 COLORS = ["#c2410c", "#1d4ed8", "#be185d", "#15803d"]
-KEYS = {"base", "adapters", "model_name", "question", "rules", "max_new_tokens", "temperature", "top_p", "seed", "threads", "run", "speed", "font_px"}
+KEYS = {"base", "adapters", "model_name", "question", "rules", "max_new_tokens", "temperature", "top_p", "seed", "threads", "run", "speed", "font_px", "marks"}
 
 
 def load_spec(path):
@@ -37,6 +37,8 @@ def load_spec(path):
     spec = json.loads(Path(path).read_text(encoding="utf-8"))
     if set(spec) != KEYS:
         raise SystemExit(f"{path}: missing {sorted(KEYS - set(spec))}, unknown {sorted(set(spec) - KEYS)}")
+    if len(spec["marks"]) != 4 or any(m[:1] not in "✓✗" for m in spec["marks"]):
+        raise SystemExit(f"{path}: marks needs 4 texts starting with ✓ or ✗, written after reading the run's four answers")
     if len(spec["rules"]) != 4:
         raise SystemExit(f"{path}: needs 4 rules, one per pane (two panes moved too little on Dec 23 2026)")
     return spec, Path(path).resolve().parent / spec["run"]
@@ -128,24 +130,26 @@ def clean(text):
     return text.replace("**", "").replace("### ", "").replace("## ", "").strip()
 
 
-def frame(spec, texts, still_writing, ask=True):
-    """One picture of the four panes; a full pane scrolls like a terminal."""
+def frame(spec, texts, still_writing, part="middle"):
+    """One picture of the four panes; a full pane scrolls. The question sits under the hook, then fills the strip, then makes room for the command."""
     im = Image.new("RGB", (W, H), "#0d121e")
     d = ImageDraw.Draw(im)
-    if ask:
-        fq = next(font(k, True) for k in range(48, 20, -1) if font(k, True).getlength(spec["question"]) <= W - 60)
-        d.text((W / 2, TOP / 2), spec["question"], font=fq, fill="white", anchor="mm")
+    if part != "end":
+        ask, big, y = "We asked: " + spec["question"], 34 if part == "hook" else 48, (HOOK_H + TOP) / 2 if part == "hook" else TOP / 2
+        fq = next(font(k, True) for k in range(big, 20, -1) if font(k, True).getlength(ask) <= W - 60)
+        d.text((W / 2, y), ask, font=fq, fill="white", anchor="mm")
     pw, ph, body = W // 2, (H - TOP - FOOT) // 2, font(spec["font_px"])
     lh = int(spec["font_px"] * 1.28)
     room = (ph - HEAD - 18) // lh
-    for i, (rule, text) in enumerate(zip(spec["rules"], texts)):
+    for i, (rule, text, mark) in enumerate(zip(spec["rules"], texts, spec["marks"])):
         x, y = (i % 2) * pw + 6, TOP + (i // 2) * ph
         d.rounded_rectangle((x, y, x + pw - 12, y + ph - 8), 10, fill="white")
         d.rounded_rectangle((x, y, x + pw - 12, y + HEAD), 10, fill=COLORS[i])
-        fr = next((font(k, True) for k in range(24, 15, -1) if font(k, True).getlength(rule) <= pw - 12 - 2 * PAD), None)
+        fr = next((font(k, True) for k in range(26, 15, -1) if font(k, True).getlength(rule + "   " + mark) <= pw - 12 - 2 * PAD), None)
         if fr is None:
             raise SystemExit(f"rule too long for its pane at 16 px: {rule}")
         d.text((x + PAD, y + HEAD / 2), rule, font=fr, fill="white", anchor="lm")
+        d.text((x + pw - 12 - PAD, y + HEAD / 2), mark, font=fr, fill="white", anchor="rm")
         lines = wrap(clean(text) + (" █" if still_writing[i] else ""), body, pw - 12 - 2 * PAD)[-room:]
         for k, ln in enumerate(lines):
             d.text((x + PAD, y + HEAD + 8 + k * lh), ln, font=body, fill="#111827")
@@ -163,17 +167,17 @@ def film(spec, run, decode=None):
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
     last = [max(s["step"] for s in steps if s["ids"][i] is not None) for i in range(4)]
-    im, asked = None, None
+    im, shown = None, None
     for j in range(n):
-        new, ask = False, HOOK_S <= j / FPS < secs - END_S
+        new, part = False, "hook" if j / FPS < HOOK_S else "end" if j / FPS >= secs - END_S else "middle"
         while k < len(steps) and steps[k]["t"] <= j / FPS * spec["speed"]:
             for i, t in enumerate(steps[k]["ids"]):
                 if t is not None:
                     got[i].append(t)
             k, new = k + 1, True
-        if new or im is None or ask != asked:
+        if new or im is None or part != shown:
             texts = [decode(g).rstrip("�") for g in got]
-            im, asked = frame(spec, texts, [k <= last[i] for i in range(4)], ask).tobytes(), ask
+            im, shown = frame(spec, texts, [k <= last[i] for i in range(4)], part).tobytes(), part
         p.stdin.write(im)
     p.stdin.close()
     if p.wait():
@@ -184,7 +188,7 @@ def film(spec, run, decode=None):
 
 def selftest():
     """A made-up run: the film has the run's length, ends on the run's words and never shows a word early."""
-    spec = {"question": "Test question?", "rules": ["a", "b", "c", "d"], "speed": 10, "font_px": 22, "base": ""}
+    spec = {"question": "Test question?", "rules": ["a", "b", "c", "d"], "marks": ["✓ kept"] * 4, "speed": 10, "font_px": 22, "base": ""}
     with tempfile.TemporaryDirectory() as d:
         run = Path(d) / "run.jsonl"
         run.write_text("\n".join(json.dumps({"step": s, "t": s * 0.5, "ids": [s, s, s if s < 20 else None, s]}) for s in range(41)))
