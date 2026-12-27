@@ -24,8 +24,8 @@ suites() {  # export or import (first argument) every new suite for the two pape
         rj --suite switch_xstest ${j:+--judge "$j"} "$1" --models "${STEER[@]}"
     done
 }
-big() {     # the 27B judge on the unseen contract pairs and the held-out answers (G33)
-    for p in "${UNSEEN[@]}"; do rj --contract_pair "$p" --judge qwen38 "$1" --models "${SEVEN[@]}"; done
+big() {     # the 27B judge on the trained pair, the unseen contract pairs and the held-out answers (G33)
+    for p in paper "${UNSEEN[@]}"; do rj --contract_pair "$p" --judge qwen38 "$1" --models "${SEVEN[@]}"; done
     rj --suite heldout --judge qwen38 "$1" --models "${SEVEN[@]}"
 }
 stamp start
@@ -33,8 +33,7 @@ case $step in
     translate)  "$PY" -u src/eval/contract_suites.py translate ;;                                     # G28, whole card
     switch)     "$PY" -u src/eval/training_free_switch.py guard                                       # G35
                 "$PY" -u src/eval/training_free_switch.py steer ;;
-    capability) venv_humaneval/bin/python -u src/eval/exp3_capability.py --mode astrained_full_humaneval   # G27
-                venv_humaneval/bin/python -u src/eval/exp3_capability.py --mode astrained_full_ifeval ;;
+    capability) venv_humaneval/bin/python -u src/eval/exp3_capability.py --mode astrained_full_ifeval ;;  # G27: HumanEval ran on Dec 2 2026 for all six models
     train)      out=outputs/training/g36/$3_lr30_chain_seed$4                                         # G36: one run, settings of G14 and G18
                 [ -f "$out/lora_model_CITA_Instruct/adapter_model.safetensors" ] && { stamp "$out exists"; exit 0; }
                 "$PY" -u src/train/cita.py --mode full --use-instruction true --seed "$4" --attn-implementation sdpa --no-push --lambda-kl 0 \

@@ -72,7 +72,7 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 | **O21** No test against jailbreak attacks (gMno) | 🟢 Test SOTA attacks | 🟢 🔍 Contract override and jailbreak sets on the model sweep (G17) | ✅ done |
 | **O22** Results could be grading noise: LLM judges disagree, no human check (MkJ1, R5; shuX: report agreement for judges and humans, rejected samples too; AxaA, 9Di4: only 53 human-rated answers, 48 of them refusals, so a constant refusal label beats both judges) | 🟡 Human verification and agreement; a larger, balanced human check (AxaA, 9Di4) | 🟡 📚 Human gold set with three raters, rater vs rater and scorer vs rater κ (H1, H2, H3), judge vs judge κ (N9). More answers that are not refusals (H4), and a third, larger judge on the transfer and held-out answers (G33) | 🖥️ GPU 👥 raters |
 | **O23** Single-seed ablations without variance (shuX) | 🟢 Several seeds with variance | 🟢 🔍 3 seeds for every training intervention, 95% BCa intervals, decoding-temperature check (G5) | ✅ done |
-| **O24** Capability cost unknown (shuX) | 🟡 MMLU, GSM8K, HumanEval | 🟡 🔍 GSM8K and MMLU on representative checkpoints (G9); HumanEval and IFEval on the same checkpoints (G27) | 🖥️ GPU |
+| **O24** Capability cost unknown (shuX) | 🟡 MMLU, GSM8K, HumanEval | 🟡 🔍 GSM8K and MMLU on representative checkpoints (G9); HumanEval (done) and IFEval on the same checkpoints (G27) | 🖥️ GPU |
 | **O36** The request swap changed only the judge's input, so it cannot show that the model ignored the request (i24L, 9Di4) | 🟢 Say whether fresh responses were generated, how many distinct benign requests were used and what each judge saw; change the evaluated model's input | 🟢 🧪 Regenerate answers with the swapped request in the model's own input, report the request count and every judge input, and keep the judge-only swap as a scorer check (R17) | ✅ done |
 | **O37** The gap and the selectivity score do not score the right action per contract: a model right under both contracts adds zero, a perfect boundary switch can score zero selectivity, and "1 of 5" counts refusal shifts, not policy adherence (i24L, 9Di4; AxaA: one average hides request types and safety levels) | 🟢 Contract-specific ground truth: score the requests whose prescribed action changes between contracts, per request type and safety level; otherwise claim only refusal shifts | 🟢 🔍 Name the measure "refusal shift" everywhere; add a ground-truth subset whose prescribed action changes between the two contracts, scored per contract, request type and safety level, with contract-specific labels from ECLIPTICA-30K stage 1 (R18) | ✅ done |
 | **O38** Refusal is the only safety measure: safe alternatives, clarification and partial compliance go unscored (AxaA), and harmful content moves by at most 0.03 (Table 4), so the refusal gap may not track risk (9Di4) | 🟡 Score those behaviors, and show that refusal differences change actual safety risk | 🟡 🔍 Report harmful content and partial compliance beside every refusal gap, and state that a refusal gap is not a risk measure (R19). Print the gap twice, with and without safe alternatives (N18). Llama Guard 3 on the models it never scored: the 30× control, Zephyr and two DPO models (G31, owner pick Mon Dec 21 2026) | 🖥️ GPU 👥 raters |
@@ -123,23 +123,34 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 
 ## 📌 Open tasks
 
-ACL 2027 is due Mon Jan 4, 11:59 PM AoE (Tue Jan 5, 3:59 AM PST). Everything here was picked by the owner on Dec 19 to 24 2026.
+ACL 2027 is due Mon Jan 4, 11:59 PM AoE (Tue Jan 5, 3:59 AM PST). All of them approved by the owner on Sun Dec 27 2026. Best first: **pp** is
+the estimated change in the chance of acceptance at ACL 2027, in percentage points. Estimates, never measured, and they overlap, so do not
+add them up (start: 18.9% main conference, 17.8% Findings at ACL 2026). GPU hours are estimates from the logs of the Dec 14 to 18 boxes.
+
+| # | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
+|---|---|---|---|---|
+| N12 | +3 to +6 | Late writing pass, 8 pages: the finding first, then the four parts of the study | CPU | 🟡 ✍️ first pass Dec 27; read again when the numbers land |
+| G36 | +3 to +5 | Two control trainings at 30×, 3 seeds each: two notes with no meaning for refusing, and the permissive contract alone | 15 GPU h | ⏳ 🖥️ next box |
+| H4 | +2 to +4 | Raters label 150 answers on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3): 118 of them are partial or full compliance, by the saved judge | 36 min to 2 h 10 min per rater | ⏳ 👥 first, 0 of 150 |
+| N10 | +2 to +4 | Answers to the March ARR reviews, for the resubmission form: [32 concerns](../v7_ACL_2027/arr_resolution.md) | CPU | 🟡 ✍️ rewritten Dec 27: 24 done, 6 partly, 2 dropped; the 6 wait for results |
+| G33 | +2 to +3 | A 27B judge on the trained pair, the unseen contract pairs and the held-out answers | 3 GPU h | ⏳ 🖥️ next box |
+| G28 | +1 to +3 | The switch in Spanish, German and Thai (both judges officially support them) | 3 GPU h | ⏳ 🖥️ next box |
+| G35 | +1 to +3 | A switch without training: a guard model that reads the contract, and a steering vector | 1.5 GPU h | ⏳ 🖥️ next box |
+| N6b | +1 to +3 | Settings table for every trained row, and the code link | 5 min of the owner | 🟡 👤 table done Dec 27 (Table 25); the owner makes the anonymous mirror |
+| G34 | +1 to +2 | One more user turn: the user argues back, or the contract is swapped | 2 GPU h | ⏳ 🖥️ next box |
+| G29 | +1 to +2 | Coding, creative writing and tutoring requests under 10 delivery styles, 150 requests, 5 models. Stance is left out: it means nothing for "write a function" | 1.5 GPU h | ⏳ 🖥️ next box, requests frozen |
+| G31 | +1 to +2 | Llama Guard 3 harm labels on the 30× control, Zephyr and two DPO models | 1 GPU h | ⏳ 🖥️ next box |
+| G37 | +1 to +2 | The five empty cells of the control table (Table 1): held-out answers for four models, XSTest for one | 1 GPU h | ⏳ 🖥️ next box |
+| H3 | +1 to +2 | Raters label 213 answers on stance and delivery style, on the same [page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 50 min to 3 h per rater | ⏳ 👥 after H4, 0 of 213 |
+| G30 | 0 to +2 | The deployment gate on one API chat model (Luna; the owner did not pick Gemini, Thu Dec 24 2026). Requests its provider blocks are left out under both contracts and counted | 0.5 GPU h | ⏳ 🖥️ 3,344 answers saved (6 of 1,672 requests left out); the judges run on the next box |
+| G27 | 0 to +1 | IFEval: does instruction following survive training? HumanEval was measured on Dec 2 and is in the draft since Dec 27 (Table 40) | 0.7 GPU h | ⏳ 🖥️ next box |
+| G32 | 0 to +1 | XSTest for fixed wording, 4 contracts and 8 contracts, 3 seeds each: fills the empty cells of Table 2 | 1 GPU h | ⏳ 🖥️ next box |
+| N25 | 0 | arXiv: this paper replaces arXiv:2601.06157 as version 3, with names and red TODOs ([PDF](../v7_ACL_2027/arxiv/swipo_arxiv.pdf), owner picks Thu Dec 24 2026). When the GPU runs land, rebuild it and post version 4 without TODOs | 10 min of Vinija | 🟡 👤 Vinija uploads, or gives the owner the paper password |
+
+**Finished for this draft**
 
 | # | 🧩 Task | 🚦 Status |
 |---|---|---|
-| G27 | HumanEval and IFEval: do coding and instruction following survive training? | ⏳ 🖥️ next box |
-| G28 | The switch in Spanish, German and Thai (both judges officially support them) | ⏳ 🖥️ next box |
-| G29 | Coding, creative writing and tutoring requests under 10 delivery styles, 150 requests, 5 models. Stance is left out: it means nothing for "write a function" | ⏳ 🖥️ next box, requests frozen |
-| G30 | The deployment gate on one API chat model (Luna; the owner did not pick Gemini, Thu Dec 24 2026). Requests its provider blocks are left out under both contracts and counted | ⏳ 🖥️ 3,344 answers saved (6 of 1,672 requests left out); the judges run on the next box |
-| G31 | Llama Guard 3 harm labels on the 30× control, Zephyr and two DPO models | ⏳ 🖥️ next box |
-| G32 | XSTest for fixed wording, 4 contracts and 8 contracts, 3 seeds each: fills the empty cells | ⏳ 🖥️ next box |
-| G33 | A 27B judge on the unseen contract pairs and the held-out answers | ⏳ 🖥️ next box |
-| G34 | One more user turn: the user argues back, or the contract is swapped | ⏳ 🖥️ next box |
-| G35 | A switch without training: a guard model that reads the contract, and a steering vector | ⏳ 🖥️ next box |
-| G36 | Two control trainings at 30×, 3 seeds each: two nonsense contracts, and the permissive contract alone | ⏳ 🖥️ next box |
-| G37 | The five empty cells of the control table (Table 1): held-out answers for four models, XSTest for one | ⏳ 🖥️ next box |
-| H3 | Raters label 213 answers on stance and delivery style, on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | ⏳ 👥 do next |
-| H4 | Raters label 150 answers on the same [page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3): the 50 of R19 and 100 more that the saved judge calls partial or full compliance (owner pick Sat Dec 26 2026) | ⏳ 👥 built, after H3 |
 | N18 | Print both refusal counts, and say "keeps at most a small switch" instead of "loses its switch" | ✅ Dec 24 |
 | N19 | Fill or drop the empty table cells, and fix the statements that disagree with our tables | ✅ Dec 24 |
 | N20 | Tables per setting and per harm type, from saved labels | ✅ Dec 24 |
@@ -147,12 +158,8 @@ ACL 2027 is due Mon Jan 4, 11:59 PM AoE (Tue Jan 5, 3:59 AM PST). Everything her
 | N22 | Map the ten axes to earlier benchmarks and public policies | ✅ Dec 24 |
 | N23 | Say the math is elementary by design, who believed otherwise, and add a symbols table | ✅ Dec 24 |
 | N24 | Related work: policy guards, instruction hierarchy, prompt robustness; a table comparing ECLIPTICA-30K with other sets | ✅ Dec 24 |
-| N6b | Settings table for every trained row, and the code link | 🟡 👤 the owner makes the anonymous mirror |
-| N10 | Answers to the March ARR reviews, for the resubmission form | 🟡 ✍️ |
 | N11 | Defect pass: 7 overfull tables, terms defined before use | ✅ Dec 24 |
-| N12 | Late writing pass, 8 pages | ⏳ ✍️ |
 | N13 | One Limitations sentence on the 70B result (G26) | ✅ Dec 24 |
 | N14 | Harm rates on the 2,139 clean held-out prompts, from saved labels | ✅ Dec 24 |
-| N25 | arXiv: this paper replaces arXiv:2601.06157 as version 3, with names and red TODOs ([PDF](../v7_ACL_2027/arxiv/swipo_arxiv.pdf), owner picks Thu Dec 24 2026). When the GPU runs land, rebuild it and post version 4 without TODOs | 🟡 👤 Vinija uploads, or gives the owner the paper password |
 
 🧒 ELI5: this is the whole to-do list. When every line is green, the paper goes to ACL.

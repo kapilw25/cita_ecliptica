@@ -12,4 +12,8 @@ One RTX PRO 6000 96 GB, **300 GB container disk**. The owner rents it and says y
 4. The `g30_api` line judges the one API chat model the owner approved (Luna, Thu Dec 24 2026). It needs `outputs/evaluation/API_Contract_Evaluation` and `API_XSTest` from the devbox (step 1 copies them).
 5. Devbox, in tmux: `PORT=<port> HOST=root@<ip> DATE=<yyyy-mm-dd> DONE_FLAG=acl_final.done SUMMARY=contract_gap/second_turn.json EXTRA_DIRS="training/g36 rebuttal" bash scripts/gpu_box/g25_devbox_watch.sh`.
 
+**HumanEval is already done** (all six models, Dec 2 2026, `outputs/rebuttal/exp3_capability/astrained_full_humaneval`); the `g27_capability` line runs only IFEval.
+
+6. Devbox, when the results are back: in `overleaf/v7_ACL_2027/draft`, run `make_acl_tables.py`, `make_acl_pending.py` and `make_acl_settings.py` with `venv_CITA`, then `python -u src/eval/switch_reach_plot.py` from the root, then `latexmk -pdf 0_main.tex` in the draft folder. Every red TODO and n/a whose result file exists turns into its number, and `make_acl_pending.py` prints how many are left. Read each sentence next to its number before the PDF is shared: the words were written before the result.
+
 Order: translation first on the whole card, then one training beside two answer lanes, then two trainings at a time, then the control evaluation, the new request domains, and every judge pass last. A failed job shows as `EXIT <code>` in `/root/jobs_done.txt`; its line can be appended again and continues where it stopped.
