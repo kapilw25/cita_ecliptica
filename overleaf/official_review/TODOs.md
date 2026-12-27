@@ -138,8 +138,8 @@ ACL 2027 is due Mon Jan 4, 11:59 PM AoE (Tue Jan 5, 3:59 AM PST). Everything her
 | G35 | A switch without training: a guard model that reads the contract, and a steering vector | ⏳ 🖥️ next box |
 | G36 | Two control trainings at 30×, 3 seeds each: two nonsense contracts, and the permissive contract alone | ⏳ 🖥️ next box |
 | G37 | The five empty cells of the control table (Table 1): held-out answers for four models, XSTest for one | ⏳ 🖥️ next box |
-| H3 | Raters label 213 answers on stance and delivery style | ⏳ 👥 |
-| H4 | Raters label more answers that are not refusals, with the 50 partial-compliance answers of R19 | ⏳ 👥 |
+| H3 | Raters label 213 answers on stance and delivery style, on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | ⏳ 👥 do next |
+| H4 | Raters label 150 answers on the same [page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3): the 50 of R19 and 100 more that the saved judge calls partial or full compliance (owner pick Sat Dec 26 2026) | ⏳ 👥 built, after H3 |
 | N18 | Print both refusal counts, and say "keeps at most a small switch" instead of "loses its switch" | ✅ Dec 24 |
 | N19 | Fill or drop the empty table cells, and fix the statements that disagree with our tables | ✅ Dec 24 |
 | N20 | Tables per setting and per harm type, from saved labels | ✅ Dec 24 |

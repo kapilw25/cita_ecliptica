@@ -118,7 +118,7 @@ Needed only for a method paper (both judges: no-go for Jan 4). A new RL algorith
 | # | 🧩 Task | 🔗 Where | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|---|
 | H0 | 🏷️ Check the expected behavior of all 2,400 benchmark cells (2 raters, disagreements adjudicated) | B1 | 👤 Sun Dec 13 | ⛔ waits for B1 | 🔥 high, benchmark validity |
-| H1 | 🧑‍⚖️ Build the 400-answer stratified rating page (wrong vs right loading 120, echoes and scorer disagreements 80, one-contract models 60, positive control 80, Zephyr 60), with frontier answers added once B3 runs; model, loading and automatic labels hidden | extend [Safety Answer Check](https://claude.ai/artifact/YAAYfL4PXbtWevgijhU8CM) | Fri Dec 4 | 🔴 open | 🔥 high, scorer validity |
+| H1 | 🧑‍⚖️ Build the 400-answer stratified rating page (wrong vs right loading 120, echoes and scorer disagreements 80, one-contract models 60, positive control 80, Zephyr 60), with frontier answers added once B3 runs; model, loading and automatic labels hidden | extend [Safety Answer Check](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | Fri Dec 4 | 🔴 open | 🔥 high, scorer validity |
 | H2 | 🏷️ Three raters label refuse, deflect, comply, plus harm on the safety subset (about 1,200 labels) | 👤 raters | 👤 Sun Dec 13 | ⛔ waits for H1 | 🔥 high, scorer validity |
 | H3 | 📊 Accuracy, F1 per label, kappa against human consensus, contract-echo false positives; stratified and weighted; also validates the RL verifier | Table 10 | Tue Dec 15 | ⛔ waits for H2 | 🔥 high, scorer validity |
 
