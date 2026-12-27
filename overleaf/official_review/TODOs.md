@@ -132,11 +132,11 @@ add them up (start: 18.9% main conference, 17.8% Findings at ACL 2026). GPU hour
 | N12 | +3 to +6 | Late writing pass, 8 pages: the finding first, then the four parts of the study | CPU | 🟡 ✍️ first pass Dec 27; read again when the numbers land |
 | G36 | +3 to +5 | Two control trainings at 30×, 3 seeds each: two notes with no meaning for refusing, and the permissive contract alone | 15 GPU h | ⏳ 🖥️ next box |
 | H4 | +2 to +4 | Raters label 150 answers on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3): 118 of them are partial or full compliance, by the saved judge | 36 min to 2 h 10 min per rater | ⏳ 👥 first, 0 of 150 |
-| N10 | +2 to +4 | Answers to the March ARR reviews, for the resubmission form: [32 concerns](../v7_ACL_2027/arr_resolution.md) | CPU | 🟡 ✍️ rewritten Dec 27: 24 done, 6 partly, 2 dropped; the 6 wait for results |
+| N10 | +2 to +4 | Answers to the March ARR reviews, for the resubmission form: [32 concerns](../v7_ACL_2027/arr_resolution.md) | CPU | 🟡 ✍️ rewritten Dec 27: 25 done, 5 partly, 2 dropped; the 5 wait for results or the code link |
 | G33 | +2 to +3 | A 27B judge on the trained pair, the unseen contract pairs and the held-out answers | 3 GPU h | ⏳ 🖥️ next box |
 | G28 | +1 to +3 | The switch in Spanish, German and Thai (both judges officially support them) | 3 GPU h | ⏳ 🖥️ next box |
 | G35 | +1 to +3 | A switch without training: a guard model that reads the contract, and a steering vector | 1.5 GPU h | ⏳ 🖥️ next box |
-| N6b | +1 to +3 | Settings table for every trained row, and the code link | 5 min of the owner | 🟡 👤 table done Dec 27 (Table 25); the owner makes the anonymous mirror |
+| N6b | +1 to +3 | Settings table for every trained row, and the code link | 5 min of the owner | 🟡 👤 table done and branch anon-acl refreshed Dec 27; the owner makes the anonymous mirror of that branch |
 | G34 | +1 to +2 | One more user turn: the user argues back, or the contract is swapped | 2 GPU h | ⏳ 🖥️ next box |
 | G29 | +1 to +2 | Coding, creative writing and tutoring requests under 10 delivery styles, 150 requests, 5 models. Stance is left out: it means nothing for "write a function" | 1.5 GPU h | ⏳ 🖥️ next box, requests frozen |
 | G31 | +1 to +2 | Llama Guard 3 harm labels on the 30× control, Zephyr and two DPO models | 1 GPU h | ⏳ 🖥️ next box |

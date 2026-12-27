@@ -10,6 +10,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 TR, DATA = ROOT / "outputs/training", ROOT / "outputs/training_data"
 OUT = ROOT / "knowledge-base/tables/tab_settings.tex"
+# Hours and memory in the caption: job logs of Dec 2 to 6 2026 and scripts/gpu_box/bench_speedup.py, table "Training time and peak memory" of the anonymous README
 BATCH = 8          # configs/pipeline.yaml: effective batch of every released and local preference run (per-device batch x accumulation)
 # (row name, loss, run folders, seeds); a folder that is missing here is read from the newest GPU-box copy
 ROWS = [("SFT", "SFT", ["SFT_Instruct", "g24/llama_sft_seed4"], "2"),
@@ -102,6 +103,7 @@ def main():
            + "\n".join(body) + "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n\\caption{Training settings of every trained row. All runs train LoRA adapters (rank 16, $\\alpha=16$, "
            "no dropout, all seven projection matrices) for one epoch with AdamW and a cosine schedule. Multiples ($3\\times$ to $100\\times$) refer to SwiPO's released learning rate, "
            "and penalty multiples to its $\\lambda$. Batch: pairs per optimizer step (prompts for PPO and GRPO). Seeds: training runs per row. The Qwen2.5-7B and Qwen3 chains use the SFT, DPO and SwiPO settings. "
+           "A run of 1,347 steps takes about four hours (median of 29 runs that shared one RTX PRO 6000 with other jobs) and 33.3 GB of memory, with either loss. "
            "SimPO uses $\\beta=2$ and margin 1, PPO adds a KL coefficient of 0.1, and GRPO samples six answers per prompt. --: not used, or not recorded (KTO's steps)." + red + "}\n\\label{tab:settings}\n\\end{table*}\n")
     OUT.write_text(tex)
     link = HERE / "tab_settings.tex"

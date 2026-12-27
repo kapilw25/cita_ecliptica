@@ -6,7 +6,7 @@ Sources: the [ARR reviews](../official_review/ACL_ARR_2026_March_review.md) (AC 
 
 **Status:** ✅ done · 🟡 partly · ⚪ dropped with a reason. (red) = the draft holds a red TODO that waits for a run or a rating.
 
-**Totals:** 24 done, 6 partly, 2 dropped, 0 open.
+**Totals:** 25 done, 5 partly, 2 dropped, 0 open.
 
 ## Resolution matrix
 
@@ -24,7 +24,7 @@ Sources: the [ARR reviews](../official_review/ACL_ARR_2026_March_review.md) (AC 
 | #10 | gMno | No comparison with other safety baselines | O6 | CoSAlign-8B, a released multi-contract safety model, run through the same protocol. A guard model and a steering vector follow (red) | ✅ done | Section 6, Tables 22 and 37 |
 | #11 | shuX | The mandatory KL anchor is not shown to be uniquely necessary | O9 | The claim is withdrawn: the anchor is defined as a mean log-ratio penalty, and a sweep from 0 to 1,000 times its weight is reported | ⚪ dropped | Section 2, Table 43 |
 | #12 | shuX | Standard capabilities (MMLU, GSM8K, HumanEval) are not evaluated | O24 | MMLU, GSM8K and HumanEval on every item for six checkpoints, with intervals. IFEval follows (red) | ✅ done | Table 40 |
-| #13 | KpHA | Extra training data and compute against DPO are not reported | O26 | Learning rate, batch, steps and seeds of every trained row: SwiPO uses DPO's pairs and its number of steps. Wall time is not measured | 🟡 partly | Table 25 |
+| #13 | KpHA | Extra training data and compute against DPO are not reported | O26 | Learning rate, batch, steps and seeds of every trained row: SwiPO uses DPO's pairs and its number of steps, with measured hours and memory | ✅ done | Table 25 |
 | #14 | KpHA | Figure 1 failure cases of DPO, PPO and GRPO look like alignment failures | O7, O42 | The framing is gone: Figure 1 now shows one model loaded two ways, and the PPO adapters are said to apply a zero weight update | ✅ done | Figure 1, Section 5 |
 | #15 | AC, gMno, shuX | The paper overstates its algorithmic novelty | O7, O35 | No method is sold. Related work credits CoSA and XSTest for transfer and over-refusal, and the paper says its algebra is elementary by design | ✅ done | Sections 1 and 2, Related Work, Table 15 |
 | #16 | shuX | Theory overstated: the gradient analysis follows standard DPO and is not method specific | O9, O11 | Riemannian and KL claims dropped. The propositions say what a contract-wise loss can and cannot teach, and the predictions are tested on trained models | ✅ done | Section 2, Tables 45, 46 and 33 |
