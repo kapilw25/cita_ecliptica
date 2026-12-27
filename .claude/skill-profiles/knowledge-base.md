@@ -25,7 +25,6 @@ lines in both PDFs, pages unchanged (4 and 10).
     "cd overleaf/v6_AAAI27_workshops && ../../venv_CITA/bin/python make_numbers.py",
     "cd overleaf/v7_ACL_2027/draft && ../../../venv_CITA/bin/python make_acl_tables.py",
     "cd overleaf/v7_ACL_2027/draft && ../../../venv_CITA/bin/python make_acl_pending.py",
-    "cd overleaf/v6_AAAI27_workshops && ../../venv_CITA/bin/python make_robust_tables.py",
     "python3 knowledge-base/kb_tex_pdf.py",
     "python3 knowledge-base/kb_lists.py"
   ],
@@ -142,7 +141,7 @@ lines in both PDFs, pages unchanged (4 and 10).
       "folder": "overleaf/v7_ACL_2027/draft",
       "pdf": "0_main.pdf",
       "log": "0_main.log",
-      "build": "cd overleaf/v7_ACL_2027/draft && latexmk -pdf -interaction=nonstopmode -silent 0_main.tex"
+      "build": "bash overleaf/v7_ACL_2027/draft/build.sh"
     },
     {
       "name": "MATH4AI",

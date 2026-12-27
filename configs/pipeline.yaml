@@ -536,7 +536,7 @@ switch_reach_plot:
   stem: v13_switch_reach
   dpi: 300
   font_size: 14
-  figsize: [13.0, 4.6]                   # full text width
+  figsize: [13.0, 3.3]                   # full text width of the body
   ylim: [-0.16, 0.78]
   dodge: 0.26
   seed_dodge: 0.085

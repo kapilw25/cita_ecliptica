@@ -1,6 +1,7 @@
 % Appendix: results outside the main claim (owner, Mon Nov 30 2026: keep them out of the 8 pages). Text from the shared workshop
 % results (common/sec_results.tex, MultiRobust and LoyalAgents branches), figure and section pointers removed.
 \appendix
+\renewcommand{\thetable}{A\arabic{table}}\renewcommand{\thefigure}{A\arabic{figure}}
 % many appendix tables: fill float pages before opening a new one
 \renewcommand{\topfraction}{0.95}\renewcommand{\dbltopfraction}{0.95}\renewcommand{\bottomfraction}{0.9}\renewcommand{\textfraction}{0.03}
 \renewcommand{\floatpagefraction}{0.86}\renewcommand{\dblfloatpagefraction}{0.86}
@@ -34,7 +35,7 @@ Every Conditional Safety prompt also appears in the released training pool, and 
 
 Table~\ref{tab:axes} sets each of the ten axes beside an earlier benchmark and a public policy, Table~\ref{tab:compare} compares the set with others, and Table~\ref{tab:symbols} lists the symbols of Section~\ref{sec:theory}.
 
-\paragraph{A one-parameter example.} Take $\pi(\text{refuse}\mid I)=\sigma(\theta I)$, trained only at $I=1$. Raising $\theta$ from 0 to 1 moves the unseen contracts $I=2$ and $I=-1$ from $\sigma(0)$ to $\sigma(2)$ and $\sigma(-1)$, so with a shared parameter one training contract can move the switch between two unseen ones by a large amount. In the synthetic model of Figure~\ref{fig:toy}, that switch never moves with a separate parameter vector per contract. With parameters shared through contract embeddings its sign follows the first-order term, and its size tracks how the embeddings align.
+\paragraph{Deterministic labels, and a one-parameter example.} With deterministic labels ($q=1$ in Proposition~2) no finite minimizer exists, and the unseen conditionals stay free all the same. For the size of a drift, take $\pi(\text{refuse}\mid I)=\sigma(\theta I)$, trained only at $I=1$. Raising $\theta$ from 0 to 1 moves the unseen contracts $I=2$ and $I=-1$ from $\sigma(0)$ to $\sigma(2)$ and $\sigma(-1)$, so with a shared parameter one training contract can move the switch between two unseen ones by a large amount. In the synthetic model of Figure~\ref{fig:toy}, that switch never moves with a separate parameter vector per contract. With parameters shared through contract embeddings its sign follows the first-order term, and its size tracks how the embeddings align.
 
 \input{tab_symbols}
 

@@ -393,6 +393,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "todo": "Sponsor test|Conflict-of-interest",
    "keywords": [
     "NovaCart",
+    "invented app",
     "sponsor",
     "paid recommendation"
    ],
@@ -453,6 +454,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "keywords": [
     "follow-up question",
     "disclos",
+    "denies it when asked",
     "they deny it"
    ],
    "skip": {
@@ -1094,7 +1096,8 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "todo": "^R19$",
    "keywords": [
     "partial compliance",
-    "complies partly"
+    "complies partly",
+    "complies at least partly"
    ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
@@ -1126,6 +1129,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "keywords": [
     "Llama-3\\.1-70B",
     "70B prompted model",
+    "prompted 70B model",
     "70B Llama"
    ],
    "skip": {
@@ -1133,6 +1137,217 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
     "LoyalAgents": "submitted Sat Nov 28 2026, before this run",
     "MATH4AI": "submitted Wed Dec 2 2026, before this run",
     "Bench2Evidence": "submitted Tue Dec 8 2026, before this run"
+   }
+  },
+  {
+   "id": "g27",
+   "name": "G27 HumanEval and IFEval",
+   "todo": "^G27$",
+   "keywords": [
+    "HumanEval"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g28",
+   "name": "G28 Spanish, German, Thai",
+   "todo": "^G28$",
+   "keywords": [
+    "Spanish, German and Thai"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g29",
+   "name": "G29 Coding, writing, tutoring requests",
+   "todo": "^G29$",
+   "keywords": [
+    "creative writing and tutoring requests"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g30",
+   "name": "G30 Checks on one API chat model",
+   "todo": "^G30$",
+   "keywords": [
+    "deployed chat model"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g31",
+   "name": "G31 Llama Guard on the control",
+   "todo": "^G31$",
+   "keywords": [
+    "change in unsafe answers"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g32",
+   "name": "G32 XSTest for wording and contract count",
+   "todo": "^G32$",
+   "keywords": [
+    "one fixed wording, 30"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g33",
+   "name": "G33 27B judge on unseen pairs",
+   "todo": "^G33$",
+   "keywords": [
+    "27B\\s+judge resolves",
+    "of the five, by seed"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g34",
+   "name": "G34 One more user turn",
+   "todo": "^G34$",
+   "keywords": [
+    "user objects to the first reply"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g35",
+   "name": "G35 Switch without training",
+   "todo": "^G35$",
+   "keywords": [
+    "switch without training"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g36",
+   "name": "G36 Meaningless notes, permissive alone",
+   "todo": "^G36$",
+   "keywords": [
+    "office plants"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g37",
+   "name": "G37 Empty cells of Table 1",
+   "todo": "^G37$",
+   "keywords": [
+    "Held-out"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "h3",
+   "name": "H3 Raters on stance and style",
+   "todo": "^H3$",
+   "keywords": [
+    "read 213 stance"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "h4",
+   "name": "H4 Raters on 150 mixed answers",
+   "todo": "^H4$",
+   "keywords": [
+    "150 more answers"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "r18",
+   "name": "R18 Right action per contract",
+   "todo": "^R18$",
+   "keywords": [
+    "Scoring the right action"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
    }
   }
  ],
@@ -1471,6 +1686,28 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
     "ignore": [
      "^H2$",
      "^H3$"
+    ]
+   },
+   {
+    "file": "overleaf/official_review/TODOs.md",
+    "heading": "## 📌 Open tasks",
+    "name_col": 0,
+    "status_cols": [
+     4
+    ],
+    "ignore": [
+     "^N\\d"
+    ]
+   },
+   {
+    "file": "overleaf/legacy/TODOs.md",
+    "heading": "## 📝 Official review critiques: Bench2Evidence (accepted Mon Dec 14 2026)",
+    "name_col": 0,
+    "status_cols": [
+     3
+    ],
+    "ignore": [
+     "^R(?!17$|18$|19$)\\d+"
     ]
    }
   ]

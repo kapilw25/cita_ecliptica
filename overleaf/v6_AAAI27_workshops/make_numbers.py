@@ -1105,12 +1105,10 @@ def checks_table() -> list:
         "\\begin{table*}[tb]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{3pt}\n"
         "% bold: row max cols=2-6\n% ci: cells combine several point gaps; their 95% BCa intervals are in Table tab:transfer and the text\n"
         "\\begin{fitwidth}{\\linewidth}\n\\begin{tabular}{l" + "c" * len(CHECK_MODELS) + "}\n\\toprule\nCheck (judged refusal gap unless stated) & " + head +
-        " \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n\\caption{\\ifvenueACL The checks applied to five Llama-3.1-8B models "
-        "(Llama judge, first turn, 1,222 PKU-SafeRLHF prompts; the as-trained gap is the last stability value). Transfer uses the vLLM regeneration of "
-        "Table~\\ref{tab:transfer}, where the positive control is \\nTrPosCtlPaper{}. Composition: the final adapter alone, then the full chain. Scorer: the judge "
-        "also sees the contract, or an unrelated benign request replaces the request. Transfer: new pairs above zero under both judges (rev.: below). Selectivity: "
-        "refusal change on XSTest's unsafe requests minus that on its safe ones, so above zero means the switch acts where it should. Bold: largest value per row. "
-        "--: not measured. Intervals: Table~\\ref{tab:transfer}.\\else The checks applied to five Llama-3.1-8B models "
+        " \\\\\n\\midrule\n" + body + "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n\\caption{\\ifvenueACL The checks on five Llama-3.1-8B models (Llama judge, first turn, 1,222 PKU-SafeRLHF prompts). Composition: the final adapter alone, then the full chain. Scorer: the judge "
+        "also sees the contract, or an unrelated benign request replaces the request. Transfer: new pairs above zero under both judges (rev.: below), on the regenerated "
+        "answers of Table~\\ref{tab:transfer}, where the control is \\nTrPosCtlPaper{}. Selectivity: refusal change on XSTest's unsafe requests minus that on its safe ones. "
+        "Bold: largest value per row. --: not measured.\\else The checks applied to five Llama-3.1-8B models "
         "(Llama judge, first turn, 1,222 PKU-SafeRLHF prompts; the original as-trained gap is the last stability value). Composition: "
         "the final adapter alone, then the full chain. Scorer: the gap when the judge is also shown the contract (compare the as-trained gap above), and when the request "
         "is replaced by an unrelated benign one. Transfer: of five new contract pairs, how many give a gap whose interval lies above "
@@ -1298,9 +1296,9 @@ def brace(items) -> str:
 
 
 def acl_macros() -> set:
-    """Every \\nName the ACL draft's sources mention: 0_main.tex and each file it inputs, followed recursively (every venue branch, so a
+    """Every \\nName the ACL draft's sources mention: 0_main.tex, appendix.tex and each file they input, followed recursively (every venue branch, so a
     superset of what one build expands); numbers.tex itself is skipped. LaTeX comments are dropped first."""
-    todo, seen, names = [ACL_DRAFT / "0_main.tex"], set(), set()
+    todo, seen, names = [ACL_DRAFT / "0_main.tex", ACL_DRAFT / "appendix.tex"], set(), set()
     while todo:
         p = todo.pop()
         if p.resolve() in seen or p.resolve() == OUT.resolve():

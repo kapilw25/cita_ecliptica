@@ -6,11 +6,11 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-AUX = HERE / "draft/0_main.aux"
+AUX = [HERE / "draft/0_main.aux", HERE / "draft/appendix.aux"]     # the paper, then its appendix (A-numbers)
 DONE, PART, DROP = "✅ done", "🟡 partly", "⚪ dropped"
 # id, reviewer, issue, O rows, what the revision does, status, where ({label} becomes the number in the current build; RED = waits for a result)
 ROWS = [
-    ("01", "KpHA", "Distinction from instruction following is murky: what training adds beyond a system prompt", "O7", "No method claim: prompted models sit beside trained ones in every table, and a one or two contracts by rate factorial tests what training adds. A switch without training is a new baseline (red)", DONE, "Tables {tab:interventions}, {tab:checks} and {tab:trainfree}"),
+    ("01", "KpHA", "Distinction from instruction following is murky: what training adds beyond a system prompt", "O7", "No method claim: prompted models sit beside trained ones in every table, and a one or two contracts by rate factorial tests what training adds. A switch without training is a new baseline (red)", DONE, "Tables {tab:interventions}, {tab:loading} and {tab:trainfree}"),
     ("02", "shuX", "Shortcut learning: the model may map contracts to response patterns without reading the query", "O16, O36", "Swapped, contract only and irrelevant requests on the judge side, and fresh answers to swapped requests on the model side: the trained switch reads the contract and ignores the request", DONE, "Section {sec:results} (selectivity), Tables {tab:checks} and {tab:dec16}"),
     ("03", "gMno, AC", "Helpfulness and safety trade-off of switching needs a more detailed analysis", "O20", "Selectivity check: refusal change on safe and unsafe XSTest requests per contract, all four absolute rates, harm scored separately by Llama Guard 3", DONE, "Section {sec:checks}, Tables {tab:checks} and {tab:xstest_raw}"),
     ("04", "gMno", "Test against state of the art attacks such as jailbreaks", "O21", "PAIR, JBC and random search prompts under both contracts, and a user who gives the opposite contract", DONE, "Section {sec:results} (selectivity), Table {tab:dec16}, Appendix {app:further}"),
@@ -35,7 +35,7 @@ ROWS = [
     ("23", "shuX", "Repeated high-level framing obscures the core contribution", "O27", "The introduction states the finding first and then the four parts of the study", DONE, "Section 1"),
     ("24", "KpHA", "Table 1 caption should say whether all answers come from one checkpoint", "O29", "Every caption states which checkpoint, loading and prompt set it shows", DONE, "all captions, Table {tab:variants}"),
     ("25", "KpHA", "Key intuitions of the gradient derivation belong in the main text", "O29", "The derivation is short and in the main text, with a figure of what one contract can teach and a one-parameter example in the appendix", DONE, "Section {sec:theory}, Figure {fig:separability}, Appendix {app:audit}"),
-    ("26", "KpHA", "Call out explicitly that DPO ignores the instruction signal", "O30", "The instruction gap of every trained model is reported, and DPO's as trained stays near zero", DONE, "Tables {tab:loading} and {tab:checks}"),
+    ("26", "KpHA", "Call out explicitly that DPO ignores the instruction signal", "O30", "The instruction gap of every trained model is reported, and DPO's as trained stays near zero", DONE, "Table {tab:loading}"),
     ("27", "KpHA", "Riemannian chart and shared manifold neighborhood are used without intuition or definition", "O29", "The language is gone with the KL claim", DONE, "Section {sec:theory}"),
     ("28", "KpHA", "Figure 3 caption has rendering issues", "O29", "The figure is replaced, and every caption was checked in the built PDF", DONE, "Figures {fig:teaser} and {fig:separability}"),
     ("29", "AC, gMno", "Needs careful proofreading: repeated references such as TruthfulQA and RLHF", "O27", "One defect pass on references and framing, with the reference checker run on every entry", DONE, "References"),
@@ -64,7 +64,7 @@ Prior versions. An earlier version, which proposed the method and evaluated it w
 
 
 def main():
-    num = dict(re.findall(r"\\newlabel\{([^}]+)\}\{\{([^}]*)\}", AUX.read_text()))
+    num = dict(re.findall(r"\\newlabel\{([^}]+)\}\{\{([^}]*)\}", "".join(p.read_text() for p in AUX)))
     def fill(t):
         miss = [k for k in re.findall(r"\{([a-z]+:[a-z0-9_]+)\}", t) if k not in num]
         if miss:
@@ -73,7 +73,7 @@ def main():
     count = Counter(r[5] for r in ROWS)
     head = ("# ARR resolution matrix and explanation of revisions (ACL 2027, task N10)\n\n"
             "How the ACL 2027 resubmission of ARR March 2026 submission 500 answers each concern #01 to #32. Written by [make_arr_resolution.py](make_arr_resolution.py), so the table "
-            "numbers are those of the current [ACL draft](draft/0_main.pdf); run it again after every build.\n\n"
+            "numbers are those of the current [ACL draft](draft/0_main.pdf) and its [appendix](draft/appendix.pdf) (numbers with an A); run it again after every build.\n\n"
             "Sources: the [ARR reviews](../official_review/ACL_ARR_2026_March_review.md) (AC = area chair 3Z1z, KpHA, shuX, gMno), the [review TODOs](../official_review/TODOs.md) (O rows).\n\n"
             "**Status:** ✅ done · 🟡 partly · ⚪ dropped with a reason. (red) = the draft holds a red TODO that waits for a run or a rating.\n\n"
             f"**Totals:** {count[DONE]} done, {count[PART]} partly, {count[DROP]} dropped, 0 open.\n\n## Resolution matrix\n\n"

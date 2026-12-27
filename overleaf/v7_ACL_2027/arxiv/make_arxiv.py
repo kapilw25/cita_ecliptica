@@ -77,6 +77,11 @@ def collect(name, done):
     path = next((p for p in (HERE / name, DRAFT / name, COMMON / name) if p.exists()), None)
     if path is None: raise SystemExit(f"{name} not found")
     text = strip_comments(path.read_text(encoding="utf-8"))
+    if name == "0_main.tex":       # arXiv wants one PDF: the appendix, a file of its own in the ACL draft, goes behind the references
+        app = strip_comments((DRAFT / "appendix.tex").read_text(encoding="utf-8"))
+        app = app[app.index(r"\input{app_further}"):app.rindex(r"\FloatBarrier")]
+        text = re.sub(r"\\usepackage\{xr-hyper\}%?\n|\\externaldocument\[\]\[nolink\]\{xr_appendix\}\n", "", text)
+        text = text.replace(r"\end{document}", app + "\n" + r"\end{document}")
     text = re.sub(r"\\newif\\if(\w+)[^\n]*\n", lambda m: "" if m.group(1) in SWITCH else m.group(0), text)
     text = re.sub(r"\\(" + "|".join(SWITCH) + r")(true|false)\s*\n", "", resolve(text)).replace("../common/", "")
     for old, new, n in EDITS.get(name, []):

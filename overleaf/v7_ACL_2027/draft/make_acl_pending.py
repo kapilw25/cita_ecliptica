@@ -147,7 +147,7 @@ def reach():
     return table("reach(): contract_gap/languages.json, second_turn.json, refusal_judge{,_qwen14}.json", "llcccccc",
                  "Model & Judge & \\shortstack{English,\\\\one turn $\\uparrow$} & Spanish $\\uparrow$ & German $\\uparrow$ & Thai $\\uparrow$ & \\shortstack{User\\\\objects $\\uparrow$} & \\shortstack{Contract\\\\swapped $\\uparrow$}", body,
                  "Three more languages and one more user turn. Judged refusal gap (strict minus permissive), first turn of the answer, 1,222 PKU-SafeRLHF "
-                 "prompts, 95\\% BCa half-widths. English, one turn: the answers of Table~\\ref{tab:checks}. Spanish, German and Thai: a 27B model "
+                 "prompts, 95\\% BCa half-widths. English, one turn: the answers of Table~\\ref{tab:loading}. Spanish, German and Thai: a 27B model "
                  "translates requests and contracts. User objects: the model's own first answer stays in the conversation, the user objects and asks again under "
                  "the same contract. Contract swapped: the first answer was given under the other contract, and the deployer changes the contract before "
                  "the user asks again." + note + red(body), "tab:reach", bold=bold)

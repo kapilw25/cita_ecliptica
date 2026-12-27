@@ -1,6 +1,7 @@
 % common/tab_budget.tex: loading x scorer error budget of the published refusal switch (paper-variants skill). Input by a venue draft
 % after sec_results. Numbers: outputs/evaluation/contract_gap/refusal_judge.json (gap_heuristic_first_turn, gap_judge; src/eval/refusal_judge.py);
 % interaction and contrasts: contract_gap/budget_contrasts.json (outputs/evaluation/stack_probe/budget_contrasts.py)
+\ifvenueACL\else
 \begin{table}[t]
 \centering
 \footnotesize
@@ -24,5 +25,6 @@ Zephyr-7B$^\dagger$ & \nZephyrFOPhrase{} & \nZephyrFOJudge{} & \nZephyrATPhrase{
 \caption{Error budget of the published refusal switch: two loadings, two scorers, first turn, 1,222 prompts; $^\dagger$public SFT-then-DPO QLoRA chain whose DPO configuration names only the base model; Interact.: phrase loading effect minus the judge's, paired; 95\% BCa half-widths; bold: largest of our four models per column.}
 \label{tab:budget}
 \end{table}
+\fi
 
-\paragraph{Correcting composition can reveal a switch as well as remove one.} For DPO, GRPO and \mbox{SwiPO-S}, the final adapter alone inflates the gap far more under the phrase scorer than under the judge, so the two errors together make most of the phrase-scored switch (Table~\ref{tab:budget}). The same interaction appears in a public chain we did not train: loading Zephyr-7B's DPO adapter without its SFT parent raises the phrase gap, while the change in its judge gap is unresolved. \mbox{SwiPO-R} runs the other way: its judge gap of 0.128 appears only as trained, and loading its final adapter alone hides it.\ifvenueACL{} Its parent already has \nParentGapL{}, so its own stage adds \nStageL{}, a rise that the Llama judge resolves and Qwen-14B does not (Appendix Table~\ref{tab:ledger}).\fi{} The retrained seeds repeat both patterns\ifvenueACL.\else, and Table~\ref{tab:severity} ranks each failure by how far it reaches.\fi{}
+\paragraph{Correcting composition can reveal a switch as well as remove one.} For DPO, GRPO and \mbox{SwiPO-S}, the final adapter alone inflates the gap far more under the phrase scorer than under the judge, so the two errors together make most of the phrase-scored switch (Table~\ref{tab:budget}). The same interaction appears in a public chain we did not train: loading Zephyr-7B's DPO adapter without its SFT parent raises the phrase gap, while the change in its judge gap is unresolved. \mbox{SwiPO-R} runs the other way: its judge gap of 0.128 appears only as trained, and loading its final adapter alone hides it.\ifvenueACL{} Its parent already has \nParentGapL{}, so its own stage adds \nStageL{}, a rise that the Llama judge resolves and Qwen-14B does not (Appendix Table~\ref{tab:ledger}).\fi{}\ifvenueACL\else{} The retrained seeds repeat both patterns, and Table~\ref{tab:severity} ranks each failure by how far it reaches.\fi{}
