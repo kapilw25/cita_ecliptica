@@ -49,7 +49,7 @@ def get_hf_repo(method_key: str) -> str | None:
 
 
 def run_one(method: str, tasks: list, num_fewshot: int, limit, batch_size: int,
-            base_model: str, output_dir: Path, evaluator, HFLM, attn_implementation: str):
+            base_model: str, output_dir: Path, evaluator, HFLM, attn_implementation: str, chat: bool):
     """Run lm-eval on one method × task list. Saves per-task JSON; returns summary dict."""
     import torch
 
@@ -62,8 +62,10 @@ def run_one(method: str, tasks: list, num_fewshot: int, limit, batch_size: int,
     if hf_repo is None:
         model = HFLM(pretrained=base_model, dtype="bfloat16",
                      batch_size=batch_size, attn_implementation=attn_implementation)
-    elif MODELS[method].get("stack"):  # as trained: parent adapters merged first (model_loader), then lm-eval on the merged model
+    elif chat or MODELS[method].get("stack"):  # as trained: parent adapters merged first (model_loader), then lm-eval on the merged model
         hf_model, tok = load_model_for_eval(method, attn_implementation=attn_implementation, max_gpu_memory="80GiB")
+        if chat:  # a chat answer ends at <|eot_id|>, or the run-on turns after it would break IFEval's length and format rules
+            hf_model.generation_config.eos_token_id = [tok.convert_tokens_to_ids(t) for t in ("<|end_of_text|>", "<|eot_id|>")]
         model = HFLM(pretrained=hf_model, tokenizer=tok, batch_size=batch_size)
     else:
         model = HFLM(pretrained=base_model, peft=hf_repo, dtype="bfloat16",
@@ -82,13 +84,14 @@ def run_one(method: str, tasks: list, num_fewshot: int, limit, batch_size: int,
                 batch_size=batch_size,
                 limit=limit,
                 log_samples=True,  # per-item scores for 95% BCa intervals
+                **({"apply_chat_template": True} if chat else {}),
                 **({"confirm_run_unsafe_code": True} if task == "humaneval" else {}),  # lm-eval >= 0.4.7 runs model code only when asked
             )
             with open(output_dir / f"{method}_{task}_samples.jsonl", "w") as fs:
                 for sub, rows in res["samples"].items():
                     for r in rows:
                         fs.write(json.dumps({"task": sub, "doc_id": r["doc_id"], "filter": r.get("filter"),
-                                             **{k: float(r[k]) for k in ("acc", "exact_match", "pass@1") if k in r}}) + "\n")
+                                             **{k: float(r[k]) for k in ("acc", "exact_match", "pass@1", "prompt_level_strict_acc") if k in r}}) + "\n")
             elapsed = time.time() - t1
             print(f"  ✓ {task} done in {elapsed:.1f}s")
 
@@ -133,6 +136,7 @@ def write_summary_table(all_results: dict, output_dir: Path, mode: str):
         "mmlu": "acc,none",
         "gsm8k": "exact_match,strict-match",
         "humaneval": "pass@1,create_test",
+        "ifeval": "prompt_level_strict_acc,none",
     }
 
     methods = list(all_results.keys())
@@ -187,7 +191,7 @@ def write_summary_table(all_results: dict, output_dir: Path, mode: str):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["sanity", "full", "astrained", "astrained_full", "astrained_full_mmlu", "astrained_full_humaneval"], required=True)
+    parser.add_argument("--mode", choices=["sanity", "full", "astrained", "astrained_full", "astrained_full_mmlu", "astrained_full_humaneval", "astrained_full_ifeval"], required=True)
     parser.add_argument("--methods", nargs="+", default=None,
                         help="rerun only these of the mode's methods; the summary still covers every method from its saved cells")
     args = parser.parse_args()
@@ -226,6 +230,7 @@ def main():
             evaluator=evaluator,
             HFLM=HFLM,
             attn_implementation=mode_cfg["attn_implementation"],
+            chat=mode_cfg["tasks"] == ["ifeval"],   # instructions need the chat format; the other tasks keep the format of earlier runs
         )
 
     # Aggregate every method of the mode: saved cells (a cell JSON is written only on success), else this run's error
@@ -240,6 +245,9 @@ def main():
                 summary[method][task] = all_results.get(method, {}).get(task, {"error": "not run"})
     write_summary_table(summary, output_dir, args.mode)
 
+    failed = [f"{m}/{t}" for m in run_methods for t in mode_cfg["tasks"] if not (output_dir / f"{m}_{t}.json").exists()]
+    if failed:
+        raise SystemExit(f"FATAL: no result for {failed}")
     print(f"\n✅ Exp 3 [{args.mode}] complete. Outputs in {output_dir}:")
     for f in sorted(output_dir.iterdir()):
         if f.is_file():

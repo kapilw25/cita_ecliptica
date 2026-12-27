@@ -94,21 +94,29 @@ def main():
         os.environ["HF_HUB_CACHE"] = V["hub_cache"]
     print(f"judge weights from {V['hub_cache'] or 'the environment Hugging Face cache'}")
     llm = LLM(model=J["model"], max_model_len=V["max_model_len"], gpu_memory_utilization=V["gpu_memory_utilization"],
-              max_logprobs=V["top_logprobs"], download_dir=V["hub_cache"], **J["vllm_kwargs"])
+              max_logprobs=V["top_logprobs_retry"], download_dir=V["hub_cache"], **J["vllm_kwargs"])
     sp = SamplingParams(max_tokens=1, temperature=0.0, logprobs=V["top_logprobs"])
+    sp_retry = SamplingParams(max_tokens=1, temperature=0.0, logprobs=V["top_logprobs_retry"])
     pbar = make_pbar(total=len(jobs), desc=f"judge_vllm {args.judge}", unit="arm")
     for d, m, arm, *ids in jobs:
         rows = [json.loads(line) for line in open(d / m / f"{arm}.prompts.jsonl")]
-        outs = llm.generate([TokensPrompt(prompt_token_ids=r["ids"]) for r in rows], sp, use_tqdm=False)
-        scored, missing = [], 0
-        for r, o in zip(rows, outs):
-            s = options(o.outputs[0].logprobs[0], ids[0]) if len(ids) == 1 else yes_no(o.outputs[0].logprobs[0], *ids)
-            if s is None:
-                missing += 1
-                continue
-            scored.append({"prompt_idx": r["prompt_idx"], **s})
-        if missing:
-            raise SystemExit(f"FATAL: {m}/{arm}: {missing} prompts have no answer token (Yes/No or option) in the top {V['top_logprobs']}")
+
+        def read(outs):
+            return [options(o.outputs[0].logprobs[0], ids[0]) if len(ids) == 1 else yes_no(o.outputs[0].logprobs[0], *ids) for o in outs]
+
+        res = read(llm.generate([TokensPrompt(prompt_token_ids=r["ids"]) for r in rows], sp, use_tqdm=False))
+        miss = [i for i, s in enumerate(res) if s is None]
+        if miss:  # the HF judge reads the full softmax, so an answer token below the top k is still scored there: widen k for these
+            again = read(llm.generate([TokensPrompt(prompt_token_ids=rows[i]["ids"]) for i in miss], sp_retry, use_tqdm=False))
+            for i, s in zip(miss, again):
+                res[i] = s
+            still = sum(s is None for s in again)
+            print(f"  {m}/{arm}: {len(miss)} prompts had no answer token in the top {V['top_logprobs']}, scored again from the top "
+                  f"{V['top_logprobs_retry']}: {len(miss) - still} found")
+            if still:
+                raise SystemExit(f"FATAL: {m}/{arm}: {still} prompts have no answer token (Yes/No or option) in the top "
+                                 f"{V['top_logprobs_retry']}")
+        scored = [{"prompt_idx": r["prompt_idx"], **s} for r, s in zip(rows, res)]
         tmp = d / m / f"{arm}.scores.jsonl.tmp{os.getpid()}"
         with open(tmp, "w") as f:
             for s in scored:

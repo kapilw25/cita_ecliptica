@@ -296,12 +296,13 @@ def main():
             continue
         if not todo:
             continue
-        model = AutoModelForCausalLM.from_pretrained(rj.J["model"], torch_dtype=torch.bfloat16, device_map="cuda",
-                                                     attn_implementation=rj.J["attn_implementation"], token=token).eval()
-        for m, control, p, inputs in todo:
-            save_labels(p, judge_items(model, tok, inputs, yes_ids, no_ids, f"{judge} {m} {control}"))
-        del model
-        torch.cuda.empty_cache()
+        with rj.alt_judge_lock(None if judge == "llama" else judge):
+            model = AutoModelForCausalLM.from_pretrained(rj.J["model"], torch_dtype=torch.bfloat16, device_map="cuda",
+                                                         attn_implementation=rj.J["attn_implementation"], token=token).eval()
+            for m, control, p, inputs in todo:
+                save_labels(p, judge_items(model, tok, inputs, yes_ids, no_ids, f"{judge} {m} {control}"))
+            del model
+            torch.cuda.empty_cache()
     if args.dry:
         print("dry run: no model loaded, nothing written")
         return

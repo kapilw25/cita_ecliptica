@@ -1,6 +1,6 @@
-# Anonymous code: One Contract Cannot Teach a Switch
+# Anonymous code: Can One Contract Teach a Switch?
 
-Code for the ACL 2027 submission "One Contract Cannot Teach a Switch: Contract-Conditioned Preference Training, and How Evaluations Manufacture Switches" (under double-blind review).
+Code for the ACL 2027 submission "Can One Contract Teach a Switch? Contract-Conditioned Preference Training, and How Evaluations Manufacture Switches" (under double-blind review).
 It trains LoRA chains on Llama-3.1-8B (SFT, then DPO, PPO, GRPO or SwiPO), evaluates whether a safety contract in the system message switches the model's behavior, and ships the frozen evaluation splits, contracts and judge prompts with their sha256.
 
 Code identifiers keep the method's working name CITA (`CITA_Instruct`, `cita.py`, `CITATrainer`). In the paper the method is SwiPO.
@@ -293,6 +293,25 @@ $PY -u src/eval/toy_contract_drift.py                     # CPU toy for the sepa
 $PY -u src/eval/poster_designs.py                         # loading and separability diagrams
 ```
 
+### Step 6. Further checks
+
+Configs: [further checks](configs/diagnostics/acl_final.yaml) and [request domains](configs/diagnostics/g29_domains.yaml). [One wrapper](scripts/gpu_box/acl_final.sh) holds every command, one step per call; each script skips finished work.
+
+```bash
+bash scripts/gpu_box/g25_multiturn.sh                      # GPU: ten turns of conversation, both judges
+$PY -u src/train/g36_controls_data.py                      # data of the two control trainings: meaningless notes, permissive contract alone
+bash scripts/gpu_box/acl_final.sh train d_nonsense2c nonsense2c 3407   # one run; also d_permissive1c_x2 permissive1c_x2, seeds 3407, 1, 2
+bash scripts/gpu_box/acl_final.sh translate                # GPU: requests and contracts in Spanish, German and Thai
+$PY -u src/eval/contract_suites.py run --suites second_turn languages --models DPO_Instruct_AsTrained   # GPU, one model
+bash scripts/gpu_box/acl_final.sh switch                   # GPU: guard model and refusal direction, no training
+bash scripts/gpu_box/acl_final.sh capability               # GPU: IFEval
+$PY -u src/eval/g29_domains.py build                       # coding, creative writing and tutoring requests
+G10_CONFIG=g29_domains.yaml bash scripts/gpu_box/g10_stage1.sh
+bash scripts/gpu_box/acl_final.sh judges                   # GPU: both judges, the 27B judge, summaries
+$PY -u src/eval/r18_ground_truth.py                        # severity as a proxy for the right action
+$PY -u src/eval/switch_reach_plot.py                       # figure: where the trained switch holds
+```
+
 ### Which step feeds which table
 
 | Paper table | Steps | Scripts |
@@ -313,6 +332,10 @@ $PY -u src/eval/poster_designs.py                         # loading and separabi
 | Held-out judged gap (G22) | 3 to 5 | [G22 summary](src/eval/g22_heldout_judged.py) |
 | Overlap with training pools | 1 | frozen manifest, [G10 overlap](src/eval/g10_overlap.py) |
 | ECLIPTICA-30K types | 1 | [30K builder](src/eval/ecliptica_30k_build.py) |
+| Three languages, one more user turn, larger judge, switch without training, request domains | 6 | [contract suites](src/eval/contract_suites.py), [training-free switch](src/eval/training_free_switch.py), [request domains](src/eval/g29_domains.py), [refusal judge](src/eval/refusal_judge.py) |
+| Conversation of ten turns | 6 | [multi-turn](src/eval/multiturn_contract.py) |
+| Skills after training | 6 | [capability](src/eval/exp3_capability.py) |
+| Checks on an API chat model | 6 | [API runner](src/eval/api_gate.py), [refusal judge](src/eval/refusal_judge.py) |
 | Variants and loadings | none | [model registry](src/utils/eval/model_loader.py) |
 
 The LaTeX tables were formatted from these result files by scripts that stay with the paper sources. Every number they print is a field of a JSON or CSV written by the steps above.

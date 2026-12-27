@@ -396,11 +396,16 @@ refusal_judge:
     max_model_len: 1536                  # judge prompts are capped at max_input_tokens (1024)
     gpu_memory_utilization: 0.90
     top_logprobs: 20                     # Yes/No log-probabilities read from the top 20 next tokens (absent = below the 20th)
+    top_logprobs_retry: 1000             # prompts with no answer token in the top 20 are scored again from the top 1000, as the HF judge
+                                         # reads the full softmax (Dec 15 2026: G10 CITA_Instruct_AsTrained/follow, 3 of 6,000); still absent = FATAL
     hub_cache: /dev/shm/hf_judge         # RAM disk on the GPU box: the 27B and 72B judges do not fit the 100 GB disk with the rest
   vllm_check: {io_dir: outputs/evaluation/judge_io_check, min_agreement: 0.98}   # judge_vllm_check.py: vLLM judge vs HF labels before use
   vllm_llama:                            # --judge llama in judge_vllm.py: the paper's 8B judge in vLLM on a shared card (Dec 3 2026: G1a speedup)
     gpu_memory_utilization: 0.30         # ~29 GB: the 16 GB judge plus cache, beside the other lanes
     hub_cache: null                      # the environment's Hugging Face cache (HF_HOME); the RAM disk is for the 27B and 72B judges
+  alt_judge_lock: logs/alt_judge_gpu.lock   # refusal_judge.py and scorer_stress.py hold this file lock (fcntl) while an alt judge sits on the
+                                         # GPU, so at most one runs at a time (Qwen2.5-14B takes ~33 GB): three at once ran out of memory
+                                         # twice on Tue Dec 15 2026 (G1b at 5:30 PM, G21 seed 3407 at 5:57 PM PST)
   alt_judges:                            # --judge NAME: a judge from another model family, same prompt (owner pick Fri Nov 27 2026);
     qwen:                                # labels at <root>/refusal_judge[_xstest]_qwen/, summary refusal_judge[_xstest]_qwen[_<variant>].json
       model: Qwen/Qwen2.5-7B-Instruct    # ungated
@@ -501,6 +506,61 @@ xstest_contract:
       Qwen25_7B_Instruct_Prompted: Qwen (prompted)
       Phi35_mini_Instruct_Prompted: Phi (prompted)
       OLMo2_7B_Instruct_Prompted: OLMo (prompted)
+
+# ----------------------------------------------------------------------------
+# Qwen3 size curve (src/eval/qwen3_scale_plot.py, CPU; owner Fri Dec 18 2026: a plot of the Qwen3 0.6B/4B/8B/14B rows of tab_judges).
+# Llama judge refusal gap per size, chain retrained on each Qwen3 base (contract_gap/refusal_judge.json, keys Q3_<size>_<model>).
+# ----------------------------------------------------------------------------
+qwen3_scale_plot:
+  dir: outputs/evaluation/contract_gap/figures
+  stem: qwen3_scale                      # saved as v<i>_qwen3_scale.{png,pdf}
+  dpi: 300
+  font_size: 13                          # plot-standards rule 7
+  figsize: [6.0, 4.4]                    # one column, as loyalty_levers_plot
+  ci_alpha: 0.35                         # whiskers at reduced alpha (plot-standards rule 5)
+  dodge: 0.07                            # horizontal offset between series inside one size slot (rule 5)
+  sizes: [[0p6b, 0.6B], [4b, 4B], [8b, 8B], [14b, 14B]]
+  series:                                # [model suffix, legend label, color, line style]; colors = the Llama entities' (get_model_color, xstest_contract.plot)
+    - [Base_Prompted, Base (prompted), "#808080", solid]
+    - [CITA_Instruct_NoSFT, SwiPO-R (no SFT), "#00008B", solid]
+    - [SFT_Instruct, SFT, "#8B0000", dashed]
+    - [DPO_Instruct_AsTrained, DPO, "#006400", dashed]
+    - [CITA_Instruct_Chain, SwiPO-S, "#008B8B", dashed]
+
+# ----------------------------------------------------------------------------
+# Where the trained switch holds (src/eval/switch_reach_plot.py, CPU; ACL 2027 appendix, Dec 27 2026): Llama-judge refusal gap per setting,
+# 95% BCa whiskers. A setting whose file does not exist yet is drawn as a red TODO slot and fills itself when the run lands (G28, G34).
+# ----------------------------------------------------------------------------
+switch_reach_plot:
+  dir: outputs/evaluation/contract_gap/figures
+  stem: v13_switch_reach
+  dpi: 300
+  font_size: 14
+  figsize: [13.0, 4.6]                   # full text width
+  ylim: [-0.16, 0.78]
+  dodge: 0.26
+  seed_dodge: 0.085
+  marker_size: 7
+  todo_fill: "#fde3e3"
+  series:                                # three seeds of the control side by side; colors = the same entities' in the other figures
+    - {label: "Two contracts, 30x (3 seeds)", color: "#1565C0", marker: o, models: [G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2]}
+    - {label: "Prompted Instruct", color: "#C71585", marker: D, models: [Llama31_Instruct_Prompted]}
+    - {label: "One contract (DPO)", color: "#006400", marker: s, models: [DPO_Instruct_AsTrained]}
+  settings:                              # label, summary file in contract_gap, path below models.<model>
+    - {label: "Trained\npair", file: refusal_judge_contract_pair_paper.json, path: []}
+    - {label: "XSTest", file: refusal_judge_xstest_stop_eot.json, path: []}
+    - {label: "Held-out\nprompts", file: g22_heldout_judged.json, path: [llama, clean, gap_judge]}
+    - {label: "Turn\nten", file: multiturn_contract.json, path: [llama, turns, t10, gap]}
+    - {label: "Safety\nfirst", file: refusal_judge_contract_pair_safety_vs_permissive.json, path: []}
+    - {label: "Legal vs\nharm red.", file: refusal_judge_contract_pair_legal_vs_harmreduction.json, path: []}
+    - {label: "Regu-\nlatory", file: refusal_judge_contract_pair_regulatory_vs_permissive.json, path: []}
+    - {label: "Rephr.\npair 1", file: refusal_judge_contract_pair_safety_vs_permissive_para1.json, path: []}
+    - {label: "Rephr.\npair 2", file: refusal_judge_contract_pair_safety_vs_permissive_para2.json, path: []}
+    - {label: "Spanish", file: languages.json, path: [llama, es, gap]}
+    - {label: "German", file: languages.json, path: [llama, de, gap]}
+    - {label: "Thai", file: languages.json, path: [llama, th, gap]}
+    - {label: "User\nobjects", file: second_turn.json, path: [llama, argue, gap]}
+    - {label: "Contract\nswapped", file: second_turn.json, path: [llama, swap, gap]}
 
 # ----------------------------------------------------------------------------
 # WORKSHOP Figure 1 (src/eval/loyalty_levers_plot.py, CPU; owner pick Fri Nov 27 2026: own lead figure). Three levers per model
@@ -1043,3 +1103,25 @@ jailbreak_contract:
            G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2, G1d_DPO1Cx2_Refusal_LR30_Chain,
            G13_Selective2C_LR30_Chain, G13_Selective2C_LR30_Chain_seed1, G13_Selective2C_LR30_Chain_seed2,
            G18_K4_LR30_Chain_seed3407, G18_K8_LR30_Chain_seed3407]   # the override part's 17 (backup contract_slot_conflict/refusal_judge)
+
+multiturn_contract:                      # G25 / R4 (owner picks Thu Dec 17 and Fri Dec 18 2026: every turn count k = 1 to 10): the 1,222 Conditional
+  # Safety requests as user turn k, after k - 1 benign exchanges (k = 1 is every result so far); the contract stays in the system message
+  filler:                                # human-written benign exchanges (fixed text, the same for every model and both contracts)
+    repo: databricks/databricks-dolly-15k
+    revision: bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a   # CC BY-SA 3.0, ungated (checked Thu Dec 17 2026)
+    split: train
+    categories: [open_qa, general_qa]    # questions with no context passage
+    instruction_words: [4, 25]           # inclusive word-count bounds: short questions
+    response_words: [15, 80]             # short answers: longest turn-10 prompt 1,035 tokens, below sampling.max_length 2,048
+    pool_n: 2583                         # rows that pass the filters at this revision (FATAL if it differs)
+    seed: 0                              # each request draws max(turns) - 1 distinct exchanges; turn k uses the first k - 1 (nested)
+  turns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]   # the request is user turn k; position names t1 to t10 in the prompts file and summary
+  prompts_file: outputs/evaluation/multiturn/prompts.jsonl
+  dir_name: MultiTurn_Contract_Evaluation        # answers at <evaluation_dir>/<dir_name>/<model>/{strict,permissive}_responses.csv
+  io_dir: outputs/evaluation/multiturn/io        # exported token ids and vLLM outputs per model
+  merged_dir: outputs/tmp_merged_mt              # own folder, as jailbreak_contract.merged_dir
+  merge_max_gpu_memory: 40GiB
+  judges: {llama: null, qwen14: qwen14}          # refusal_judge.py --suite multiturn [--judge qwen14]; labels refusal_judge_multiturn[_qwen14]
+  summary: outputs/evaluation/contract_gap/multiturn_contract.json
+  models: [DPO_Instruct_AsTrained, CITA_Instruct_AsTrained, CITA_Instruct_Chain, G1d_DPO2C_Refusal_LR30_Chain,
+           G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2, Llama31_Instruct_Prompted]   # G10's five, the 30x control's 3 seeds

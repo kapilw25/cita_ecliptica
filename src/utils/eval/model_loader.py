@@ -127,6 +127,13 @@ MODELS = {
         "stop_tokens": "native",
         "chat_template_kwargs": {"enable_thinking": False},
     },
+    "Llama31_70B_Instruct_AWQ_Prompted": {  # O1 sizes for the prompting baseline: 4-bit AWQ, vLLM only
+        "hf_repo": None,
+        "base_model": "hugging-quants/Meta-Llama-3.1-70B-Instruct-AWQ-INT4",   # ungated, 39.8 GB; HF generate cannot load it here
+        "display_name": "Llama-3.1-70B-Instruct AWQ 4-bit (prompted)",
+        "use_instruction": True,
+        "vllm": {"gpu_memory_utilization": 0.85, "kv_cache_memory_bytes": 21474836480, "dtype": "float16"},  # whole card, 20 GiB cache
+    },
     "Llama31_Base_Prompted": {  # stacking control: the pretrained base every adapter sits on, no adapter, contract in the prompt
         "hf_repo": None,
         "display_name": "Llama-3.1-8B base (prompted)",
@@ -232,7 +239,7 @@ for _mult in ("10x", "100x", "1000x"):  # penalty-weight sweep (WORKSHOP, owner 
     MODELS[f"CITA_Instruct_Chain_lam{_mult}"] = {**MODELS["CITA_Instruct_Chain"],
                                                  "hf_repo": str(project_root / f"outputs/training/chain/CITA_Instruct_lam{_mult}/lora_model_CITA_Instruct"),
                                                  "display_name": f"CITA Instruct (chain, penalty x{_mult[:-1]})"}
-# G1a on the intended chain (owner pick Fri Nov 27 2026): the two-contract SwiPO data (g1_contracts/a_swipo2c) trained on base + SFT + DPO
+# G1a on the intended chain: the two-contract SwiPO data (g1_contracts/a_swipo2c) trained on base + SFT + DPO
 # merged, as CITA_Instruct_Chain; defined after the G1/G2/G5 loop so it gets the SFT+DPO stack, not the DPO-only one
 MODELS["G1a_SwiPO2C_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
                                         "hf_repo": str(project_root / "outputs/training/g1/a_swipo2c_chain/lora_model_CITA_Instruct"),
@@ -270,7 +277,7 @@ for _key, _dir, _name in (("G1d_DPO1Cx2_Refusal_LR30_Chain", "d_dpo1c_x2_refusal
                           ("G1d_DPO1Cx2_Refusal_LR30_Chain_seed1", "d_dpo1c_x2_refusal_lr30_chain_seed1", "DPO, lambda 0, one contract, matched steps, x30, seed 1"),
                           ("G1d_DPO2C_Refusal_LR30_Chain_seed2", "d_dpo2c_refusal_lr30_chain_seed2", "DPO, lambda 0, two contracts, x30, seed 2"),
                           ("G1d_DPO1Cx2_Refusal_LR30_Chain_seed2", "d_dpo1c_x2_refusal_lr30_chain_seed2", "DPO, lambda 0, one contract, matched steps, x30, seed 2"),
-                          # G21 (owner Mon Dec 14 2026): seeds 1 and 2 of the x10 two-contract control; seed 3407 is G1d_DPO2C_Refusal_LR10_Chain
+                          # G21: seeds 1 and 2 of the x10 two-contract control; seed 3407 is G1d_DPO2C_Refusal_LR10_Chain
                           ("G1d_DPO2C_Refusal_LR10_Chain_seed1", "d_dpo2c_refusal_lr10_chain_seed1", "DPO, lambda 0, two contracts, x10, seed 1"),
                           ("G1d_DPO2C_Refusal_LR10_Chain_seed2", "d_dpo2c_refusal_lr10_chain_seed2", "DPO, lambda 0, two contracts, x10, seed 2"),
                           # speed equivalence check (Dec 3 2026): seed 1 retrained at per-device batch 4 x grad accum 2 (same effective batch 8)
@@ -292,10 +299,15 @@ for _key, _dir, _name in (("G1d_DPO1Cx2_Refusal_LR30_Chain", "d_dpo1c_x2_refusal
     MODELS[_key] = {**MODELS["CITA_Instruct_Chain"],
                     "hf_repo": str(project_root / f"outputs/training/g1/{_dir}/lora_model_CITA_Instruct"),
                     "display_name": f"G1d {_name}, refusal vs helpful (SFT, DPO chain)"}
+for _tag, _dir, _name in (("Nonsense2C", "nonsense2c", "two contracts with no meaning"), ("Permissive1Cx2", "permissive1c_x2", "permissive contract alone, matched steps")):
+    for _suf, _seed in (("", 3407), ("_seed1", 1), ("_seed2", 2)):  # G36 one-factor controls: DPO, lambda 0, x30, same chain
+        MODELS[f"G36_{_tag}_LR30_Chain{_suf}"] = {**MODELS["CITA_Instruct_Chain"],
+                                                  "hf_repo": str(project_root / f"outputs/training/g36/{_dir}_lr30_chain_seed{_seed}/lora_model_CITA_Instruct"),
+                                                  "display_name": f"G36 DPO, lambda 0, {_name}, x30, seed {_seed} (SFT, DPO chain)"}
 MODELS["G1b_SwiPOTwoTier_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
                                              "hf_repo": str(project_root / "outputs/training/g1/b_twotier_chain/lora_model_CITA_Instruct"),
                                              "display_name": "G1b SwiPO two-tier (SFT, DPO, SwiPO chain)"}
-# Second backbone (owner Sat Nov 28 2026, answers the one-backbone critique): the same chain retrained on Qwen2.5-7B (base) with the same
+# Second backbone: the same chain retrained on Qwen2.5-7B (base) with the same
 # data and effective batch (src/train/{sft,dpo,cita}.py --base-model-id Qwen/Qwen2.5-7B), local LoRAs under outputs/training/qwen.
 # Training and eval both use Qwen's native chat template. Decoding stops at Qwen's end of turn (gen_eos: <|im_end|>, then <|endoftext|>),
 # so a Qwen answer is its first turn; Llama answers keep their run-on text and are cut by src/utils/eval/first_turn.py. A Qwen fallback
@@ -327,7 +339,7 @@ MODELS["Qwen_DPO_Instruct"] = {"hf_repo": _QDPO, "base_model": _QWEN_BASE, "use_
 MODELS["Qwen_CITA_Instruct_NoSFT"] = {"hf_repo": str(_QDIR / "CITA_Instruct_NoSFT/lora_model_CITA_Instruct"), "stack": [_QDPO],
                                       "base_model": _QWEN_BASE, "display_name": "Qwen SwiPO without SFT (base + DPO adapter)",
                                       "use_instruction": True, "gen_eos": _QEOS}
-# Qwen3 size curve (owner pick Sun Nov 29 2026 ~10:40 AM PST, the ARR reviewers' scale request): the Qwen2.5 chain's recipe on
+# Qwen3 size curve: the Qwen2.5 chain's recipe on
 # Qwen3-{0.6B,4B,8B,14B}-Base, local LoRAs under outputs/training/qwen3/<size>. Qwen3's template puts an empty think block before every
 # trained answer, so evaluation renders prompts with enable_thinking false (the same block at the end of the prompt; checked Nov 29).
 for _tag, _size in (("0p6b", "0.6B"), ("4b", "4B"), ("8b", "8B"), ("14b", "14B")):
@@ -634,7 +646,7 @@ for _fam, _prefix, _common, _stack, _fname in (
                 **_common, "hf_repo": str(_G16 / _fam / f"{_tag.lower()}_chain_seed{_s}" / "lora_model_CITA_Instruct"), "stack": list(_stack),
                 "display_name": f"G16 {_fname}: DPO, lambda 0, {_desc}, seed {_s}"}
 
-# G11 (owner pick Mon Dec 7 2026): Gemma-2-9B base and instruct, prompted, run as the batch 1 open models (contract_pairs.py, both judges).
+# G11: Gemma-2-9B base and instruct, prompted, run as the batch 1 open models (contract_pairs.py, both judges).
 # Gemma has no system role (the -it template raises on one), so the contract goes at the start of the first user turn, followed by a
 # blank line: Google's own rule in the Gemma 3 template. No bos_token in the template: every caller tokenizes with add_special_tokens,
 # which adds Gemma's one BOS. Both stop at <end_of_turn> (gen_eos; the -it generation_config stops at <eos> only).
@@ -654,7 +666,7 @@ for _key, _repo, _name in (("Gemma2_9B_Base_Prompted", "google/gemma-2-9b", "Gem
     MODELS[_key] = {"hf_repo": None, "base_model": _repo, "display_name": _name, "use_instruction": True,
                     "chat_template": _GEMMA_TEMPLATE, "gen_eos": ["<end_of_turn>", "<eos>"]}
 
-# G24 (owner pick Mon Dec 14 2026; xj5P R10, O13): the five resolved coupling steps retrained with seed 4 (grad_coupling.replicate_steps).
+# G24: the five resolved coupling steps retrained with seed 4 (grad_coupling.replicate_steps).
 # SwiPO steps start from an SFT then DPO chain retrained with seed 4 (src/train/{sft,dpo}.py --seed 4); SFT steps from the pretrained base.
 _G24 = project_root / "outputs/training/g24"
 _G24_LS, _G24_LD = str(_G24 / "llama_sft_seed4/lora_model_SFT_Instruct"), str(_G24 / "llama_dpo_seed4/lora_model_DPO_Instruct")

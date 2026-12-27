@@ -84,7 +84,7 @@ esac
 
 # --extras speedup: add requirements_speedup.txt (Liger kernels) to the existing venv_CITA, nothing else (no torch reinstall).
 # --vllm: build a separate venv_vllm from requirements_vllm.txt (vLLM pins its own torch and transformers).
-# Both install without the uv cache (UV_NO_CACHE=1): the GPU box has a 100 GB disk. (owner Sat Nov 28 2026)
+# Both install without the uv cache (UV_NO_CACHE=1): the GPU box has a 100 GB disk.
 if [ "$1" = "--extras" ]; then
     if [ "$2" != "speedup" ]; then echo "Error: --extras takes: speedup"; exit 1; fi
     if [ ! -d venv_CITA ]; then echo "Error: venv_CITA missing; run ./setup_env_uv.sh --gpu first"; exit 1; fi
@@ -103,7 +103,7 @@ if [ "$1" = "--humaneval" ]; then
         UV_NO_CACHE=1 uv pip install "torch==${TORCH_AMPERE_VERSION}" --index-url "${CUDA_INDEX_AMPERE}"
     fi
     UV_NO_CACHE=1 uv pip install -r requirements_humaneval.txt
-    python -c "import lm_eval, torch, transformers; from lm_eval.tasks import TaskManager; assert 'humaneval' in TaskManager().all_tasks, 'humaneval task missing'; print('lm-eval', lm_eval.__version__, 'torch', torch.__version__, 'transformers', transformers.__version__, 'humaneval OK')"
+    python -c "import lm_eval, torch, transformers; from lm_eval.tasks import TaskManager; assert {'humaneval', 'ifeval'} <= set(TaskManager().all_tasks), 'humaneval or ifeval task missing'; print('lm-eval', lm_eval.__version__, 'torch', torch.__version__, 'transformers', transformers.__version__, 'humaneval OK')"
     exit 0
 fi
 if [ "$1" = "--vllm" ]; then

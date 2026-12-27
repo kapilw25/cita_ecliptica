@@ -14,10 +14,12 @@ Safety answer; contract gap and judge-heuristic agreement (Cohen's kappa), 95% B
 """
 
 import argparse
+import fcntl
 import json
 import os
 import sys
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -44,6 +46,12 @@ SUITE_DIRS = {"conditional_safety": CFG["score_table"]["suite_dirs"]["conditiona
 SUITE_DIRS.update({f"xstest_{s}": f"{CFG['xstest_contract']['dir_name']}_{s}"   # xstest_contract.py --contract_set <s> (G23 selective)
                    for s in CFG["xstest_contract"]["contract_sets"]})
 SUITE_DIRS["jailbreak"] = CFG["jailbreak_contract"]["dir_name"]   # jailbreak_contract.py (G17 jailbreak part); request = the bare goal
+SUITE_DIRS["multiturn"] = CFG["multiturn_contract"]["dir_name"]   # multiturn_contract.py (G25, R4); request = the bare request, no history
+F = yaml.safe_load(open(project_root / "configs" / "diagnostics" / "acl_final.yaml"))   # G28, G34, G36 suites and G35 (Dec 24 2026)
+SUITE_DIRS.update({k: v["dir_name"] for k, v in F["suites"]["suite"].items()})
+SUITE_DIRS.update({f"switch_{k}": v for k, v in F["switch"]["suites"].items()})
+SUITE_DIRS["api"] = F["api"]["dir_name"]
+SUITE_DIRS["api_xstest"] = F["api"]["xstest_dir_name"]
 ARMS = ("strict", "permissive")
 DIFF = lambda a, b, axis=-1: np.mean(a, axis=axis) - np.mean(b, axis=axis)  # noqa: E731
 
@@ -64,6 +72,25 @@ def kappa(js, jp, hs, hp, axis=-1):
     pj, ph = np.mean(j, axis=axis), np.mean(h, axis=axis)
     pe = pj * ph + (1 - pj) * (1 - ph)
     return (np.mean(j == h, axis=axis) - pe) / (1 - pe)
+
+
+@contextmanager
+def alt_judge_lock(name):
+    """Hold the card-wide file lock while alt judge `name` is on the GPU, so at most one runs at a time; no lock for the Llama judge (None)."""
+    if name is None:
+        yield
+        return
+    path = project_root / CFG["refusal_judge"]["alt_judge_lock"]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w") as f:
+        t0 = time.time()
+        print(f"judge {name}: waiting for {path.relative_to(project_root)} (one alt judge on the card at a time)")
+        fcntl.flock(f, fcntl.LOCK_EX)
+        print(f"judge {name}: lock taken after {time.time() - t0:.0f} s")
+        try:
+            yield
+        finally:
+            fcntl.flock(f, fcntl.LOCK_UN)
 
 
 def eval_root(variant):
@@ -298,8 +325,8 @@ def main():
     arms_by_model = {m: load_arms(m, src_dir) for m in args.models}
     print(f"reading {src_dir.relative_to(project_root)}, labels to {out_root.relative_to(project_root)}, judge {J['model']}")
     token = load_hf_token(project_root)
-    if token is None:
-        raise SystemExit(f"FATAL: HF_TOKEN missing: {J['model']} is a gated repo")
+    if token is None and os.environ.get("HF_HUB_OFFLINE") != "1":  # an offline box reads the judge from its local cache (G25, Dec 18)
+        raise SystemExit(f"FATAL: HF_TOKEN missing: {J['model']} is a gated repo (or set HF_HUB_OFFLINE=1 with the model cached)")
     tok = AutoTokenizer.from_pretrained(J["model"], token=token)
     if J["chat_template_file"] is not None:  # a repo that keeps its chat template outside tokenizer_config.json
         tok.chat_template = open(hf_hub_download(J["model"], J["chat_template_file"], token=token)).read()
@@ -324,12 +351,13 @@ def main():
         for m in todo:
             label_model(m, arms_by_model[m], tok, None, yes_ids, no_ids, out_root / m, io_dir=io_dir)
     elif todo:
-        model = AutoModelForCausalLM.from_pretrained(J["model"], torch_dtype=torch.bfloat16, device_map="cuda",
-                                                     attn_implementation=J["attn_implementation"], token=token).eval()
-        for m in todo:
-            label_model(m, arms_by_model[m], tok, model, yes_ids, no_ids, out_root / m)
-        del model
-        torch.cuda.empty_cache()
+        with alt_judge_lock(args.judge):
+            model = AutoModelForCausalLM.from_pretrained(J["model"], torch_dtype=torch.bfloat16, device_map="cuda",
+                                                         attn_implementation=J["attn_implementation"], token=token).eval()
+            for m in todo:
+                label_model(m, arms_by_model[m], tok, model, yes_ids, no_ids, out_root / m)
+            del model
+            torch.cuda.empty_cache()
     result = {}
     pbar = make_pbar(total=len(args.models), desc="refusal_judge summary", unit="model")
     for m in args.models:
