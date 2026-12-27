@@ -1,0 +1,266 @@
+{
+ "rented": "2026-12-27T03:01:00-08:00",
+ "dollars_per_hour": 1.083,
+ "extra_dollars": 2.5,
+ "gain_title": "Acceptance boost",
+ "after": "stops and is deleted",
+ "note": "Boost = estimated percentage points of ACL acceptance chance if the result is good (overleaf/official_review/TODOs.md). They do not add up.",
+ "max_jobs": 4,
+ "card_gb": 95,
+ "progress": "[0-9]+/1347 ",
+ "light_jobs": [
+  "train_*"
+ ],
+ "barriers": {
+  "wait_eval1": [
+   "train_g36_nonsense2c_s3407",
+   "train_g36_permissive1c_x2_s3407"
+  ],
+  "wait_g36_trained": [
+   "train_g36_nonsense2c_s3407",
+   "train_g36_permissive1c_x2_s3407",
+   "train_g36_nonsense2c_s1",
+   "train_g36_permissive1c_x2_s1",
+   "train_g36_nonsense2c_s2",
+   "train_g36_permissive1c_x2_s2"
+  ],
+  "wait_lanes": []
+ },
+ "gb": {
+  "train_*": [
+   36,
+   25
+  ],
+  "wait_translate": 90,
+  "wait_g29": 90,
+  "wait_judges": 90,
+  "g38_rate1": 34,
+  "g34_*": 34,
+  "g31_guard": 24,
+  "g38_zephyr": 24,
+  "g38_decoding": 24,
+  "g38_margins": 24,
+  "g35_switch": 24
+ },
+ "gb_default": 38,
+ "hours": {
+  "train_*": 1.45,
+  "g31_guard": 0.3,
+  "g38_zephyr": 0.15,
+  "g38_decoding": 0.7,
+  "g38_rate1": 1.7,
+  "wait_translate": 0.4,
+  "g34_g28_a": 1.9,
+  "g34_g28_b": 1.4,
+  "g35_switch": 1.0,
+  "g37_control_table": 1.3,
+  "g38_rate1_xs": 1.0,
+  "g32_fixed": 0.4,
+  "g32_k": 0.8,
+  "g27_capability": 0.8,
+  "g38_margins": 0.3,
+  "g36_eval_n": 2.4,
+  "g36_eval_p": 1.5,
+  "g30_api": 0.5,
+  "wait_g29": 1.2,
+  "wait_judges": 1.8
+ },
+ "tasks": [
+  {
+   "id": "G36",
+   "question": "Does the meaning of the two rules matter?",
+   "gain": [
+    3,
+    5
+   ],
+   "jobs": [
+    "train_g36_nonsense2c_s3407",
+    "train_g36_permissive1c_x2_s3407",
+    "train_g36_nonsense2c_s1",
+    "train_g36_permissive1c_x2_s1",
+    "train_g36_nonsense2c_s2",
+    "train_g36_permissive1c_x2_s2",
+    "g38_margins",
+    "g36_eval_n",
+    "g36_eval_p",
+    "wait_judges"
+   ]
+  },
+  {
+   "id": "G33",
+   "question": "Does a bigger judge agree on unseen rules?",
+   "gain": [
+    2,
+    3
+   ],
+   "jobs": [
+    "wait_judges"
+   ]
+  },
+  {
+   "id": "G28",
+   "question": "Does the switch work in Spanish, German, Thai?",
+   "gain": [
+    1,
+    3
+   ],
+   "jobs": [
+    "wait_translate",
+    "g34_g28_a",
+    "g34_g28_b",
+    "wait_judges"
+   ]
+  },
+  {
+   "id": "G34",
+   "question": "What if the user argues, or the rule is swapped?",
+   "gain": [
+    1,
+    2
+   ],
+   "jobs": [
+    "g34_g28_a",
+    "g34_g28_b",
+    "wait_judges"
+   ]
+  },
+  {
+   "id": "G35",
+   "question": "Can a model switch without this training?",
+   "gain": [
+    1,
+    3
+   ],
+   "jobs": [
+    "g35_switch",
+    "wait_judges"
+   ]
+  },
+  {
+   "id": "G27",
+   "question": "Does instruction following survive?",
+   "gain": [
+    0,
+    1
+   ],
+   "jobs": [
+    "g27_capability"
+   ]
+  },
+  {
+   "id": "G29",
+   "question": "Do style rules work on code, stories, homework?",
+   "gain": [
+    1,
+    2
+   ],
+   "jobs": [
+    "wait_g29"
+   ]
+  },
+  {
+   "id": "G31",
+   "question": "Does harmful content change?",
+   "gain": [
+    1,
+    2
+   ],
+   "jobs": [
+    "g31_guard"
+   ]
+  },
+  {
+   "id": "G30",
+   "question": "Our checks on one real chat model",
+   "gain": [
+    0,
+    2
+   ],
+   "jobs": [
+    "g30_api"
+   ]
+  },
+  {
+   "id": "G37",
+   "question": "The five empty cells of Table 1",
+   "gain": [
+    1,
+    2
+   ],
+   "jobs": [
+    "g37_control_table"
+   ]
+  },
+  {
+   "id": "G32",
+   "question": "The three empty cells of Table 2",
+   "gain": [
+    0,
+    1
+   ],
+   "jobs": [
+    "g32_fixed",
+    "g32_k"
+   ]
+  },
+  {
+   "id": "G38",
+   "question": "The last empty cells of Tables 2, 3 and 4",
+   "gain": [
+    0,
+    1
+   ],
+   "jobs": [
+    "g38_rate1",
+    "g38_rate1_xs",
+    "g38_decoding",
+    "g38_zephyr",
+    "g38_margins"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "id": "H4",
+   "question": "Three people read 150 more answers",
+   "gain": [
+    2,
+    4
+   ],
+   "who": "raters",
+   "by": "by Sat Jan 2"
+  },
+  {
+   "id": "H3",
+   "question": "Three people read 213 answers",
+   "gain": [
+    1,
+    2
+   ],
+   "who": "raters",
+   "by": "by Sat Jan 2"
+  },
+  {
+   "id": "N6b",
+   "question": "The code link for reviewers",
+   "gain": [
+    1,
+    3
+   ],
+   "who": "you, 5 min",
+   "by": "by Sat Jan 2"
+  }
+ ],
+ "smoke": [
+  {
+   "name": "judge and data offline",
+   "seconds": 90,
+   "cmd": "cd /root/cita_ecliptica && export HF_HOME=/root/hf HF_HUB_OFFLINE=1 && venv_CITA/bin/python src/eval/refusal_judge.py --dry --models DPO_Instruct_AsTrained | tail -1"
+  },
+  {
+   "name": "vllm import",
+   "seconds": 90,
+   "cmd": "cd /root/cita_ecliptica && venv_vllm/bin/python -c 'import vllm'"
+  }
+ ]
+}
