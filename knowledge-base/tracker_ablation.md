@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Sun Dec 27 2026 2:38 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Sun Dec 27 2026 3:08 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -93,6 +93,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | H3 Raters on stance and style | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
 | H4 Raters on 150 mixed answers | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
 | R18 Right action per contract | ✅ done | ⚪ left out | ✅ text | ⚪ none |
+| G38 Last empty cells | ⏳ queued | ⚪ left out | 🟡 placeholder | ✅ MATH4AI (early table), MultiRobust (early table) |
 
 🧒 ELI5: 68 ablations are finished; 35 of them appear in the Bench2Evidence draft and 68 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Sun Dec 27 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
 
