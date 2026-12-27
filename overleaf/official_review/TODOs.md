@@ -126,6 +126,7 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 ACL 2027 is due Mon Jan 4, 11:59 PM AoE (Tue Jan 5, 3:59 AM PST). All of them approved by the owner on Sun Dec 27 2026. Best first: **pp** is
 the estimated change in the chance of acceptance at ACL 2027, in percentage points. Estimates, never measured, and they overlap, so do not
 add them up (start: 18.9% main conference, 17.8% Findings at ACL 2026). GPU hours are estimates from the logs of the Dec 14 to 18 boxes.
+Where each red mark stands in the paper: [pictures](../v7_ACL_2027/open_tasks/README.md).
 
 | # | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
 |---|---|---|---|---|
@@ -136,14 +137,14 @@ add them up (start: 18.9% main conference, 17.8% Findings at ACL 2026). GPU hour
 | G33 | +2 to +3 | A 27B judge on the trained pair, the unseen contract pairs and the held-out answers | 3 GPU h | ⏳ 🖥️ next box |
 | G28 | +1 to +3 | The switch in Spanish, German and Thai (both judges officially support them) | 3 GPU h | ⏳ 🖥️ next box |
 | G35 | +1 to +3 | A switch without training: a guard model that reads the contract, and a steering vector | 1.5 GPU h | ⏳ 🖥️ next box |
-| N6b | +1 to +3 | Settings table for every trained row, and the code link | 5 min of the owner | 🟡 👤 table done and branch anon-acl refreshed Dec 27; the owner makes the anonymous mirror of that branch |
+| N6b | +1 to +3 | Settings table for every trained row, and the code link | 5 min of the owner | 🟡 👤 table done (Appendix Table A19) and branch anon-acl refreshed Dec 27; the owner makes the anonymous mirror of that branch |
 | G34 | +1 to +2 | One more user turn: the user argues back, or the contract is swapped | 2 GPU h | ⏳ 🖥️ next box |
 | G29 | +1 to +2 | Coding, creative writing and tutoring requests under 10 delivery styles, 150 requests, 5 models. Stance is left out: it means nothing for "write a function" | 1.5 GPU h | ⏳ 🖥️ next box, requests frozen |
 | G31 | +1 to +2 | Llama Guard 3 harm labels on the 30× control, Zephyr and two DPO models | 1 GPU h | ⏳ 🖥️ next box |
 | G37 | +1 to +2 | The five empty cells of the control table (Table 1): held-out answers for four models, XSTest for one | 1 GPU h | ⏳ 🖥️ next box |
 | H3 | +1 to +2 | Raters label 213 answers on stance and delivery style, on the same [page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 50 min to 3 h per rater | ⏳ 👥 after H4, 0 of 213 |
 | G30 | 0 to +2 | The deployment gate on one API chat model (Luna; the owner did not pick Gemini, Thu Dec 24 2026). Requests its provider blocks are left out under both contracts and counted | 0.5 GPU h | ⏳ 🖥️ 3,344 answers saved (6 of 1,672 requests left out); the judges run on the next box |
-| G27 | 0 to +1 | IFEval: does instruction following survive training? HumanEval was measured on Dec 2 and is in the draft since Dec 27 (Table 40) | 0.7 GPU h | ⏳ 🖥️ next box |
+| G27 | 0 to +1 | IFEval: does instruction following survive training? HumanEval was measured on Dec 2 and is in the draft since Dec 27 (page 8) | 0.7 GPU h | ⏳ 🖥️ next box |
 | G32 | 0 to +1 | XSTest for fixed wording, 4 contracts and 8 contracts, 3 seeds each: fills the empty cells of Table 2 | 1 GPU h | ⏳ 🖥️ next box |
 | N25 | 0 | arXiv: this paper replaces arXiv:2601.06157 as version 3, with names and red TODOs ([PDF](../v7_ACL_2027/arxiv/swipo_arxiv.pdf), owner picks Thu Dec 24 2026). When the GPU runs land, rebuild it and post version 4 without TODOs | 10 min of Vinija | 🟡 👤 Vinija uploads, or gives the owner the paper password |
 
