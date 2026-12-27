@@ -1,25 +1,25 @@
 # Proof: no second copy of any knowledge-base file
 
-Searched 2 places byte for byte (sha256), Sun Dec 27 2026, 2:22 AM PST: the cita_ecliptica repo (git history, venvs and worktrees excluded) and Claude's memory folder for this project. 513 files had the size of a knowledge-base file and were hashed; links were skipped (a link is a pointer into the folder, not a copy).
+Searched 2 places byte for byte (sha256), Sun Dec 27 2026, 2:37 AM PST: the cita_ecliptica repo (git history, venvs and worktrees excluded) and Claude's memory folder for this project. 521 files had the size of a knowledge-base file and were hashed; links were skipped (a link is a pointer into the folder, not a copy).
 
 **Legend:** ✅ allowed and explained · ❌ violation
 
 | 🔍 Place | ❌ Second copies |
 |---|---|
-| cita_ecliptica | 0 |
+| cita_ecliptica | 1 |
 | Claude memory | 0 |
 
 🧒 ELI5: we looked in every box in the house for a twin of anything in the drawer; ✅ twins are copies inside papers that were already mailed.
 
-## ❌ Violations: 0
+## ❌ Violations: 1
 
-- none
+- ❌ `overleaf/v7_ACL_2027/draft/tab_twoerrors.tex` = knowledge-base/tables/tab_twoerrors.tex
 
-## ✅ Allowed identical files: 49
+## ✅ Allowed identical files: 48
 
 - ✅ allowed: a poster-design candidate (src/eval/poster_designs.py option grid); the picked candidate was copied once as the LoyalAgents figure knowledge-base/figures/v7_loyalty_story.pdf. Kept as a file, not a link, so a rerun of the option grid can never overwrite the paper figure; no draft reads this path: 1 files
   - `outputs/evaluation/contract_gap/figures/poster_options/v1_poster_grid_sponsor.pdf` = knowledge-base/figures/v7_loyalty_story.pdf
-- ✅ dated GPU box backup (box_back_up/<date>/: a snapshot of the box's outputs, read by no draft; owner Sat Dec 5 2026): 48 files
+- ✅ dated GPU box backup (box_back_up/<date>/: a snapshot of the box's outputs, read by no draft; owner Sat Dec 5 2026): 47 files
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_judges.pdf` = knowledge-base/tables/tab_judges.pdf
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_glance.tex` = knowledge-base/tables/tab_glance.tex
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/tables/tab_posctrl.tex` = knowledge-base/tables/tab_posctrl.tex
@@ -47,7 +47,6 @@ Searched 2 places byte for byte (sha256), Sun Dec 27 2026, 2:22 AM PST: the cita
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/figures/v2_floor_per_category_astrained.pdf` = knowledge-base/figures/v2_floor_per_category_astrained.pdf
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/figures/v3_xstest_tradeoff_paper.pdf` = knowledge-base/figures/v3_xstest_tradeoff_paper.pdf
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/figures/v11_separability_diagram.pdf` = knowledge-base/figures/v11_separability_diagram.pdf
-  - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/figures/fig_separability.tex` = knowledge-base/figures/fig_separability.tex
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/figures/v7_loyalty_story.pdf` = knowledge-base/figures/v7_loyalty_story.pdf
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/figures/fig_teaser.tex` = knowledge-base/figures/fig_teaser.tex
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/figures/v10_loading_example.pdf` = knowledge-base/figures/v10_loading_example.pdf
@@ -60,4 +59,5 @@ Searched 2 places byte for byte (sha256), Sun Dec 27 2026, 2:22 AM PST: the cita
   - `box_back_up/2026-12-16/cita_ecliptica/knowledge-base/figures/fig_xstest.tex` = knowledge-base/figures/fig_xstest.tex
   - `box_back_up/2026-12-16/cita_ecliptica/outputs/evaluation/contract_gap/figures/poster_options/v1_poster_grid_sponsor.pdf` = knowledge-base/figures/v7_loyalty_story.pdf
   - `box_back_up/2026-12-05/outputs/evaluation/toy_contract_drift/figures/v1_toy_contract_drift.pdf` = knowledge-base/figures/v1_toy_contract_drift.pdf
-  - and 8 more
+  - `box_back_up/2026-12-05/outputs/evaluation/contract_gap/figures/v5_xstest_tradeoff_judge_stop_eot_paper.pdf` = knowledge-base/figures/v5_xstest_tradeoff_judge_paper.pdf
+  - and 7 more

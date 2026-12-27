@@ -26,8 +26,8 @@
    "bytes": 20819
   },
   "figures/fig_loading_example.tex": {
-   "sha256": "13bf81d26145608b9d95f43505c5872808520d4a2b0f91a85a896b987225c173",
-   "bytes": 1395
+   "sha256": "364092e67263d23007893e1d1cdc061e62c3b2f4eb742b20d44fb3876d7e7b53",
+   "bytes": 1427
   },
   "figures/fig_loyal.tex": {
    "sha256": "5d56af75f07d618bcd5080e5dfd608342a866ae0a38e5bc9a67d14c20ca36063",
@@ -46,12 +46,12 @@
    "bytes": 1267
   },
   "figures/fig_separability.tex": {
-   "sha256": "553ba24ce8c99b38a0a1d060168879d544e4a8a22a0d9fb426d10b71927a8ba5",
-   "bytes": 949
+   "sha256": "bb0d30383399a439e316f1e1a6a2f5c9712336788b4029a972438ac901a8fc34",
+   "bytes": 1295
   },
   "figures/fig_switch_reach.tex": {
-   "sha256": "8c8d5fd8bc5192f20ed40252cf5d9769f4f4c7e2e49123eb6dcbf16a832c3878",
-   "bytes": 820
+   "sha256": "c18dd74dad3a0dacc6fbb8ed7b536991e94223f725b47e7d2deb110ff2ff3bd8",
+   "bytes": 669
   },
   "figures/fig_teaser.tex": {
    "sha256": "6ab3b61b2468bfc4aa77a2151bdc70d47545d446755143d29f5f5eae7e09cbd5",
@@ -78,8 +78,8 @@
    "bytes": 18979
   },
   "figures/v13_switch_reach.pdf": {
-   "sha256": "6d41fca6e4e0244aca60a03a06210b84e07409d1136ed08faadbcd19487bb498",
-   "bytes": 29865
+   "sha256": "14578dee56da378c7304f39496abd3e6b42f916417ab816f8813092d38409c43",
+   "bytes": 29780
   },
   "figures/v1_loading_teaser.pdf": {
    "sha256": "f2e90ade44c42ecc84422ac29ebe359dcbec500d24c3fba62efff960dcbdc839",
@@ -202,12 +202,12 @@
    "bytes": 2227
   },
   "tables/tab_budget.pdf": {
-   "sha256": "d9a784fec8cb4108b9b57c7a6019e92a2ee3a2470cbfe37f8d1b76320ad7ded4",
-   "bytes": 89052
+   "sha256": "a566e38742eb6a8a960b06eba53142fd64be6f1e6a9902f1b54cd6f09c6fbe73",
+   "bytes": 89050
   },
   "tables/tab_budget.tex": {
-   "sha256": "072a6c4a0688b50c8b046df1075121d812bec9ab117bc0435b2ce2eb3ee63c5d",
-   "bytes": 2913
+   "sha256": "d9f23e807c81cfa4c23d433038ddd97e6467a1151da1a1c8f0f731c88cbd4f3f",
+   "bytes": 2935
   },
   "tables/tab_byharm.pdf": {
    "sha256": "3832b46d81f290a834d6d80bef2d612fe66d0ee764f932f764a076e22812d8c3",
@@ -238,8 +238,16 @@
    "bytes": 84836
   },
   "tables/tab_checks.tex": {
-   "sha256": "187c2e715e7872d7f319cc9bd4e55ec0829a54e188b56330a0ccbe49aac4602e",
-   "bytes": 2860
+   "sha256": "b60d99b16448f54dab84f5a03a61866fabe569d32b2c25fff968a09e3db1ee2a",
+   "bytes": 2696
+  },
+  "tables/tab_checks_acl.pdf": {
+   "sha256": "d5ba22b56d887865819ff606f5d1cbc79daee415ac2a36096e6a116f28ecef06",
+   "bytes": 83656
+  },
+  "tables/tab_checks_acl.tex": {
+   "sha256": "b58fa288ac03e19e71608ab745f2fddcc3ae2e818b07d56b70badc9204ba4043",
+   "bytes": 1608
   },
   "tables/tab_checks_robust.tex": {
    "sha256": "f53a2c38a7088f6356f1d5c1586754dbe9014fe394f6dfa941e612dc3f724bc2",
@@ -522,12 +530,12 @@
    "bytes": 2318
   },
   "tables/tab_posctrl_acl.pdf": {
-   "sha256": "452cd3e3bdae37830b1ea11dea504cd9ab4983be2ca128bb3337df2e607a65db",
-   "bytes": 94400
+   "sha256": "6088bf307147668ef7ce54773343e7f3f31116c30d5dfde7af236b1c7fc0542a",
+   "bytes": 94381
   },
   "tables/tab_posctrl_acl.tex": {
-   "sha256": "33c76f624300bdc90954bb21fbd2785a1e6adf25169ca75ed15972bdc5e3b112",
-   "bytes": 1714
+   "sha256": "852bc99774aa3631b6b6c20baca8d8b78f116a214f3cfe8b3a71e65a7a574775",
+   "bytes": 1702
   },
   "tables/tab_posctrl_acl_robust.pdf": {
    "sha256": "31b92b99a2c34c7b303843b679e3138a130e34db0421c5b39de9bf4838a92347",
@@ -558,8 +566,8 @@
    "bytes": 84641
   },
   "tables/tab_reach.tex": {
-   "sha256": "1e43de06ec0c472dd610165d78ee9406a2ec4e0a42fe76d2e6c73a4cd0f177dc",
-   "bytes": 3624
+   "sha256": "b0038314e0f1718146da374938715184e79b3ead25325e579ca138399e81e8f4",
+   "bytes": 3625
   },
   "tables/tab_replicate.pdf": {
    "sha256": "74d871e7652fff3a669ce4133536ffd942546b12400ce34fda420cb223980ae3",
@@ -606,8 +614,8 @@
    "bytes": 84836
   },
   "tables/tab_severity.tex": {
-   "sha256": "f266a760892da406c72ff8116ce79222e39711382279b726351f1ad96f05dde3",
-   "bytes": 2337
+   "sha256": "4e54d0fa9fc510d048de7ea10fbc26847395c470f679eeb7bbff5797f16d3571",
+   "bytes": 2381
   },
   "tables/tab_severity_protocol.pdf": {
    "sha256": "2383c2b05f6144e4b0894ec852d592727e987b767aa985465d80b6cbaae4e675",
@@ -672,6 +680,14 @@
   "tables/tab_twocounts.tex": {
    "sha256": "15ceaf77d72d28acccb7737e3bb37fa7e102189f3391725614b20f104f4bf779",
    "bytes": 2007
+  },
+  "tables/tab_twoerrors.pdf": {
+   "sha256": "feaaec9df796be1578d497e291b006ca658711ab77aa783f0ecdfdf08ba5f0d5",
+   "bytes": 83355
+  },
+  "tables/tab_twoerrors.tex": {
+   "sha256": "abd70767393b685c00ad7de0b18ce17b05441be01190d175cd535ffc8794e9e1",
+   "bytes": 2877
   },
   "tables/tab_types.pdf": {
    "sha256": "6f2ede660dc8da2d8e6a63ca5427e729b6d12eb8eec6eecb7027ef57fcc14374",

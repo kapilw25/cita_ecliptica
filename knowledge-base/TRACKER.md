@@ -10,11 +10,11 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 🔁 same name, same value | 0 | ✅ none |
 | 🔁 same bytes | 0 | ✅ none |
 | ⏳ source newer | 5 | 🔧 to fix |
-| ⏳ picture stale | 7 | 🔧 to fix |
+| ⏳ picture stale | 8 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
-| ⚪ unused by open drafts | 18 | ⚪ shown |
+| ⚪ unused by open drafts | 61 | ⚪ shown |
 
-🧒 ELI5: 13 things to tidy; each row below says what and where.
+🧒 ELI5: 14 things to tidy; each row below says what and where.
 
 ## 🔁 same name, two values (1)
 
@@ -36,7 +36,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: the data changed after this table was made, so the table may be old.
 
-## ⏳ picture stale (7)
+## ⏳ picture stale (8)
 
 | 🖼️ PDF | ⏳ Why |
 |---|---|
@@ -45,36 +45,80 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | tab_judges.pdf | older than its inputs |
 | tab_judges_robust.pdf | missing |
 | tab_loading.pdf | older than its inputs |
+| tab_severity.pdf | older than its inputs |
 | tab_transfer.pdf | older than its inputs |
 | tab_update.pdf | older than its inputs |
 
 🧒 ELI5: the picture of the table is older than the table.
 
-## ⚪ unused by open drafts (18)
+## ⚪ unused by open drafts (61)
 
 | 📄 File |
 |---|
+| tab_ablations.tex |
 | tab_anchor.tex |
+| tab_axes.tex |
+| tab_bigjudge.tex |
+| tab_byharm.tex |
+| tab_bysetting.tex |
+| tab_capability.tex |
 | tab_checks_robust.tex |
+| tab_compare.tex |
+| tab_contracts.tex |
+| tab_coupleseeds.tex |
+| tab_coupling.tex |
+| tab_dec16.tex |
 | tab_dec16_robust.tex |
+| tab_domains.tex |
+| tab_examples.tex |
+| tab_g10.tex |
+| tab_gate.tex |
+| tab_gemma.tex |
 | tab_generality.tex |
 | tab_glance.tex |
 | tab_glance_robust.tex |
 | tab_h1_robust.tex |
+| tab_harmswitch.tex |
+| tab_human.tex |
+| tab_humanmore.tex |
+| tab_instruments.tex |
 | tab_instruments_robust.tex |
 | tab_interventions_robust.tex |
+| tab_judge_kappa.tex |
+| tab_judgeprompts.tex |
+| tab_judges.tex |
 | tab_judges_robust.tex |
+| tab_ledger.tex |
+| tab_levers.tex |
+| tab_loading.tex |
 | tab_margins.tex |
+| tab_multiturn.tex |
+| tab_overlap.tex |
+| tab_phrase_judge.tex |
 | tab_posctrl.tex |
 | tab_posctrl_acl_robust.tex |
 | tab_public_chain.tex |
+| tab_r18.tex |
+| tab_reach.tex |
+| tab_replicate.tex |
 | tab_robust.tex |
+| tab_robustness.tex |
 | tab_selectivity.tex |
+| tab_settings.tex |
+| tab_severity.tex |
 | tab_skeleton.tex |
+| tab_symbols.tex |
 | tab_ten_jb_robust.tex |
+| tab_trainfree.tex |
+| tab_transfer_adjusted.tex |
+| tab_twocounts.tex |
+| tab_types.tex |
+| tab_update.tex |
+| tab_variants.tex |
+| tab_xstest_raw.tex |
 
 🧒 ELI5: no open paper uses this file; it may be left over.
 
 ## 🧪 Ablations
 
-All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 73 ablations, 66 done, 35 in Bench2Evidence, 62 in ACL, 0 missing from Bench2Evidence, 1 not yet in ACL).
+All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 87 ablations, 68 done, 35 in Bench2Evidence, 68 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).
