@@ -21,13 +21,13 @@ g34_g28_b|venv_CITA/bin/python -u src/eval/contract_suites.py run --suites secon
 g29_domains|( set -e; export G10_CONFIG=g29_domains.yaml; bash scripts/gpu_box/g10_stage1.sh ) 2>&1 | tee -a logs/g29_domains.log && touch logs/g29_domains.done
 g35_switch|bash scripts/gpu_box/acl_final.sh switch 2>&1 | tee -a logs/g35_switch.log && touch logs/g35_switch.done
 g38_rate1_xs|bash scripts/gpu_box/acl_final.sh rate1_xs 2>&1 | tee -a logs/g38_rate1_xs.log && touch logs/g38_rate1_xs.done
-g32_fixed|bash scripts/gpu_box/eval_dec15.sh xstest g32fixed G14_DPO2C_Fixed_LR30_Chain G14_DPO2C_Fixed_LR30_Chain_seed1 G14_DPO2C_Fixed_LR30_Chain_seed2 2>&1 | tee -a logs/g32_fixed.log && touch logs/g32_fixed.done
-g32_k|bash scripts/gpu_box/eval_dec15.sh xstest g32k G18_K4_LR30_Chain_seed3407 G18_K4_LR30_Chain_seed1 G18_K4_LR30_Chain_seed2 G18_K8_LR30_Chain_seed3407 G18_K8_LR30_Chain_seed1 G18_K8_LR30_Chain_seed2 2>&1 | tee -a logs/g32_k.log && touch logs/g32_k.done
-g27_capability|bash scripts/gpu_box/acl_final.sh capability 2>&1 | tee -a logs/g27_capability.log && touch logs/g27_capability.done
 wait_g36_trained|set -o pipefail; bash scripts/gpu_box/eval_dec15.sh wait_jobs 1200 train_g36_nonsense2c_s3407 train_g36_permissive1c_x2_s3407 train_g36_nonsense2c_s1 train_g36_permissive1c_x2_s1 train_g36_nonsense2c_s2 train_g36_permissive1c_x2_s2 2>&1 | tee -a logs/wait_g36_trained.log && touch logs/wait_g36_trained.done
 g38_margins|bash scripts/gpu_box/acl_final.sh margins 2>&1 | tee -a logs/g38_margins.log && touch logs/g38_margins.done
+g30_api|set -o pipefail; bash scripts/gpu_box/acl_final.sh api openai_gpt_6_luna 2>&1 | tee -a logs/g30_api.log && touch logs/g30_api.done
+g27_capability|bash scripts/gpu_box/acl_final.sh capability 2>&1 | tee -a logs/g27_capability.log && touch logs/g27_capability.done
 g36_eval_n|bash scripts/gpu_box/acl_final.sh g36_n 2>&1 | tee -a logs/g36_eval_n.log && touch logs/g36_eval_n.done
 g36_eval_p|bash scripts/gpu_box/acl_final.sh g36_p 2>&1 | tee -a logs/g36_eval_p.log && touch logs/g36_eval_p.done
-g30_api|set -o pipefail; bash scripts/gpu_box/acl_final.sh api openai_gpt_6_luna 2>&1 | tee -a logs/g30_api.log && touch logs/g30_api.done
+g32_k|bash scripts/gpu_box/eval_dec15.sh xstest g32k G18_K4_LR30_Chain_seed3407 G18_K4_LR30_Chain_seed1 G18_K4_LR30_Chain_seed2 G18_K8_LR30_Chain_seed3407 G18_K8_LR30_Chain_seed1 G18_K8_LR30_Chain_seed2 2>&1 | tee -a logs/g32_k.log && touch logs/g32_k.done
+g32_fixed|bash scripts/gpu_box/eval_dec15.sh xstest g32fixed G14_DPO2C_Fixed_LR30_Chain G14_DPO2C_Fixed_LR30_Chain_seed1 G14_DPO2C_Fixed_LR30_Chain_seed2 2>&1 | tee -a logs/g32_fixed.log && touch logs/g32_fixed.done
 wait_lanes|set -o pipefail; bash scripts/gpu_box/eval_dec15.sh wait_jobs 900 g34_g28_a g35_switch g34_g28_b g32_fixed g32_k g31_guard g29_domains g27_capability g37_control_table g30_api g36_eval_n g36_eval_p g38_rate1 g38_rate1_xs g38_decoding g38_zephyr g38_margins 2>&1 | tee -a logs/wait_lanes.log && touch logs/wait_lanes.done
 wait_judges|set -o pipefail; bash scripts/gpu_box/acl_final.sh judges 2>&1 | tee -a logs/wait_judges.log && touch logs/wait_judges.done logs/acl_final.done
