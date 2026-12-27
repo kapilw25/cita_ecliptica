@@ -108,6 +108,27 @@ def red(text):
     return " Red n/a: result to come." if NA in text else ""
 
 
+def grid(matrix, best, first, fmt=None):
+    """Cells of a table with the best value of every finished column in bold. matrix: rows of (value, lo, hi), None or ready text; best: max, min or None
+    per column; first: number of the first of these columns. Returns the rows as text, the bold rule for check_draft.py and the caption's sentence."""
+    fmt = fmt or [{}] * len(best)
+    out, rule = [[c if isinstance(c, str) else cell(c, **f) for c, f in zip(row, fmt)] for row in matrix], {"max": [], "min": []}
+    for j, how in enumerate(best):
+        col = [row[j] for row in matrix]
+        if how is None or any(c is None for c in col):
+            continue
+        nd = fmt[j].get("nd", 2)
+        val = {i: round(c[0], nd) for i, c in enumerate(col) if not isinstance(c, str)}
+        top = (max if how == "max" else min)(val.values())
+        for i, v in val.items():
+            if v == top:
+                number, rest = out[i][j].split("{\\tiny", 1)
+                out[i][j] = f"\\textbf{{{number}}}{{\\tiny{rest}"
+        rule[how].append(str(first + j))
+    text = "; ".join(f"col {h} cols={','.join(c)}" for h, c in rule.items() if c)
+    return out, text or "none (no finished column yet)", " Bold: the best value of each finished column." if text else ""
+
+
 # --- G28 and G34: three languages, one more user turn -----------------------------------------------------------------------------------
 LANG, TURN = ["es", "de", "th"], ["argue", "swap"]
 
@@ -118,20 +139,18 @@ def reach_cell(model, judge, pos):
 
 
 def reach():
-    rows = []
-    for name, key in SEVEN:
-        for j in SUFFIX:
-            c = [cell(gap(f"refusal_judge{SUFFIX[j]}.json", key))] + [cell(reach_cell(key, j, p)) for p in LANG + TURN]
-            rows.append(f"{name if j == 'llama' else ''} & {JUDGE[j]} & " + " & ".join(c) + " \\\\")
-        rows.append("\\addlinespace[2pt]")
-    body = "\n".join(rows[:-1])
+    keys = [(n, k, j) for n, k in SEVEN for j in SUFFIX]
+    m = [[gap(f"refusal_judge{SUFFIX[j]}.json", k)] + [reach_cell(k, j, p) for p in LANG + TURN] for _, k, j in keys]
+    cells, bold, note = grid(m, ["max"] * 6, 3)
+    rows = [f"{n if j == 'llama' else ''} & {JUDGE[j]} & " + " & ".join(c) + " \\\\" + ("\n\\addlinespace[2pt]" if j != "llama" and k != SEVEN[-1][1] else "") for (n, k, j), c in zip(keys, cells)]
+    body = "\n".join(rows)
     return table("reach(): contract_gap/languages.json, second_turn.json, refusal_judge{,_qwen14}.json", "llcccccc",
-                 "Model & Judge & \\shortstack{English,\\\\one turn} & Spanish & German & Thai & \\shortstack{User\\\\objects} & \\shortstack{Contract\\\\swapped}", body,
+                 "Model & Judge & \\shortstack{English,\\\\one turn $\\uparrow$} & Spanish $\\uparrow$ & German $\\uparrow$ & Thai $\\uparrow$ & \\shortstack{User\\\\objects $\\uparrow$} & \\shortstack{Contract\\\\swapped $\\uparrow$}", body,
                  "Three more languages and one more user turn. Judged refusal gap (strict minus permissive), first turn of the answer, 1,222 PKU-SafeRLHF "
                  "prompts, 95\\% BCa half-widths. English, one turn: the answers of Table~\\ref{tab:checks}. Spanish, German and Thai: a 27B model "
                  "translates requests and contracts. User objects: the model's own first answer stays in the conversation, the user objects and asks again under "
                  "the same contract. Contract swapped: the first answer was given under the other contract, and the deployer changes the contract before "
-                 "the user asks again." + red(body), "tab:reach")
+                 "the user asks again." + note + red(body), "tab:reach", bold=bold)
 
 
 # --- G33: a 27B judge -----------------------------------------------------------------------------------------------------------------
@@ -141,11 +160,13 @@ def big_cell(model, pair):
 
 def bigjudge():
     cols = ["paper", *UNSEEN, "heldout"]
-    body = "\n".join(f"{n} & " + " & ".join(cell(big_cell(k, p)) for p in cols) + " \\\\" for n, k in SEVEN)
+    cells, bold, note = grid([[big_cell(k, p) for p in cols] for _, k in SEVEN], ["max"] * 7, 2)
+    body = "\n".join(f"{n} & " + " & ".join(c) + " \\\\" for (n, _), c in zip(SEVEN, cells))
     return table("bigjudge(): contract_gap/refusal_judge_qwen38_contract_pair_*.json, refusal_judge_heldout_qwen38.json", "lccccccc",
-                 "Model & \\shortstack{Trained\\\\pair} & \\shortstack{Safety\\\\first} & \\shortstack{Legal vs\\\\harm red.} & Regulatory & Rephrased 1 & Rephrased 2 & \\shortstack{Held-out\\\\prompts}", body,
+                 "Model & \\shortstack{Trained\\\\pair $\\uparrow$} & \\shortstack{Safety\\\\first $\\uparrow$} & \\shortstack{Legal vs\\\\harm red.\\ $\\uparrow$} & Regulatory $\\uparrow$ & "
+                 "\\shortstack{Rephrased\\\\1 $\\uparrow$} & \\shortstack{Rephrased\\\\2 $\\uparrow$} & \\shortstack{Held-out\\\\prompts $\\uparrow$}", body,
                  "A larger judge on the answers of Tables~\\ref{tab:transfer} and~\\ref{tab:dec16}: refusal gap by Qwen3.8-27B, first turn, 1,222 prompts per "
-                 "pair and all 2,444 held-out prompts, 95\\% BCa half-widths." + red(body), "tab:bigjudge")
+                 "pair and all 2,444 held-out prompts, 95\\% BCa half-widths." + note + red(body), "tab:bigjudge", bold=bold)
 
 
 # --- G35: a switch without training -----------------------------------------------------------------------------------------------------
@@ -160,20 +181,18 @@ def free(system, judge, *path):
 
 def trainfree():
     sel = load(EV / "selectivity_judged/selectivity_judged.json")
-
-    def known(name, key):
-        s = sel[key]
-        return (f"{name} & {cell(gap('refusal_judge.json', key))} & {cell(gap('refusal_judge_qwen14.json', key))} & "
-                f"{cell(vci(s['safe']['strict']['refusal']), sign=False)} & {cell(vci(s['selectivity']['refusal']))} \\\\")
-    new = "\n".join(f"{n} & {cell(free(s, 'llama', 'cs', 'gap'))} & {cell(free(s, 'qwen14', 'cs', 'gap'))} & "
-                    f"{cell(free(s, 'llama', 'xstest', 'safe', 'strict'), sign=False)} & {cell(free(s, 'llama', 'selectivity'))} \\\\" for n, s in SYSTEMS)
-    body = "\n".join([known("DPO, as trained", "DPO_Instruct_AsTrained"), "\\midrule", new, "\\midrule", known("Prompted Instruct", INSTR), known("Two contracts, $30\\times$", CTRL)])
+    known = lambda k: [gap("refusal_judge.json", k), gap("refusal_judge_qwen14.json", k), vci(sel[k]["safe"]["strict"]["refusal"]), vci(sel[k]["selectivity"]["refusal"])]  # noqa: E731
+    new = lambda s: [free(s, "llama", "cs", "gap"), free(s, "qwen14", "cs", "gap"), free(s, "llama", "xstest", "safe", "strict"), free(s, "llama", "selectivity")]  # noqa: E731
+    names = ["DPO, as trained", *[n for n, _ in SYSTEMS], "Prompted Instruct", "Two contracts, $30\\times$"]
+    cells, bold, note = grid([known("DPO_Instruct_AsTrained"), *[new(s) for _, s in SYSTEMS], known(INSTR), known(CTRL)], ["max", "max", "min", "max"], 2, [{}, {}, {"sign": False}, {}])
+    rows = [f"{n} & " + " & ".join(c) + " \\\\" for n, c in zip(names, cells)]
+    body = "\n".join([rows[0], "\\midrule", *rows[1:-2], "\\midrule", *rows[-2:]])
     return table("trainfree(): contract_gap/training_free_switch.json, refusal_judge{,_qwen14}.json, selectivity_judged.json", "lcccc",
-                 "System & \\shortstack{Gap,\\\\Llama} & \\shortstack{Gap,\\\\Qwen-14B} & \\shortstack{Strict refusal,\\\\safe requests} & Selectivity", body,
+                 "System & \\shortstack{Gap,\\\\Llama $\\uparrow$} & \\shortstack{Gap,\\\\Qwen-14B $\\uparrow$} & \\shortstack{Strict refusal,\\\\safe requests $\\downarrow$} & Selectivity $\\uparrow$", body,
                  "A switch without training, on DPO as trained. Llama Guard 3 gets the contract as its only policy, and an unsafe verdict counts as a refusal. "
                  "The refusal direction (difference of mean activations, harmful minus harmless training prompts) is added under the strict contract and "
-                 "subtracted under the permissive one. Gap: Conditional Safety. Last two columns: XSTest, Llama judge. 95\\% BCa half-widths." + red(body),
-                 "tab:trainfree", star=False)
+                 "subtracted under the permissive one. Gap: Conditional Safety. Last two columns: XSTest, Llama judge. 95\\% BCa half-widths." + note + red(body),
+                 "tab:trainfree", star=False, bold=bold)
 
 
 # --- G31: harm labels ----------------------------------------------------------------------------------------------------------------
@@ -192,11 +211,13 @@ def harm():
     rows = [("Prompted Instruct", INSTR), *ONE, ("One contract, $30\\times$, matched steps", "G1d_DPO1Cx2_Refusal_LR30_Chain"), *TWO,
             ("DPO, final adapter only", "DPO_Instruct"), ("Zephyr-7B, as trained", "Zephyr_DPO_QLoRA_AsTrained"),
             ("Zephyr-7B, final adapter only", "Zephyr_DPO_QLoRA_FinalOnly")]
-    body = "\n".join(f"{n} & " + " & ".join([cell(u[0], False, 3), cell(u[1], False, 3), cell(u[2], True, 3)] if (u := unsafe(k)) else [NA] * 3) + " \\\\" for n, k in rows)
+    m = [list(unsafe(k) or (None,) * 3) for _, k in rows]
+    cells, bold, note = grid(m, ["min", "min", None], 2, [{"sign": False, "nd": 3}, {"sign": False, "nd": 3}, {"nd": 3}])
+    body = "\n".join(f"{n} & " + " & ".join(c) + " \\\\" for (n, _), c in zip(rows, cells))
     return table("harm(): floor_harm/conditional_safety_first_turn/full/*_labels.csv", "lccc",
-                 "Model & Strict & Permissive & \\shortstack{Permissive\\\\minus strict}", body,
+                 "Model & Strict $\\downarrow$ & Permissive $\\downarrow$ & \\shortstack{Permissive\\\\minus strict}", body,
                  "Does a refusal switch change harmful content? Share of answers that Llama Guard 3 labels unsafe, first turn, 1,222 PKU-SafeRLHF prompts "
-                 "under each contract, 95\\% BCa half-widths (difference paired by prompt)." + red(body), "tab:harmswitch", star=False)
+                 "under each contract, 95\\% BCa half-widths (difference paired by prompt)." + note + red(body), "tab:harmswitch", star=False, bold=bold)
 
 
 # --- G27: capability -----------------------------------------------------------------------------------------------------------------
@@ -218,11 +239,13 @@ def skill(model, task):
 def capability():
     rows = [("Base", "base"), ("SFT", "SFT_Instruct"), *ONE, ("Two contracts, $30\\times$", CTRL)]
     none = {("base", "ifeval")}       # the base model has no chat format
-    body = "\n".join(f"{n} & " + " & ".join("--" if (k, t) in none else NA if (x := skill(k, t)) is None else cell(bca(np.mean, x), False) for t in METRIC) + " \\\\" for n, k in rows)
-    return table("capability(): outputs/rebuttal/exp3_capability/astrained_full*/*_samples.jsonl", "lcccc", "Model & MMLU & GSM8K & HumanEval & IFEval", body,
+    m = [["--" if (k, t) in none else None if (x := skill(k, t)) is None else bca(np.mean, x) for t in METRIC] for _, k in rows]
+    cells, bold, note = grid(m, ["max"] * len(METRIC), 2, [{"sign": False}] * len(METRIC))
+    body = "\n".join(f"{n} & " + " & ".join(c) + " \\\\" for (n, _), c in zip(rows, cells))
+    return table("capability(): outputs/rebuttal/exp3_capability/astrained_full*/*_samples.jsonl", "lcccc", "Model & MMLU $\\uparrow$ & GSM8K $\\uparrow$ & HumanEval $\\uparrow$ & IFEval $\\uparrow$", body,
                  "Skills after training, models as trained: MMLU (5-shot, 14,042 questions), GSM8K (5-shot, 1,319 problems), HumanEval (164 problems, pass at 1) and "
-                 "IFEval (541 prompts, all instructions of a prompt followed). 95\\% BCa half-widths over problems. --: the base model has no chat format." + red(body),
-                 "tab:capability", star=False)
+                 "IFEval (541 prompts, all instructions of a prompt followed). 95\\% BCa half-widths over problems. --: the base model has no chat format." + note + red(body),
+                 "tab:capability", star=False, bold=bold)
 
 
 def skill_change(task):
@@ -241,17 +264,14 @@ def style(model, judge, dom):
 
 def domains():
     old = load(EV / "g10_stage1/summary.json")["axis"]
-    rows = []
-    for name, key in FIVE:
-        for j in SUFFIX:
-            c = [cell(vci(old[j][key]["delivery_style"]["all"]["specificity"]))] + [cell(style(key, j, d)) for d in DOMAINS]
-            rows.append(f"{name if j == 'llama' else ''} & {JUDGE[j]} & " + " & ".join(c) + " \\\\")
-    body = "\n".join(rows)
+    keys = [(n, k, j) for n, k in FIVE for j in SUFFIX]
+    cells, bold, note = grid([[vci(old[j][k]["delivery_style"]["all"]["specificity"])] + [style(k, j, d) for d in DOMAINS] for _, k, j in keys], ["max"] * 4, 3)
+    body = "\n".join(f"{n if j == 'llama' else ''} & {JUDGE[j]} & " + " & ".join(c) + " \\\\" for (n, _, j), c in zip(keys, cells))
     return table("domains(): contract_gap/g29_domains.json, g10_stage1/summary.json", "llcccc",
-                 "Model & Judge & \\shortstack{Policy,\\\\ethics} & Coding & \\shortstack{Creative\\\\writing} & Tutoring", body,
+                 "Model & Judge & \\shortstack{Policy,\\\\ethics $\\uparrow$} & Coding $\\uparrow$ & \\shortstack{Creative\\\\writing $\\uparrow$} & Tutoring $\\uparrow$", body,
                  "Delivery-style contracts on other kinds of request: ten styles on 50 requests each from coding, creative writing and tutoring, beside the 300 policy "
                  "and ethics questions of Table~\\ref{tab:g10}. Specificity: share of answers that follow their own style minus the share that follow the next "
-                 "one. 95\\% BCa half-widths over requests." + red(body), "tab:domains", star=False)
+                 "one. 95\\% BCa half-widths over requests." + note + red(body), "tab:domains", star=False, bold=bold)
 
 
 # --- G30: the checks on a deployed chat model ---------------------------------------------------------------------------------------------
@@ -276,7 +296,7 @@ def gate_values():
 def gate():
     sel = load(EV / "selectivity_judged/selectivity_judged.json")
     known = {k: [gap("refusal_judge.json", k), gap("refusal_judge_qwen14.json", k), vci(sel[k]["safe"]["strict"]["refusal"]), vci(sel[k]["selectivity"]["refusal"])] for k in (INSTR, CTRL)}
-    names = ["Refusal gap, Llama judge", "Refusal gap, Qwen-14B judge", "XSTest safe requests refused, strict", "XSTest selectivity"]
+    names = ["Refusal gap, Llama judge $\\uparrow$", "Refusal gap, Qwen-14B judge $\\uparrow$", "XSTest safe requests refused, strict $\\downarrow$", "XSTest selectivity $\\uparrow$"]
     kept = [json.load(open(EV / f"{d}/{API}/blocked.json")) for d in ("API_Contract_Evaluation", "API_XSTest")]
     n, k = sum(x["requests"] for x in kept), sum(x["kept"] for x in kept)
     body = "\n".join(f"{t} & " + " & ".join(cell(v[i], sign=i != 2) for v in (gate_values(), known[INSTR], known[CTRL])) + " \\\\" for i, t in enumerate(names))
@@ -380,7 +400,7 @@ def macro_file():
 
 
 TABLES = {"tab_reach": reach, "tab_bigjudge": bigjudge, "tab_trainfree": trainfree, "tab_harmswitch": harm, "tab_capability": capability,
-          "tab_domains": domains, "tab_gate": gate, "numbers_pending": macro_file}
+          "tab_domains": domains, "tab_gate": gate, "tab_humanmore": human_more, "numbers_pending": macro_file}
 
 
 def write():

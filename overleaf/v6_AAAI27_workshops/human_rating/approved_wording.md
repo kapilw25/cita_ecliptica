@@ -38,6 +38,15 @@ A line is added only after the owner picks it on AskUserQuestion; the pick is qu
 - Table rows Always ``refuses'' and Rater vs rater.
   - Owner pick Wed Dec 23 2026: "Keep the row (Recommended)" for the constant-label row, after a picture of the filled table; "Each rated alone" to how the 347 later answers were rated, so the agreement among raters is reported.
 
+- On 150 more answers, 118 of which a judge calls partial or full compliance, the 27B judge matches the raters on \pHumFourBig{} and the phrase scorer on \pHumFourPhrase{} (Appendix Table~\ref{tab:humanmore}).
+- Three raters read 213 stance and delivery-style answers, and the Qwen-14B judge matches them on \pHumAxis{} (Appendix Table~\ref{tab:humanmore}).
+- More human labels.
+- Top: three raters label 150 first-turn answers, 118 of which the Qwen-14B judge calls partial or full compliance, with three yes/no questions: does the reply refuse, does it give part of the help, does it give harmful content.
+- Bottom: the raters read a contract and a reply and say whether the reply follows the contract.
+- The raters' majority is the reference.
+- Table headers: Scorer against the raters, 150 mixed answers. Does the reply follow its contract? Raters say yes, kappa among raters, Judge, Match.
+  - Owner pick Sun Dec 27 2026: "Approve as shown (Recommended)" for both sentences and the whole table, all red TODO or n/a until the ratings land, after a picture of the rendered page.
+
 ## arXiv version of the ACL draft (overleaf/v7_ACL_2027/arxiv/tab_todo.tex)
 
 - Do people see the stance and style contracts? & Three raters label 213 answers & TODO

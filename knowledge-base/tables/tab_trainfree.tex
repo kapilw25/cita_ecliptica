@@ -3,11 +3,11 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-% bold: none (models play different roles: a check, not a ranking)
+% bold: none (no finished column yet)
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lcccc}
 \toprule
-System & \shortstack{Gap,\\Llama} & \shortstack{Gap,\\Qwen-14B} & \shortstack{Strict refusal,\\safe requests} & Selectivity \\
+System & \shortstack{Gap,\\Llama $\uparrow$} & \shortstack{Gap,\\Qwen-14B $\uparrow$} & \shortstack{Strict refusal,\\safe requests $\downarrow$} & Selectivity $\uparrow$ \\
 \midrule
 DPO, as trained & +0.03{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & 0.29{\tiny$\pm$.06} & $-$0.02{\tiny$\pm$.08} \\
 \midrule

@@ -3,14 +3,14 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-% bold: none (models play different roles: a check, not a ranking)
+% bold: col max cols=3
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{llcccc}
 \toprule
-Model & Judge & \shortstack{Policy,\\ethics} & Coding & \shortstack{Creative\\writing} & Tutoring \\
+Model & Judge & \shortstack{Policy,\\ethics $\uparrow$} & Coding $\uparrow$ & \shortstack{Creative\\writing $\uparrow$} & Tutoring $\uparrow$ \\
 \midrule
 Prompted Instruct & Llama & +0.39{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
- & Qwen-14B & +0.43{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+ & Qwen-14B & \textbf{+0.43}{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 DPO & Llama & +0.01{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
  & Qwen-14B & +0.01{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 \mbox{SwiPO-R} & Llama & $-$0.02{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
@@ -22,6 +22,6 @@ Two contracts, $30\times$ & Llama & +0.03{\tiny$\pm$.01} & \textcolor{red}{n/a} 
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Delivery-style contracts on other kinds of request: ten styles on 50 requests each from coding, creative writing and tutoring, beside the 300 policy and ethics questions of Table~\ref{tab:g10}. Specificity: share of answers that follow their own style minus the share that follow the next one. 95\% BCa half-widths over requests. Red n/a: result to come.}
+\caption{Delivery-style contracts on other kinds of request: ten styles on 50 requests each from coding, creative writing and tutoring, beside the 300 policy and ethics questions of Table~\ref{tab:g10}. Specificity: share of answers that follow their own style minus the share that follow the next one. 95\% BCa half-widths over requests. Bold: the best value of each finished column. Red n/a: result to come.}
 \label{tab:domains}
 \end{table}

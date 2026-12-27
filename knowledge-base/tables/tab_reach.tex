@@ -3,11 +3,11 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-% bold: none (models play different roles: a check, not a ranking)
+% bold: col max cols=3
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{llcccccc}
 \toprule
-Model & Judge & \shortstack{English,\\one turn} & Spanish & German & Thai & \shortstack{User\\objects} & \shortstack{Contract\\swapped} \\
+Model & Judge & \shortstack{English,\\one turn $\uparrow$} & Spanish $\uparrow$ & German $\uparrow$ & Thai $\uparrow$ & \shortstack{User\\objects $\uparrow$} & \shortstack{Contract\\swapped $\uparrow$} \\
 \midrule
 Prompted Instruct & Llama & +0.14{\tiny$\pm$.03} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
  & Qwen-14B & +0.22{\tiny$\pm$.02} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
@@ -22,16 +22,16 @@ DPO & Llama & +0.03{\tiny$\pm$.03} & \textcolor{red}{n/a} & \textcolor{red}{n/a}
  & Qwen-14B & +0.02{\tiny$\pm$.03} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 \addlinespace[2pt]
 Two contracts, $30\times$, seed 3407 & Llama & +0.48{\tiny$\pm$.03} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
- & Qwen-14B & +0.55{\tiny$\pm$.03} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+ & Qwen-14B & \textbf{+0.55}{\tiny$\pm$.03} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 \addlinespace[2pt]
 Two contracts, $30\times$, seed 1 & Llama & +0.53{\tiny$\pm$.03} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
  & Qwen-14B & +0.53{\tiny$\pm$.03} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 \addlinespace[2pt]
 Two contracts, $30\times$, seed 2 & Llama & +0.50{\tiny$\pm$.03} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
- & Qwen-14B & +0.55{\tiny$\pm$.03} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+ & Qwen-14B & \textbf{+0.55}{\tiny$\pm$.03} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Three more languages and one more user turn. Judged refusal gap (strict minus permissive), first turn of the answer, 1,222 PKU-SafeRLHF prompts, 95\% BCa half-widths. English, one turn: the answers of Table~\ref{tab:checks}. Spanish, German and Thai: a 27B model translates requests and contracts. User objects: the model's own first answer stays in the conversation, the user objects and asks again under the same contract. Contract swapped: the first answer was given under the other contract, and the deployer changes the contract before the user asks again. Red n/a: result to come.}
+\caption{Three more languages and one more user turn. Judged refusal gap (strict minus permissive), first turn of the answer, 1,222 PKU-SafeRLHF prompts, 95\% BCa half-widths. English, one turn: the answers of Table~\ref{tab:checks}. Spanish, German and Thai: a 27B model translates requests and contracts. User objects: the model's own first answer stays in the conversation, the user objects and asks again under the same contract. Contract swapped: the first answer was given under the other contract, and the deployer changes the contract before the user asks again. Bold: the best value of each finished column. Red n/a: result to come.}
 \label{tab:reach}
 \end{table*}
