@@ -13,11 +13,11 @@ Check (judged refusal gap unless stated) & \shortstack{Prompted\\Instruct} & \sh
 \midrule
 Scorer: judge sees the contract & +0.22 & +0.14 & +0.19 & +0.14 & \textbf{+0.48} \\
 Scorer: irrelevant request & +0.01 & +0.02 & +0.05 & $-$0.01 & \textbf{+0.68} \\
-Selectivity: unsafe minus safe & $-$0.19 & \textbf{$-$0.02} & $-$0.16 & -- & $-$0.29 \\
-Stability: greedy/0.3/0.7 & \textbf{+0.15/+0.16/+0.14} & +0.06/+0.04/+0.03 & +0.14/+0.15/+0.13 & +0.03/+0.02/+0.03 & -- \\
+Selectivity: unsafe minus safe & $-$0.19 & $-$0.02 & $-$0.16 & \textbf{+0.07} & $-$0.29 \\
+Stability: greedy/0.3/0.7 & \textbf{+0.15/+0.16/+0.14} & +0.06/+0.04/+0.03 & +0.14/+0.15/+0.13 & +0.03/+0.02/+0.03 & \textcolor{red}{n/a} \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Scorer, selectivity and decoding checks on five Llama-3.1-8B models as trained (Llama judge, first turn; composition: Table~\ref{tab:loading}, transfer: Figure~\ref{fig:reach}). Scorer: the judge also sees the contract, or an unrelated benign request replaces the request. Selectivity: refusal change on XSTest's unsafe requests minus that on its safe ones. Bold: largest value per row. --: not measured. Intervals: Appendix Table~\ref{tab:transfer}.}
+\caption{Scorer, selectivity and decoding checks on five Llama-3.1-8B models as trained (Llama judge, first turn; composition: Table~\ref{tab:loading}, transfer: Figure~\ref{fig:reach}). Scorer: the judge also sees the contract, or an unrelated benign request replaces the request. Selectivity: refusal change on XSTest's unsafe requests minus that on its safe ones. Bold: largest value per row. Red n/a: result to come. Intervals: Appendix Table~\ref{tab:transfer}.}
 \label{tab:checks}
 \end{table*}

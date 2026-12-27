@@ -1,19 +1,19 @@
 # Proof: no second copy of any knowledge-base file
 
-Searched 2 places byte for byte (sha256), Sun Dec 27 2026, 2:37 AM PST: the cita_ecliptica repo (git history, venvs and worktrees excluded) and Claude's memory folder for this project. 521 files had the size of a knowledge-base file and were hashed; links were skipped (a link is a pointer into the folder, not a copy).
+Searched 2 places byte for byte (sha256), Sun Dec 27 2026, 2:52 AM PST: the cita_ecliptica repo (git history, venvs and worktrees excluded) and Claude's memory folder for this project. 517 files had the size of a knowledge-base file and were hashed; links were skipped (a link is a pointer into the folder, not a copy).
 
 **Legend:** ✅ allowed and explained · ❌ violation
 
 | 🔍 Place | ❌ Second copies |
 |---|---|
-| cita_ecliptica | 1 |
+| cita_ecliptica | 0 |
 | Claude memory | 0 |
 
 🧒 ELI5: we looked in every box in the house for a twin of anything in the drawer; ✅ twins are copies inside papers that were already mailed.
 
-## ❌ Violations: 1
+## ❌ Violations: 0
 
-- ❌ `overleaf/v7_ACL_2027/draft/tab_twoerrors.tex` = knowledge-base/tables/tab_twoerrors.tex
+- none
 
 ## ✅ Allowed identical files: 48
 
