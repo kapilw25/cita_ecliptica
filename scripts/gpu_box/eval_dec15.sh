@@ -44,7 +44,7 @@ judge() {  # both judges on the same answers; labels that exist are skipped, the
 stamp "start: ${models[*]}"
 case $step in
     cs)          # Conditional Safety answers (1,222 PKU prompts x 2 contracts, paper decoding), then both judges
-        "$PY" -u src/eval/conditional_safety.py --non_interactive --mode max --batch_size 48 --models "${models[@]}"
+        "$PY" -u src/eval/conditional_safety.py --non_interactive --mode max --batch_size 160 --models "${models[@]}"
         judge ;;
     cs_judge)    # both judges on existing Conditional Safety answers
         judge ;;
@@ -57,7 +57,7 @@ case $step in
     pairs_judge) # re-summarize (or finish) every pair for these models; labels that exist are not judged again
         for p in "${PAIRS[@]}" "${REWORDS[@]}"; do judge --contract_pair "$p"; done ;;
     xstest)      # XSTest answers under the paper contracts (stop_eot, as the paper's XSTest run), both judges, judged selectivity (Llama)
-        "$PY" -u src/eval/xstest_contract.py --decode_variant stop_eot --batch_size 50 --summary_tag "$tag" --models "${models[@]}"
+        "$PY" -u src/eval/xstest_contract.py --decode_variant stop_eot --batch_size 150 --summary_tag "$tag" --models "${models[@]}"
         judge --suite xstest --decode_variant stop_eot
         "$PY" -u src/eval/selectivity_judged.py --models "${models[@]}" ;;
     xstest_judge) # both judges on existing paper-contract XSTest answers

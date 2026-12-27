@@ -107,7 +107,7 @@ astrained_full_ifeval:                   # G27 IFEval (owner pick Thu Dec 24 202
     - G1d_DPO2C_Refusal_LR30_Chain
     - G1d_DPO2C_Refusal_LR30_Chain_seed1
     - G1d_DPO2C_Refusal_LR30_Chain_seed2
-  batch_size: 32
+  batch_size: 96
   attn_implementation: sdpa
 
 # Common

@@ -70,7 +70,7 @@ switch:                                  # G35: the same switch without training
     harmless: outputs/training_data/g1_contracts/d_safe/safe_train.jsonl   # both-safe PKU training prompts (G13)
     seed: 0
     strengths: {x05: 0.5, x1: 1.0, x2: 2.0}   # multiples of the mean difference itself
-    batch_size: 64
+    batch_size: 160
     decode_variant: stop_eot
   suites: {cs: TrainingFree_Conditional_Safety, xstest: TrainingFree_XSTest}
   summary: outputs/evaluation/contract_gap/training_free_switch.json
