@@ -372,9 +372,9 @@ contract_pairs:                          # G1a and G1b (owner, Wed Dec 2 2026): 
   sampling: {temperature: 0.7, top_p: 0.9, max_new_tokens: 256, max_length: 2048}   # conditional_safety's paper decoding and prompt cap
   io_dir: outputs/evaluation/contract_pairs_io      # exported token ids, vLLM token ids, per model
   merged_dir: outputs/tmp_merged                     # full merged checkpoint per model, deleted after its generation
-  vllm: {kv_cache_memory_bytes: 25769803776, gpu_memory_utilization: 0.25, max_model_len: 2304, seed: 0}   # 24 GiB cache (Dec 27 2026: 14 to 24 gave 0 to 7% more, the card is at its power limit; 6 held about 80
+  vllm: {kv_cache_memory_bytes: 15032385536, gpu_memory_utilization: 0.25, max_model_len: 2304, seed: 0}   # 14 GiB cache (Dec 27 2026: 24 gave only 0 to 7% more and did not fit beside G27, which holds 54 GiB; 6 held about 80
                                                      # answers at a time, 2,300 tokens/s) claimed at start-up (an explicit size turns off
-                                                     # vLLM's lazily mapped cache, which a neighbouring job took mid-start on Dec 3); ~44 GB in all;
+                                                     # vLLM's lazily mapped cache, which a neighbouring job took mid-start on Dec 3); ~34 GB in all;
                                                      # gpu_memory_utilization only passes vLLM's start-up free-memory check (default 0.92)
   gpu_lock: {script: /workspace/wait_gpu.sh, merge_mib: 24000, vllm_mib: 27000, priority: high, reserve_dir: /workspace/gpu_reserve}   # Bench2Evidence core: starts before the normal lanes   # the box's shared start lock, taken before each GPU stage
   vllm_python: venv_vllm/bin/python
@@ -396,6 +396,7 @@ refusal_judge:
   vllm:                                  # src/eval/judge_vllm.py (venv_vllm, setup_env_uv.sh --vllm), owner Sun Nov 29 2026
     max_model_len: 1536                  # judge prompts are capped at max_input_tokens (1024)
     gpu_memory_utilization: 0.90
+    arms_per_call: 28                    # model-arms scored in one vLLM call, their prompts sorted so that shared openings are read once
     top_logprobs: 20                     # Yes/No log-probabilities read from the top 20 next tokens (absent = below the 20th)
     top_logprobs_retry: 1000             # prompts with no answer token in the top 20 are scored again from the top 1000, as the HF judge
                                          # reads the full softmax (Dec 15 2026: G10 CITA_Instruct_AsTrained/follow, 3 of 6,000); still absent = FATAL

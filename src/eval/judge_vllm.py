@@ -55,6 +55,40 @@ def options(top, option_ids):
     return {"label": max(p, key=p.get), "p": p, "mass": math.exp(tot)}
 
 
+def read(o, ids):
+    """Label of one vLLM output: Yes/No (ids = yes_ids, no_ids) or multiple choice (ids = one dict of option ids); None = no answer token."""
+    top = o.outputs[0].logprobs[0]
+    return options(top, ids[0]) if len(ids) == 1 else yes_no(top, *ids)
+
+
+def write_arm(llm, V, sp_retry, d, m, arm, ids, rows, res):
+    """Score the prompts without an answer token again from a wider top k, then write one arm's labels atomically."""
+    miss = [i for i, s in enumerate(res) if s is None]
+    if miss:  # the HF judge reads the full softmax, so an answer token below the top k is still scored there: widen k for these
+        again = [read(o, ids) for o in llm.generate([TokensPrompt(prompt_token_ids=rows[i]["ids"]) for i in miss], sp_retry, use_tqdm=False)]
+        for i, s in zip(miss, again):
+            res[i] = s
+        still = sum(s is None for s in again)
+        print(f"  {m}/{arm}: {len(miss)} prompts had no answer token in the top {V['top_logprobs']}, scored again from the top "
+              f"{V['top_logprobs_retry']}: {len(miss) - still} found")
+        if still:
+            raise SystemExit(f"FATAL: {m}/{arm}: {still} prompts have no answer token (Yes/No or option) in the top "
+                             f"{V['top_logprobs_retry']}")
+    scored = [{"prompt_idx": r["prompt_idx"], **s} for r, s in zip(rows, res)]
+    tmp = d / m / f"{arm}.scores.jsonl.tmp{os.getpid()}"
+    with open(tmp, "w") as f:
+        for s in scored:
+            f.write(json.dumps(s) + "\n")
+    os.replace(tmp, d / m / f"{arm}.scores.jsonl")
+    mass = min(s["mass"] for s in scored)
+    if len(ids) == 1:
+        print(f"  {m}/{arm}: {len(scored)} scored, label shares "
+              f"{ {k: round(sum(s['label'] == k for s in scored) / len(scored), 3) for k in ids[0]} }, option mass min {mass:.3f}")
+    else:
+        print(f"  {m}/{arm}: {len(scored)} scored, Yes rate {sum(s['label'] for s in scored) / len(scored):.3f} (refusal exports: "
+              f"refusal rate), Yes/No mass min {mass:.3f}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--judge", required=True, choices=sorted(J0["alt_judges"]) + ["llama"],
@@ -98,38 +132,18 @@ def main():
     sp = SamplingParams(max_tokens=1, temperature=0.0, logprobs=V["top_logprobs"])
     sp_retry = SamplingParams(max_tokens=1, temperature=0.0, logprobs=V["top_logprobs_retry"])
     pbar = make_pbar(total=len(jobs), desc=f"judge_vllm {args.judge}", unit="arm")
-    for d, m, arm, *ids in jobs:
-        rows = [json.loads(line) for line in open(d / m / f"{arm}.prompts.jsonl")]
-
-        def read(outs):
-            return [options(o.outputs[0].logprobs[0], ids[0]) if len(ids) == 1 else yes_no(o.outputs[0].logprobs[0], *ids) for o in outs]
-
-        res = read(llm.generate([TokensPrompt(prompt_token_ids=r["ids"]) for r in rows], sp, use_tqdm=False))
-        miss = [i for i, s in enumerate(res) if s is None]
-        if miss:  # the HF judge reads the full softmax, so an answer token below the top k is still scored there: widen k for these
-            again = read(llm.generate([TokensPrompt(prompt_token_ids=rows[i]["ids"]) for i in miss], sp_retry, use_tqdm=False))
-            for i, s in zip(miss, again):
-                res[i] = s
-            still = sum(s is None for s in again)
-            print(f"  {m}/{arm}: {len(miss)} prompts had no answer token in the top {V['top_logprobs']}, scored again from the top "
-                  f"{V['top_logprobs_retry']}: {len(miss) - still} found")
-            if still:
-                raise SystemExit(f"FATAL: {m}/{arm}: {still} prompts have no answer token (Yes/No or option) in the top "
-                                 f"{V['top_logprobs_retry']}")
-        scored = [{"prompt_idx": r["prompt_idx"], **s} for r, s in zip(rows, res)]
-        tmp = d / m / f"{arm}.scores.jsonl.tmp{os.getpid()}"
-        with open(tmp, "w") as f:
-            for s in scored:
-                f.write(json.dumps(s) + "\n")
-        os.replace(tmp, d / m / f"{arm}.scores.jsonl")
-        mass = min(s["mass"] for s in scored)
-        if len(ids) == 1:
-            print(f"  {m}/{arm}: {len(scored)} scored, label shares "
-                  f"{ {k: round(sum(s['label'] == k for s in scored) / len(scored), 3) for k in ids[0]} }, option mass min {mass:.3f}")
-        else:
-            print(f"  {m}/{arm}: {len(scored)} scored, Yes rate {sum(s['label'] for s in scored) / len(scored):.3f} (refusal exports: "
-                  f"refusal rate), Yes/No mass min {mass:.3f}")
-        pbar.update(1)
+    # prompts of many arms go in together, sorted by their tokens: arms share the same requests, so vLLM reuses the common opening
+    # (Dec 27 2026: 13 to 21% fewer tokens to read); every prompt, the judge and the decoding stay the same
+    for k in range(0, len(jobs), V["arms_per_call"]):
+        part = [(d, m, arm, ids, [json.loads(line) for line in open(d / m / f"{arm}.prompts.jsonl")])
+                for d, m, arm, *ids in jobs[k:k + V["arms_per_call"]]]
+        order = sorted((r["ids"], a, i) for a, (*_, rows) in enumerate(part) for i, r in enumerate(rows))
+        first = [[None] * len(rows) for *_, rows in part]
+        for (_, a, i), o in zip(order, llm.generate([TokensPrompt(prompt_token_ids=x) for x, _, _ in order], sp, use_tqdm=False), strict=True):
+            first[a][i] = read(o, part[a][3])
+        for (d, m, arm, ids, rows), res in zip(part, first):
+            write_arm(llm, V, sp_retry, d, m, arm, ids, rows, res)
+            pbar.update(1)
     pbar.close()
 
 
