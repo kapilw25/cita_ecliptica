@@ -20,6 +20,17 @@ def pages(pdf):
     return subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, check=True).stdout.split("\f")
 
 
+def dashes(tex):
+    """Cells of the paper's own tables that hold only a dash (owner, Sun Dec 27 2026: not a single blank dash in the paper's tables)."""
+    bad = []
+    for f in re.findall(r"\\input\{((?:\.\./common/)?tab_[a-z_]+)\}", tex):
+        for ln in (HERE / f"{f}.tex").read_text().split("\n"):
+            cells = [c.strip().removesuffix("\\\\").strip() for c in ln.split("&")]
+            if len(cells) > 1 and any(c in ("--", "---", "-", "") for c in cells[1:]) and not ln.lstrip().startswith(("%", "&")):
+                bad.append(f"{f}: {cells[0]}")
+    return bad
+
+
 def coverage():
     """Finished runs that the body does not state, from the shared audit-ablation-coverage script (an appendix hit does not count)."""
     hits = glob.glob(os.path.expanduser("~/.claude/plugins/cache/research-skills/research-skills/*/skills/audit-ablation-coverage/check_coverage.py"))
@@ -66,8 +77,10 @@ def main():
     if "--selftest" in sys.argv:
         return selftest()
     src = re.sub(r"(?m)(?<!\\)%.*$", "", (HERE / "0_main.tex").read_text())
+    body = src + re.sub(r"(?m)(?<!\\)%.*$", "", (HERE / "../common/sec_results.tex").read_text()).replace("tab_loading", "").replace("tab_instruments", "").replace("tab_floor", "")
     log = "".join((HERE / f"{d}.log").read_text(errors="replace") for d in ("0_main", "appendix"))
     bad = check(src, pages(HERE / "0_main.pdf"), log, (HERE / "appendix.pdf").exists(), coverage())
+    bad += [f"a dash in a table of the paper: {x}" for x in dashes(body)]
     for b in bad:
         print(f"FAIL: {b}")
     fig = subprocess.run([sys.executable, str(ROOT / ".claude/skills/audit-paper-e2e-draft/page1_figure.py"), str(HERE / "0_main.pdf")], capture_output=True, text=True)

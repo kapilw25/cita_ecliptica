@@ -1349,6 +1349,22 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
     "Bench2Evidence": "submitted before this run",
     "MATH4AI": "submitted before this run"
    }
+  },
+  {
+   "id": "g38",
+   "name": "G38 Last empty cells",
+   "todo": "^G38$",
+   "keywords": [
+    "1 of 3 seeds",
+    "One contract, 1"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
   }
  ],
  "inventory": {

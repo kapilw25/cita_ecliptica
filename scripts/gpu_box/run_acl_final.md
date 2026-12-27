@@ -1,8 +1,8 @@
-# Last GPU box before ACL (G27 to G37)
+# Last GPU box before ACL (G27 to G38)
 
 One RTX PRO 6000 96 GB, **300 GB container disk**. The owner rents it and says yes to every stop or destroy.
 
-**Time:** about 30 box hours, 25 to 40 (estimate from the logs of the Dec 14 to 18 boxes). About half is G36: six trainings, then every contract test on the six new models.
+**Time:** about 32 box hours, 27 to 42 (estimate from the logs of the Dec 14 to 18 boxes; G38, the last empty cells of the paper, adds about 2.5 and the finished HumanEval takes about 0.8 off). About half is G36: six trainings, then every contract test on the six new models.
 
 **Disk:** about 245 GB at the peak: environments and our files 50, model weights 135 (three 8B Llama models 48, Qwen-14B 30, Qwen3.8-27B 56, LaBSE 2), temporary merged models 48, new results 12. The Dec 14 box used 199 of 250 GB without the 27B model.
 

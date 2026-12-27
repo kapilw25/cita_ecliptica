@@ -1,7 +1,7 @@
 #!/bin/bash
 # Steps of scripts/gpu_box/jobs_acl_final.txt, the last GPU batch before ACL (owner Thu Dec 24 2026, "Everything planned": G27 to G36).
 # Thin wrapper (CLAUDE.md rule 33): every script skips finished work, so rerunning a failed step continues where it stopped.
-#   bash scripts/gpu_box/acl_final.sh <translate|switch|capability|train|judges|api> [train: variant dir seed; api: model folders]
+#   bash scripts/gpu_box/acl_final.sh <translate|switch|capability|train|judges|api|rate1|decoding|zephyr|margins> [train: variant dir seed; api: model folders]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -52,6 +52,19 @@ case $step in
                 "$PY" -u src/eval/g29_domains.py summary ;;
     api)        shift                                                                                 # G30, after api_gate.py's full run per approved model
                 for s in api api_xstest; do rj --suite "$s" --models "$@"; rj --suite "$s" --judge qwen14 --models "$@"; done ;;
+    rate1)      R1=(G1d_DPO2C_Refusal_Chain G1d_DPO2C_Refusal_Chain_seed1 G1d_DPO2C_Refusal_Chain_seed2                # G38: the two 1x rows of Table 2
+                    G1d_DPO1Cx2_Refusal_Chain G1d_DPO1Cx2_Refusal_Chain_seed1 G1d_DPO1Cx2_Refusal_Chain_seed2)
+                "$PY" -u src/eval/contract_pairs.py run --no_gpu_lock --models "${R1[@]}"
+                for p in paper safety_vs_permissive legal_vs_harmreduction regulatory_vs_permissive; do rj --contract_pair "$p" --models "${R1[@]}"; done
+                bash scripts/gpu_box/eval_dec15.sh xstest g38 "${R1[@]}" G1d_DPO1Cx2_Refusal_LR30_Chain_seed1 G1d_DPO1Cx2_Refusal_LR30_Chain_seed2 ;;
+    decoding)   for v in greedy temp_0.3; do                                                          # G38: the control's decoding cell of Table 4
+                    "$PY" -u src/eval/conditional_safety.py --non_interactive --mode max --decode_variant "$v" --models G1d_DPO2C_Refusal_LR30_Chain
+                    rj --decode_variant "$v" --models G1d_DPO2C_Refusal_LR30_Chain
+                done ;;
+    zephyr)     rj --judge qwen --models Zephyr_DPO_QLoRA_AsTrained                                    # G38: the three Zephyr cells of Table 3
+                "$PY" -u src/eval/floor_harm_classify.py --source conditional_safety --FULL --tag g38 --models Zephyr_DPO_QLoRA_AsTrained ;;
+    margins)    "$PY" -u src/eval/pair_logps.py --suite marginsg36                                     # G38: margins of the G36 models, after their training
+                "$PY" -u src/eval/pair_logps.py --suite marginsnotes ;;
     *) stamp "FATAL: unknown step"; exit 1 ;;
 esac
 stamp done

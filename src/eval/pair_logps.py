@@ -127,8 +127,15 @@ def contrasts(lp):
     return {"train": m[:, 0] - m[:, 1], "unseen": m[:, 2] - m[:, 3]}
 
 
-def run_margins(out, models=None):
+def nonsense_contracts():
+    return yaml.safe_load(open(project_root / "configs" / "diagnostics" / "acl_final.yaml"))["controls"]["nonsense"]["contracts"]
+
+
+def run_margins(out, models=None, contracts=None):
+    """contracts: {strict, permissive} texts that replace the two training contracts (G38: the two notes of the nonsense pair)."""
     items = margin_items()
+    if contracts:
+        items = [{**it, "train_strict": contracts["strict"], "train_perm": contracts["permissive"]} for it in items]
     rows = margin_rows(items)
     keys = [P["margins"]["start"]] + (models or P["margins"]["models"])
     for i, key in enumerate(keys):
@@ -671,7 +678,7 @@ def run_selectivity(out):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--suite", required=True, choices=("update", "margins", "lambda", "marginsnorm", "scrambled", "mergecheck", "fine", "paraphrase", "fp32", "prop4", "prop4b", "adamw", "marginsseed", "selectivity", "marginsfactorial", "marginsseed2", "marginslosses", "marginsfast", "marginswording", "marginsg13"))
+    ap.add_argument("--suite", required=True, choices=("update", "margins", "lambda", "marginsnorm", "scrambled", "mergecheck", "fine", "paraphrase", "fp32", "prop4", "prop4b", "adamw", "marginsseed", "selectivity", "marginsfactorial", "marginsseed2", "marginslosses", "marginsfast", "marginswording", "marginsg13", "marginsg36", "marginsnotes"))
     args = ap.parse_args()
     if not torch.cuda.is_available():
         raise RuntimeError("pair_logps needs a GPU")
@@ -689,5 +696,7 @@ if __name__ == "__main__":
      "marginslosses": lambda o: run_margins(o, P["margins_losses"]["models"]),
      "marginsfast": lambda o: run_margins(o, P["margins_fast"]["models"]),
      "marginswording": lambda o: run_margins(o, P["margins_wording"]["models"]),
-     "marginsg13": lambda o: run_margins(o, P["margins_g13"]["models"])}[args.suite](out)
+     "marginsg13": lambda o: run_margins(o, P["margins_g13"]["models"]),
+     "marginsg36": lambda o: run_margins(o, P["margins_g36"]["models"]),
+     "marginsnotes": lambda o: run_margins(o, P["margins_notes"]["models"], nonsense_contracts())}[args.suite](out)
     print(f"{args.suite} finished in {(time.time() - t0) / 60:.1f} min")

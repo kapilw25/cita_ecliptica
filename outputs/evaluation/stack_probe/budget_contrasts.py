@@ -17,7 +17,8 @@ from src.eval.floor_leakage import ci  # noqa: E402
 LABELS = project_root / "outputs/evaluation/refusal_judge"
 OUT = project_root / "outputs/evaluation/contract_gap/budget_contrasts.json"
 PAIRS = {"DPO": ("DPO_Instruct", "DPO_Instruct_AsTrained"), "GRPO": ("GRPO_Instruct", "GRPO_Instruct_AsTrained"),
-         "SwiPO-R": ("CITA_Instruct", "CITA_Instruct_AsTrained"), "SwiPO-S": ("CITA_Instruct_Chain_FinalOnly", "CITA_Instruct_Chain")}
+         "SwiPO-R": ("CITA_Instruct", "CITA_Instruct_AsTrained"), "SwiPO-S": ("CITA_Instruct_Chain_FinalOnly", "CITA_Instruct_Chain"),
+         "PPO": ("PPO_Instruct", "PPO_Instruct_AsTrained")}
 SCORERS = {"phrase": "is_refusal_heuristic_first_turn", "judge": "is_refusal_judge"}
 MEAN = lambda x, axis=-1: np.mean(x, axis=axis)  # noqa: E731
 

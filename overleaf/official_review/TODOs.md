@@ -146,6 +146,7 @@ Where each red mark stands in the paper: [pictures](../v7_ACL_2027/open_tasks/RE
 | G30 | 0 to +2 | The deployment gate on one API chat model (Luna; the owner did not pick Gemini, Thu Dec 24 2026). Requests its provider blocks are left out under both contracts and counted | 0.5 GPU h | ⏳ 🖥️ 3,344 answers saved (6 of 1,672 requests left out); the judges run on the next box |
 | G27 | 0 to +1 | IFEval: does instruction following survive training? HumanEval was measured on Dec 2 and is in the draft since Dec 27 (page 8) | 0.7 GPU h | ⏳ 🖥️ next box |
 | G32 | 0 to +1 | XSTest for fixed wording, 4 contracts and 8 contracts, 3 seeds each: fills the empty cells of Table 2 | 1 GPU h | ⏳ 🖥️ next box |
+| G38 | 0 to +1 | No dash in any table of the paper (owner, Sun Dec 27 2026): the two 1× rows of Table 2 on four contract pairs and XSTest, two missing seeds, margins of the G36 models, three Zephyr cells of Table 3, the decoding cell of Table 4 | 2.5 GPU h | ⏳ 🖥️ next box; 13 of the 29 dashes are gone since Dec 27 without a GPU |
 | N25 | 0 | arXiv: this paper replaces arXiv:2601.06157 as version 3, with names and red TODOs ([PDF](../v7_ACL_2027/arxiv/swipo_arxiv.pdf), owner picks Thu Dec 24 2026). When the GPU runs land, rebuild it and post version 4 without TODOs | 10 min of Vinija | 🟡 👤 Vinija uploads, or gives the owner the paper password |
 
 **Finished for this draft**
