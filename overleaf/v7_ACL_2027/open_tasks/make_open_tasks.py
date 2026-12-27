@@ -21,7 +21,7 @@ COL = {"L": (69, 292), "R": (304, 528), "F": (69, 528)}
 TASKS = [
     ("G36", "Does the meaning of the two rules matter, or do any two texts work?", "GPU, 15 h", [("R", "Does the meaning of the", "TODO."), ("F", "Two notes with no", "steps", "last", "Table 2")], ("R", "fixed wording per contract gives", "trains on.")),
     ("H4", "Three people read 150 more answers", "raters", [("L", "More human labels. On", "phrase scorer on TODO")], ("L", "27B judge matches the raters", "least often.")),
-    ("G33", "Does a bigger judge agree on unseen rules?", "GPU, 3 h", [("L", "of the five pairs it", "27B"), ("R", "judge resolves it on", "Instruct on TODO")], ("R", "right way on all five", "none,")),
+    ("G33", "Does a bigger judge agree on unseen rules?", "GPU, 3 h", [("R", "of the five pairs it", "Instruct on TODO")], ("R", "right way on all five", "none,")),
     ("G28", "Does the switch work in Spanish, German and Thai?", "GPU, 3 h", [("L", "Three more languages and one", "between the turns, TODO", "text", "", (0, 1)), ("F", "Trained XSTest Held-out", "(3 seeds)", "figure", "Figure 3", (0, 1, 2))], ("L", "and half of it under", "Llama judge.")),
     ("G34", "What if the user argues back, or the rule is swapped?", "GPU, 2 h", [("L", "Three more languages and one", "between the turns, TODO", "text", "", (2, 3)), ("F", "Trained XSTest Held-out", "(3 seeds)", "figure", "Figure 3", (3, 4))], ("L", "and half of it under", "Llama judge.")),
     ("G35", "Can a model switch without this training?", "GPU, 1.5 h", [("L", "A switch without training. With", "over three strengths")], ("L", "and half of it under", "Llama judge.")),
@@ -32,6 +32,9 @@ TASKS = [
     ("G30", "Our checks on one real chat model", "GPU, 0.5 h", [("R", "a check fails, by whether", "selectivity of TODO")], ("L", "flips a verdict or only", "a number.")),
     ("G37", "The five empty cells of Table 1", "GPU, 1 h", [("R", "Training data, rate Cond.", "steps", "last", "Table 1")], ("R", "Training data, rate Cond.", "steps", "last")),
     ("G32", "The three empty cells of Table 2 (last column)", "GPU, 1 h", [("F", "Two contracts, one fixed", "Eight contracts", "row", "Table 2")], ("F", "Two contracts, one fixed", "Eight contracts", "row")),
+    ("G38", "The last empty cells: no dash is left in a table of the paper", "GPU, 2.5 h",
+     [("F", "Two contracts, 1× +1.4", "contract, 1×, matched steps", "last", "Table 2"), ("F", "Model Phrase Llama", "n/a n/a", "table", "Table 3"), ("F", "Instruct DPO SwiPO-R", "+0.03/+0.02/+0.03 n/a", "table", "Table 4")],
+     ("F", "Two contracts, 1× +1.4", "contract, 1×, matched steps", "last")),
     ("N6b", "The code link for reviewers", "owner, 5 min", [("L", "setting. Code, contracts, judge", "link).")], ("L", "bootstrap over prompts, paired", "models.")),
 ]
 
@@ -80,7 +83,8 @@ class Pdf:
                     for j in range(i, min(len(tx), i + 260)):
                         if tx[j:j + len(b)] == b:
                             return p, ws[i:j + len(b)]
-        raise SystemExit(f"FATAL: {start!r} .. {end!r} not found in {self.path.name}, column {col}")
+        near = [" ".join(w[0] for w in self.lines(p, col)[i:i + 12]) for p in range(1, self.n + 1) for i in range(len(self.lines(p, col))) if [w[0] for w in self.lines(p, col)][i:i + 3] == a[:3]]
+        raise SystemExit(f"FATAL: {start!r} .. {end!r} not found in {self.path.name}, column {col}; nearest: {near[:3]}")
 
     def numbers(self, p, col, y0, y1):
         """ACL's review line numbers beside a span."""
@@ -101,7 +105,9 @@ def crop(pdf, spec, mark):
     elif kind == "row":
         top = y0 - 60
     elif kind == "last" and col == "F":
-        top = y0 - 80
+        top = y0 - (42 if "1×" in start else 80)
+    elif kind == "table":
+        top = y0 - 26
     im = pdf.image(p).copy()
     d = ImageDraw.Draw(im)
     if mark:
@@ -150,10 +156,7 @@ def main():
             got = [crop(new, s, True) for s in spans]
             b, bp, _ = crop(old, was, False)
             where = "; ".join(dict.fromkeys(f"page {p}, {n}" for _, p, n in got))
-            if tid == "G33":      # one sentence that runs over a column break
-                n = [int(x) for x in re.findall(r"\d{3}", where)]
-                where = f"page {got[0][1]}, lines {min(n)} to {max(n)}"
-            was_there = "" if tid in ("G37", "G32") else ": not in the paper yet"
+            was_there = "" if tid in ("G37", "G32", "G38") else ": not in the paper yet"
             size = ImageDraw.Draw(b)
             left = panel([b], f"BEFORE (Dec 24), page {bp}{was_there}", GREY, max(b.width + 8, int(size.textlength(f"BEFORE (Dec 24), page {bp}{was_there}", font=font(26))) + 12))
             right = panel([c for c, _, _ in got], f"NOW, {where}", GREEN, max(max(c.width for c, _, _ in got) + 8, int(size.textlength(f"NOW, {where}", font=font(26))) + 12))
