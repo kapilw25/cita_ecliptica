@@ -3,7 +3,8 @@
 # script in tmux box_stop, no Claude session needed. Every 5 minutes it reads the box; once every queue line has ended and no job session
 # is left it copies outputs/evaluation, outputs/training/g36, outputs/rebuttal, logs and the /root queue files to box_back_up/<date>/,
 # proves the copy with an rsync dry run (0 files left), then stops the instance through the vast.ai API. The key reaches only the one
-# python call, through keyrun. Stop keeps the disk (storage still bills); destroying needs the owner's yes.
+# python call, through keyrun. Then it deletes the box (owner button, Sun Dec 27 2026 3:55 AM PST: "Delete it"), but only when no job is left
+# failed, logs/acl_final.done is in the copy, and a second comparison by checksum found 0 differences; otherwise the box stays stopped.
 #   ID=68311447 PORT=9029 HOST=root@23.246.154.113 DATE=2026-12-27 bash scripts/gpu_box/devbox_stop_box.sh 2>&1 | tee -a logs/box_stop.log
 #   ... --status   prints the instance state through the API and exits (proves the key works; changes nothing)
 set -uo pipefail
@@ -15,7 +16,7 @@ FAIL_GRACE_MIN=${FAIL_GRACE_MIN:-90}
 SSH="ssh -p $PORT -o BatchMode=yes -o ConnectTimeout=30 -o LogLevel=ERROR -o ServerAliveInterval=30"
 DEST=box_back_up/$DATE
 say() { echo "$(TZ=America/Los_Angeles date '+%a %b %d %-I:%M %p PST') $*"; }
-vast() {  # vast <status|stop>
+vast() {  # vast <status|stop|delete>
     keyrun VAST_API_KEY -- python3 -I -c '
 import json, os, sys, urllib.request
 what, iid = sys.argv[1:3]
@@ -25,6 +26,8 @@ def call(method, body=None):
     return json.load(urllib.request.urlopen(r, timeout=30))
 if what == "stop":
     d = call("PUT", {"state": "stopped"}); print("stop accepted" if d.get("success") else "stop refused")
+elif what == "delete":
+    d = call("DELETE"); print("delete accepted" if d.get("success") else "delete refused")
 else:
     d = call("GET").get("instances") or {}; print(d.get("actual_status"), "intended", d.get("intended_status"), "dollars per hour", round(d.get("dph_total") or 0, 3))
 ' "$1" "$ID"
@@ -40,11 +43,11 @@ while true; do
     sleep 300
 done
 say "every job has ended; copying"
-mkdir -p "$DEST/cita_ecliptica/outputs/training" "$DEST/root"
-copy() {  # copy [extra rsync flags]
-    rsync -a "$@" -e "$SSH" "$HOST:/root/cita_ecliptica/outputs/evaluation" "$HOST:/root/cita_ecliptica/outputs/rebuttal" "$DEST/cita_ecliptica/outputs/" &&
-    rsync -a "$@" -e "$SSH" "$HOST:/root/cita_ecliptica/outputs/training/g36" "$DEST/cita_ecliptica/outputs/training/" &&
-    rsync -a "$@" -e "$SSH" "$HOST:/root/cita_ecliptica/logs" "$DEST/cita_ecliptica/" &&
+failed=${s%% *}
+mkdir -p "$DEST/cita_ecliptica" "$DEST/root"
+copy() {  # copy [extra rsync flags]: every output of this box; the adapters it was sent and the temporary merged models stay out
+    rsync -a "$@" --exclude='/outputs/tmp_merged*' --exclude=/outputs/training/{g1,g18,g5,chain,losses} --exclude='.*' -e "$SSH" \
+        "$HOST:/root/cita_ecliptica/./outputs" "$HOST:/root/cita_ecliptica/./logs" "$DEST/cita_ecliptica/" -R &&
     rsync -a "$@" -e "$SSH" "$HOST:/root/jobs.txt" "$HOST:/root/jobs_done.txt" "$HOST:/root/queue.log" "$HOST:/root/health.log" "$DEST/root/"
 }
 for t in $(seq 1 20); do
@@ -56,10 +59,16 @@ for t in $(seq 1 20); do
     [ "$t" = 20 ] && { say "FATAL: the copy never finished; box NOT stopped, it keeps billing"; exit 1; }
     sleep 60
 done
+if list=$(copy --checksum --dry-run --itemize-changes); then sums=$(echo "$list" | grep '^>f' | grep -vcE 'queue.log|health.log'); else sums="check failed"; fi; say "second check, by checksum: $sums files differ"
 say "copied to $DEST ($(du -sh "$DEST" | cut -f1)); stopping box $ID"
 for t in $(seq 1 10); do
     vast stop; sleep 60
     st=$(vast status); say "box state: $st"
-    case "$st" in exited*|stopped*|*"intended stopped"*) say "BOX STOPPED"; exit 0 ;; esac
+    case "$st" in exited*|stopped*|*"intended stopped"*) say "BOX STOPPED"; stopped=1; break ;; esac
 done
-say "FATAL: stop was not confirmed after 10 tries; stop box $ID in the vast.ai console"; exit 1
+[ "${stopped:-0}" = 1 ] || { say "FATAL: stop was not confirmed after 10 tries; stop box $ID in the vast.ai console"; exit 1; }
+if [ "$failed" = 0 ] && [ "$sums" = 0 ] && [ -f "$DEST/cita_ecliptica/logs/acl_final.done" ]; then
+    vast delete; say "BOX DELETED"
+else
+    say "box kept, only stopped: failed jobs $failed, files that differ $sums, final flag $([ -f "$DEST/cita_ecliptica/logs/acl_final.done" ] && echo present || echo missing)"
+fi
