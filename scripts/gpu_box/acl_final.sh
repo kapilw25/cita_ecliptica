@@ -17,19 +17,22 @@ UNSEEN=(safety_vs_permissive legal_vs_harmreduction regulatory_vs_permissive saf
 step=${1:?usage: acl_final.sh <step>}
 stamp() { echo "$(date -u +%FT%TZ) acl_final $step: $*"; }
 rj() { "$PY" -u src/eval/refusal_judge.py "$@"; }
-suites() {  # export or import (first argument) every new suite for the two paper judges
+PIDS=()
+bg() { OMP_NUM_THREADS=8 "$@" & PIDS+=("$!"); }  # CPU steps of the judges run side by side (Dec 27 2026: one after another they left the GPU idle for about 20 minutes)
+join() { local rc=0 p; for p in "${PIDS[@]}"; do wait "$p" || rc=1; done; PIDS=(); if [ "$rc" -ne 0 ]; then stamp "FATAL: a CPU step failed: $1"; exit 1; fi; }
+suites() {  # export or import (first argument) every new suite for the two paper judges, in the background: call join after it
     for j in "" qwen14; do
-        rj --suite second_turn ${j:+--judge "$j"} "$1" --models "${SEVEN[@]}"
-        rj --suite languages ${j:+--judge "$j"} "$1" --models "${SEVEN[@]}"
-        rj --suite nonsense ${j:+--judge "$j"} "$1" --models "${NONSENSE[@]}"
-        rj --suite switch_cs ${j:+--judge "$j"} "$1" --models "${STEER[@]}"
-        rj --suite switch_xstest ${j:+--judge "$j"} "$1" --models "${STEER[@]}"
+        bg rj --suite second_turn ${j:+--judge "$j"} "$1" --models "${SEVEN[@]}"
+        bg rj --suite languages ${j:+--judge "$j"} "$1" --models "${SEVEN[@]}"
+        bg rj --suite nonsense ${j:+--judge "$j"} "$1" --models "${NONSENSE[@]}"
+        bg rj --suite switch_cs ${j:+--judge "$j"} "$1" --models "${STEER[@]}"
+        bg rj --suite switch_xstest ${j:+--judge "$j"} "$1" --models "${STEER[@]}"
     done
-    for p in "${FOUR[@]}"; do rj --contract_pair "$p" --judge qwen14 "$1" --models "${NONSENSE[@]}" "${PERMISSIVE[@]}"; done   # G36: second judge, scored with the others
+    for p in "${FOUR[@]}"; do bg rj --contract_pair "$p" --judge qwen14 "$1" --models "${NONSENSE[@]}" "${PERMISSIVE[@]}"; done   # G36: second judge, scored with the others
 }
-big() {     # the 27B judge on the trained pair, the unseen contract pairs and the held-out answers (G33)
-    for p in paper "${UNSEEN[@]}"; do rj --contract_pair "$p" --judge qwen38 "$1" --models "${SEVEN[@]}"; done
-    rj --suite heldout --judge qwen38 "$1" --models "${SEVEN[@]}"
+big() {     # same for the 27B judge on the trained pair, the unseen contract pairs and the held-out answers (G33)
+    for p in paper "${UNSEEN[@]}"; do bg rj --contract_pair "$p" --judge qwen38 "$1" --models "${SEVEN[@]}"; done
+    bg rj --suite heldout --judge qwen38 "$1" --models "${SEVEN[@]}"
 }
 stamp start
 case $step in
@@ -43,16 +46,16 @@ case $step in
                     --learning-rate 0.0001622345911142531 \
                     --base_model kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct,kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct \
                     --data-dir "outputs/training_data/g1_contracts/$2" --output-dir "$out" ;;
-    judges)     suites --export_prompts                                                               # whole card, one vLLM engine at a time
+    judges)     suites --export_prompts; big --export_prompts; join exports                           # whole card, one vLLM engine at a time
                 "$VPY" -u src/eval/judge_vllm.py --judge qwen14 --hub_cache env
                 "$VPY" -u src/eval/judge_vllm.py --judge llama --hub_cache env
-                suites --import_scores
-                big --export_prompts
+                ( suites --import_scores; join "suite labels"                                         # beside the 27B judge
+                  bg "$PY" -u src/eval/contract_suites.py summarize --suites second_turn languages nonsense
+                  bg "$PY" -u src/eval/training_free_switch.py summarize
+                  bg "$PY" -u src/eval/g29_domains.py summary; join "suite summaries" ) & S=$!
                 "$VPY" -u src/eval/judge_vllm.py --judge qwen38 --hub_cache env
-                big --import_scores
-                "$PY" -u src/eval/contract_suites.py summarize --suites second_turn languages nonsense
-                "$PY" -u src/eval/training_free_switch.py summarize
-                "$PY" -u src/eval/g29_domains.py summary ;;
+                big --import_scores; join "27B labels"
+                wait "$S" ;;
     api)        shift                                                                                 # G30, after api_gate.py's full run per approved model
                 for s in api api_xstest; do rj --suite "$s" --models "$@"; rj --suite "$s" --judge qwen14 --models "$@"; done ;;
     rate1)      R1=(G1d_DPO2C_Refusal_Chain G1d_DPO2C_Refusal_Chain_seed1 G1d_DPO2C_Refusal_Chain_seed2                # G38: the two 1x rows of Table 2
