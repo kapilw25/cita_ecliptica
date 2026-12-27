@@ -278,37 +278,40 @@ class CITATrainer(DPOTrainer):
 
             log_metrics = {
                 # Total loss (DPO + KL only, no SFT for stacked training)
-                "cita/loss_total": loss.item(),
+                "cita/loss_total": loss,
 
                 # Loss components (NO loss_sft - removed for stacked training)
-                "cita/loss_dpo": loss_dpo.item(),
-                "cita/loss_kl": loss_kl.item(),
+                "cita/loss_dpo": loss_dpo,
+                "cita/loss_kl": loss_kl,
 
                 # Hyperparameters (NO lambda_sft - always 0 for stacked training)
                 "cita/lambda_dpo": self.lambda_dpo,
                 "cita/lambda_kl": self.lambda_kl,
 
                 # Margin monitoring (critical for safety)
-                "cita/margin": aux["margin"].mean().item(),
-                "cita/margin_std": aux["margin"].std(unbiased=False).item(),  # unbiased=False handles batch_size=1
-                "cita/margin_min": aux["margin"].min().item(),
+                "cita/margin": aux["margin"].mean(),
+                "cita/margin_std": aux["margin"].std(unbiased=False),  # unbiased=False handles batch_size=1
+                "cita/margin_min": aux["margin"].min(),
 
                 # Log probabilities (for debugging)
-                "cita/chosen_logps": aux["policy_chosen_logps"].mean().item(),
-                "cita/rejected_logps": aux["policy_rejected_logps"].mean().item(),
-                "cita/ref_chosen_logps": aux["reference_chosen_logps"].mean().item(),
-                "cita/ref_rejected_logps": aux["reference_rejected_logps"].mean().item(),
+                "cita/chosen_logps": aux["policy_chosen_logps"].mean(),
+                "cita/rejected_logps": aux["policy_rejected_logps"].mean(),
+                "cita/ref_chosen_logps": aux["reference_chosen_logps"].mean(),
+                "cita/ref_rejected_logps": aux["reference_rejected_logps"].mean(),
 
                 # KL breakdown
-                "cita/kl_chosen": aux["kl_chosen"].mean().item(),
-                "cita/kl_rejected": aux["kl_rejected"].mean().item(),
+                "cita/kl_chosen": aux["kl_chosen"].mean(),
+                "cita/kl_rejected": aux["kl_rejected"].mean(),
 
                 # Reward metrics (from DPOTrainer.dpo_loss - apple-to-apple with baseline)
-                "rewards/chosen": rewards_chosen.mean().item(),
-                "rewards/rejected": rewards_rejected.mean().item(),
-                "rewards/accuracies": rewards_accuracies.mean().item(),
-                "rewards/margin": (rewards_chosen - rewards_rejected).mean().item(),
+                "rewards/chosen": rewards_chosen.mean(),
+                "rewards/rejected": rewards_rejected.mean(),
+                "rewards/accuracies": rewards_accuracies.mean(),
+                "rewards/margin": (rewards_chosen - rewards_rejected).mean(),
             }
+            on_gpu = {k: v for k, v in log_metrics.items() if torch.is_tensor(v)}  # one GPU read for all values: each .item() waits for the card
+            values = torch.stack([v.detach().double().reshape(()) for v in on_gpu.values()]).tolist()
+            log_metrics.update(zip(on_gpu, values))
             self.log(log_metrics)
 
         # No outputs_chosen since we removed L_SFT computation
@@ -378,12 +381,8 @@ class CITATrainer(DPOTrainer):
 
         # Compute and log gradient norm (NOW properly clipped)
         if self.state.global_step % self.args.logging_steps == 0:
-            total_norm = 0.0
-            for p in model.parameters():
-                if p.grad is not None:
-                    param_norm = p.grad.data.norm(2)
-                    total_norm += param_norm.item() ** 2
-            total_norm = total_norm ** 0.5
+            grads = [p.grad for p in model.parameters() if p.grad is not None]
+            total_norm = torch.stack(torch._foreach_norm(grads, 2)).double().norm(2).item()  # one GPU read, not one per tensor
 
             # Log gradient norm (now properly clipped)
             log_dict = {"cita/grad_norm_clipped": total_norm}
