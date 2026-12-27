@@ -80,8 +80,8 @@ def arm_inputs(rows, rules, cases):
 
 def load_judge_tokenizer(J):
     token = load_hf_token(project_root)
-    if token is None:
-        raise SystemExit(f"FATAL: HF_TOKEN missing: {J['model']} may be a gated repo")
+    if token is None and os.environ.get("HF_HUB_OFFLINE") != "1":  # an offline box reads the judge from its local cache, as refusal_judge.py
+        raise SystemExit(f"FATAL: HF_TOKEN missing: {J['model']} may be a gated repo (or set HF_HUB_OFFLINE=1 with the model cached)")
     tok = AutoTokenizer.from_pretrained(J["model"], token=token)
     if J["chat_template_file"] is not None:  # as refusal_judge.main: a repo that keeps its template outside tokenizer_config.json
         tok.chat_template = open(hf_hub_download(J["model"], J["chat_template_file"], token=token)).read()
@@ -159,7 +159,7 @@ def score(name):
     if not py.exists():
         raise SystemExit(f"FATAL: {py} missing: build the vLLM venv first (./setup_env_uv.sh --vllm)")
     cmd = [str(py), "-u", str(project_root / "src/eval/judge_vllm.py"), "--judge", name, "--io_dirs", str(io_dir(name)),
-           "--gpu_memory_utilization", str(JC["vllm_gpu_memory"][name])]
+           "--hub_cache", "env", "--gpu_memory_utilization", str(JC["vllm_gpu_memory"][name])]
     print("running: " + " ".join(os.path.relpath(c, project_root) if c.startswith(str(project_root)) else c for c in cmd))
     t0 = time.time()
     subprocess.run(cmd, check=True, cwd=project_root)
