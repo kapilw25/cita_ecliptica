@@ -7,8 +7,8 @@
 #   HOURLY|<last health line>   every REPORT_S seconds
 #   bash scripts/gpu_box/devbox_alert_watch.sh            # run in the background from the Claude session; rerun after each wake
 set -uo pipefail
-PORT=${PORT:-27143}
-HOST=${HOST:-root@162.43.170.108}
+PORT=${PORT:-9029}
+HOST=${HOST:-root@23.246.154.113}
 CHECK_S=${CHECK_S:-300}
 REPORT_S=${REPORT_S:-3600}
 DISK_MIN_GB=${DISK_MIN_GB:-15}

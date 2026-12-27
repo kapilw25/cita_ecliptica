@@ -15,6 +15,7 @@ REPORT_MIN=${REPORT_MIN:-15}
 last_report=0
 DISK_MIN_GB=${DISK_MIN_GB:-15}
 STALL_MIN=${STALL_MIN:-20}
+IDLE_W=${IDLE_W:-115}
 LOG_DIRS="/root/cita_train/logs /root/cita_ecliptica/logs"
 seen=$(wc -l < /root/jobs_done.txt)
 idle=0
@@ -22,8 +23,12 @@ while true; do
     now=$(date -u +%Y-%m-%dT%H:%MZ)
     util=$(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits | head -1)
     mem=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits | head -1)
+    pw=$(nvidia-smi --query-gpu=power.draw --format=csv,noheader,nounits | head -1 | cut -d. -f1)
+    # Box 68311447 (Sun Dec 27 2026): the counter read 100% at 99 W with 1 MiB in use and no process, before any job of ours had run.
+    # So the counter alone never proves work: with no memory in use, or power under IDLE_W, the GPU counts as idle (0%).
+    if [ "$mem" -lt 1000 ] || [ "$pw" -lt "$IDLE_W" ]; then util=0; fi
     disk=$(df --output=avail -BG / | tail -1 | tr -dc 0-9)
-    jobs=$(tmux ls -F '#{session_name}' 2>/dev/null | grep -vE '^(queue|ssh_tmux|watchdog)$' | tr '\n' ' ')
+    jobs=$(tmux ls -F '#{session_name}' 2>/dev/null | grep -vE '^(queue|ssh_tmux|watchdog|health|autostop|setup|prefetch|gpu_util_sampler|gpu_watchdog)$' | tr '\n' ' ')
     pos=$(cat /root/queue_pos)
     total=$(wc -l < /root/jobs.txt)
     alerts=""
@@ -46,7 +51,7 @@ while true; do
     if [ -n "$jobs" ] && [ -z "$(find $LOG_DIRS -name '*.log' -mmin -"$STALL_MIN" | head -1)" ]; then
         alerts+="STALL no log written in ${STALL_MIN} min; "
     fi
-    echo "$now gpu ${util}% mem ${mem} MiB disk_free ${disk} GB queue ${pos}/${total} running [${jobs}] ${alerts:+ALERT ${alerts}}" >> /root/health.log
+    echo "$now gpu ${util}% power ${pw} W mem ${mem} MiB disk_free ${disk} GB queue ${pos}/${total} running [${jobs}] ${alerts:+ALERT ${alerts}}" >> /root/health.log
     if [ -n "$alerts" ]; then echo "$now $alerts" >> /root/health_alerts.log; fi
     # External push (owner Sat Nov 28 2026): if /root/ntfy_topic holds a topic name, send each NEW alert to ntfy.sh so it reaches
     # the owner's phone even while the Claude session is busy; the same alert text is pushed once, not every 5 minutes.

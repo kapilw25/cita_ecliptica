@@ -20,7 +20,9 @@ INFER_GB=${INFER_GB:-24}
 PEAK_TRAIN_GB=${PEAK_TRAIN_GB:-40}
 PEAK_G10_GB=${PEAK_G10_GB:-45}
 PEAK_INFER_GB=${PEAK_INFER_GB:-$INFER_GB}
-SERVICE='^(queue|health|autostop|gpu_watchdog|gpu_util_sampler|w_.*)$'  # sessions that hold no GPU job
+SERVICE='^(queue|health|setup|prefetch|autostop|gpu_watchdog|gpu_util_sampler|w_.*)$'  # sessions that hold no GPU job
+JOB_GB=/root/job_gb.txt  # optional lines "name GB": this job's peak, used instead of the defaults (Dec 27 2026: small answer jobs fit beside two trainings, a 14B judge does not)
+own_gb() { awk -v n="$1" '$1 == n {g = $2} END {print g}' "$JOB_GB" 2>/dev/null; }
 cd /root/cita_ecliptica
 touch /root/jobs.txt /root/jobs_done.txt
 i=$(cat /root/queue_pos 2>/dev/null || echo 0)
@@ -32,6 +34,7 @@ reserve_gb() {  # GB that running job sessions may still claim: their peak minus
         peak=$PEAK_INFER_GB
         if [[ "$s" == train_* ]]; then peak=$PEAK_TRAIN_GB; fi
         if [[ "$s" == g10* ]]; then peak=$PEAK_G10_GB; fi
+        if [ -n "$(own_gb "$s")" ]; then peak=$(own_gb "$s"); fi
         root=$(tmux list-panes -t "$s" -F '#{pane_pid}' | head -1)
         pids=" $(pstree -p "$root" | grep -o '([0-9]*)' | tr -d '()' | tr '\n' ' ')"
         held=$(echo "$apps" | awk -F', ' -v p="$pids" 'index(p, " " $1 " ") {m += $2} END {print int(m / 1024)}')
@@ -54,6 +57,7 @@ while true; do
     else
         need=$INFER_GB; settle=90
         if [[ "$name" == train_* ]]; then need=$TRAIN_GB; settle=240; fi
+        if [ -n "$(own_gb "$name")" ]; then need=$(own_gb "$name"); fi
         while [ "$(gpu_jobs)" -ge "$MAX" ] || [ "$(avail_gb)" -lt "$need" ]; do sleep 30; done
         tmux new -d -s "$name" "source venv_CITA/bin/activate && export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True && set -o pipefail && $cmd; echo \"EXIT \$? $name \$(date -u +%H:%M)\" >> /root/jobs_done.txt"
         echo "$(date -u +%H:%M) started $name (needs ${need} GB, $(free_gb) GB free, $(reserve_gb) GB reserved for running chains, $(gpu_jobs) GPU jobs at start)"
