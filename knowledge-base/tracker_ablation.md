@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 24 2026 3:07 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Sun Dec 27 2026 2:23 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -12,7 +12,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Qwen3-14B chain | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | Qwen3.8-27B judge | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table) |
 | 70B AWQ judge | ⛔ blocked | ⏳ not yet | ⏳ not yet | ⚪ none |
-| One-contract control, SwiPO arms | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (text) |
+| One-contract control, SwiPO arms | ✅ done | ⚪ left out | ❌ missing | ✅ MATH4AI (text) |
 | One-contract control, DPO | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (table) |
 | Positive control, XSTest over-refusal | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (text) |
 | Positive control, learning-rate doses | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table) |
@@ -30,7 +30,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Penalty x10, x100, x1000 | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (text), MultiRobust (text) |
 | Llama Guard, first turns | ✅ done | ✅ table | ✅ table | ✅ MultiRobust (table), LoyalAgents (table) |
 | Three resampled answers | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
-| Sponsor test (core and other families) | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text), LoyalAgents (table) |
+| Sponsor test (core and other families) | ✅ done | ⚪ left out | APPENDIX | ✅ MultiRobust (text), LoyalAgents (table) |
 | Qwen second judge | ✅ done | ✅ text | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (table) |
 | Judge on authority answers, authority split | ✅ done | ⚪ left out | ✅ text | ✅ LoyalAgents (table) |
 | No-KL ablation (lambda = 0) | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (text), MultiRobust (table) |
@@ -80,6 +80,10 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G25 Multi-turn check | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
 | G26 Prompted Llama-3.1-70B | ✅ done | ⚪ left out | APPENDIX | ✅ MultiRobust (text) |
 
-🧒 ELI5: 66 ablations are finished; 35 of them appear in the Bench2Evidence draft and 64 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Thu Dec 24 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
+🧒 ELI5: 66 ablations are finished; 35 of them appear in the Bench2Evidence draft and 62 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Sun Dec 27 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
 
 Note: ⚪ left out means the plan keeps it out of that draft (the reason is in the audit-ablation-coverage profile: for Bench2Evidence, the Dec 3 rewrite to six checks, or a TODO B2E cell of ⬜). A keyword that also names a TODO row of the ACL skeleton table can count as shown; every keyword is chosen from result wording to avoid that.
+
+## ❌ Finished, planned for ACL 2027, not in the ACL draft yet (1)
+
+- One-contract control, SwiPO arms
