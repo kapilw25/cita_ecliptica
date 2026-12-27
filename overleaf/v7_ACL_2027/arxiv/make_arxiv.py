@@ -1,6 +1,7 @@
-"""Build the arXiv version of the ACL draft (author names, red TODO cells) and its source ZIP. The ACL draft is only read, never changed.
-    python3 -I overleaf/v7_ACL_2027/arxiv/make_arxiv.py
+"""Build the arXiv version of the ACL draft (author names, no anonymity) and its source ZIP. The ACL draft is only read, never changed.
+    python3 -I overleaf/v7_ACL_2027/arxiv/make_arxiv.py --out <folder>     # version 3 (Dec 24 2026) stays in this folder until version 4 replaces it
 """
+import argparse
 import re
 import shutil
 import subprocess
@@ -12,7 +13,6 @@ HERE = Path(__file__).resolve().parent
 DRAFT, COMMON = HERE.parent / "draft", HERE.parent / "common"
 PAGE1 = HERE.parents[2] / ".claude/skills/audit-paper-e2e-draft/page1_figure.py"
 SWITCH = {"anon": False, "venueACL": True, "venueBench": True, "venueLoyal": False, "venueMath": False, "venueRobust": False}
-NA, TODO = r"\textcolor{red}{n/a}", r"\TODO"
 AUTHORS = r"""\author{
 Kapil Wanaskar$^{1}$\thanks{All authors conducted this work independently, outside their roles and employment at their respective companies.} \quad Gaytri Jena$^{2}$ \quad Vinija Jain$^{3}$ \quad Aman Chadha$^{4}$ \quad Amitava Das$^{5}$ \\[0.5em]
 {\small $^{1}$San Jos\'e State University, USA \quad $^{2}$UC Berkeley School of Information, USA \quad $^{3}$Meta, USA} \\
@@ -26,14 +26,12 @@ EDITS = {
     "0_main.tex": [
         (r"\usepackage[review]{acl}", r"\usepackage{acl}", 1),
         (r"\author{Anonymous ACL submission}", AUTHORS, 1),
-        (r"\begin{document}", "\\newcommand{\\TODO}{\\textcolor{red}{TODO}}\n\\begin{document}", 1),
         ("We then show that an earlier evaluation itself made", "We then show that our own earlier evaluation itself made", 1),
         ("because an evaluation of models trained on one contract reported", "because our earlier evaluation of models trained on one contract reported", 1),
-        ("An audit of the published switch", "An audit of the switch we published earlier", 1),
-        (r"\section{Separability and the One-Contract Corollary}", LINKS, 1),
-        (r"\section{Conclusion}", "\\input{tab_todo}\n\n\\section{Conclusion}", 1),
-        ("and score the checkpoint that ships.", "and score the checkpoint that ships. Table~\\ref{tab:todo} lists the results still to come.", 1)],
+        ("Most of the published switch comes from loading and scoring", "Most of the switch we published earlier comes from loading and scoring", 1),
+        (r"\section{Separability and the One-Contract Corollary}", LINKS, 1)],
     "sec_setup.tex": [
+        (r" Code, contracts, judge prompts and split hashes: \TODO{} (anonymous link).", "", 1),
         (r"\footnote{Related versions: arXiv:2601.06157 and an AAAI-27 SC4AI paper load the final adapter alone (this paper supersedes them with as-trained sizes); "
          "4-page versions are submitted to AAAI-27 LoyalAgents, MultiRobust, MATH4AI, and Bench2Evidence.}",
          r"\footnote{Our earlier evaluation of these released adapters (arXiv:2601.06157v2) loaded the final adapter alone, which we infer from its code; "
@@ -43,8 +41,6 @@ EDITS = {
         ("(runs of the earlier evaluation)", "(runs of our earlier evaluation)", 1),
         ("The earlier evaluation (ECLIPTICA, arXiv:2601.06157) scored", "Our earlier evaluation (ECLIPTICA, arXiv:2601.06157v2) scored", 1),
         ("and the earlier evaluation did not record its loader", "and our earlier evaluation did not record its loader", 1)],
-    "tab_posctrl_acl.tex": [(NA, TODO, 5), ("red n/a: not run.", "red TODO: result to come.", 1)],
-    "tab_interventions.tex": [(r"+0.03 (1) & -- \\", r"+0.03 (1) & \TODO \\", 1), (r"+0.05 (1) & -- \\", r"+0.05 (1) & \TODO \\", 1), (r"+0.07 (2) & -- \\", r"+0.07 (2) & \TODO \\", 1)],
 }
 TOKEN = re.compile(r"\\(if[a-zA-Z]+|else|fi)(?![a-zA-Z])")
 COMMENT = re.compile(r"(?<!\\)((?:\\\\)*)%.*$")
@@ -98,7 +94,7 @@ def run(cmd, cwd):
     if r.returncode: raise SystemExit(f"{' '.join(cmd)} failed\n{r.stdout[-3000:]}")
 
 
-def form(files, pdf, log):
+def form(files, out, log):
     """The plain text for arXiv's web form: ASCII only, no LaTeX, abstract under 1,920 characters."""
     main_tex, numbers = files["0_main.tex"], dict(re.findall(r"\\newcommand\{\\(\w+)\}\{([^\n]*)\}", files["numbers.tex"]))
     text = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", main_tex, re.S).group(1)
@@ -106,7 +102,7 @@ def form(files, pdf, log):
     title = re.search(r"\\title\{(.*?)\}", main_tex).group(1)
     if not (text + title).isascii() or re.search(r"[\\${}]", text + title) or len(text) > 1920: raise SystemExit(f"abstract or title breaks arXiv's rules: {text}")
     pages, figs = re.search(r"Output written on .*?\((\d+) pages", log, re.S).group(1), sum(t.count(r"\includegraphics") for t in files.values())
-    (HERE / "arxiv_form.txt").write_text(f"""Title:
+    (out / "arxiv_form.txt").write_text(f"""Title:
 {title}
 
 Authors:
@@ -116,16 +112,25 @@ Abstract ({len(text)} of 1920 characters):
 {text}
 
 Comments (when it replaces arXiv:2601.06157):
-{pages} pages, {figs} figures. New title and text. Versions 1 and 2 scored the final adapter alone, without the adapters it was trained on (inferred from the code), and this version replaces their numbers. Red TODO marks results still to come
+{pages} pages, {figs} figures. New title and text. Versions 1 and 2 scored the final adapter alone, without the adapters it was trained on (inferred from the code), and this version replaces their numbers
 
 Categories: cs.LG (main), cs.AI (as in versions 1 and 2)
 """)
 
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", type=Path, required=True, help="folder for swipo_arxiv.pdf, .log, the source ZIP and arxiv_form.txt")
+    ap.add_argument("--allow-red", action="store_true", help="build although red TODO or n/a marks are left (version 4 goes out without any)")
+    args = ap.parse_args()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
     files = collect("0_main.tex", {})
-    left = {n: w for n, t in files.items() for w in ("Anonymous", "withheld", "venueACL", "ifanon", "n/a}", "LoyalAgents", "MultiRobust", "MATH4AI", "Bench2Evidence") if w in t}
+    left = {n: w for n, t in files.items() for w in ("Anonymous", "withheld", "venueACL", "ifanon", "LoyalAgents", "MultiRobust", "MATH4AI", "Bench2Evidence") if w in t}
     if left: raise SystemExit(f"text of another version is left: {left}")
+    red = sum(len(re.findall(r"\\textcolor\{red\}", t)) for t in files.values())
+    print(f"{red} red marks left")
+    if red and not args.allow_red: raise SystemExit("FATAL: results still to come; --allow-red builds a test copy")
     with tempfile.TemporaryDirectory() as tmp:
         build, clean = Path(tmp) / "build", Path(tmp) / "clean"
         build.mkdir()
@@ -136,7 +141,7 @@ def main():
         for src in (DRAFT / "acl_natbib.bst", COMMON / "cita.bib", DRAFT / "acl_extra.bib"): shutil.copyfile(src, build / src.name)
         run(["latexmk", "-norc", "-pdf", "-interaction=nonstopmode", "-halt-on-error", "0_main.tex"], build)
         clean.mkdir()
-        zip_path = HERE / "swipo_arxiv_source.zip"
+        zip_path = out / "swipo_arxiv_source.zip"
         with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
             for n in ["0_main.tex", "0_main.bbl", "acl.sty", *sorted(set(files) - {"0_main.tex"}), *figs]: z.write(build / n, n)
         with zipfile.ZipFile(zip_path) as z: z.extractall(clean)
@@ -144,9 +149,9 @@ def main():
         log = (clean / "0_main.log").read_text(errors="replace")
         if re.search(r"undefined|multiply defined", log): raise SystemExit("undefined or repeated labels in the ZIP build")
         run(["python3", str(PAGE1), "0_main.pdf"], clean)
-        shutil.copyfile(clean / "0_main.pdf", HERE / "swipo_arxiv.pdf")
-        shutil.copyfile(clean / "0_main.log", HERE / "swipo_arxiv.log")
-    form(files, HERE / "swipo_arxiv.pdf", log)
+        shutil.copyfile(clean / "0_main.pdf", out / "swipo_arxiv.pdf")
+        shutil.copyfile(clean / "0_main.log", out / "swipo_arxiv.log")
+    form(files, out, log)
     print(f"{len(files)} tex files, {len(figs)} figures, ZIP {zip_path.stat().st_size} bytes, overfull boxes {len(re.findall('Overfull .hbox', log))}")
 
 
