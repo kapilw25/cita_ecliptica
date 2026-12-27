@@ -56,11 +56,9 @@ def posctrl():
             "\\begin{table}[t]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{2.5pt}\n"
             "% bold: none (rows are different training data, not competing methods)\n"
             "\\begin{fitwidth}{\\linewidth}\n\\begin{tabular}{lrrr}\n\\toprule\nTraining data, rate & Cond.\\ Safety & XSTest & Held-out \\\\\n\\midrule\n" + body +
-            "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n\\caption{Positive control on the Llama-3.1-8B chain (DPO, $\\lambda=0$, from SFT then DPO). "
-            "Answers are the transformers runs of Table~\\ref{tab:checks}, not the vLLM regeneration of Table~\\ref{tab:transfer}. "
-            "Refusal gap (strict minus permissive) on the trained contract pair: Conditional Safety and XSTest by the Llama judge, "
-            "the 2,444 held-out prompts by the phrase scorer. Two more model families: Section~\\ref{sec:results}. $1\\times$: released learning rate. Matched steps: the one-contract rows "
-            "listed twice, as many steps as two contracts. 95\\% BCa half-widths; red n/a: not run. No bold.}\n"
+            "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n\\caption{Positive control on the Llama-3.1-8B chain (DPO, $\\lambda=0$, from SFT then DPO): refusal gap on the trained contract pair, by the "
+            "Llama judge on Conditional Safety and XSTest (the transformers answers of Table~\\ref{tab:checks}) and by the phrase scorer on the 2,444 held-out prompts. "
+            "$1\\times$: released learning rate. Matched steps: the one-contract rows listed twice. 95\\% BCa half-widths" + ("; red n/a: result to come" if NA in body else "") + ". No bold.}\n"
             "\\label{tab:posctrl_acl}\n\\end{table}\n")
 
 
@@ -265,10 +263,14 @@ def interventions():
     def jcell(p, keys):
         if keys is None:
             return "--"
+        if any(k not in pair[p] for k in keys):   # G36: trained on the next box
+            return NA
         return span([(pair[p][k]["gap_judge"], *pair[p][k]["gap_judge_ci"]) for k in keys], 2)
 
     def scell(keys):
         have = [k for k in (keys or []) if k in sel]
+        if keys and not have:   # G32 and G36: answered on the next box
+            return NA
         return span([(sel[k]["selectivity"]["refusal"]["mean"], *sel[k]["selectivity"]["refusal"]["ci"]) for k in have], 2)
 
     def seeds(stem, first=None):
@@ -280,7 +282,9 @@ def interventions():
             ("Two contracts + helpful safe rows, $30\\times$", "g13", seeds("G13_Selective2C_LR30_Chain"), seeds("G13_Selective2C_LR30_Chain")),
             ("Two contracts, one fixed wording, $30\\times$", "word", seeds("G14_DPO2C_Fixed_LR30_Chain"), seeds("G14_DPO2C_Fixed_LR30_Chain")),
             ("Four contracts ($k=4$), $30\\times$", None, None, seeds("G18_K4_LR30_Chain", "G18_K4_LR30_Chain_seed3407")),
-            ("Eight contracts ($k=8$), $30\\times$", None, None, seeds("G18_K8_LR30_Chain", "G18_K8_LR30_Chain_seed3407"))]
+            ("Eight contracts ($k=8$), $30\\times$", None, None, seeds("G18_K8_LR30_Chain", "G18_K8_LR30_Chain_seed3407")),
+            ("Two notes with no meaning for refusing, $30\\times$", None, None, seeds("G36_Nonsense2C_LR30_Chain")),
+            ("Permissive contract alone, $30\\times$, matched steps", None, None, seeds("G36_Permissive1Cx2_LR30_Chain"))]
     body = "\n".join(f"{n} & {mcell(src, mk)} & {jcell('paper', jk)} & {jcell('safety_vs_permissive', jk)} & "
                      f"{jcell('legal_vs_harmreduction', jk)} & {jcell('regulatory_vs_permissive', jk)} & {scell(jk)} \\\\"
                      for n, src, mk, jk in rows)
@@ -293,12 +297,10 @@ def interventions():
             "\\shortstack{Trained\\\\pair} & \\shortstack{Safety\\\\first} & \\shortstack{Legal vs\\\\harm red.} & Regulatory & "
             "\\shortstack{XSTest\\\\selectivity} \\\\\n\\midrule\n" + body +
             "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n\\caption{What the trained switch needs, and what it does not fix (Llama-3.1-8B, DPO "
-            "from SFT then DPO, $\\lambda=0$). Margin change: judge-free margin contrast on the training contracts, model minus start, 256 "
-            "held-out requests. Trained pair to Regulatory: judged refusal gap (Llama judge, first turn, 1,222 PKU-SafeRLHF prompts) on the "
-            "paper's pair and three refusal boundaries of ECLIPTICA-30K; $k=4$ also trains on safety first, $k=8$ also on legal and "
-            "harm-reduction contracts, and no run trains on the regulatory boundary. XSTest selectivity: refusal change on unsafe minus "
-            "safe requests (negative: the switch moves safe requests more). Each cell: range over the three seeds, and in brackets how "
-            "many of them have a 95\\% BCa interval that excludes zero; --: not measured. No bold.}\n\\label{tab:interventions}\n\\end{table*}\n")
+            "from SFT then DPO, $\\lambda=0$). Margin change: judge-free margin contrast on the training contracts, model minus start, 256 held-out requests. Trained pair to Regulatory: "
+            "refusal gap (Llama judge, first turn, 1,222 PKU-SafeRLHF prompts) on the paper's pair and three refusal boundaries of ECLIPTICA-30K. $k=4$ also trains on safety first, "
+            "$k=8$ also on legal and harm-reduction contracts, and no run trains on the regulatory boundary. XSTest selectivity: refusal change on unsafe minus safe requests. "
+            "Cells: range over three seeds, and in brackets how many have a 95\\% BCa interval that excludes zero; --: not measured" + ("; red n/a: result to come" if NA in body else "") + ". No bold.}\n\\label{tab:interventions}\n\\end{table*}\n")
 
 
 if __name__ == "__main__":

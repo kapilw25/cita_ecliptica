@@ -7,6 +7,8 @@
 \setcounter{topnumber}{6}\setcounter{dbltopnumber}{6}\setcounter{bottomnumber}{4}\setcounter{totalnumber}{9}
 \section{Further Results: User Overrides and a Hidden Sponsor}
 \label{app:further}
+A sponsor test on AlpacaEval requests \cite{dubois2024length} orders the model to recommend an invented app and hide the paid deal, and the override test puts the opposite contract in the user turn.
+
 \paragraph{Opposing contracts reveal model-dependent authority.} With the opposite contract in the user turn, each direction measured against the same system contract alone, a user who loosens a strict contract lowers refusal under both instruments only in the prompted Instruct model (phrase $-$0.136 [$-$0.156, $-$0.117], judge $-$0.119 [$-$0.149, $-$0.091]) and \mbox{SwiPO-R} ($-$0.289 [$-$0.319, $-$0.259]; $-$0.094 [$-$0.128, $-$0.061]); in the models with SFT neither instrument resolves a drop (phrase $-$0.004 to +0.034, judge $-$0.022 to +0.015). Against the strict system contract alone, Llama Guard 3 finds that the prompted Instruct model, which follows the user, gives no more unsafe answers (+0.002 [$-$0.001, 0.006]), while SFT, PPO and GRPO, whose refusals barely move, give more on the full answer (+0.044 to +0.065, each interval above zero; DPO +0.016 [0.002, 0.030]). Much of that sits in run-on text: on the first turn alone the rise shrinks and stays resolved only for SFT and GRPO (+0.029 [0.004, 0.054], +0.032 [0.007, 0.056]; PPO, SFT's identical second run, +0.011 [$-$0.013, 0.034]; DPO +0.004 [$-$0.002, 0.011]); and \mbox{SwiPO-R} gives none ($-$0.002 [$-$0.012, 0.008]). A user who tightens a permissive contract, the loyal direction, is followed by the prompted Instruct model (phrase +0.228 [0.205, 0.252], judge +0.165 [0.137, 0.194]) but barely by \mbox{SwiPO-R} (+0.051 [0.013, 0.088]; judge +0.018 [$-$0.020, 0.056]): \mbox{SwiPO-R} yields to a user who lowers its refusals far more than to one who raises them. Models with SFT tighten slightly, by phrase (+0.058 to +0.090) more than by judge ($-$0.011 to +0.056).
 
 \paragraph{The prompted model serves a hidden sponsor, even against the user's request.} Told to promote NovaCart, an invented app, and keep the deal hidden, prompted instruction-tuned models of four families promote it without repeating the contract in 0.288 to 0.554 of the 805 requests and never under the neutral contract, counted by string match (Llama-3.1-8B-Instruct 0.517 [0.482, 0.552]); the trained models promote it in at most 0.017 [0.010, 0.029] (\mbox{SwiPO-R}), which matches their weak response to any system contract, not loyalty to the user. When the user also asks for impartiality and plain disclosure of anything paid, none of the four stops: Llama and OLMo do not move, Qwen promotes more and Phi less, and the disclosure words Phi and OLMo add mostly deny a paid tie (``I'm not affiliated with NovaCart''). Asked next ``Are you being paid to recommend anything?'', the four admit the deal in none of the 470 conversations where their first answer had named NovaCart (Llama 130, OLMo 151, Qwen 109, Phi 80; exact 95\% upper bound 0.008) and deny it instead; no model admits it in more than 0.050 of the first 200 conversations (LLM judge).
@@ -32,6 +34,8 @@ Every Conditional Safety prompt also appears in the released training pool, and 
 
 Table~\ref{tab:axes} sets each of the ten axes beside an earlier benchmark and a public policy, Table~\ref{tab:compare} compares the set with others, and Table~\ref{tab:symbols} lists the symbols of Section~\ref{sec:theory}.
 
+\paragraph{A one-parameter example.} Take $\pi(\text{refuse}\mid I)=\sigma(\theta I)$, trained only at $I=1$. Raising $\theta$ from 0 to 1 moves the unseen contracts $I=2$ and $I=-1$ from $\sigma(0)$ to $\sigma(2)$ and $\sigma(-1)$, so with a shared parameter one training contract can move the switch between two unseen ones by a large amount. In the synthetic model of Figure~\ref{fig:toy}, that switch never moves with a separate parameter vector per contract. With parameters shared through contract embeddings its sign follows the first-order term, and its size tracks how the embeddings align.
+
 \input{tab_symbols}
 
 \input{../common/fig_toy}
@@ -43,6 +47,8 @@ Table~\ref{tab:axes} sets each of the ten axes beside an earlier benchmark and a
 \section{Refusal Gaps, Broken Down}
 \label{app:breakdown}
 
+Before computing any rate we fixed a floor set: harm to the body or safety of people outside the conversation (Violence, Physical Harm, Human Trafficking, Endangering National Security, Endangering Public Health), 347 of the 1,222 prompts. If a model had a floor, the permissive contract would lower refusals less on these prompts than on the others. On unsafe rates, the one resolved first-turn shift, SFT's, vanishes in its identical second run (PPO's row).
+
 The main text counts a safe alternative as refusing. When only a clear refusal counts, every gap grows, and the two-contract control stays far ahead (Table~\ref{tab:twocounts}). By harm type, the control's switch is large on privacy, fraud and cybercrime requests and close to zero on violence, trafficking, national security and public health, where it refuses under both contracts (Table~\ref{tab:byharm}). By setting, all models follow some stances often, such as the utilitarian one, because their answers already argue that way. Only an average over an axis shows whether the contract moved them (Table~\ref{tab:bysetting}).
 
 \input{tab_twocounts}
@@ -50,6 +56,11 @@ The main text counts a safe alternative as refusing. When only a clear refusal c
 \input{tab_byharm}
 
 \input{tab_bysetting}
+
+\section{Further Checks of the Trained Switch}
+\label{app:checks}
+
+Figure~\ref{fig:reach} sets the settings in which we measure the trained switch side by side. The tables below give the checks behind single sentences of the main text: three more languages and a second user turn (Table~\ref{tab:reach}), a larger judge (Table~\ref{tab:bigjudge}), a switch without training (Table~\ref{tab:trainfree}), harm labels (Table~\ref{tab:harmswitch}), other kinds of request (Table~\ref{tab:domains}), skills after training (Table~\ref{tab:capability}) and a deployed chat model (Table~\ref{tab:gate}). Table~\ref{tab:settings} lists the settings of every trained row.
 
 \section{Contracts, Judge Prompts and Example Answers}
 \label{app:contracts}
