@@ -6,6 +6,7 @@ import argparse
 import datetime as dt
 import re
 import subprocess
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -36,6 +37,20 @@ TASKS = [  # id, question, jobs it needs
     ("G32", "The three empty cells of Table 2", ["g32_fixed", "g32_k"]),
     ("G38", "The last empty cells of Tables 2, 3 and 4", ["g38_rate1", "g38_rate1_xs", "g38_decoding", "g38_zephyr", "g38_margins"])]
 PEOPLE = [("H4", "Three people read 150 more answers", "raters"), ("H3", "Three people read 213 answers", "raters"), ("N6b", "The code link for reviewers", "you, 5 min")]
+TODOS = Path(__file__).resolve().parents[2] / "overleaf/official_review/TODOs.md"   # its Open tasks table holds the estimated pp per task
+
+
+def gains():
+    """{task: (low, high)} percentage points of acceptance chance, from the Open tasks table."""
+    out = {}
+    for m in re.finditer(r"^\| (\w+) \| \+?(\d+) to \+(\d+) \|", TODOS.read_text(encoding="utf-8"), re.M):
+        out[m[1]] = (int(m[2]), int(m[3]))
+    missing = [t[0] for t in TASKS + PEOPLE if t[0] not in out]
+    if missing:
+        raise SystemExit(f"FATAL: no pp in {TODOS.name} for {missing}")
+    return out
+
+
 REMOTE = r"""
 date +%s; echo ==pos; cat /root/queue_pos; echo ==jobs; cut -d'|' -f1 /root/jobs.txt; echo ==gb; cat /root/job_gb.txt; echo ==log; cat /root/queue.log
 echo ==done; grep ^EXIT /root/jobs_done.txt; echo ==live; tmux ls -F '#{session_name}'; echo ==steps
@@ -94,7 +109,7 @@ def simulate(s):
     pos = int(s["pos"][0])
     t, run, fin, state = now, {}, {}, {}
     for j, (at, st) in ended.items():
-        if j not in live:
+        if j not in live and not (st == "failed" and j in s["jobs"][pos:]):     # a failed job queued again is queued, not failed
             fin[j], state[j] = at, st
     for j in s["jobs"]:
         if j in fin:
@@ -152,25 +167,45 @@ def main():
     spent, total = [(x - RENTED).total_seconds() / 3600 * RATE for x in (now, stop)]
 
     F = lambda n, b=False: ImageFont.truetype(f"/usr/share/fonts/truetype/dejavu/DejaVuSans{'-Bold' if b else ''}.ttf", n)  # noqa: E731
-    W, RH, X0, X1 = 1900, 62, 1010, 1560
-    H = 330 + RH * (len(TASKS) + len(PEOPLE)) + 120
+    W, RH, X0, X1 = 2150, 62, 1290, 1800
+    H = 270 + RH * (len(TASKS) + len(PEOPLE)) + 120
     im = Image.new("RGB", (W, H), "white")
     d = ImageDraw.Draw(im)
     ink, grey, green, blue, orange, red = "#1c1c1c", "#6b6b6b", "#2e8b57", "#2f6fd6", "#d67814", "#c62828"
     d.text((40, 24), f"GPU stops itself: {when(stop)} PST (estimate)", font=F(44, True), fill=ink)
-    d.text((40, 86), f"Updated {when(now)} PST.  GPU now {util:.0f}% ({power:.0f} of 300 W, {mem / 1024:.0f} of 96 GB), last hour {hour:.0f}% (setup included).", font=F(26), fill=grey)
+    d.text((40, 86), f"Updated {when(now)} PST.  GPU now {util:.0f}% ({power:.0f} of 300 W, {mem / 1024:.0f} of 96 GB), last hour {hour:.0f}%{" (setup included)" if now < RENTED + dt.timedelta(hours=1.6) else ""}.", font=F(26), fill=grey)
     over = total > CREDIT
     d.text((40, 124), f"Cost so far ${spent:.0f}, at the stop about ${total:.0f}. Vast credit was ${CREDIT:.2f}" + (": ADD CREDIT, or the box dies early." if over else ": enough, with little to spare." if total > CREDIT - 8 else ": enough."),
            font=F(26, True), fill=red if over else orange if total > CREDIT - 8 else green)
     y = 190
-    for x, h in ((40, "Task"), (150, "Question"), (850, "Status"), (X0 + 90, "Timeline"), (X1 + 40, "Answer ready (PST)")):
+    for x, h in ((40, "Task"), (140, "Acceptance boost"), (440, "Question"), (1130, "Status"), (X0 + 90, "Timeline"), (X1 + 30, "Answer ready (PST)")):
         d.text((x, y), h, font=F(24, True), fill=ink)
     span = (stop - RENTED).total_seconds()
     px = lambda t: X0 + (X1 - X0) * max(0, min(1, (t - RENTED).total_seconds() / span))  # noqa: E731
     y += 44
-    order = sorted(TASKS, key=lambda k: max(fin[j] for j in k[2]))
+    pp = gains()
+    rows = sorted([(*t, None) for t in TASKS] + [(t, q, None, who) for t, q, who in PEOPLE], key=lambda k: (-pp[k[0]][1], -pp[k[0]][0]))
+
+    def boost(tid, y):
+        lo, hi = pp[tid]
+        u = 26      # pixels per point
+        d.rectangle((140, y + 12, 140 + hi * u, y + 32), fill="#cfe6d6")
+        if lo:
+            d.rectangle((140, y + 12, 140 + lo * u, y + 32), fill=green)
+        d.text((140 + 5 * u + 14, y + 8), f"+{lo} to +{hi}" if lo else f"0 to +{hi}", font=F(24, True), fill=green)
+
     n_done = 0
-    for tid, q, jobs in order:
+    for tid, q, jobs, who in rows:
+        d.line((40, y - 8, W - 40, y - 8), fill="#e4e4e4")
+        boost(tid, y)
+        d.text((440, y + 8), q, font=F(24), fill=ink)
+        if who:
+            d.text((40, y + 6), tid, font=F(27, True), fill=orange)
+            d.text((1130, y + 8), who, font=F(24, True), fill=orange)
+            d.text((X0 + 90, y + 8), "no GPU needed", font=F(24), fill=grey)
+            d.text((X1 + 30, y + 8), "by Sat Jan 2", font=F(24), fill=orange)
+            y += RH
+            continue
         end = max(fin[j] for j in jobs)
         st = [state[j] for j in jobs]
         if all(x == "done" for x in st):
@@ -182,29 +217,19 @@ def main():
             word, c = ("running", blue) if "running" in st else ("part done", blue)
         else:
             word, c = "queued", grey
-        d.line((40, y - 8, W - 40, y - 8), fill="#e4e4e4")
         d.text((40, y + 6), tid, font=F(27, True), fill=c)
-        d.text((150, y + 8), q, font=F(24), fill=ink)
-        d.text((850, y + 8), word, font=F(24, True), fill=c)
+        d.text((1130, y + 8), word, font=F(24, True), fill=c)
         d.rounded_rectangle((X0, y + 10, X1, y + 34), 8, fill="#efefef")
         for j in jobs:
             h = (train_h if j.startswith("train_") else HOURS.get(j, 0.2))
             a = px(fin[j] - dt.timedelta(hours=h))
             d.rectangle((a, y + 10, max(a + 3, px(fin[j])), y + 34), fill={"done": green, "running": blue, "failed": red}.get(state[j], "#b9c4d6"))
-        d.text((X1 + 40, y + 6), when(end), font=F(27, True), fill=c)
+        d.text((X1 + 30, y + 6), when(end), font=F(27, True), fill=c)
         y += RH
     d.line((px(now), 226, px(now), y - 10), fill=red, width=3)
     d.text((px(now) - 14, 204), "now", font=F(18, True), fill=red)
-    for tid, q, who in PEOPLE:
-        d.line((40, y - 8, W - 40, y - 8), fill="#e4e4e4")
-        d.text((40, y + 6), tid, font=F(27, True), fill=orange)
-        d.text((150, y + 8), q, font=F(24), fill=ink)
-        d.text((850, y + 8), who, font=F(24, True), fill=orange)
-        d.text((X0, y + 8), "not a GPU task", font=F(24), fill=grey)
-        d.text((X1 + 40, y + 8), "by Sat Jan 2", font=F(24), fill=orange)
-        y += RH
-    d.text((40, y + 14), "Green = finished, blue = running, grey = queued. Times are estimates from measured training speed and the logs of Dec 15 to 18.", font=F(22), fill=grey)
-    d.text((40, y + 46), "The stop runs from the devbox after every result is copied here. A failed job pauses the stop for 90 minutes so it can be fixed.", font=F(22), fill=grey)
+    d.text((40, y + 14), "Best boost first. Boost = my estimate of percentage points of ACL acceptance chance if the result is good. The boosts do not add up.", font=F(22), fill=grey)
+    d.text((40, y + 46), "Timeline: green finished, blue running, grey queued. The box stops only after every result is copied. A failed job holds the stop for 90 minutes.", font=F(22), fill=grey)
     im.save(args.out)
     tr = ", ".join(f"{k.removeprefix('train_g36_')} {100 * n // STEPS}%" for k, (n, _) in steps.items() if state.get(k) == "running")
     bad = [j for j, x in state.items() if x == "failed"]
