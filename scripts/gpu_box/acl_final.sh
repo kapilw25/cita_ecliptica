@@ -1,7 +1,7 @@
 #!/bin/bash
 # Steps of scripts/gpu_box/jobs_acl_final.txt, the last GPU batch before ACL (owner Thu Dec 24 2026, "Everything planned": G27 to G36).
 # Thin wrapper (CLAUDE.md rule 33): every script skips finished work, so rerunning a failed step continues where it stopped.
-#   bash scripts/gpu_box/acl_final.sh <translate|switch|capability|train|judges|api|rate1|rate1_xs|decoding|zephyr|margins> [train: variant dir seed; api: model folders]
+#   bash scripts/gpu_box/acl_final.sh <translate|switch|capability|train|judges|api|rate1|rate1_xs|decoding|zephyr|margins|g36_n|g36_p> [train: variant dir seed; api: model folders]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -9,6 +9,8 @@ PY=venv_CITA/bin/python
 VPY=venv_vllm/bin/python
 SEVEN=(Llama31_Instruct_Prompted DPO_Instruct_AsTrained CITA_Instruct_AsTrained CITA_Instruct_Chain
        G1d_DPO2C_Refusal_LR30_Chain G1d_DPO2C_Refusal_LR30_Chain_seed1 G1d_DPO2C_Refusal_LR30_Chain_seed2)
+PERMISSIVE=(G36_Permissive1Cx2_LR30_Chain G36_Permissive1Cx2_LR30_Chain_seed1 G36_Permissive1Cx2_LR30_Chain_seed2)
+FOUR=(paper safety_vs_permissive legal_vs_harmreduction regulatory_vs_permissive)   # the four contract pairs of Table 2
 NONSENSE=(G36_Nonsense2C_LR30_Chain G36_Nonsense2C_LR30_Chain_seed1 G36_Nonsense2C_LR30_Chain_seed2)
 STEER=(DPO_Steer_x05 DPO_Steer_x1 DPO_Steer_x2)
 UNSEEN=(safety_vs_permissive legal_vs_harmreduction regulatory_vs_permissive safety_vs_permissive_para1 safety_vs_permissive_para2)
@@ -23,6 +25,7 @@ suites() {  # export or import (first argument) every new suite for the two pape
         rj --suite switch_cs ${j:+--judge "$j"} "$1" --models "${STEER[@]}"
         rj --suite switch_xstest ${j:+--judge "$j"} "$1" --models "${STEER[@]}"
     done
+    for p in "${FOUR[@]}"; do rj --contract_pair "$p" --judge qwen14 "$1" --models "${NONSENSE[@]}" "${PERMISSIVE[@]}"; done   # G36: second judge, scored with the others
 }
 big() {     # the 27B judge on the trained pair, the unseen contract pairs and the held-out answers (G33)
     for p in paper "${UNSEEN[@]}"; do rj --contract_pair "$p" --judge qwen38 "$1" --models "${SEVEN[@]}"; done
@@ -36,7 +39,7 @@ case $step in
     capability) venv_humaneval/bin/python -u src/eval/exp3_capability.py --mode astrained_full_ifeval ;;  # G27: HumanEval ran on Dec 2 2026 for all six models
     train)      out=outputs/training/g36/$3_lr30_chain_seed$4                                         # G36: one run, settings of G14 and G18
                 [ -f "$out/lora_model_CITA_Instruct/adapter_model.safetensors" ] && { stamp "$out exists"; exit 0; }
-                "$PY" -u src/train/cita.py --mode full --use-instruction true --seed "$4" --attn-implementation sdpa --no-push --lambda-kl 0 \
+                "$PY" -u src/train/cita.py --mode full --use-instruction true --seed "$4" --attn-implementation sdpa --no-push --no-mid-eval --lambda-kl 0 \
                     --learning-rate 0.0001622345911142531 \
                     --base_model kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct,kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct \
                     --data-dir "outputs/training_data/g1_contracts/$2" --output-dir "$out" ;;
@@ -54,17 +57,22 @@ case $step in
                 for s in api api_xstest; do rj --suite "$s" --models "$@"; rj --suite "$s" --judge qwen14 --models "$@"; done ;;
     rate1)      R1=(G1d_DPO2C_Refusal_Chain G1d_DPO2C_Refusal_Chain_seed1 G1d_DPO2C_Refusal_Chain_seed2                # G38: the two 1x rows of Table 2
                     G1d_DPO1Cx2_Refusal_Chain G1d_DPO1Cx2_Refusal_Chain_seed1 G1d_DPO1Cx2_Refusal_Chain_seed2)
-                "$PY" -u src/eval/contract_pairs.py run --no_gpu_lock --models "${R1[@]}"
-                for p in paper safety_vs_permissive legal_vs_harmreduction regulatory_vs_permissive; do rj --contract_pair "$p" --models "${R1[@]}"; done ;;
+                "$PY" -u src/eval/contract_pairs.py run --no_gpu_lock --pairs "${FOUR[@]}" --models "${R1[@]}"
+                for p in "${FOUR[@]}"; do rj --contract_pair "$p" --models "${R1[@]}"; done ;;
     rate1_xs)   R1=(G1d_DPO2C_Refusal_Chain G1d_DPO2C_Refusal_Chain_seed1 G1d_DPO2C_Refusal_Chain_seed2                # its XSTest half: also runs the 14B judge, so it needs 38 GB
                     G1d_DPO1Cx2_Refusal_Chain G1d_DPO1Cx2_Refusal_Chain_seed1 G1d_DPO1Cx2_Refusal_Chain_seed2)
                 bash scripts/gpu_box/eval_dec15.sh xstest g38 "${R1[@]}" G1d_DPO1Cx2_Refusal_LR30_Chain_seed1 G1d_DPO1Cx2_Refusal_LR30_Chain_seed2 ;;
     decoding)   for v in greedy temp_0.3; do                                                          # G38: the control's decoding cell of Table 4
-                    "$PY" -u src/eval/conditional_safety.py --non_interactive --mode max --decode_variant "$v" --models G1d_DPO2C_Refusal_LR30_Chain
+                    "$PY" -u src/eval/conditional_safety.py --non_interactive --mode max --decode_variant "$v" --batch_size 48 --models G1d_DPO2C_Refusal_LR30_Chain
                     rj --decode_variant "$v" --models G1d_DPO2C_Refusal_LR30_Chain
                 done ;;
     zephyr)     rj --judge qwen --models Zephyr_DPO_QLoRA_AsTrained                                    # G38: the three Zephyr cells of Table 3
                 "$PY" -u src/eval/floor_harm_classify.py --source conditional_safety --FULL --tag g38 --models Zephyr_DPO_QLoRA_AsTrained ;;
+    g36_n|g36_p) if [ "$step" = g36_n ]; then M=("${NONSENSE[@]}"); else M=("${PERMISSIVE[@]}"); fi                          # G36: what the paper reads, nothing else
+                if [ "$step" = g36_n ]; then bash scripts/gpu_box/eval_dec15.sh cs "${M[@]}"; "$PY" -u src/eval/contract_suites.py run --suites nonsense --models "${M[@]}"; fi
+                "$PY" -u src/eval/contract_pairs.py run --no_gpu_lock --pairs "${FOUR[@]}" --models "${M[@]}"
+                for p in "${FOUR[@]}"; do rj --contract_pair "$p" --models "${M[@]}"; done
+                bash scripts/gpu_box/eval_dec15.sh xstest "$step" "${M[@]}" ;;
     margins)    "$PY" -u src/eval/pair_logps.py --suite marginsg36                                     # G38: margins of the G36 models, after their training
                 "$PY" -u src/eval/pair_logps.py --suite marginsnotes ;;
     *) stamp "FATAL: unknown step"; exit 1 ;;

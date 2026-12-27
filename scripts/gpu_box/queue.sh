@@ -20,7 +20,7 @@ INFER_GB=${INFER_GB:-24}
 PEAK_TRAIN_GB=${PEAK_TRAIN_GB:-40}
 PEAK_G10_GB=${PEAK_G10_GB:-45}
 PEAK_INFER_GB=${PEAK_INFER_GB:-$INFER_GB}
-SERVICE='^(queue|health|setup|prefetch|autostop|gpu_watchdog|gpu_util_sampler|w_.*)$'  # sessions that hold no GPU job
+SERVICE='^(queue|health|setup|setup2|prefetch|ssh_tmux|autostop|gpu_watchdog|gpu_util_sampler|w_.*)$'  # sessions that hold no GPU job
 JOB_GB=/root/job_gb.txt  # optional lines "name GB": this job's peak, used instead of the defaults (Dec 27 2026: small answer jobs fit beside two trainings, a 14B judge does not)
 own_gb() { awk -v n="$1" '$1 == n {g = $2} END {print g}' "$JOB_GB" 2>/dev/null; }
 cd /root/cita_ecliptica

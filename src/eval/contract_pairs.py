@@ -243,6 +243,7 @@ def run(models, limit):
 
 
 def main():
+    global USE_LOCK, ALL_PAIRS
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["run", "texts"], help="run: merge, export, generate in vLLM, import; texts: print every contract text (CPU)")
     ap.add_argument("--models", nargs="+", default=None, help="default: contract_pairs.models")
@@ -250,8 +251,11 @@ def main():
     ap.add_argument("--no_gpu_lock", action="store_true",
                     help="skip contract_pairs.gpu_lock (wait_gpu.sh and its reservation file): the box queue (scripts/gpu_box/queue.sh) "
                          "admits the job by free GPU memory instead")
+    ap.add_argument("--pairs", nargs="+", choices=list(ALL_PAIRS), default=None,
+                    help="generate and import only these contract pairs (default: every pair)")
     args = ap.parse_args()
-    global USE_LOCK
+    if args.pairs:
+        ALL_PAIRS = {p: ALL_PAIRS[p] for p in args.pairs}
     USE_LOCK = not args.no_gpu_lock
     if USE_LOCK and args.cmd == "run" and not Path(C["gpu_lock"]["script"]).exists():
         raise SystemExit(f"FATAL: {C['gpu_lock']['script']} (contract_pairs.gpu_lock.script) is not on this machine; "

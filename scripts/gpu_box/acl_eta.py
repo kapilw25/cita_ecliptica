@@ -19,10 +19,10 @@ CREDIT = 34.42                                           # vast.ai credit the ow
 CARD_GB, MAX_JOBS, STEPS = 95, 4, 1347
 SOLO_TRAIN_H = 1.45                                      # 1,347 steps at 3.5 s alone on this card, plus loading (measured Sun Dec 27 2026)
 COPY_H = 0.4                                             # two idle checks, last copy to the devbox, stop
-# hours beside other jobs; the queue logs of Dec 15 to 18 2026 scaled to these jobs, replaced by the measured value once a job has ended
-HOURS = {"g31_guard": 0.8, "g38_zephyr": 0.4, "g38_decoding": 0.6, "g38_rate1": 1.2, "wait_translate": 0.5, "g34_g28_a": 2.2,
-         "g35_switch": 1.3, "g34_g28_b": 1.7, "g38_rate1_xs": 1.0, "g32_fixed": 0.5, "g37_control_table": 1.2, "g32_k": 0.9, "g27_capability": 0.8,
-         "g38_margins": 0.3, "g36_eval_n": 2.6, "g36_eval_p": 2.3, "g30_api": 0.5, "wait_g29": 1.5, "wait_judges": 3.0}
+# hours beside other jobs, from the per-model times of the Dec 16 2026 logs (HF answers, vLLM answers, both judges) after the speedups of Dec 27
+HOURS = {"g31_guard": 0.3, "g38_zephyr": 0.15, "g38_decoding": 0.7, "g38_rate1": 1.7, "wait_translate": 0.4, "g34_g28_a": 1.9, "g34_g28_b": 1.4,
+         "g35_switch": 1.0, "g37_control_table": 1.3, "g38_rate1_xs": 1.0, "g32_fixed": 0.4, "g32_k": 0.8, "g27_capability": 0.8,
+         "g38_margins": 0.3, "g36_eval_n": 2.4, "g36_eval_p": 1.5, "g30_api": 0.5, "wait_g29": 1.2, "wait_judges": 1.8}
 T = ["train_g36_nonsense2c_s3407", "train_g36_permissive1c_x2_s3407", "train_g36_nonsense2c_s1", "train_g36_permissive1c_x2_s1",
      "train_g36_nonsense2c_s2", "train_g36_permissive1c_x2_s2"]
 TASKS = [  # id, question, jobs it needs

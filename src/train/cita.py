@@ -73,6 +73,7 @@ from src.utils.logging_utils import setup_training_logger, restore_logging
 BASE_MODEL_ID = "meta-llama/Llama-3.1-8B"
 PER_DEVICE_BATCH = 1
 GRAD_ACCUM = 8
+MID_EVAL = True  # --no-mid-eval turns the validation passes during training off
 
 # ===================================================================
 # INSTRUCTION MODE TOGGLE (set via command-line argument --use-instruction)
@@ -307,7 +308,7 @@ def train_cita_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_
             dataloader_num_workers=2,
             dataloader_pin_memory=True,
             # Validation
-            eval_strategy="steps",
+            eval_strategy="steps" if MID_EVAL else "no",  # --no-mid-eval: these passes only log a loss, no checkpoint is picked by them
             eval_steps=checkpoint_interval,  # ← CHANGED: Dynamic interval (aligned with checkpoints)
             per_device_eval_batch_size=1,
             # CITA-specific parameters (DPOConfig compatible)
@@ -502,8 +503,11 @@ Examples:
     parser.add_argument("--per-device-batch", type=int, default=PER_DEVICE_BATCH,
                         help="sequences per forward pass; keep per-device-batch x grad-accum fixed to keep the recipe")
     parser.add_argument("--grad-accum", type=int, default=GRAD_ACCUM, help="gradient accumulation steps")
+    parser.add_argument("--no-mid-eval", action="store_true",
+                        help="skip the five validation passes during training (each 1,188 pairs, about 5 minutes; the weights do not depend on them)")
     args = parser.parse_args()
     BASE_MODEL_ID, PER_DEVICE_BATCH, GRAD_ACCUM = args.base_model_id, args.per_device_batch, args.grad_accum
+    MID_EVAL = not args.no_mid_eval
 
     # ===================================================================
     # Set USE_INSTRUCTION from command-line argument

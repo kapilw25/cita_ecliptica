@@ -44,7 +44,7 @@ judge() {  # both judges on the same answers; labels that exist are skipped, the
 stamp "start: ${models[*]}"
 case $step in
     cs)          # Conditional Safety answers (1,222 PKU prompts x 2 contracts, paper decoding), then both judges
-        "$PY" -u src/eval/conditional_safety.py --non_interactive --mode max --models "${models[@]}"
+        "$PY" -u src/eval/conditional_safety.py --non_interactive --mode max --batch_size 48 --models "${models[@]}"
         judge ;;
     cs_judge)    # both judges on existing Conditional Safety answers
         judge ;;
