@@ -4,8 +4,8 @@ Built Mon Nov 30 2026 (owner: main-conference targets after the AAAI-27 workshop
 overleaf/v6_AAAI27_workshops/TODOs.md). Same three-step format as the workshop prompt
 (overleaf/v6_AAAI27_workshops/feedback/input/prompt.md).
 
-- STEP 1 attachments (two PDFs, both private downloads, owner only: SwiPO card, Step 1): [`feedback/input/prev_acceptances/pdf/acl24_00_combined_5main.pdf`](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b#downloads)
-  (5 papers accepted at ACL 2024 main conference) and [`feedback/input/prev_acceptances/method_direction/pdf/m00_combined_5method.pdf`](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b#downloads)
+- STEP 1 attachments (two PDFs, both private downloads, owner only: SwiPO card, Step 1): [`feedback/input/prev_acceptances/pdf/acl24_00_combined_5main.pdf`](https://claude.ai/artifact/PF3ubYba7bkSgw774aGeJc#downloads)
+  (5 papers accepted at ACL 2024 main conference) and [`feedback/input/prev_acceptances/method_direction/pdf/m00_combined_5method.pdf`](https://claude.ai/artifact/PF3ubYba7bkSgw774aGeJc#downloads)
   (5 accepted method papers that train or steer a model to follow a configurable safety or preference setting).
   The PDFs are papers by other authors, so they stay local and git-ignored (public repo); fetch them from the arXiv links below.
 - STEP 2 attachment: none (venue context only).

@@ -16,7 +16,7 @@ Use a fresh chat in each of ChatGPT, Claude and Gemini. Send the steps in order 
 | 1 | the official review file above |
 | 2 | nothing |
 | 3 | the 2 drafts: Bench2Evidence [v6_Bench2Evidence_4page/0_main.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf) and MATH4AI [v7_MATH4AI_4page/0_main.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.pdf) |
-| 4 (optional, lowest priority) | `aaai_ws_00_combined_5papers_swipo_1.pdf` and `_2.pdf`: Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b) page, SwiPO card |
+| 4 (optional, lowest priority) | `aaai_ws_00_combined_5papers_swipo_1.pdf` and `_2.pdf`: Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/PF3ubYba7bkSgw774aGeJc) page, SwiPO card |
 
 Save the Step 3 answer per draft as `overleaf/v6_AAAI27_workshops/feedback/output/<draft>/by_<model>.md`, and Steps 1, 2 and 4 as `feedback/output/v6_Bench2Evidence_4page/by_<model>/step1.md`, `step2.md`, `step4.md` (`<model>` = chatgpt, claude, gemini).
 

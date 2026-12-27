@@ -48,7 +48,7 @@ Send each step as its own message and wait for each answer. Step 4 goes only AFT
 | 2 | the Step 2 text (it holds every venue box) | nothing |
 | 3 | the Step 3 text | the draft PDF named in the venue box of your JUDGE paper |
 | 4 | the Step 4 text, after the Step 3 verdict (it re-orders the living TODO file by the fixes Step 3 ranked, and returns TODOs_by_<model>.md) | [living TODOs](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/TODOs.md) |
-| 5 (optional, lowest priority, Bench2Evidence only) | the Step 5 text | the two calibration PDFs (names below): Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b) page, SwiPO card |
+| 5 (optional, lowest priority, Bench2Evidence only) | the Step 5 text | the two calibration PDFs (names below): Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/PF3ubYba7bkSgw774aGeJc) page, SwiPO card |
 
 Step 5 files: `aaai_ws_00_combined_5papers_swipo_1.pdf` and `aaai_ws_00_combined_5papers_swipo_2.pdf`.
 

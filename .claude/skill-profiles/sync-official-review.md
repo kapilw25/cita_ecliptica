@@ -208,7 +208,7 @@ ELI5: where the reviews are, and where the to-do dots get their colors.
  "decision_targets": [
   "overleaf/prompt.md (Submitted papers table, Decision column)",
   "overleaf/v6_AAAI27_workshops/venues.md (status row)",
-  "Workshop Deadlines page https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b (edit_version; outside guests: the first call is refused, send it again unchanged)",
+  "Workshop Deadlines page https://claude.ai/artifact/PF3ubYba7bkSgw774aGeJc (edit_version)",
   "overleaf/official_review/TODOs.md (Open tasks table; new rows for critiques no task answers)"
  ],
  "notes": "Bench2Evidence is double-blind. Raw pastes carry names: back them up to raw_backup_dir, never commit them. Frozen drafts are never rebuilt."

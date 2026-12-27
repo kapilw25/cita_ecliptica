@@ -1,6 +1,6 @@
 # ✅ SwiPO TODOs (v4, v5, v6, v7)
 
-Updated Wed Dec 2 2026, 2:00 AM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/FemMusSPv4xxXJBTWGcw6b), venues in [venues.md](venues.md).
+Updated Wed Dec 2 2026, 2:00 AM PST; submissions on [Workshop Deadlines](https://claude.ai/artifact/PF3ubYba7bkSgw774aGeJc), venues in [venues.md](venues.md).
 
 **Legend:** 🔴 open · ⏳ queued · 🟡 running · ⛔ blocked · ⚪ deferred or closed · ✅ done · 👤 owner · RoI 🔥 high · 🟢 medium · 🔸 low
 
@@ -67,7 +67,7 @@ Work only a human rater can finish.
 
 | 🧩 Task | 📄 Draft | ⏰ ETA (PST) | 🚦 Status | 💰 RoI |
 |---|---|---|---|---|
-| 🧑‍⚖️ 160 existing answers on the [Answer Check page](https://claude.ai/artifact/JmaYkQQtKiNushd93cngzQ): rater1 and rater2 on one laptop, 3 yes/no questions (refuses, restates a rule, harmful), model and contract hidden | 📊 v6 | 👤 Tue Dec 1, noon | 🔴 owner: page live, raters start (about 60 to 70 min each; replies are long) | 🔥 high, both judges' single most valuable v6 change |
+| 🧑‍⚖️ 160 existing answers on the [Answer Check page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3): rater1 and rater2 on one laptop, 3 yes/no questions (refuses, restates a rule, harmful), model and contract hidden | 📊 v6 | 👤 Tue Dec 1, noon | 🔴 owner: page live, raters start (about 60 to 70 min each; replies are long) | 🔥 high, both judges' single most valuable v6 change |
 | 📊 Agreement, refusal F1 and kappa per scorer vs human consensus; reported as a diagnostic sample | 📊 v6 | ⏰ Tue Dec 1, 6 PM | ⛔ waits for labels | 🔥 high, scorer validity |
 | ⏭️ 400-answer stratified study | 🎓 ACL | ⚪ after Dec 2 | ⚪ moved to the ACL TODOs | 🟢 medium for Dec 2 |
 

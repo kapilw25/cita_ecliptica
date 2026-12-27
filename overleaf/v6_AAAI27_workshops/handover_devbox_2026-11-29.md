@@ -68,4 +68,4 @@ until then only the Mac key gets in. Status in one call: `ssh -p 26359 root@162.
 
 - Positive control done and in MATH4AI: two contracts open a switch once learned (10x-100x rate), one contract almost none, SwiPO at
   30x collapses. Judge table (14B, 27B) in both drafts; the 27B judge shrinks Qwen's switch without SFT to 0.036 (claim softened).
-- 72B judge skipped (owner picked policy scale). Reviewer map: https://claude.ai/artifact/AeHG4m3GkS91gnGeZm3A1o
+- 72B judge skipped (owner picked policy scale). Reviewer map: https://claude.ai/artifact/4auKNkNkdyFcmYKXL42kVu
