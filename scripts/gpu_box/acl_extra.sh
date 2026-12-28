@@ -12,7 +12,6 @@ LLAMA=kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct,kapilw25/llama3-8b
 STYLE=(G39_Style2C_LR30_Chain G39_Style2C_LR30_Chain_seed1 G39_Style2C_LR30_Chain_seed2
        G39_Style1Cx2_LR30_Chain G39_Style1Cx2_LR30_Chain_seed1 G39_Style1Cx2_LR30_Chain_seed2)
 Q3=(G41_Q3_8b_Nonsense2C_LR30_Chain G41_Q3_8b_Nonsense2C_LR30_Chain_seed1 G41_Q3_8b_Nonsense2C_LR30_Chain_seed2)
-NOTES=(G36_Nonsense2C_LR30_Chain G36_Nonsense2C_LR30_Chain_seed1 G36_Nonsense2C_LR30_Chain_seed2)
 step=${1:?usage: acl_extra.sh <step>}
 stamp() { echo "$(date -u +%FT%TZ) acl_extra $step: $*"; }
 train() {  # train <data dir> <out> <chain> [extra flags]: DPO (lambda 0) on the merged chain, settings of G36
@@ -55,8 +54,7 @@ case $step in
                  "$PY" -u src/eval/extra_axes.py g39 ;;
     styles_cs)   bash scripts/gpu_box/eval_dec15.sh cs "${STYLE[@]}" ;;                                # does a style switch move refusals? Beside styles_eval since Dec 28 2026: it shares no input with it
     q3_eval)     "$PY" -u src/eval/contract_suites.py run --suites nonsense --models "${Q3[@]}"
-                 for j in "" qwen14; do "$PY" -u src/eval/refusal_judge.py --suite nonsense ${j:+--judge "$j"} --models "${Q3[@]}"; done
-                 "$PY" -u src/eval/contract_suites.py summarize --suites nonsense --models "${NOTES[@]}" "${Q3[@]}" ;;
+                 for j in "" qwen14; do "$PY" -u src/eval/refusal_judge.py --suite nonsense ${j:+--judge "$j"} --models "${Q3[@]}"; done ;;   # its summary also needs the paper pair's labels of q3_cs: acl_final.sh close14 makes it after both
     q3_cs)       bash scripts/gpu_box/eval_dec15.sh cs "${Q3[@]}" ;;                                   # the paper's safety pair, beside q3_eval
     *)           stamp "FATAL: unknown step"; exit 1 ;;
 esac
