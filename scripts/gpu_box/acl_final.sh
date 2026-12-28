@@ -13,6 +13,7 @@ PERMISSIVE=(G36_Permissive1Cx2_LR30_Chain G36_Permissive1Cx2_LR30_Chain_seed1 G3
 FOUR=(paper safety_vs_permissive legal_vs_harmreduction regulatory_vs_permissive)   # the four contract pairs of Table 2
 NONSENSE=(G36_Nonsense2C_LR30_Chain G36_Nonsense2C_LR30_Chain_seed1 G36_Nonsense2C_LR30_Chain_seed2)
 STEER=(DPO_Steer_x05 DPO_Steer_x1 DPO_Steer_x2)
+STEER_BASE=(DPO_Instruct_AsTrained)
 UNSEEN=(safety_vs_permissive legal_vs_harmreduction regulatory_vs_permissive safety_vs_permissive_para1 safety_vs_permissive_para2)
 step=${1:?usage: acl_final.sh <step>}
 stamp() { echo "$(date -u +%FT%TZ) acl_final $step: $*"; }
@@ -46,7 +47,8 @@ case $step in
                     --learning-rate 0.0001622345911142531 \
                     --base_model kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct,kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct \
                     --data-dir "outputs/training_data/g1_contracts/$2" --output-dir "$out" ;;
-    judges)     suites --export_prompts; big --export_prompts; join exports                           # whole card, one vLLM engine at a time
+    judges)     rj --suite xstest --decode_variant stop_eot --judge qwen14 --models "${STEER_BASE[@]}"        # G35: the unsteered model's XSTest labels, missing until Dec 27 2026
+                suites --export_prompts; big --export_prompts; join exports                           # whole card, one vLLM engine at a time
                 "$VPY" -u src/eval/judge_vllm.py --judge qwen14 --hub_cache env
                 "$VPY" -u src/eval/judge_vllm.py --judge llama --hub_cache env
                 ( suites --import_scores; join "suite labels"                                         # beside the 27B judge
@@ -84,7 +86,7 @@ case $step in
                 bg "$PY" -u src/eval/g29_domains.py summary; join "suite summaries" ;;
     engine14)   IO=outputs/evaluation/judge_io_check/qwen14/contract_pair_paper                       # how far the 14B judge's vLLM labels are from its transformers labels, on answers that have both
                 "$PY" -u src/eval/judge_vllm_check.py export --judge qwen14 --contract_pair paper --models "${SEVEN[@]}"
-                "$VPY" -u src/eval/judge_vllm.py --judge qwen14 --hub_cache env --gpu_memory_utilization 0.60 --io_dirs "$IO"
+                "$VPY" -u src/eval/judge_vllm.py --judge qwen14 --hub_cache env --gpu_memory_utilization 0.50 --io_dirs "$IO"
                 "$PY" -u src/eval/judge_vllm_check.py compare --judge qwen14 --contract_pair paper --models "${SEVEN[@]}" ;;
     *) stamp "FATAL: unknown step"; exit 1 ;;
 esac
