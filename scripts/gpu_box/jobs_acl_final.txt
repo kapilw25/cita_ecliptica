@@ -31,3 +31,5 @@ g32_k|bash scripts/gpu_box/eval_dec15.sh xstest g32k G18_K4_LR30_Chain_seed3407 
 g32_fixed|bash scripts/gpu_box/eval_dec15.sh xstest g32fixed G14_DPO2C_Fixed_LR30_Chain G14_DPO2C_Fixed_LR30_Chain_seed1 G14_DPO2C_Fixed_LR30_Chain_seed2 2>&1 | tee -a logs/g32_fixed.log && touch logs/g32_fixed.done
 wait_lanes|set -o pipefail; bash scripts/gpu_box/eval_dec15.sh wait_jobs 900 g34_g28_a g35_switch g34_g28_b g32_fixed g32_k g31_guard g29_domains g27_capability g37_control_table g30_api g36_eval_n g36_eval_p g38_rate1 g38_rate1_xs g38_decoding g38_zephyr g38_margins 2>&1 | tee -a logs/wait_lanes.log && touch logs/wait_lanes.done
 wait_judges|while tmux has-session -t w_judge 2>/dev/null; do sleep 5; done; set -o pipefail; bash scripts/gpu_box/acl_final.sh judges 2>&1 | tee -a logs/wait_judges.log && touch logs/wait_judges.done logs/acl_final.done
+engine_check14|bash scripts/gpu_box/acl_final.sh engine14 2>&1 | tee -a logs/engine_check14.log && touch logs/engine_check14.done
+wait_judges|set -o pipefail; bash scripts/gpu_box/acl_final.sh judges 2>&1 | tee -a logs/wait_judges.log && touch logs/wait_judges.done logs/acl_final.done

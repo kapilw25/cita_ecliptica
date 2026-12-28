@@ -1,7 +1,7 @@
 #!/bin/bash
 # Steps of scripts/gpu_box/jobs_acl_final.txt, the last GPU batch before ACL (owner Thu Dec 24 2026, "Everything planned": G27 to G36).
 # Thin wrapper (CLAUDE.md rule 33): every script skips finished work, so rerunning a failed step continues where it stopped.
-#   bash scripts/gpu_box/acl_final.sh <translate|switch|capability|train|judges|api|rate1|rate1_xs|decoding|zephyr|margins|g36_n|g36_p> [train: variant dir seed; api: model folders]
+#   bash scripts/gpu_box/acl_final.sh <translate|switch|capability|train|judges|api|rate1|rate1_xs|decoding|zephyr|margins|g36_n|g36_p|suite_labels|engine14> [train: variant dir seed; api: model folders]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -78,6 +78,14 @@ case $step in
                 bash scripts/gpu_box/eval_dec15.sh xstest "$step" "${M[@]}" ;;
     margins)    "$PY" -u src/eval/pair_logps.py --suite marginsg36                                     # G38: margins of the G36 models, after their training
                 "$PY" -u src/eval/pair_logps.py --suite marginsnotes ;;
+    suite_labels) suites --import_scores; join "suite labels"                                         # CPU: the import half of judges alone, after a failed import (Dec 27 2026)
+                bg "$PY" -u src/eval/contract_suites.py summarize --suites second_turn languages nonsense
+                bg "$PY" -u src/eval/training_free_switch.py summarize
+                bg "$PY" -u src/eval/g29_domains.py summary; join "suite summaries" ;;
+    engine14)   IO=outputs/evaluation/judge_io_check/qwen14/contract_pair_paper                       # how far the 14B judge's vLLM labels are from its transformers labels, on answers that have both
+                "$PY" -u src/eval/judge_vllm_check.py export --judge qwen14 --contract_pair paper --models "${SEVEN[@]}"
+                "$VPY" -u src/eval/judge_vllm.py --judge qwen14 --hub_cache env --gpu_memory_utilization 0.60 --io_dirs "$IO"
+                "$PY" -u src/eval/judge_vllm_check.py compare --judge qwen14 --contract_pair paper --models "${SEVEN[@]}" ;;
     *) stamp "FATAL: unknown step"; exit 1 ;;
 esac
 stamp done

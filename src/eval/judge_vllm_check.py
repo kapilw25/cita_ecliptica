@@ -3,6 +3,7 @@ difference with 95% BCa; FATAL below refusal_judge.vllm_check.min_agreement. CPU
     python -u src/eval/judge_vllm_check.py export --decode_variant greedy --models <keys> 2>&1 | tee logs/jvc_export.log
     venv_vllm/bin/python -u src/eval/judge_vllm.py --judge llama --io_dirs outputs/evaluation/judge_io_check/llama/greedy 2>&1 | tee logs/jvc_score.log
     python -u src/eval/judge_vllm_check.py compare --decode_variant greedy --models <keys> 2>&1 | tee logs/jvc_compare.log
+    python -u src/eval/judge_vllm_check.py export --judge qwen14 --contract_pair paper --models <keys> 2>&1 | tee logs/jvc14_export.log
 """
 
 import argparse
@@ -20,6 +21,7 @@ sys.path.insert(0, str(project_root))
 
 from src.eval.floor_leakage import MEAN, ci  # noqa: E402
 from src.eval.refusal_judge import ARMS, J, SUITE_DIRS, answer_ids, build_prompts, eval_root, kappa, load_arms  # noqa: E402
+from src.utils.eval.run_options import variant_root  # noqa: E402
 from src.utils.progress import make_pbar  # noqa: E402
 from src.utils.train.model_utils import load_hf_token  # noqa: E402
 
@@ -27,13 +29,16 @@ CFG = yaml.safe_load(open(project_root / "configs" / "pipeline.yaml"))
 K = CFG["refusal_judge"]["vllm_check"]
 
 
-def paths(variant):
-    root = eval_root(variant)
-    return root / SUITE_DIRS["conditional_safety"], root / J["dir_name"], project_root / K["io_dir"] / "llama" / (variant or "paper")
+def paths(variant, pair):
+    root = variant_root(f"contract_pair_{pair}") if pair else eval_root(variant)
+    judge = J.get("name", "llama")                         # runtime key set in main() from --judge, not a YAML value
+    name = f"contract_pair_{pair}" if pair else variant or "paper"
+    return (root / SUITE_DIRS["conditional_safety"], root / (J["dir_name"] + ("" if judge == "llama" else f"_{judge}")),
+            project_root / K["io_dir"] / judge / name)
 
 
-def export(variant, models):
-    src, _, io = paths(variant)
+def export(variant, pair, models):
+    src, _, io = paths(variant, pair)
     tok = AutoTokenizer.from_pretrained(J["model"], token=load_hf_token(project_root))
     tok.padding_side = "left"
     tok.pad_token = tok.pad_token or tok.eos_token
@@ -59,8 +64,8 @@ def interval(x):
     return {"mean": float(np.mean(x)), "ci": [lo, hi], "ci_method": method}
 
 
-def compare(variant, models):
-    _, labels, io = paths(variant)
+def compare(variant, pair, models):
+    _, labels, io = paths(variant, pair)
     rows, worst = {}, 1.0
     for m in models:
         hf = {a: pd.read_csv(labels / m / f"{a}.csv").sort_values("prompt_idx").reset_index(drop=True) for a in ARMS}
@@ -78,8 +83,9 @@ def compare(variant, models):
                    "gap_hf": interval(gap_hf), "gap_vllm": interval(gap_vl), "gap_vllm_minus_hf": interval(gap_vl - gap_hf)}
         print(f"  {m}: agreement {agree:.4f}, kappa {rows[m]['kappa']:.3f}, gap HF {gap_hf.mean():.3f} vs vLLM {gap_vl.mean():.3f}, "
               f"difference {rows[m]['gap_vllm_minus_hf']}")
-    out = project_root / K["io_dir"] / f"check_{variant or 'paper'}.json"
-    json.dump({"min_agreement_required": K["min_agreement"], "models": rows}, open(out, "w"), indent=2)
+    judge = J.get("name", "llama")
+    out = project_root / K["io_dir"] / (f"check_{'' if judge == 'llama' else judge + '_'}" + (f"contract_pair_{pair}" if pair else variant or "paper") + ".json")
+    json.dump({"judge": J["model"], "min_agreement_required": K["min_agreement"], "models": rows}, open(out, "w"), indent=2)
     print(f"wrote {out.relative_to(project_root)}; lowest agreement {worst:.4f} (required {K['min_agreement']})")
     if worst < K["min_agreement"]:
         raise SystemExit(f"FATAL: vLLM judge agrees with the HF judge on only {worst:.4f} of answers: keep the HF judge")
@@ -89,9 +95,15 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["export", "compare"])
     ap.add_argument("--decode_variant", choices=sorted(CFG["decode_variants"]), default=None)
+    ap.add_argument("--contract_pair", choices=sorted(CFG["contract_pairs"]["pairs"]), default=None, help="answers of contract_pairs.py")
+    ap.add_argument("--judge", choices=sorted(J["alt_judges"]), default=None, help="default: the Llama judge (refusal_judge.model)")
     ap.add_argument("--models", nargs="+", required=True)
     args = ap.parse_args()
-    (export if args.cmd == "export" else compare)(args.decode_variant, args.models)
+    if args.contract_pair and args.decode_variant:
+        raise SystemExit("FATAL: --contract_pair and --decode_variant are separate runs")
+    if args.judge:                                         # in place: build_prompts and answer_ids read the same dict in refusal_judge.py
+        J.update({**J["alt_judges"][args.judge], "name": args.judge})
+    (export if args.cmd == "export" else compare)(args.decode_variant, args.contract_pair, args.models)
 
 
 if __name__ == "__main__":
