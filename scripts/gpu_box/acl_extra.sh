@@ -17,8 +17,10 @@ step=${1:?usage: acl_extra.sh <step>}
 stamp() { echo "$(date -u +%FT%TZ) acl_extra $step: $*"; }
 train() {  # train <data dir> <out> <chain> [extra flags]: DPO (lambda 0) on the merged chain, settings of G36
     [ -f "$2/lora_model_CITA_Instruct/adapter_model.safetensors" ] && { stamp "$2 exists"; exit 0; }
-    local shape=(--per-device-batch 1 --grad-accum 8)                             # 8 pairs per step in both layouts, same order, same seed
-    if [ -f logs/batch4x2.ok ] || [ "$step" = batch_check ]; then shape=(--per-device-batch 4 --grad-accum 2); fi   # about twice as fast (Dec 27 2026)
+    local shape=(--per-device-batch 1 --grad-accum 8) start=llama                 # as in every earlier run: the trainer clips after every pass, so 4 x 2 would be another update
+    [ "$step" = train_q3 ] && start=qwen3
+    # Same passes, same numbers, less work (Mon Dec 28 2026): activations stay in memory, and the frozen start model scores each pair once for all seeds.
+    if [ -f logs/train_fast.ok ] || [ "$step" = batch_check ]; then shape+=(--no-grad-ckpt --ref-cache "outputs/tmp_merged_ref_cache/$start.json"); fi
     "$PY" -u src/train/cita.py --mode full --use-instruction true --seed "$seed" --attn-implementation sdpa --no-push --no-mid-eval --lambda-kl 0 \
         --learning-rate "$LR" --base_model "$3" --data-dir "outputs/training_data/g1_contracts/$1" --output-dir "$2" "${shape[@]}" "${@:4}"
 }
@@ -38,11 +40,11 @@ case $step in
     train_q3)    seed=$2; q=outputs/training/qwen3/8b
                  train d_nonsense2c "outputs/training/g41/nonsense2c_lr30_chain_seed$2" \
                      "$q/SFT_Instruct/lora_model_SFT_Instruct,$q/DPO_Instruct/lora_model_DPO_Instruct" --base-model-id Qwen/Qwen3-8B-Base ;;
-    batch_check) seed=3407; run=logs/batch_check_run.log                                               # the first steps of the running style2c seed 3407, in the 4 x 2 layout
+    batch_check) seed=3407; run=logs/batch_check_run.log                                               # the first steps of style2c seed 3407 again, with the two switches
                  train d_style2c outputs/tmp_merged_batch_check "$LLAMA" > "$run" 2>&1 & p=$!
                  while kill -0 "$p" 2>/dev/null && [ "$(tr '\r' '\n' < "$run" | grep -ac "'loss'")" -lt 62 ]; do sleep 3; done
                  pkill -TERM -P "$p"; wait "$p" || stamp "the short run is stopped after its first steps"
-                 "$PY" -u scripts/gpu_box/batch_check.py logs/train_g39_style2c_s3407.log "$run" --ok logs/batch4x2.ok ;;
+                 "$PY" -u scripts/gpu_box/batch_check.py logs/train_g39_style2c_s3407.log "$run" --ok logs/train_fast.ok ;;
     axes)        g10 g40_axes.yaml
                  "$PY" -u src/eval/extra_axes.py g40
                  "$PY" -u src/eval/g10_judge.py summary ;;

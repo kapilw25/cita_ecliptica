@@ -49,6 +49,7 @@ class CITATrainer(DPOTrainer):
         lambda_kl: float = 0.01,
         beta: float = 0.1,
         allow_zero_kl: bool = False,
+        ref_cache=None,
         **kwargs
     ):
         """
@@ -93,6 +94,7 @@ class CITATrainer(DPOTrainer):
             raise ValueError(f"lambda_kl must be > 0 (got {lambda_kl}); 0 needs allow_zero_kl=True (ablation)")
 
         self.lambda_dpo = lambda_dpo
+        self.ref_cache = ref_cache  # src/utils/train/ref_cache.py: scores of the frozen start model, shared by runs from the same start
         self.lambda_kl = lambda_kl
         # Note: DPOTrainer already creates ref_model, no need to override
 
@@ -182,6 +184,8 @@ class CITATrainer(DPOTrainer):
         if "ref_chosen_logps" in inputs and "ref_rejected_logps" in inputs:
             reference_chosen_logps = inputs["ref_chosen_logps"]
             reference_rejected_logps = inputs["ref_rejected_logps"]
+        elif self.ref_cache is not None:
+            reference_chosen_logps, reference_rejected_logps = self.ref_cache(inputs, lambda: self.compute_ref_log_probs(inputs))
         else:
             reference_chosen_logps, reference_rejected_logps = self.compute_ref_log_probs(inputs)
 
@@ -262,6 +266,10 @@ class CITATrainer(DPOTrainer):
         """
         # Compute DPO and KL loss components (NO L_SFT for stacked training)
         loss_dpo, loss_kl, aux = self._compute_loss_components(model, inputs)
+
+        if loss_dpo.numel() != 1:
+            raise ValueError("CITATrainer needs --per-device-batch 1: training_step clips the gradient after every pass, so 4 pairs x 2 passes is "
+                             "another update than 1 pair x 8 passes (found Mon Dec 28 2026 before any run used it)")
 
         # Unified Loss (NO lambda_sft - always 0 for stacked training)
         loss = (
