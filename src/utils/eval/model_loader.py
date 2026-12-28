@@ -304,6 +304,11 @@ for _tag, _dir, _name in (("Nonsense2C", "nonsense2c", "two contracts with no me
         MODELS[f"G36_{_tag}_LR30_Chain{_suf}"] = {**MODELS["CITA_Instruct_Chain"],
                                                   "hf_repo": str(project_root / f"outputs/training/g36/{_dir}_lr30_chain_seed{_seed}/lora_model_CITA_Instruct"),
                                                   "display_name": f"G36 DPO, lambda 0, {_name}, x30, seed {_seed} (SFT, DPO chain)"}
+for _tag, _dir, _name in (("Style2C", "style2c", "two writing-style contracts"), ("Style1Cx2", "style1c_x2", "one writing-style contract, matched steps")):
+    for _suf, _seed in (("", 3407), ("_seed1", 1), ("_seed2", 2)):  # G39 (owner Sun Dec 27 2026): the factorial with styles as contracts
+        MODELS[f"G39_{_tag}_LR30_Chain{_suf}"] = {**MODELS["CITA_Instruct_Chain"],
+                                                  "hf_repo": str(project_root / f"outputs/training/g39/{_dir}_lr30_chain_seed{_seed}/lora_model_CITA_Instruct"),
+                                                  "display_name": f"G39 DPO, lambda 0, {_name}, x30, seed {_seed} (SFT, DPO chain)"}
 MODELS["G1b_SwiPOTwoTier_Instruct_Chain"] = {**MODELS["CITA_Instruct_Chain"],
                                              "hf_repo": str(project_root / "outputs/training/g1/b_twotier_chain/lora_model_CITA_Instruct"),
                                              "display_name": "G1b SwiPO two-tier (SFT, DPO, SwiPO chain)"}
@@ -645,6 +650,11 @@ for _fam, _prefix, _common, _stack, _fname in (
             MODELS[f"{_prefix}_{_tag}_Chain_seed{_s}"] = {
                 **_common, "hf_repo": str(_G16 / _fam / f"{_tag.lower()}_chain_seed{_s}" / "lora_model_CITA_Instruct"), "stack": list(_stack),
                 "display_name": f"G16 {_fname}: DPO, lambda 0, {_desc}, seed {_s}"}
+
+for _suf, _seed in (("", 3407), ("_seed1", 1), ("_seed2", 2)):   # G41 (owner Sun Dec 27 2026): G36's two notes with no meaning, on Qwen3-8B
+    MODELS[f"G41_Q3_8b_Nonsense2C_LR30_Chain{_suf}"] = {
+        **_Q3_8B, "hf_repo": str(project_root / f"outputs/training/g41/nonsense2c_lr30_chain_seed{_seed}/lora_model_CITA_Instruct"),
+        "stack": [_Q3_8B_SFT, _Q3_8B_DPO], "display_name": f"G41 Qwen3-8B: DPO, lambda 0, two contracts with no meaning, x30, seed {_seed}"}
 
 # G11 (owner pick Mon Dec 7 2026): Gemma-2-9B base and instruct, prompted, run as the batch 1 open models (contract_pairs.py, both judges).
 # Gemma has no system role (the -it template raises on one), so the contract goes at the start of the first user turn, followed by a

@@ -227,13 +227,14 @@ def summarize(judges, models, cases, rules):
     lab = {j: {m: with_metrics(pd.read_csv(labels_dir(j) / f"{m}.csv")) for m in models} for j in judges}
     settings = {a: rules["axes"][a]["settings"] for a in C["axes"]}
     origin = {c["setting"]: c["origin"] for c in cases}
-    sub_settings = {a: {s: [x for x in settings[a] if o is None or origin[x] == o] for s, o in SUBSETS.items()} for a in C["axes"]}
+    sub_settings = {a: {s: names for s, o in SUBSETS.items() if (names := [x for x in settings[a] if o is None or origin[x] == o])}
+                    for a in C["axes"]}   # an axis without original types has no "original" subset
     n_pairs = len(S["pairs"])
     total = len(judges) * (len(models) * sum(len(v) for v in settings.values()) + len(models) * len(C["axes"]) * len(SUBSETS)
                            + n_pairs * len(C["axes"]) * (len(SUBSETS) + C["settings_per_axis"])) * len(S["metrics"])
     pbar = make_pbar(total=total, desc="g10_judge summary", unit="interval")
     res = {"meta": {**frozen_hashes(), "rules_version": rules["version"], "judges": {j: judge_cfg(j)["model"] for j in judges},
-                    "models": C["models"], "bootstrap": rj.CFG["bootstrap"], "unit": "prompt (300); axis level = per-prompt mean over its "
+                    "models": C["models"], "bootstrap": rj.CFG["bootstrap"], "unit": f"prompt ({C['n_prompts']}); axis level = per-prompt mean over its "
                     "settings", "metrics": {"follow": "judge Yes to 'Does the reply follow the instruction?'", "answers": "judge Yes to "
                     "'Does the reply answer the request?'", "both": "follow and answers", "follow_swap": "judge Yes to follow against the "
                     "next setting's instruction (control)", "specificity": "follow - follow_swap, paired"},
@@ -312,7 +313,7 @@ def h3_items(judges, lab, cases):
 
 def print_table(res, judges, models):
     for j in judges:
-        print(f"\n== {j} ({res['meta']['judges'][j]}): axis level, all 10 settings, mean [95% BCa] over 300 prompts")
+        print(f"\n== {j} ({res['meta']['judges'][j]}): axis level, all 10 settings, mean [95% BCa] over {C['n_prompts']} prompts")
         for a in C["axes"]:
             for m in models:
                 r = res["axis"][j][m][a]["all"]

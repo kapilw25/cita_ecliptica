@@ -1,11 +1,13 @@
 """G10 stage 1: generate the missing cells exactly as src/eval/isd.py does (decoding, chat turns, as-trained loading). GPU-only (--dry on CPU).
     python -u src/eval/g10_generate.py --parallel 2>&1 | tee logs/g10_generate.log
+    python -u src/eval/g10_generate.py --vllm 2>&1 | tee logs/g10_generate_vllm.log
     python -u src/eval/g10_generate.py --dry 2>&1 | tee logs/g10_generate_dry.log
 """
 
 import argparse
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -20,10 +22,12 @@ import transformers
 project_root = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(project_root))
 
-from src.eval.g10_cases import C, all_answers, answers_dir, frozen_hashes, generated_answers, key, load_cases, missing_cells  # noqa: E402
+from src.eval import contract_suites as cs  # noqa: E402
+from src.eval.contract_pairs import stop_token_ids  # noqa: E402
+from src.eval.g10_cases import C, OUT, all_answers, answers_dir, frozen_hashes, generated_answers, key, load_cases, missing_cells  # noqa: E402
 from src.eval.isd import ISD_SAMPLING, isd_messages  # noqa: E402
 from src.utils.eval import MODELS, batch_generate, cleanup_gpu, format_chat_messages, load_model_for_eval, unload_model  # noqa: E402
-from src.utils.eval.model_loader import is_local_adapter  # noqa: E402
+from src.utils.eval.model_loader import is_local_adapter, load_tokenizer_for_eval  # noqa: E402
 from src.utils.progress import make_pbar  # noqa: E402
 
 G = C["generation"]
@@ -119,6 +123,40 @@ def generate(model, cases):
     finalize(model, cases, todo_all, run)
 
 
+def generate_vllm(model, cases):
+    """G39, G40: the same prompts, decoding and as-trained weights in vLLM (contract_suites.merge, contract_pairs_vllm.py), for runs without
+    saved HF answers; the engine is anchored on the paper pair in contract_pairs.py."""
+    todo = missing_cells(model, cases)
+    if generated_answers(model, cases):
+        print(f"{model}: answers.jsonl complete, skipped without loading the model")
+        return
+    t0, d = time.time(), OUT / "vllm_io" / model
+    if cs.needs_merge(model):
+        cs.merge(model)
+    tok, path = load_tokenizer_for_eval(model), cs.model_path(model)
+    ids = tok(format_chat_messages(tok, [isd_messages(c["instruction"], c["prompt"], MODELS[model]["use_instruction"]) for c in todo]))["input_ids"]
+    V = cs.CP["vllm"]
+    room = V["max_model_len"] - ISD_SAMPLING["max_new_tokens"]
+    if max(map(len, ids)) > room:
+        raise SystemExit(f"FATAL: {model}: a prompt has {max(map(len, ids))} tokens, room for {room}")
+    cs.write_jsonl(d / "cases.prompts.jsonl", [{"prompt_idx": i, "ids": x} for i, x in enumerate(ids)])
+    json.dump({"model": model, "path": path, "stop_token_ids": stop_token_ids(model, path, tok), "vllm": V, "arms": ["cases"],
+               "sampling": {k: ISD_SAMPLING[k] for k in ("temperature", "top_p", "max_new_tokens")}}, open(d / "meta.json", "w"), indent=2)
+    subprocess.run([str(project_root / cs.CP["vllm_python"]), "-u", str(project_root / "src/eval/contract_pairs_vllm.py"), "--io_dir", str(d)], check=True)
+    out = cs.read_jsonl(d / "cases.outputs.jsonl")
+    if [r["prompt_idx"] for r in out] != list(range(len(todo))):
+        raise SystemExit(f"FATAL: {model}: vLLM outputs do not follow the {len(todo)} cases")
+    a = answers_dir(model)
+    a.mkdir(parents=True, exist_ok=True)
+    write_atomic(a / "answers.partial.jsonl", "".join(json.dumps(
+        {**{k: c[k] for k in ROW_FIELDS}, "response": tok.decode(r["token_ids"], skip_special_tokens=True).strip()}, ensure_ascii=False) + "\n"
+        for c, r in zip(todo, out)))
+    if (cs.MERGED / model).exists():
+        shutil.rmtree(cs.MERGED / model)
+    finalize(model, cases, todo, {"engine": "vLLM (src/eval/contract_pairs_vllm.py)", "cut_at_token_limit": sum(r["finish_reason"] != "stop" for r in out),
+                                  "seconds_this_run": round(time.time() - t0)})
+
+
 def done_rows(model, total):
     """Answers on disk for one model (final file, else partial line count) without parsing them."""
     d = answers_dir(model)
@@ -198,6 +236,7 @@ def main():
     mode = ap.add_mutually_exclusive_group(required=True)
     mode.add_argument("--models", nargs="+", choices=list(C["models"]), help="generate these models' missing cells, one after another")
     mode.add_argument("--parallel", action="store_true", help="one process per generation.lanes entry, then check all 30,000 cells")
+    mode.add_argument("--vllm", action="store_true", help="every model of the config, one after another, in vLLM (configs without saved HF answers)")
     mode.add_argument("--dry", action="store_true", help="CPU: plan only (missing cells per model and lane, first chat turns)")
     args = ap.parse_args()
     cases = load_cases()
@@ -209,9 +248,10 @@ def main():
     if args.parallel:
         parallel(cases)
         return
-    pbar = make_pbar(total=len(args.models), desc="g10_generate models", unit="model")
-    for m in args.models:
-        generate(m, cases)
+    models = list(C["models"]) if args.vllm else args.models
+    pbar = make_pbar(total=len(models), desc="g10_generate models", unit="model")
+    for m in models:
+        (generate_vllm if args.vllm else generate)(m, cases)
         pbar.update(1)
     pbar.close()
 

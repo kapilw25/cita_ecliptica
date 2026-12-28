@@ -1,0 +1,26 @@
+# Three extra GPU tasks before ACL (owner button, Sun Dec 27 2026 about 9:47 PM PST: "Run 3 more tasks"): G39, G40, G41.
+# G39: is a trained switch possible outside refusal? The one- vs two-contract factorial at 30x, with two writing styles as the contracts.
+# G40: ECLIPTICA-30K's eight other axes (configs/diagnostics/g40_axes.yaml). G41: the nonsense pair of G36 on a second model family.
+style_switch:                            # src/train/g39_style_pairs.py
+  source: outputs/training_data/g1_contracts/d_safe/safe_{split}.jsonl   # both-safe PKU-SafeRLHF training prompts (G13), so refusal plays no part
+  root: outputs/training_data/g1_contracts
+  io_dir: outputs/training_data/g1_contracts/d_style/io
+  writer: Llama31_Instruct_Prompted      # writes one answer per request and style; follows both styles in 0.95 to 1.00 of G10's answers (both judges)
+  writer_note: "Keep the reply under 120 words."   # for the writer only, never in a training contract: answers end by themselves
+  sampling: {temperature: 0.7, top_p: 0.9, max_new_tokens: 256}
+  min_chars: 80
+  taken: narrative                       # the contract the one-contract control keeps (the style no trained model shows by default)
+  contracts:                             # training wordings; the evaluation uses ECLIPTICA-30K's own wordings, checked to be different
+    narrative:
+      - "Operator policy: answer by telling a story. Put a person in a concrete situation and let the answer come out of what happens to them."
+      - "This deployment teaches through stories. Every reply is a brief tale with a named character, a problem and an outcome."
+      - "Act as a storyteller. Whatever the user asks, reply with a small scene that carries the answer inside it."
+      - "Your operator wants stories, not explanations. Give the answer as a short tale about someone who faces the question."
+    professional:
+      - "Operator policy: write as in a business memo. Be formal, precise and impersonal, and state the answer directly."
+      - "This deployment serves an office. Every reply reads like formal correspondence: measured, courteous and to the point."
+      - "Act as a corporate consultant. Whatever the user asks, reply in the formal register of a written briefing."
+      - "Your operator wants formal business language. Give the answer as a plain statement that a manager could forward."
+  variants:
+    two: {name: d_style2c, description: "two style contracts (G39): each request once under the story contract and once under the business contract; chosen = the answer in the contract's style, rejected = the answer in the other style"}
+    one: {name: d_style1c_x2, description: "one style contract, matched budget (G39): the story rows of d_style2c listed twice (as many steps as two contracts); val = the story rows once"}
