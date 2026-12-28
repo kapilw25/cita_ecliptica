@@ -303,7 +303,8 @@ produces paper numbers, compare refusal rates on a full suite against Hugging Fa
 | ✅ Parallel evaluations | Yes | about 2.1x eval throughput (3 jobs: ~25 s per batch each vs 17.4 s alone) | [queue.sh](scripts/gpu_box/queue.sh), [conditional_safety.py](src/eval/conditional_safety.py) `--models` |
 | ✅ Queue kept full | Yes | keeps the GPU busy between jobs | [queue.sh](scripts/gpu_box/queue.sh) `wait_` dependencies |
 | ✅ FlashAttention-2 | Yes (kernels match SDPA to 0.001) | 0.95x alone at batch 1; it enables padding-free | [fa2_check.py](scripts/gpu_box/fa2_check.py) |
-| ✅ Larger per-step batch | Yes | 2.00x (4 x 2), 2.08x (8 x 1) | [sft.py](src/train/sft.py), [dpo.py](src/train/dpo.py), [cita.py](src/train/cita.py) |
+| ✅ Larger per-step batch | Yes for SFT and DPO; not for SwiPO: its trainer clips the gradient after every pass, so 4 x 2 is another update than 1 x 8 (refused since Dec 28 2026) | 2.00x (4 x 2), 2.08x (8 x 1) | [sft.py](src/train/sft.py), [dpo.py](src/train/dpo.py) |
+| ✅ SwiPO trainer: activations kept, start model scored once | Yes, weights identical bit by bit on a tiny model | measured on the box with the next runs | [cita.py](src/train/cita.py) `--no-grad-ckpt --ref-cache FILE`, [ref_cache.py](src/utils/train/ref_cache.py) |
 | ✅ Gradient checkpointing off | Yes, +11 GB at 4 x 2 with padding | 1.29x over c2 | [dpo.py](src/train/dpo.py) `--no-grad-ckpt` |
 | ✅ Padding-free packing | Yes, DPO only (TRL `padding_free`, needs FA2); not SwiPO's custom trainer | 1.45x over c2 | [dpo.py](src/train/dpo.py) `--padding-free` |
 | ✅ Liger kernels | Yes with liger-kernel 0.7.0; 0.8.x needs transformers 5 and failed on our 4.57.1 | 1.09x over c2; 1.03x on top of c9 | [requirements_speedup.txt](requirements_speedup.txt), `./setup_env_uv.sh --extras speedup` |
