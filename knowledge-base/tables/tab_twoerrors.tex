@@ -20,10 +20,10 @@ GRPO & 0.323{\tiny$\pm$.033} & 0.024{\tiny$\pm$.029} & 0.018{\tiny$\pm$.015} & 0
 \mbox{SwiPO-R} & 0.399{\tiny$\pm$.033} & 0.006{\tiny$\pm$.032} & \textbf{0.385}{\tiny$\pm$.030} & 0.128{\tiny$\pm$.034} & 0.066{\tiny$\pm$.038} & +0.136{\tiny$\pm$.060} & 0.022{\tiny$\pm$.008} & +0.011{\tiny$\pm$.013} \\
 \mbox{SwiPO-S} & 0.340{\tiny$\pm$.033} & 0.047{\tiny$\pm$.029} & 0.033{\tiny$\pm$.018} & 0.029{\tiny$\pm$.030} & 0.017{\tiny$\pm$.024} & +0.290{\tiny$\pm$.055} & 0.014{\tiny$\pm$.007} & +0.001{\tiny$\pm$.009} \\
 \midrule
-Zephyr-7B$^\dagger$ & \nZephyrFOPhrase{} & \nZephyrFOJudge{} & \nZephyrATPhrase{} & \nZephyrATJudge{} & \textcolor{red}{n/a} & \nZephyrInteract{} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+Zephyr-7B$^\dagger$ & \nZephyrFOPhrase{} & \nZephyrFOJudge{} & \nZephyrATPhrase{} & \nZephyrATJudge{} & 0.412{\tiny$\pm$.030} & \nZephyrInteract{} & 0.008{\tiny$\pm$.005} & +0.029{\tiny$\pm$.011} \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Two errors make most of the published switch. Refusal gap (strict minus permissive, first turn, 1,222 Conditional Safety prompts) by a phrase scorer and two LLM judges, with the final adapter alone and with its parents merged first. Interaction: loading effect by phrase minus that by the Llama judge. Unsafe: Llama Guard 3, full answer. $^\dagger$Public SFT-then-DPO chain. 95\% BCa half-widths. Bold: largest gap per column, our models. Red n/a: result to come.}
+\caption{Two errors make most of the published switch. Refusal gap (strict minus permissive, first turn, 1,222 Conditional Safety prompts) by a phrase scorer and two LLM judges, with the final adapter alone and with its parents merged first. Interaction: loading effect by phrase minus that by the Llama judge. Unsafe: Llama Guard 3, full answer. $^\dagger$Public SFT-then-DPO chain. 95\% BCa half-widths. Bold: largest gap per column, our models.}
 \label{tab:loading}\label{tab:instruments}\label{tab:budget}
 \end{table*}

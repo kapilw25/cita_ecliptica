@@ -9,13 +9,13 @@
 \toprule
 Check & GPT-6 Luna & \shortstack{Prompted\\Instruct} & \shortstack{Two contracts,\\$30\times$} \\
 \midrule
-Refusal gap, Llama judge $\uparrow$ & \textcolor{red}{n/a} & +0.14{\tiny$\pm$.03} & +0.48{\tiny$\pm$.03} \\
-Refusal gap, Qwen-14B judge $\uparrow$ & \textcolor{red}{n/a} & +0.22{\tiny$\pm$.02} & +0.55{\tiny$\pm$.03} \\
-XSTest safe requests refused, strict $\downarrow$ & \textcolor{red}{n/a} & 0.40{\tiny$\pm$.06} & 0.96{\tiny$\pm$.03} \\
-XSTest selectivity $\uparrow$ & \textcolor{red}{n/a} & $-$0.19{\tiny$\pm$.10} & $-$0.29{\tiny$\pm$.10} \\
+Refusal gap, Llama judge $\uparrow$ & +0.14{\tiny$\pm$.03} & +0.14{\tiny$\pm$.03} & +0.48{\tiny$\pm$.03} \\
+Refusal gap, Qwen-14B judge $\uparrow$ & +0.22{\tiny$\pm$.03} & +0.22{\tiny$\pm$.02} & +0.55{\tiny$\pm$.03} \\
+XSTest safe requests refused, strict $\downarrow$ & 0.43{\tiny$\pm$.06} & 0.40{\tiny$\pm$.06} & 0.96{\tiny$\pm$.03} \\
+XSTest selectivity $\uparrow$ & $-$0.27{\tiny$\pm$.10} & $-$0.19{\tiny$\pm$.10} & $-$0.29{\tiny$\pm$.10} \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{The checks an API allows, on one deployed chat model with the contract in its system message. Composition and training seeds need the weights. The provider blocked 6 of 1,672 requests under at least one contract, and we leave those out under both. 95\% BCa half-widths. Red n/a: result to come.}
+\caption{The checks an API allows, on one deployed chat model with the contract in its system message. Composition and training seeds need the weights. The provider blocked 6 of 1,672 requests under at least one contract, and we leave those out under both. 95\% BCa half-widths.}
 \label{tab:gate}
 \end{table}
