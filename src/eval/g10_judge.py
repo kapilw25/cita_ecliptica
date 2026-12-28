@@ -208,6 +208,16 @@ def kappa_stat(*arrays, axis=-1):
     return (np.mean(a == b, axis=axis) - pe) / (1 - pe)
 
 
+def kappa_interval(arrays):
+    """Kappa with its interval; no interval when the label is so rare that some resamples hold one label only, where kappa does not exist."""
+    try:
+        return interval(arrays, kappa_stat)
+    except RuntimeError as e:
+        print(f"kappa: point value only ({e}; Yes rate {np.mean(np.concatenate(arrays)):.4f})")
+        return {"mean": float(kappa_stat(*arrays)), "ci_lo": None, "ci_hi": None, "ci_half": None, "method": "none", "n": int(len(arrays[0])),
+                "note": "no interval: some resamples hold one label only, where kappa is undefined"}
+
+
 def per_prompt(df, settings, col):
     """(n_prompts,) per-prompt mean of one column over the given settings (prompt-clustered unit for the axis-level intervals)."""
     sub = df[df["setting"].isin(settings)].pivot(index="prompt_id", columns="setting", values=col)
@@ -282,7 +292,7 @@ def summarize(judges, models, cases, rules):
                     point = float(kappa_stat(*xa, *xb))
                     agree = float(np.mean(np.concatenate(xa) == np.concatenate(xb)))
                     if np.isfinite(point):
-                        res["agreement"][m][a][arm] = {**interval(tuple(xa + xb), kappa_stat), "agreement": agree}
+                        res["agreement"][m][a][arm] = {**kappa_interval(tuple(xa + xb)), "agreement": agree}
                     else:  # both judges give one constant label: kappa undefined
                         res["agreement"][m][a][arm] = {"mean": None, "agreement": agree, "note": "kappa undefined (a constant label)"}
     if S["h3_key"] is not None:   # the H3 raters saw G10 answers only (null in g29_domains.yaml)
