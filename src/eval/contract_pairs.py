@@ -6,6 +6,7 @@ checkpoint in both loadings; merge as load_model_for_eval does, export HF token 
 """
 
 import argparse
+import functools
 import gc
 import json
 import os
@@ -43,9 +44,15 @@ USE_LOCK = True                                     # main() --no_gpu_lock: scri
 ALL_PAIRS = {**C["pairs"], **C["reword_pairs"]}     # every pair one model generates and imports (refusal_judge --contract_pair too)
 
 
+@functools.lru_cache(maxsize=1)
+def taxonomy():
+    """The taxonomy file, read once (until Dec 27 2026 it was read again for every prompt: 6 minutes per model with the GPU waiting)."""
+    return yaml.safe_load(open(project_root / C["taxonomy"]))
+
+
 def setting_text(name, idx):
     """A constraint-posture setting's written variant: a new type from the taxonomy, or an original type from isd_dataset."""
-    tax = yaml.safe_load(open(project_root / C["taxonomy"]))
+    tax = taxonomy()
     new = tax["axes"][C["axis"]]["new_types"]
     if name in new:
         return new[name]["variants"][idx]
