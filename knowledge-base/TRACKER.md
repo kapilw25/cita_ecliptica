@@ -12,7 +12,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | ⏳ source newer | 8 | 🔧 to fix |
 | ⏳ picture stale | 8 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
-| ⚪ unused by open drafts | 61 | ⚪ shown |
+| ⚪ unused by open drafts | 63 | ⚪ shown |
 
 🧒 ELI5: 17 things to tidy; each row below says what and where.
 
@@ -28,13 +28,13 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 | 📄 Table | 📦 Source | 🕒 Source changed |
 |---|---|---|
-| tab_byharm.tex | outputs/evaluation/refusal_judge/G36_Nonsense2C_LR30_Chain_seed2/permissive.csv | Sun Dec 27 3:25 PM PST |
+| tab_byharm.tex | outputs/evaluation/refusal_judge/G39_Style1Cx2_LR30_Chain_seed2/permissive.csv | Mon Dec 28 12:13 PM PST |
 | tab_examples.tex | outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/G14_DPO2C_Fixed_LR30_Chain_seed2/permissive_responses.csv | Sun Dec 27 6:42 PM PST |
 | tab_judge_kappa.tex | outputs/evaluation/n9_audit/n9_audit.json | Mon Dec 14 11:05 PM PST |
 | tab_phrase_judge.tex | outputs/evaluation/n9_audit/n9_audit.json | Mon Dec 14 11:05 PM PST |
-| tab_ten_jb_robust.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_paper.json | Sun Dec 27 8:30 PM PST |
-| tab_transfer_adjusted.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_paper.json | Sun Dec 27 8:30 PM PST |
-| tab_variants.tex | outputs/evaluation/contract_gap/refusal_judge.json | Sun Dec 27 3:25 PM PST |
+| tab_ten_jb_robust.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14.json | Mon Dec 28 12:40 PM PST |
+| tab_transfer_adjusted.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_regulatory_vs_permissive.json | Mon Dec 28 2:13 AM PST |
+| tab_variants.tex | outputs/evaluation/contract_gap/refusal_judge.json | Mon Dec 28 12:13 PM PST |
 | tab_xstest_raw.tex | outputs/evaluation/selectivity_judged/selectivity_judged.json | Sun Dec 27 6:59 PM PST |
 
 🧒 ELI5: the data changed after this table was made, so the table may be old.
@@ -54,7 +54,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: the picture of the table is older than the table.
 
-## ⚪ unused by open drafts (61)
+## ⚪ unused by open drafts (63)
 
 | 📄 File |
 |---|
@@ -110,8 +110,10 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | tab_settings.tex |
 | tab_severity.tex |
 | tab_skeleton.tex |
+| tab_styleswitch.tex |
 | tab_symbols.tex |
 | tab_ten_jb_robust.tex |
+| tab_tenaxes.tex |
 | tab_trainfree.tex |
 | tab_transfer_adjusted.tex |
 | tab_twocounts.tex |
@@ -124,4 +126,4 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 ## 🧪 Ablations
 
-All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 88 ablations, 68 done, 35 in Bench2Evidence, 68 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).
+All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 91 ablations, 78 done, 36 in Bench2Evidence, 78 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).

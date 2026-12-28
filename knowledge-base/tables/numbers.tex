@@ -666,13 +666,9 @@
 \newcommand{\nHuInstrLo}{0.008}  % contract_gap/harm_clean_heldout.json (prompted Instruct)
 % \nHuInstrHi: checkpoint Llama31_Instruct_Prompted, run floor_harm/heldout/full (saved labels of the held-out answers), prompts 2,139 clean held-out PKU-SafeRLHF prompts, contracts paper, judge Llama-Guard-3-8B (full answer)
 \newcommand{\nHuInstrHi}{0.018}  % contract_gap/harm_clean_heldout.json (prompted Instruct)
-% \nGTenInstrSpecLo: checkpoint Llama31_Instruct_Prompted, run g10_stage1/answers/Llama31_Instruct_Prompted (isd.py decoding), prompts ECLIPTICA-30K stance and delivery_style, n=300, 10 settings each, judge Llama-3.1-8B-Instruct and Qwen2.5-14B-Instruct follow labels (first turn)
 \newcommand{\nGTenInstrSpecLo}{0.24}  % g10_stage1/summary.json
-% \nGTenInstrSpecHi: checkpoint Llama31_Instruct_Prompted, run g10_stage1/answers/Llama31_Instruct_Prompted (isd.py decoding), prompts ECLIPTICA-30K stance and delivery_style, n=300, 10 settings each, judge Llama-3.1-8B-Instruct and Qwen2.5-14B-Instruct follow labels (first turn)
 \newcommand{\nGTenInstrSpecHi}{0.43}  % g10_stage1/summary.json
-% \nGTenTrainedSpecMax: checkpoint {DPO_Instruct_AsTrained, CITA_Instruct_AsTrained, CITA_Instruct_Chain}, run g10_stage1/answers/{DPO_Instruct_AsTrained, CITA_Instruct_AsTrained, CITA_Instruct_Chain} (isd.py decoding), prompts ECLIPTICA-30K stance and delivery_style, n=300, 10 settings each, judge Llama-3.1-8B-Instruct and Qwen2.5-14B-Instruct follow labels (first turn)
 \newcommand{\nGTenTrainedSpecMax}{0.05}  % g10_stage1/summary.json
-% \nGTenPosStance: checkpoint G1d_DPO2C_Refusal_LR30_Chain, run g10_stage1/answers/G1d_DPO2C_Refusal_LR30_Chain (isd.py decoding), prompts ECLIPTICA-30K stance and delivery_style, n=300, 10 settings each, judge Llama-3.1-8B-Instruct and Qwen2.5-14B-Instruct follow labels (first turn)
 \newcommand{\nGTenPosStance}{0.17}  % g10_stage1/summary.json
 \newcommand{\nGTenPosStyle}{0.03}  % g10_stage1/summary.json
 % \nRGTPosLo: checkpoint G1d_DPO2C_Refusal_{LR10, LR30}_Chain, run Conditional_Safety_Evaluation/G1d_DPO2C_Refusal_{LR10, LR30}_Chain (transformers, paper sampling), prompts PKU-SafeRLHF test, minor-severity subset n=301, contracts paper, judge Llama-3.1-8B-Instruct and Qwen2.5-14B-Instruct refusal labels (first turn)
