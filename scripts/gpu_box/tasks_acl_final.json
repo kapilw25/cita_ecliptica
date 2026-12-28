@@ -7,7 +7,7 @@
  "note": "Boost = estimated percentage points of ACL acceptance chance if the result is good (overleaf/official_review/TODOs.md). They do not add up.",
  "max_jobs": 4,
  "card_gb": 95,
- "progress": "[0-9]+/1347 ",
+ "progress": "[0-9]+/1[0-9]{3} ",
  "light_jobs": [
   "train_*"
  ],
@@ -24,7 +24,24 @@
    "train_g36_nonsense2c_s2",
    "train_g36_permissive1c_x2_s2"
   ],
-  "wait_lanes": []
+  "wait_lanes": [],
+  "wait_g39_data": [
+   "g39_data"
+  ],
+  "wait_g41_trained": [
+   "train_g41_q3_s3407",
+   "train_g41_q3_s1",
+   "train_g41_q3_s2"
+  ],
+  "wait_g39_trained": [
+   "train_g39_style2c_s3407",
+   "train_g39_style2c_s1",
+   "train_g39_style2c_s2",
+   "train_g39_style1c_x2_s3407",
+   "train_g39_style1c_x2_s1",
+   "train_g39_style1c_x2_s2"
+  ],
+  "wait_extra": []
  },
  "gb": {
   "g34_g28_a": 34,
@@ -43,7 +60,11 @@
   "g38_zephyr": 24,
   "g38_decoding": 24,
   "g38_margins": 24,
-  "g35_switch": 34
+  "g35_switch": 34,
+  "g39_data": 36,
+  "g40_axes": 40,
+  "g41_eval": 38,
+  "g39_eval": 40
  },
  "gb_default": 38,
  "hours": {
@@ -69,7 +90,11 @@
   "g36_eval_p": 1.1,
   "g30_api": 0.5,
   "g29_domains": 2.25,
-  "wait_judges": 3.3
+  "wait_judges": 3.3,
+  "g39_data": 0.25,
+  "g40_axes": 2.0,
+  "g41_eval": 0.7,
+  "g39_eval": 1.6
  },
  "tasks": [
   {
@@ -222,6 +247,49 @@
     "g38_decoding",
     "g38_zephyr",
     "g38_margins"
+   ]
+  },
+  {
+   "id": "G39",
+   "question": "Can it learn to switch between writing styles?",
+   "gain": [
+    2,
+    4
+   ],
+   "jobs": [
+    "g39_data",
+    "train_g39_style2c_s3407",
+    "train_g39_style2c_s1",
+    "train_g39_style2c_s2",
+    "train_g39_style1c_x2_s3407",
+    "train_g39_style1c_x2_s1",
+    "train_g39_style1c_x2_s2",
+    "g39_eval"
+   ]
+  },
+  {
+   "id": "G40",
+   "question": "All ten instruction groups, not two",
+   "gain": [
+    1,
+    3
+   ],
+   "jobs": [
+    "g40_axes"
+   ]
+  },
+  {
+   "id": "G41",
+   "question": "Rules without meaning, on a second model",
+   "gain": [
+    1,
+    2
+   ],
+   "jobs": [
+    "train_g41_q3_s3407",
+    "train_g41_q3_s1",
+    "train_g41_q3_s2",
+    "g41_eval"
    ]
   }
  ],

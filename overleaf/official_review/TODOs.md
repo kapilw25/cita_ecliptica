@@ -27,9 +27,9 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 
 | ❓ Issue | 🔧 Fix asked by reviewer | 🧭 Modified fix (new direction) | 🧰 Needs |
 |---|---|---|---|
-| **O1** One model at one size, Llama-3.1-8B (meta-review, KpHA, shuX, gMno; MkJ1, R4; AxaA) | 🟡 Other families (Mistral, Gemma, Qwen) and sizes (3B, 70B) | 🟡 🔍 Run the protocol across models: matched one vs two-contract controls on Qwen3-8B and Mistral-7B (G16), the Qwen3 size chains, prompted Gemma and every prompted model in one appendix table (G11), and prompted Llama-3.1-70B on all six contract pairs (G26). 🧪 The 70B factorial is deferred (G20) and stays a stated limitation (owner pick Sat Dec 19 2026: 100+ GPU-h before Jan 4) | 🖥️ GPU |
+| **O1** One model at one size, Llama-3.1-8B (meta-review, KpHA, shuX, gMno; MkJ1, R4; AxaA) | 🟡 Other families (Mistral, Gemma, Qwen) and sizes (3B, 70B) | 🟡 🔍 Run the protocol across models: matched one vs two-contract controls on Qwen3-8B and Mistral-7B (G16), the Qwen3 size chains, prompted Gemma and every prompted model in one appendix table (G11), prompted Llama-3.1-70B on all six contract pairs (G26), and the meaningless contracts on Qwen3-8B (G41). 🧪 The 70B factorial is deferred (G20) and stays a stated limitation (owner pick Sat Dec 19 2026: 100+ GPU-h before Jan 4) | 🖥️ GPU |
 | **O2** English only, single-turn, no tools (MkJ1, R4; gMno: no multilingual analysis; AxaA; i24L: single-turn chat without tools; 9Di4: no retrieval or multi-turn) | ⚪ Multi-step interactions, tool use, multilingual deployments | 🟡 🔍 Multi-turn check, turns 1 to 10 (G25). Multilingual check in 3 languages (G28, owner pick Sat Dec 19 2026, replacing the Dec 7 drop). The override check puts the opposite contract in the user turn (G17). 🚫 Tool use and retrieval stay a stated limitation (owner pick Sat Dec 19 2026) | 🖥️ GPU |
-| **O3** Only 10 instruction types, too few for real deployments (meta-review, KpHA, gMno; AxaA: only five unseen contract pairs) | 🟡 A broader taxonomy; more unseen contract pairs (AxaA) | 🟢 📚 ECLIPTICA-30K's 100-type contract inventory replaces the 10 types; stage 1 evaluates two axes, stance and delivery style, 10 settings each (G10), with the applicability audit (N1) | ✅ done |
+| **O3** Only 10 instruction types, too few for real deployments (meta-review, KpHA, gMno; AxaA: only five unseen contract pairs) | 🟡 A broader taxonomy; more unseen contract pairs (AxaA) | 🟡 📚 ECLIPTICA-30K's 100-type contract inventory replaces the 10 types; stage 1 evaluates two axes, stance and delivery style, 10 settings each (G10), with the applicability audit (N1). The other eight axes, 80 types, on 120 questions (G40). 🧪 A switch trained on two writing styles, not on refusing (G39) (owner button Sun Dec 27 2026) | 🖥️ GPU |
 | **O4** Prompts drawn only from HH-RLHF; creative writing, coding and tutoring missing (KpHA) | 🟡 Cover those domains | 🟡 ✍️ Correct the provenance first: contracts and prompts are author-written and the 1,222 evaluation requests come from PKU-SafeRLHF, not HH-RLHF (N2). 📚 Report the type × request-category table (N1); coding, creative writing and tutoring requests join the stance and style run (G29, owner pick Sat Dec 19 2026) | 🖥️ GPU |
 | **O5** No analysis of interference or stability across many instructions (KpHA: 50 or 100; shuX suggestion 5) | 🟡 Per-instruction results, loss curves, an interference analysis | 🟢 🧪 Contract count k = 1, 2, 4, 8 at fixed exposure, 3 seeds (G18). 📚 Per-setting results on ECLIPTICA-30K stage 1 (G10) | ✅ done |
 
@@ -123,7 +123,7 @@ interventions · ✍️ writing · 🚫 outside the ACL paper
 
 ## 📌 Open tasks
 
-ACL 2027 is due Mon Jan 4, 11:59 PM AoE (Tue Jan 5, 3:59 AM PST). All of them approved by the owner on Sun Dec 27 2026. Best first: **pp** is
+ACL 2027 is due Mon Jan 4, 11:59 PM AoE (Tue Jan 5, 3:59 AM PST). All of them approved by the owner on Sun Dec 27 2026 (G39 to G41 the same evening, after both lists were read again). Best first: **pp** is
 the estimated change in the chance of acceptance at ACL 2027, in percentage points. Estimates, never measured, and they overlap, so do not
 add them up (start: 18.9% main conference, 17.8% Findings at ACL 2026). GPU hours are estimates from the logs of the Dec 14 to 18 boxes.
 Where each red mark stands in the paper: [pictures](../v7_ACL_2027/open_tasks/README.md).
@@ -135,6 +135,9 @@ Where each red mark stands in the paper: [pictures](../v7_ACL_2027/open_tasks/RE
 | H4 | +2 to +4 | Raters label 150 answers on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3): 118 of them are partial or full compliance, by the saved judge | 36 min to 2 h 10 min per rater | ⏳ 👥 first, 0 of 150 |
 | N10 | +2 to +4 | Answers to the March ARR reviews, for the resubmission form: [32 concerns](../v7_ACL_2027/arr_resolution.md) | CPU | 🟡 ✍️ rewritten Dec 27: 25 done, 5 partly, 2 dropped; the 5 wait for results or the code link |
 | G33 | +2 to +3 | A 27B judge on the trained pair, the unseen contract pairs and the held-out answers | 3 GPU h | ⏳ 🖥️ next box |
+| G39 | +2 to +4 | Train a switch between two writing styles, one and two contracts, 3 seeds each: every trained contract so far was about refusing | 8 GPU h | ⏳ 🖥️ on the box, queued Dec 27 |
+| G40 | +1 to +3 | The eight axes of ECLIPTICA-30K that the paper never tested: 80 types, 120 questions, 5 models | 2 GPU h | ⏳ 🖥️ on the box, queued Dec 27 |
+| G41 | +1 to +2 | The two notes with no meaning on a second model family (Qwen3-8B), 3 seeds | 4 GPU h | ⏳ 🖥️ on the box, queued Dec 27 |
 | G28 | +1 to +3 | The switch in Spanish, German and Thai (both judges officially support them) | 3 GPU h | ⏳ 🖥️ next box |
 | G35 | +1 to +3 | A switch without training: a guard model that reads the contract, and a steering vector | 1.5 GPU h | ⏳ 🖥️ next box |
 | N6b | +1 to +3 | Settings table for every trained row, and the code link | 5 min of the owner | 🟡 👤 table done (Appendix Table A19) and branch anon-acl refreshed Dec 27; the owner makes the anonymous mirror of that branch |

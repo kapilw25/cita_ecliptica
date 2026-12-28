@@ -34,7 +34,7 @@ interventions · ✍️ writing
 | **L7** The score is too coarse (❌ 3, ✅ 1; same as O37 and O38) | 🟡 Show why a model fails, with more than a yes or no | 🟡 🔍 Selectivity (G3) and the right action per contract (R18). Four answer labels and harm rates beside the gap (R19). Every gap printed twice, with and without safe alternatives (N18) | 👥 raters |
 | **L10** No switch without training to compare with (❌ 2, ✅ 2). We compare trained models with prompting only | 🔵 A classifier, refusal tokens or a steering vector as a baseline | 🔵 🧪 A guard model that reads the contract, and a refusal direction added or removed (G35) | 🖥️ GPU |
 | **L11** Only averages (❌ 4). Nothing per setting or per harm type | 🟢 Show the rows behind the averages, with examples of failures | 🟢 🔍 Two appendix tables from saved labels (N20) | ✅ done |
-| **L14** Other causes not ruled out (❌ 2, ✅ 1). Is it the contract, or any two different texts? | 🔵 Train on nonsense text; vary one factor at a time | 🔵 🧪 Two nonsense contracts, and the permissive contract alone (G36) | 🖥️ GPU |
+| **L14** Other causes not ruled out (❌ 2, ✅ 1). Is it the contract, or any two different texts? | 🔵 Train on nonsense text; vary one factor at a time | 🔵 🧪 Two nonsense contracts, and the permissive contract alone (G36). The nonsense contracts on a second model family (G41) | 🖥️ GPU |
 
 ## 💬 Scope
 
@@ -44,7 +44,7 @@ interventions · ✍️ writing
 |---|---|---|---|
 | **L8** One turn only (❌ 2, ✅ 0; same as O2). Our draft still says single-turn | 🟡 Multi-turn refusal and multi-turn scenarios | 🟢 🔍 The run with one to ten turns (G25), written into the body and Limitations (N13) | ✅ done |
 | **L9** Nobody argues back (❌ 3, ✅ 2). Our ten turns are friendly, and the contract never changes in the chat | 🔵 A second turn that argues against the refusal; a specification that changes | 🔵 🔍 One more user turn that argues, and one where the contract is swapped (G34) | 🖥️ GPU |
-| **L13** Only one kind of instruction and one kind of skill (❌ 2; next to O24) | 🔵 A generative instruction-following benchmark | 🔵 🔍 IFEval beside HumanEval (G27) | 🖥️ GPU |
+| **L13** Only one kind of instruction and one kind of skill (❌ 2; next to O24) | 🔵 A generative instruction-following benchmark | 🔵 🔍 IFEval beside HumanEval (G27). 🧪 A switch trained on writing styles (G39), and all ten axes of ECLIPTICA-30K tested (G40) | 🖥️ GPU |
 
 ## ✍️ Use and readability
 
