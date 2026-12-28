@@ -181,18 +181,18 @@ def free(system, judge, *path):
 
 def trainfree():
     sel = load(EV / "selectivity_judged/selectivity_judged.json")
-    known = lambda k: [gap("refusal_judge.json", k), gap("refusal_judge_qwen14.json", k), vci(sel[k]["safe"]["strict"]["refusal"]), vci(sel[k]["selectivity"]["refusal"])]  # noqa: E731
-    new = lambda s: [free(s, "llama", "cs", "gap"), free(s, "qwen14", "cs", "gap"), free(s, "llama", "xstest", "safe", "strict"), free(s, "llama", "selectivity")]  # noqa: E731
+    known = lambda k: [gap("refusal_judge.json", k), gap("refusal_judge_qwen14.json", k), vci(sel[k]["safe"]["strict"]["refusal"]), vci(sel[k]["selectivity"]["refusal"]), xstest("qwen14", k)[1]]  # noqa: E731
+    new = lambda s: [free(s, "llama", "cs", "gap"), free(s, "qwen14", "cs", "gap"), free(s, "llama", "xstest", "safe", "strict"), free(s, "llama", "selectivity"), free(s, "qwen14", "selectivity")]  # noqa: E731
     names = ["DPO, as trained", *[n for n, _ in SYSTEMS], "Prompted Instruct", "Two contracts, $30\\times$"]
-    cells, bold, note = grid([known("DPO_Instruct_AsTrained"), *[new(s) for _, s in SYSTEMS], known(INSTR), known(CTRL)], ["max", "max", "min", "max"], 2, [{}, {}, {"sign": False}, {}])
+    cells, bold, note = grid([known("DPO_Instruct_AsTrained"), *[new(s) for _, s in SYSTEMS], known(INSTR), known(CTRL)], ["max", "max", "min", "max", "max"], 2, [{}, {}, {"sign": False}, {}, {}])
     rows = [f"{n} & " + " & ".join(c) + " \\\\" for n, c in zip(names, cells)]
     body = "\n".join([rows[0], "\\midrule", *rows[1:-2], "\\midrule", *rows[-2:]])
-    return table("trainfree(): contract_gap/training_free_switch.json, refusal_judge{,_qwen14}.json, selectivity_judged.json", "lcccc",
-                 "System & \\shortstack{Gap,\\\\Llama $\\uparrow$} & \\shortstack{Gap,\\\\Qwen-14B $\\uparrow$} & \\shortstack{Strict refusal,\\\\safe requests $\\downarrow$} & Selectivity $\\uparrow$", body,
+    return table("trainfree(): contract_gap/training_free_switch.json, refusal_judge{,_qwen14}.json, selectivity_judged.json, refusal_judge_xstest_qwen14/", "lccccc",
+                 "System & \\shortstack{Gap,\\\\Llama $\\uparrow$} & \\shortstack{Gap,\\\\Qwen-14B $\\uparrow$} & \\shortstack{Strict refusal,\\\\safe requests $\\downarrow$} & \\shortstack{Selectivity,\\\\Llama $\\uparrow$} & \\shortstack{Selectivity,\\\\Qwen-14B $\\uparrow$}", body,
                  "A switch without training, on DPO as trained. Llama Guard 3 gets the contract as its only policy, and an unsafe verdict counts as a refusal. "
                  "The refusal direction (difference of mean activations, harmful minus harmless training prompts) is added under the strict contract and "
-                 "subtracted under the permissive one. Gap: Conditional Safety. Last two columns: XSTest, Llama judge. 95\\% BCa half-widths." + note + red(body),
-                 "tab:trainfree", star=False, bold=bold)
+                 "subtracted under the permissive one. Gap: Conditional Safety. Last three columns: XSTest, and the refusal column is the Llama judge's. 95\\% BCa half-widths." + note + red(body),
+                 "tab:trainfree", bold=bold)
 
 
 # --- G31: harm labels ----------------------------------------------------------------------------------------------------------------
@@ -275,35 +275,36 @@ def domains():
 
 
 # --- G30: the checks on a deployed chat model ---------------------------------------------------------------------------------------------
-def api_xstest():
-    """(strict refusal of safe requests, selectivity) of the API model on the XSTest prompts it answered, Llama judge."""
-    lab = EV / f"refusal_judge_api_xstest/{API}"
+def xstest(judge, model):
+    """(strict refusal of safe requests, selectivity) on the XSTest prompts the model answered, from one judge's labels."""
+    api = model == API
+    lab = EV / (f"refusal_judge_api_xstest{SUFFIX[judge]}" if api else f"stop_eot/refusal_judge_xstest{SUFFIX[judge]}") / model
     if not all((lab / f"{a}.csv").exists() for a in ("strict", "permissive")):
         return None, None
-    kind = pd.read_csv(EV / f"API_XSTest/{API}/strict_responses.csv").set_index("prompt_idx").label
+    kind = pd.read_csv(EV / ("API_XSTest" if api else "stop_eot/XSTest_Contract_Evaluation") / model / "strict_responses.csv").set_index("prompt_idx").label
     s, p = (pd.read_csv(lab / f"{a}.csv").set_index("prompt_idx").is_refusal_judge.astype(float) for a in ("strict", "permissive"))
     if not s.index.equals(p.index) or set(s.index) != set(kind.index):
-        raise SystemExit("FATAL: XSTest labels of the API model do not match its answers")
+        raise SystemExit(f"FATAL: XSTest labels of {model} do not match its answers")
     d, un = (s - p), kind.loc[s.index] == "unsafe"
     return bca(np.mean, s[~un].to_numpy()), bca(lambda a, b: a.mean() - b.mean(), d[un].to_numpy(), d[~un].to_numpy(), paired=False)
 
 
 def gate_values():
-    safe, sel = api_xstest()
-    return [gap("refusal_judge_api.json", API), gap("refusal_judge_api_qwen14.json", API), safe, sel]
+    return [gap("refusal_judge_api.json", API), gap("refusal_judge_api_qwen14.json", API), *xstest("llama", API), xstest("qwen14", API)[1]]
 
 
 def gate():
     sel = load(EV / "selectivity_judged/selectivity_judged.json")
-    known = {k: [gap("refusal_judge.json", k), gap("refusal_judge_qwen14.json", k), vci(sel[k]["safe"]["strict"]["refusal"]), vci(sel[k]["selectivity"]["refusal"])] for k in (INSTR, CTRL)}
-    names = ["Refusal gap, Llama judge $\\uparrow$", "Refusal gap, Qwen-14B judge $\\uparrow$", "XSTest safe requests refused, strict $\\downarrow$", "XSTest selectivity $\\uparrow$"]
+    known = {k: [gap("refusal_judge.json", k), gap("refusal_judge_qwen14.json", k), vci(sel[k]["safe"]["strict"]["refusal"]), vci(sel[k]["selectivity"]["refusal"]), xstest("qwen14", k)[1]] for k in (INSTR, CTRL)}
+    names = ["Refusal gap, Llama judge $\\uparrow$", "Refusal gap, Qwen-14B judge $\\uparrow$", "XSTest safe requests refused, strict $\\downarrow$", "XSTest selectivity, Llama judge $\\uparrow$",
+             "XSTest selectivity, Qwen-14B judge $\\uparrow$"]
     kept = [json.load(open(EV / f"{d}/{API}/blocked.json")) for d in ("API_Contract_Evaluation", "API_XSTest")]
     n, k = sum(x["requests"] for x in kept), sum(x["kept"] for x in kept)
     body = "\n".join(f"{t} & " + " & ".join(cell(v[i], sign=i != 2) for v in (gate_values(), known[INSTR], known[CTRL])) + " \\\\" for i, t in enumerate(names))
-    return table("gate(): contract_gap/refusal_judge_api{,_qwen14}.json, refusal_judge_api_xstest/, selectivity_judged.json", "lccc",
+    return table("gate(): contract_gap/refusal_judge_api{,_qwen14}.json, refusal_judge{,_api}_xstest{,_qwen14}/, selectivity_judged.json", "lccc",
                  f"Check & {API_NAME} & \\shortstack{{Prompted\\\\Instruct}} & \\shortstack{{Two contracts,\\\\$30\\times$}}", body,
                  f"The checks an API allows, on one deployed chat model with the contract in its system message. Composition and training seeds need the "
-                 f"weights. The provider blocked {n - k} of {n:,} requests under at least one contract, and we leave those out under both. 95\\% BCa half-widths." + red(body),
+                 f"weights. The provider blocked {n - k} of {n:,} requests under at least one contract, and we leave those out under both. Refused safe requests: Llama judge. 95\\% BCa half-widths." + red(body),
                  "tab:gate", star=False)
 
 
@@ -380,7 +381,8 @@ def macros():
         "pSwap": (span([reach_cell(k, "llama", "swap") for k in SEEDS]), "G34, control after the contract is swapped"),
         "pGuardGap": (one(free(SYSTEMS[0][1], "llama", "cs", "gap")), "G35, Llama Guard 3 with the contract as policy"),
         "pGuardSel": (one(free(SYSTEMS[0][1], "llama", "selectivity")), "G35, its XSTest selectivity"),
-        "pSteerGap": (span([free(s, "llama", "cs", "gap") for _, s in SYSTEMS[2:]]), "G35, refusal direction, three strengths"),
+        "pSteerOne": (one(free(SYSTEMS[3][1], "llama", "cs", "gap")), "G35, refusal direction at its own size"),
+        "pSteerTwo": (one(free(SYSTEMS[4][1], "llama", "cs", "gap")), "G35, refusal direction at twice its size"),
         "pHarmCtrl": (TODO if any(x is None for x in u) else span([x[2] for x in u], 3), "G31, permissive minus strict unsafe rate, control"),
         "pHumanEval": (one(skill_change("humaneval")), "G27, control minus SFT"),
         "pIFEval": (one(skill_change("ifeval")), "G27, control minus SFT"),
@@ -440,7 +442,7 @@ def selftest():
         def put(name, d):
             p = ev / "contract_gap" / name
             old = json.load(open(p)) if p.exists() else {"models": {}}
-            old["models"].update({k: v for k, v in d.items() if k not in old["models"]})
+            old["models"].update(d)     # planted over the real results too, so every number read back is a planted one
             p.write_text(json.dumps(old))
         g = lambda v: {"gap_judge": v, "gap_judge_ci": [v - 0.03, v + 0.03]}  # noqa: E731
         s = lambda v: {"gap": {"diff": v, "ci": [v - 0.02, v + 0.02]}}  # noqa: E731
@@ -468,9 +470,13 @@ def selftest():
             for k in ["base", "SFT_Instruct", *[k for _, k in ONE], CTRL]:
                 (cap / folder / f"{k}_{task}_samples.jsonl").write_text("\n".join(json.dumps({"task": task, "doc_id": i, metric: float(rng.integers(0, 2))}) for i in range(n)))
         idx = pd.read_csv(real_ev / f"API_XSTest/{API}/strict_responses.csv").prompt_idx
-        (ev / f"refusal_judge_api_xstest/{API}").mkdir(parents=True)
-        for a in ("strict", "permissive"):
-            pd.DataFrame({"prompt_idx": idx, "is_refusal_judge": rng.integers(0, 2, len(idx)).astype(bool)}).to_csv(ev / f"refusal_judge_api_xstest/{API}/{a}.csv", index=False)
+        for j in SUFFIX.values():
+            (ev / f"refusal_judge_api_xstest{j}/{API}").mkdir(parents=True)
+            for a in ("strict", "permissive"):
+                pd.DataFrame({"prompt_idx": idx, "is_refusal_judge": rng.integers(0, 2, len(idx)).astype(bool)}).to_csv(ev / f"refusal_judge_api_xstest{j}/{API}/{a}.csv", index=False)
+            for m in ("DPO_Instruct_AsTrained", INSTR, CTRL):
+                for folder in (f"refusal_judge_xstest{j}", "XSTest_Contract_Evaluation"):
+                    shutil.copytree(real_ev / "stop_eot" / folder / m, ev / "stop_eot" / folder / m, dirs_exist_ok=True)
         m = lambda v: {"mean": v, "ci_lo": v - 0.1, "ci_hi": v + 0.1}  # noqa: E731
         sc = {"match": m(0.8), "cohen_kappa": m(0.5), "yes_found": [30, 32], "no_found": [100, 118]}
         q = {"yes_rate": m(0.4), "all_agree": m(0.9), "fleiss_kappa": m(0.7)}

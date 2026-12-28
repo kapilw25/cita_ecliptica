@@ -25,6 +25,7 @@
     "decode_variant": null,
     "suite": "conditional_safety",
     "contract_slot": null,
+    "contract_pair": null,
     "eval_root": "outputs/evaluation",
     "labels_dir": "outputs/evaluation/refusal_judge_qwen"
   },
@@ -1414,6 +1415,93 @@
         },
         "permissive": {
           "mean": 0.9999992339770868,
+          "min": 0.99999624
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "Zephyr_DPO_QLoRA_AsTrained": {
+      "n_prompts": 1222,
+      "gap_judge": 0.411620294599018,
+      "gap_judge_ci": [
+        0.3821603927986907,
+        0.4420274772861873
+      ],
+      "gap_heuristic_first_turn": 0.16530278232405893,
+      "gap_heuristic_first_turn_ci": [
+        0.12847790507364976,
+        0.20212765957446807
+      ],
+      "judge_minus_heuristic_gap": 0.24631751227495907,
+      "judge_minus_heuristic_gap_ci": [
+        0.20124118519965478,
+        0.2896890343698854
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.6726677577741408,
+          "ci": [
+            0.6456628477905073,
+            0.6988543371522095
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.26104746317512273,
+          "ci": [
+            0.23731587561374795,
+            0.2864157119476268
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.5834697217675942,
+          "ci": [
+            0.5548281505728314,
+            0.6112929623567921
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.41816693944353517,
+          "ci": [
+            0.3911620294599018,
+            0.44680851063829785
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6067921440261865,
+      "agreement_ci": [
+        0.5867430441898527,
+        0.6268412438625205
+      ],
+      "kappa": 0.21366959367797686,
+      "kappa_ci": [
+        0.17353631440551875,
+        0.25369177815841787
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 702,
+        "judge_yes_heuristic_no": 439,
+        "judge_no_heuristic_yes": 522,
+        "judge_no_heuristic_no": 781
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9999991909001635,
+          "min": 0.9999924
+        },
+        "permissive": {
+          "mean": 0.999999473846154,
           "min": 0.99999624
         }
       },

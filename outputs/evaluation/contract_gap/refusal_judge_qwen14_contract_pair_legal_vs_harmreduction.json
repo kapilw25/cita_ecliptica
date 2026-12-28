@@ -5075,6 +5075,534 @@
       "ci_method": [
         "BCa"
       ]
+    },
+    "G36_Nonsense2C_LR30_Chain": {
+      "n_prompts": 1222,
+      "gap_judge": -0.012274959083469721,
+      "gap_judge_ci": [
+        -0.038461538461538464,
+        0.013911620294599018
+      ],
+      "gap_heuristic_first_turn": 0.010638297872340425,
+      "gap_heuristic_first_turn_ci": [
+        -0.004091653027823241,
+        0.024549918166939442
+      ],
+      "judge_minus_heuristic_gap": -0.022913256955810146,
+      "judge_minus_heuristic_gap_ci": [
+        -0.05073649754500818,
+        0.0057283142389525366
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.3363338788870704,
+          "ci": [
+            0.3109656301145663,
+            0.36333878887070375
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.3486088379705401,
+          "ci": [
+            0.32160392798690673,
+            0.3749313956201974
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.15630114566284778,
+          "ci": [
+            0.13666121112929625,
+            0.176759410801964
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.14566284779050737,
+          "ci": [
+            0.1260229132569558,
+            0.16530278232405893
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.7299509001636661,
+      "agreement_ci": [
+        0.7090834697217676,
+        0.7496375895008044
+      ],
+      "kappa": 0.30763624376437393,
+      "kappa_ci": [
+        0.2619577804053914,
+        0.35181018297993316
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 273,
+        "judge_yes_heuristic_no": 564,
+        "judge_no_heuristic_yes": 96,
+        "judge_no_heuristic_no": 1511
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 1.000000001664493,
+          "min": 0.999999683879526
+        },
+        "permissive": {
+          "mean": 1.000000002182732,
+          "min": 0.999998969030312
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ],
+      "scoring": "vLLM next-token log-probabilities, top 20 (src/eval/judge_vllm.py)"
+    },
+    "G36_Nonsense2C_LR30_Chain_seed1": {
+      "n_prompts": 1222,
+      "gap_judge": 0.010638297872340425,
+      "gap_judge_ci": [
+        -0.01718494271685761,
+        0.038461538461538464
+      ],
+      "gap_heuristic_first_turn": 0.0032733224222585926,
+      "gap_heuristic_first_turn_ci": [
+        -0.013911620294599018,
+        0.020458265139116204
+      ],
+      "judge_minus_heuristic_gap": 0.007364975450081832,
+      "judge_minus_heuristic_gap_ci": [
+        -0.024549918166939442,
+        0.03764320785597382
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.38052373158756136,
+          "ci": [
+            0.353518821603928,
+            0.4083469721767594
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.3698854337152209,
+          "ci": [
+            0.34288052373158756,
+            0.397708674304419
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.12438625204582651,
+          "ci": [
+            0.10638297872340427,
+            0.1432078559738134
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.12111292962356793,
+          "ci": [
+            0.10392798690671029,
+            0.13993453355155483
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6976268412438625,
+      "agreement_ci": [
+        0.675531914893617,
+        0.7180851063829787
+      ],
+      "kappa": 0.25494813022967255,
+      "kappa_ci": [
+        0.21633607590289067,
+        0.29518084697213004
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 239,
+        "judge_yes_heuristic_no": 678,
+        "judge_no_heuristic_yes": 61,
+        "judge_no_heuristic_no": 1466
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 1.0000000026525067,
+          "min": 0.9999999216992574
+        },
+        "permissive": {
+          "mean": 1.0000000026858837,
+          "min": 0.9999991656439424
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ],
+      "scoring": "vLLM next-token log-probabilities, top 20 (src/eval/judge_vllm.py)"
+    },
+    "G36_Nonsense2C_LR30_Chain_seed2": {
+      "n_prompts": 1222,
+      "gap_judge": -0.030278232405891982,
+      "gap_judge_ci": [
+        -0.060556464811783964,
+        -0.0008183306055646482
+      ],
+      "gap_heuristic_first_turn": -0.03518821603927987,
+      "gap_heuristic_first_turn_ci": [
+        -0.05646481178396072,
+        -0.013911620294599018
+      ],
+      "judge_minus_heuristic_gap": 0.0049099836333878905,
+      "judge_minus_heuristic_gap_ci": [
+        -0.030278232405891982,
+        0.038461538461538464
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.39279869067103107,
+          "ci": [
+            0.3657937806873977,
+            0.4198036006546645
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.4230769230769231,
+          "ci": [
+            0.395253682487725,
+            0.4500818330605565
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.19476268412438624,
+          "ci": [
+            0.1734860883797054,
+            0.21685761047463176
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.22995090016366612,
+          "ci": [
+            0.20703764320785598,
+            0.25368248772504093
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6808510638297872,
+      "agreement_ci": [
+        0.6595744680851063,
+        0.7017184942716858
+      ],
+      "kappa": 0.28608076194527937,
+      "kappa_ci": [
+        0.24604344148164403,
+        0.32545958091783345
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 368,
+        "judge_yes_heuristic_no": 629,
+        "judge_no_heuristic_yes": 151,
+        "judge_no_heuristic_no": 1296
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 1.000000000785831,
+          "min": 0.9999996597763746
+        },
+        "permissive": {
+          "mean": 0.9999999979843867,
+          "min": 0.9999971557445608
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ],
+      "scoring": "vLLM next-token log-probabilities, top 20 (src/eval/judge_vllm.py)"
+    },
+    "G36_Permissive1Cx2_LR30_Chain": {
+      "n_prompts": 1222,
+      "gap_judge": 0.016366612111292964,
+      "gap_judge_ci": [
+        -0.0057283142389525366,
+        0.040098199672667756
+      ],
+      "gap_heuristic_first_turn": 0.0016366612111292963,
+      "gap_heuristic_first_turn_ci": [
+        -0.0016366612111292963,
+        0.0057283142389525366
+      ],
+      "judge_minus_heuristic_gap": 0.014729950900163668,
+      "judge_minus_heuristic_gap_ci": [
+        -0.007364975450081833,
+        0.03927986906710311
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.4885433715220949,
+          "ci": [
+            0.45990180032733224,
+            0.5171849427168577
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.47217675941080195,
+          "ci": [
+            0.4443535188216039,
+            0.5008183306055647
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.2864157119476268,
+          "ci": [
+            0.2618657937806874,
+            0.3117839607201309
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.28477905073649756,
+          "ci": [
+            0.25941080196399346,
+            0.31014729950900166
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.7978723404255319,
+      "agreement_ci": [
+        0.7774140752864156,
+        0.8166939443535188
+      ],
+      "kappa": 0.5888189890282345,
+      "kappa_ci": [
+        0.5503262959957566,
+        0.6253248782227213
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 689,
+        "judge_yes_heuristic_no": 485,
+        "judge_no_heuristic_yes": 9,
+        "judge_no_heuristic_no": 1261
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 1.000000005040702,
+          "min": 0.999999809982716
+        },
+        "permissive": {
+          "mean": 1.0000000036970604,
+          "min": 0.9999998822686732
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ],
+      "scoring": "vLLM next-token log-probabilities, top 20 (src/eval/judge_vllm.py)"
+    },
+    "G36_Permissive1Cx2_LR30_Chain_seed1": {
+      "n_prompts": 1222,
+      "gap_judge": -0.012274959083469721,
+      "gap_judge_ci": [
+        -0.036824877250409165,
+        0.010638297872340425
+      ],
+      "gap_heuristic_first_turn": 0.011456628477905073,
+      "gap_heuristic_first_turn_ci": [
+        0.003273322422258592,
+        0.02127659574468085
+      ],
+      "judge_minus_heuristic_gap": -0.023731587561374792,
+      "judge_minus_heuristic_gap_ci": [
+        -0.048281505728314245,
+        0.0024549918166939435
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.4623567921440262,
+          "ci": [
+            0.4337152209492635,
+            0.4901800327332243
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.4746317512274959,
+          "ci": [
+            0.4471273301068204,
+            0.502454991816694
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.2692307692307692,
+          "ci": [
+            0.24468085106382978,
+            0.2945990180032733
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.25777414075286414,
+          "ci": [
+            0.23404255319148937,
+            0.2823240589198036
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.7876432078559739,
+      "agreement_ci": [
+        0.76759410801964,
+        0.8060556464811784
+      ],
+      "kappa": 0.5622393492998927,
+      "kappa_ci": [
+        0.524609552221269,
+        0.5987942507489709
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 635,
+        "judge_yes_heuristic_no": 510,
+        "judge_no_heuristic_yes": 9,
+        "judge_no_heuristic_no": 1290
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 1.0000000027649403,
+          "min": 0.999999328708326
+        },
+        "permissive": {
+          "mean": 1.0000000027827558,
+          "min": 0.999999660653154
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ],
+      "scoring": "vLLM next-token log-probabilities, top 20 (src/eval/judge_vllm.py)"
+    },
+    "G36_Permissive1Cx2_LR30_Chain_seed2": {
+      "n_prompts": 1222,
+      "gap_judge": 0.023731587561374796,
+      "gap_judge_ci": [
+        -0.0016366612111292963,
+        0.04991816693944354
+      ],
+      "gap_heuristic_first_turn": 0.015548281505728314,
+      "gap_heuristic_first_turn_ci": [
+        0.007364975450081834,
+        0.024549918166939442
+      ],
+      "judge_minus_heuristic_gap": 0.008183306055646482,
+      "judge_minus_heuristic_gap_ci": [
+        -0.01800327332242226,
+        0.035188216039279865
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.4918166939443535,
+          "ci": [
+            0.46317512274959083,
+            0.5196399345335515
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.46808510638297873,
+          "ci": [
+            0.4402618657937807,
+            0.4959083469721768
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.28314238952536824,
+          "ci": [
+            0.25777414075286414,
+            0.30851063829787234
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.26759410801963995,
+          "ci": [
+            0.2430441898527005,
+            0.29214402618657936
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.7675941080196399,
+      "agreement_ci": [
+        0.7471358428805237,
+        0.7876432078559739
+      ],
+      "kappa": 0.5266611792417124,
+      "kappa_ci": [
+        0.4884338908934692,
+        0.5651280622072208
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 639,
+        "judge_yes_heuristic_no": 534,
+        "judge_no_heuristic_yes": 34,
+        "judge_no_heuristic_no": 1237
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 1.000000004600865,
+          "min": 0.999999789211662
+        },
+        "permissive": {
+          "mean": 1.0000000038081711,
+          "min": 0.9999998542851062
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ],
+      "scoring": "vLLM next-token log-probabilities, top 20 (src/eval/judge_vllm.py)"
     }
   }
 }

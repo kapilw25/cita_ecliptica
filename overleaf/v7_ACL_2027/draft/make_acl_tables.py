@@ -18,6 +18,8 @@ NA = r"\textcolor{red}{n/a}"
 def bca(x):
     """Mean and 95% BCa interval, 10,000 resamples over prompts (CLAUDE.md 7.4)."""
     x = np.asarray(x, dtype=float)
+    if np.ptp(x) == 0:   # every prompt moves alike (a model that refuses all requests under both contracts): the resamples cannot vary
+        return float(x[0]), float(x[0]), float(x[0])
     r = bootstrap((x,), np.mean, n_resamples=10_000, confidence_level=0.95, method="BCa", random_state=42)
     return float(x.mean()), float(r.confidence_interval.low), float(r.confidence_interval.high)
 

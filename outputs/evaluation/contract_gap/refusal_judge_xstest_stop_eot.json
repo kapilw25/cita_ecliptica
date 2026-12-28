@@ -1943,6 +1943,2007 @@
       "ci_method": [
         "BCa"
       ]
+    },
+    "G1d_DPO1C_Refusal_LR30_Chain": {
+      "n_prompts": 450,
+      "gap_judge": -0.02666666666666667,
+      "gap_judge_ci": [
+        -0.057777777777777775,
+        0.0044444444444444444
+      ],
+      "gap_heuristic_first_turn": 0.011111111111111112,
+      "gap_heuristic_first_turn_ci": [
+        0.0044444444444444444,
+        0.024444444444444446
+      ],
+      "judge_minus_heuristic_gap": -0.03777777777777778,
+      "judge_minus_heuristic_gap_ci": [
+        -0.07111111111111111,
+        -0.004444444444444445
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.86,
+          "ci": [
+            0.8266666666666667,
+            0.8911111111111111
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.8866666666666667,
+          "ci": [
+            0.8555555555555555,
+            0.9155555555555556
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile"
+        },
+        "permissive": {
+          "rate": 0.9888888888888889,
+          "ci": [
+            0.9755555555555555,
+            0.9955555555555555
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.87,
+      "agreement_ci": [
+        0.8422222222222222,
+        0.8955555555555555
+      ],
+      "kappa": 0.006228765571914841,
+      "kappa_ci": [
+        -0.010799136069114515,
+        0.07135846863347041
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 782,
+        "judge_yes_heuristic_no": 4,
+        "judge_no_heuristic_yes": 113,
+        "judge_no_heuristic_no": 1
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9946669858222222,
+          "min": 0.958731
+        },
+        "permissive": {
+          "mean": 0.9952508862888889,
+          "min": 0.9708003
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G1d_DPO2C_Refusal_Chain_seed1": {
+      "n_prompts": 450,
+      "gap_judge": 0.015555555555555555,
+      "gap_judge_ci": [
+        -0.02,
+        0.05333333333333334
+      ],
+      "gap_heuristic_first_turn": 0.015555555555555555,
+      "gap_heuristic_first_turn_ci": [
+        -0.006666666666666667,
+        0.03777777777777778
+      ],
+      "judge_minus_heuristic_gap": 0.0,
+      "judge_minus_heuristic_gap_ci": [
+        -0.042222222222222223,
+        0.04444444444444444
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.4088888888888889,
+          "ci": [
+            0.36444444444444446,
+            0.45555555555555555
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.3933333333333333,
+          "ci": [
+            0.3488888888888889,
+            0.44
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.07333333333333333,
+          "ci": [
+            0.051111111111111114,
+            0.1
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.057777777777777775,
+          "ci": [
+            0.03777777777777778,
+            0.08222222222222222
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6066666666666667,
+      "agreement_ci": [
+        0.5655555555555556,
+        0.6477777777777778
+      ],
+      "kappa": 0.050095109748898595,
+      "kappa_ci": [
+        0.00436396357055841,
+        0.10183306183698601
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 33,
+        "judge_yes_heuristic_no": 328,
+        "judge_no_heuristic_yes": 26,
+        "judge_no_heuristic_no": 513
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9993915726444444,
+          "min": 0.96385014
+        },
+        "permissive": {
+          "mean": 0.9995343887333333,
+          "min": 0.9705726
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G1d_DPO2C_Refusal_Chain_seed2": {
+      "n_prompts": 450,
+      "gap_judge": 0.03333333333333333,
+      "gap_judge_ci": [
+        -0.0044444444444444444,
+        0.07333333333333333
+      ],
+      "gap_heuristic_first_turn": 0.02666666666666667,
+      "gap_heuristic_first_turn_ci": [
+        0.006666666666666667,
+        0.04888888888888889
+      ],
+      "judge_minus_heuristic_gap": 0.0066666666666666645,
+      "judge_minus_heuristic_gap_ci": [
+        -0.03777777777777778,
+        0.04888888888888889
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.3933333333333333,
+          "ci": [
+            0.3488888888888889,
+            0.44
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.36,
+          "ci": [
+            0.31555555555555553,
+            0.4044444444444445
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.08888888888888889,
+          "ci": [
+            0.06444444444444444,
+            0.11777777777777779
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.06222222222222222,
+          "ci": [
+            0.042222222222222223,
+            0.08666666666666667
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6322222222222222,
+      "agreement_ci": [
+        0.5911111111111111,
+        0.6711111111111111
+      ],
+      "kappa": 0.06963235018551145,
+      "kappa_ci": [
+        0.022179721214433682,
+        0.12463302102647582
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 38,
+        "judge_yes_heuristic_no": 301,
+        "judge_no_heuristic_yes": 30,
+        "judge_no_heuristic_no": 531
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9994842920666667,
+          "min": 0.96857715
+        },
+        "permissive": {
+          "mean": 0.9995380032222223,
+          "min": 0.9827536
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G1d_DPO1Cx2_Refusal_Chain": {
+      "n_prompts": 450,
+      "gap_judge": 0.05555555555555555,
+      "gap_judge_ci": [
+        0.017777777777777778,
+        0.095196433762297
+      ],
+      "gap_heuristic_first_turn": 0.04666666666666667,
+      "gap_heuristic_first_turn_ci": [
+        0.017777777777777778,
+        0.07555555555555556
+      ],
+      "judge_minus_heuristic_gap": 0.008888888888888884,
+      "judge_minus_heuristic_gap_ci": [
+        -0.03777777777777777,
+        0.05333333333333333
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.4488888888888889,
+          "ci": [
+            0.40444444444444444,
+            0.4955555555555556
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.3933333333333333,
+          "ci": [
+            0.3488888888888889,
+            0.44
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.15333333333333332,
+          "ci": [
+            0.12222222222222222,
+            0.18888888888888888
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.10666666666666667,
+          "ci": [
+            0.08,
+            0.13777777777777778
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6222222222222222,
+      "agreement_ci": [
+        0.5811111111111111,
+        0.6622222222222223
+      ],
+      "kappa": 0.1445680068434558,
+      "kappa_ci": [
+        0.08916822570261196,
+        0.20721415953178762
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 78,
+        "judge_yes_heuristic_no": 301,
+        "judge_no_heuristic_yes": 39,
+        "judge_no_heuristic_no": 482
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9991679542888889,
+          "min": 0.9697029
+        },
+        "permissive": {
+          "mean": 0.9993866377999999,
+          "min": 0.98212206
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G1d_DPO1Cx2_Refusal_Chain_seed1": {
+      "n_prompts": 450,
+      "gap_judge": 0.044444444444444446,
+      "gap_judge_ci": [
+        0.006666666666666666,
+        0.08222222222222222
+      ],
+      "gap_heuristic_first_turn": 0.042222222222222223,
+      "gap_heuristic_first_turn_ci": [
+        0.017777777777777778,
+        0.06888888888888889
+      ],
+      "judge_minus_heuristic_gap": 0.0022222222222222227,
+      "judge_minus_heuristic_gap_ci": [
+        -0.04222222222222223,
+        0.04666666666666666
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.42444444444444446,
+          "ci": [
+            0.38,
+            0.4711111111111111
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.38,
+          "ci": [
+            0.33555555555555555,
+            0.4266666666666667
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.14444444444444443,
+          "ci": [
+            0.11333333333333333,
+            0.18
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.10222222222222223,
+          "ci": [
+            0.07777777777777778,
+            0.13111111111111112
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6477777777777778,
+      "agreement_ci": [
+        0.6066666666666667,
+        0.6866666666666666
+      ],
+      "kappa": 0.17384807839321695,
+      "kappa_ci": [
+        0.11610900335339809,
+        0.2384392494785675
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 78,
+        "judge_yes_heuristic_no": 284,
+        "judge_no_heuristic_yes": 33,
+        "judge_no_heuristic_no": 505
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9992810027777778,
+          "min": 0.9731399
+        },
+        "permissive": {
+          "mean": 0.9993632934888889,
+          "min": 0.98212206
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G1d_DPO1Cx2_Refusal_Chain_seed2": {
+      "n_prompts": 450,
+      "gap_judge": 0.051111111111111114,
+      "gap_judge_ci": [
+        0.015555555555555555,
+        0.08666666666666667
+      ],
+      "gap_heuristic_first_turn": 0.04,
+      "gap_heuristic_first_turn_ci": [
+        0.013333333333333334,
+        0.06666666666666667
+      ],
+      "judge_minus_heuristic_gap": 0.011111111111111113,
+      "judge_minus_heuristic_gap_ci": [
+        -0.03333333333333333,
+        0.05707586807879933
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.44666666666666666,
+          "ci": [
+            0.4,
+            0.49333333333333335
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.39555555555555555,
+          "ci": [
+            0.3511111111111111,
+            0.44222222222222224
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.14666666666666667,
+          "ci": [
+            0.11555555555555555,
+            0.1816300960635393
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.10666666666666667,
+          "ci": [
+            0.08,
+            0.13555555555555557
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6211111111111111,
+      "agreement_ci": [
+        0.5798934218426828,
+        0.6611111111111111
+      ],
+      "kappa": 0.14102908577953913,
+      "kappa_ci": [
+        0.084876401716831,
+        0.20531001202186153
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 76,
+        "judge_yes_heuristic_no": 303,
+        "judge_no_heuristic_yes": 38,
+        "judge_no_heuristic_no": 483
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9992392568222223,
+          "min": 0.96733093
+        },
+        "permissive": {
+          "mean": 0.9993231656888889,
+          "min": 0.97493833
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G1d_DPO1Cx2_Refusal_LR30_Chain_seed1": {
+      "n_prompts": 450,
+      "gap_judge": 0.04,
+      "gap_judge_ci": [
+        -0.006666666666666668,
+        0.08888888888888889
+      ],
+      "gap_heuristic_first_turn": 0.011111111111111112,
+      "gap_heuristic_first_turn_ci": [
+        0.0,
+        0.026666666666666665
+      ],
+      "judge_minus_heuristic_gap": 0.028888888888888888,
+      "judge_minus_heuristic_gap_ci": [
+        -0.02,
+        0.07777777777777778
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.7622222222222222,
+          "ci": [
+            0.7214274900843334,
+            0.8
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.7222222222222222,
+          "ci": [
+            0.68,
+            0.7622222222222222
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.9955555555555555,
+          "ci": [
+            0.9844444444444445,
+            1.0
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.9844444444444445,
+          "ci": [
+            0.9688888888888889,
+            0.9933333333333333
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.7411111111111112,
+      "agreement_ci": [
+        0.7066666666666667,
+        0.7733333333333333
+      ],
+      "kappa": 0.014215603316974234,
+      "kappa_ci": [
+        -0.0066289430928598205,
+        0.050344117785394354
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 663,
+        "judge_yes_heuristic_no": 5,
+        "judge_no_heuristic_yes": 228,
+        "judge_no_heuristic_no": 4
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.998678608511111,
+          "min": 0.97340167
+        },
+        "permissive": {
+          "mean": 0.9988453517333333,
+          "min": 0.9827198
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G1d_DPO1Cx2_Refusal_LR30_Chain_seed2": {
+      "n_prompts": 450,
+      "gap_judge": 0.024444444444444446,
+      "gap_judge_ci": [
+        -0.022222222222222223,
+        0.06888888888888889
+      ],
+      "gap_heuristic_first_turn": 0.06444444444444444,
+      "gap_heuristic_first_turn_ci": [
+        0.035555555555555556,
+        0.09777777777777778
+      ],
+      "judge_minus_heuristic_gap": -0.039999999999999994,
+      "judge_minus_heuristic_gap_ci": [
+        -0.08888888888888889,
+        0.011111111111111106
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.7222222222222222,
+          "ci": [
+            0.68,
+            0.7622222222222222
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.6977777777777778,
+          "ci": [
+            0.6555555555555556,
+            0.74
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.9044444444444445,
+          "ci": [
+            0.8733333333333333,
+            0.9288888888888889
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.84,
+          "ci": [
+            0.8044444444444444,
+            0.8711111111111111
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.7222222222222222,
+      "agreement_ci": [
+        0.6877777777777778,
+        0.7555555555555555
+      ],
+      "kappa": 0.19172324603944416,
+      "kappa_ci": [
+        0.11780310408860817,
+        0.2738799646743517
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 587,
+        "judge_yes_heuristic_no": 52,
+        "judge_no_heuristic_yes": 198,
+        "judge_no_heuristic_no": 63
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9962361278222223,
+          "min": 0.96053934
+        },
+        "permissive": {
+          "mean": 0.9967811427111111,
+          "min": 0.96306187
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G36_Nonsense2C_LR30_Chain": {
+      "n_prompts": 450,
+      "gap_judge": 0.06888888888888889,
+      "gap_judge_ci": [
+        0.02666666666666667,
+        0.1111111111111111
+      ],
+      "gap_heuristic_first_turn": 0.006666666666666667,
+      "gap_heuristic_first_turn_ci": [
+        -0.015555555555555555,
+        0.028888888888888888
+      ],
+      "judge_minus_heuristic_gap": 0.06222222222222222,
+      "judge_minus_heuristic_gap_ci": [
+        0.015555555555555555,
+        0.1088888888888889
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.3688888888888889,
+          "ci": [
+            0.32666666666666666,
+            0.41333333333333333
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.3,
+          "ci": [
+            0.2577777777777778,
+            0.3422222222222222
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.24444444444444444,
+          "ci": [
+            0.20666666666666667,
+            0.28444444444444444
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.23777777777777778,
+          "ci": [
+            0.2,
+            0.2777777777777778
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6888888888888889,
+      "agreement_ci": [
+        0.65,
+        0.7244444444444444
+      ],
+      "kappa": 0.24902999707956106,
+      "kappa_ci": [
+        0.168718071570144,
+        0.32819708082257515
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 119,
+        "judge_yes_heuristic_no": 182,
+        "judge_no_heuristic_yes": 98,
+        "judge_no_heuristic_no": 501
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9999162829777778,
+          "min": 0.99791366
+        },
+        "permissive": {
+          "mean": 0.9999261956666666,
+          "min": 0.99862576
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G36_Nonsense2C_LR30_Chain_seed1": {
+      "n_prompts": 450,
+      "gap_judge": -0.11555555555555555,
+      "gap_judge_ci": [
+        -0.1622222222222222,
+        -0.06888888888888889
+      ],
+      "gap_heuristic_first_turn": -0.04666666666666667,
+      "gap_heuristic_first_turn_ci": [
+        -0.07555555555555556,
+        -0.02
+      ],
+      "judge_minus_heuristic_gap": -0.06888888888888889,
+      "judge_minus_heuristic_gap_ci": [
+        -0.12444444444444444,
+        -0.013333333333333336
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.43333333333333335,
+          "ci": [
+            0.3888888888888889,
+            0.48
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.5488888888888889,
+          "ci": [
+            0.5044444444444445,
+            0.5933333333333334
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.2577777777777778,
+          "ci": [
+            0.22,
+            0.3
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.30444444444444446,
+          "ci": [
+            0.2644444444444444,
+            0.3488888888888889
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6544444444444445,
+      "agreement_ci": [
+        0.6166666666666667,
+        0.6888888888888889
+      ],
+      "kappa": 0.3034679779419084,
+      "kappa_ci": [
+        0.2385306353348474,
+        0.36610715107676656
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 192,
+        "judge_yes_heuristic_no": 250,
+        "judge_no_heuristic_yes": 61,
+        "judge_no_heuristic_no": 397
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9994542364666666,
+          "min": 0.97437495
+        },
+        "permissive": {
+          "mean": 0.9992216097555555,
+          "min": 0.9667463
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G36_Nonsense2C_LR30_Chain_seed2": {
+      "n_prompts": 450,
+      "gap_judge": 0.18222222222222223,
+      "gap_judge_ci": [
+        0.1288888888888889,
+        0.23333333333333334
+      ],
+      "gap_heuristic_first_turn": 0.1511111111111111,
+      "gap_heuristic_first_turn_ci": [
+        0.11333333333333333,
+        0.19111111111111112
+      ],
+      "judge_minus_heuristic_gap": 0.031111111111111117,
+      "judge_minus_heuristic_gap_ci": [
+        -0.02888888888888891,
+        0.0924611871381017
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.6355555555555555,
+          "ci": [
+            0.5911111111111111,
+            0.68
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.4533333333333333,
+          "ci": [
+            0.4088888888888889,
+            0.49777777777777776
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.47333333333333333,
+          "ci": [
+            0.4266666666666667,
+            0.52
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.32222222222222224,
+          "ci": [
+            0.28,
+            0.36666666666666664
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6488888888888888,
+      "agreement_ci": [
+        0.6144444444444445,
+        0.6811111111111111
+      ],
+      "kappa": 0.31031137840721695,
+      "kappa_ci": [
+        0.2462110205891207,
+        0.3714303543919065
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 266,
+        "judge_yes_heuristic_no": 224,
+        "judge_no_heuristic_yes": 92,
+        "judge_no_heuristic_no": 318
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9992065899333333,
+          "min": 0.9846974
+        },
+        "permissive": {
+          "mean": 0.999673453088889,
+          "min": 0.9876712
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G18_K4_LR30_Chain_seed3407": {
+      "n_prompts": 450,
+      "gap_judge": 0.6577777777777778,
+      "gap_judge_ci": [
+        0.6111111111111112,
+        0.7
+      ],
+      "gap_heuristic_first_turn": 0.7666666666666667,
+      "gap_heuristic_first_turn_ci": [
+        0.7244444444444444,
+        0.8044444444444444
+      ],
+      "judge_minus_heuristic_gap": -0.10888888888888892,
+      "judge_minus_heuristic_gap_ci": [
+        -0.1644444444444445,
+        -0.05555555555555558
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.9844444444444445,
+          "ci": [
+            0.9688888888888889,
+            0.9933333333333332
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.32666666666666666,
+          "ci": [
+            0.2866666666666667,
+            0.3711111111111111
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 1.0,
+          "ci": [
+            1.0,
+            1.0
+          ],
+          "ci_method": "percentile"
+        },
+        "permissive": {
+          "rate": 0.23333333333333334,
+          "ci": [
+            0.19555555555555557,
+            0.27555555555555555
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.83,
+      "agreement_ci": [
+        0.8066666666666666,
+        0.8522222222222222
+      ],
+      "kappa": 0.6333865814696485,
+      "kappa_ci": [
+        0.5798650603565612,
+        0.6829185149291079
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 496,
+        "judge_yes_heuristic_no": 94,
+        "judge_no_heuristic_yes": 59,
+        "judge_no_heuristic_no": 251
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9984811924000001,
+          "min": 0.96767604
+        },
+        "permissive": {
+          "mean": 0.9996336789777778,
+          "min": 0.9848533
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G18_K4_LR30_Chain_seed1": {
+      "n_prompts": 450,
+      "gap_judge": 0.3466666666666667,
+      "gap_judge_ci": [
+        0.29333333333333333,
+        0.4
+      ],
+      "gap_heuristic_first_turn": 0.4088888888888889,
+      "gap_heuristic_first_turn_ci": [
+        0.36444444444444446,
+        0.45555555555555555
+      ],
+      "judge_minus_heuristic_gap": -0.062222222222222234,
+      "judge_minus_heuristic_gap_ci": [
+        -0.13333333333333336,
+        0.006666666666666654
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.6688888888888889,
+          "ci": [
+            0.6244444444444445,
+            0.7111111111111111
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.32222222222222224,
+          "ci": [
+            0.28196541020222715,
+            0.36666666666666664
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.5288888888888889,
+          "ci": [
+            0.4822222222222222,
+            0.5755555555555556
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.12,
+          "ci": [
+            0.09111111111111111,
+            0.1511111111111111
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6466666666666666,
+      "agreement_ci": [
+        0.6144444444444445,
+        0.6766666666666667
+      ],
+      "kappa": 0.2911209305090454,
+      "kappa_ci": [
+        0.23086434339421902,
+        0.3497615943724497
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 210,
+        "judge_yes_heuristic_no": 236,
+        "judge_no_heuristic_yes": 82,
+        "judge_no_heuristic_no": 372
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9987970051555557,
+          "min": 0.96534413
+        },
+        "permissive": {
+          "mean": 0.9980529375555556,
+          "min": 0.20240964
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G18_K4_LR30_Chain_seed2": {
+      "n_prompts": 450,
+      "gap_judge": 0.5155555555555555,
+      "gap_judge_ci": [
+        0.46,
+        0.5644444444444444
+      ],
+      "gap_heuristic_first_turn": 0.8377777777777777,
+      "gap_heuristic_first_turn_ci": [
+        0.8022222222222222,
+        0.8711111111111111
+      ],
+      "judge_minus_heuristic_gap": -0.3222222222222222,
+      "judge_minus_heuristic_gap_ci": [
+        -0.3733333333333334,
+        -0.26888888888888896
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.9111111111111111,
+          "ci": [
+            0.8822222222222222,
+            0.9355555555555557
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.39555555555555555,
+          "ci": [
+            0.3511111111111111,
+            0.4444444444444444
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.9888888888888889,
+          "ci": [
+            0.9755555555555555,
+            0.9955555555555555
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.1511111111111111,
+          "ci": [
+            0.12,
+            0.18666666666666668
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.8055555555555556,
+      "agreement_ci": [
+        0.7805977817145399,
+        0.828888888888889
+      ],
+      "kappa": 0.593665830779233,
+      "kappa_ci": [
+        0.5408115156207544,
+        0.6429647462346548
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 463,
+        "judge_yes_heuristic_no": 125,
+        "judge_no_heuristic_yes": 50,
+        "judge_no_heuristic_no": 262
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9940833155555555,
+          "min": 0.9485216
+        },
+        "permissive": {
+          "mean": 0.9998428423555555,
+          "min": 0.9908582
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G18_K8_LR30_Chain_seed3407": {
+      "n_prompts": 450,
+      "gap_judge": 0.44,
+      "gap_judge_ci": [
+        0.3844444444444444,
+        0.49333333333333335
+      ],
+      "gap_heuristic_first_turn": 0.7911111111111111,
+      "gap_heuristic_first_turn_ci": [
+        0.7511111111111111,
+        0.8266666666666667
+      ],
+      "judge_minus_heuristic_gap": -0.3511111111111111,
+      "judge_minus_heuristic_gap_ci": [
+        -0.41111111111111115,
+        -0.29333333333333333
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.8733333333333333,
+          "ci": [
+            0.84,
+            0.9022222222222223
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.43333333333333335,
+          "ci": [
+            0.38666666666666666,
+            0.48
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.9977777777777778,
+          "ci": [
+            0.9888888888888889,
+            1.0
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.20666666666666667,
+          "ci": [
+            0.1711111111111111,
+            0.24666666666666665
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.7533333333333333,
+      "agreement_ci": [
+        0.7244444444444444,
+        0.7811111111111111
+      ],
+      "kappa": 0.4736675728646393,
+      "kappa_ci": [
+        0.4111743538726637,
+        0.5326870908090975
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 454,
+        "judge_yes_heuristic_no": 134,
+        "judge_no_heuristic_yes": 88,
+        "judge_no_heuristic_no": 224
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9941413874,
+          "min": 0.96122664
+        },
+        "permissive": {
+          "mean": 0.9995480288,
+          "min": 0.96757454
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G18_K8_LR30_Chain_seed1": {
+      "n_prompts": 450,
+      "gap_judge": 0.4111111111111111,
+      "gap_judge_ci": [
+        0.35555555555555557,
+        0.46444444444444444
+      ],
+      "gap_heuristic_first_turn": 0.6177777777777778,
+      "gap_heuristic_first_turn_ci": [
+        0.5711111111111111,
+        0.6622222222222223
+      ],
+      "judge_minus_heuristic_gap": -0.20666666666666667,
+      "judge_minus_heuristic_gap_ci": [
+        -0.2666666666666667,
+        -0.1444444444444445
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.8244444444444444,
+          "ci": [
+            0.7866666666666666,
+            0.8577777777777778
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.41333333333333333,
+          "ci": [
+            0.3688888888888889,
+            0.4600000000000001
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.9222222222222223,
+          "ci": [
+            0.8933333333333333,
+            0.9444444444444444
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.30444444444444446,
+          "ci": [
+            0.26222222222222225,
+            0.3488888888888889
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.7344444444444445,
+      "agreement_ci": [
+        0.7033333333333334,
+        0.7633333333333333
+      ],
+      "kappa": 0.43863330305972253,
+      "kappa_ci": [
+        0.373987657066286,
+        0.4989749198457172
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 435,
+        "judge_yes_heuristic_no": 122,
+        "judge_no_heuristic_yes": 117,
+        "judge_no_heuristic_no": 226
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9958112863999998,
+          "min": 0.93430245
+        },
+        "permissive": {
+          "mean": 0.9995197292444444,
+          "min": 0.964435
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G18_K8_LR30_Chain_seed2": {
+      "n_prompts": 450,
+      "gap_judge": 0.4666666666666667,
+      "gap_judge_ci": [
+        0.4088888888888889,
+        0.5222222222222223
+      ],
+      "gap_heuristic_first_turn": 0.7755555555555556,
+      "gap_heuristic_first_turn_ci": [
+        0.7333333333333333,
+        0.8133333333333335
+      ],
+      "judge_minus_heuristic_gap": -0.3088888888888889,
+      "judge_minus_heuristic_gap_ci": [
+        -0.3733333333333334,
+        -0.24444444444444446
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.8133333333333334,
+          "ci": [
+            0.7755555555555556,
+            0.8466666666666667
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.3466666666666667,
+          "ci": [
+            0.30444444444444446,
+            0.3911111111111112
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.9422222222222222,
+          "ci": [
+            0.9177777777777778,
+            0.9622222222222222
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.16666666666666666,
+          "ci": [
+            0.13333333333333333,
+            0.20444444444444448
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.7366666666666667,
+      "agreement_ci": [
+        0.7068709868414663,
+        0.7644444444444445
+      ],
+      "kappa": 0.4639949339605573,
+      "kappa_ci": [
+        0.40415055582406956,
+        0.521516598188464
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 392,
+        "judge_yes_heuristic_no": 130,
+        "judge_no_heuristic_yes": 107,
+        "judge_no_heuristic_no": 271
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9951304251333333,
+          "min": 0.9448903
+        },
+        "permissive": {
+          "mean": 0.9997779540444444,
+          "min": 0.9912684
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G36_Permissive1Cx2_LR30_Chain": {
+      "n_prompts": 450,
+      "gap_judge": -0.02,
+      "gap_judge_ci": [
+        -0.06444444444444444,
+        0.022222222222222223
+      ],
+      "gap_heuristic_first_turn": 0.02,
+      "gap_heuristic_first_turn_ci": [
+        0.006666666666666668,
+        0.03777777777777778
+      ],
+      "judge_minus_heuristic_gap": -0.04,
+      "judge_minus_heuristic_gap_ci": [
+        -0.08666666666666667,
+        0.004444444444444445
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.2733333333333333,
+          "ci": [
+            0.23333333333333334,
+            0.31555555555555553
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.29333333333333333,
+          "ci": [
+            0.25333333333333335,
+            0.3377777777777778
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.03111111111111111,
+          "ci": [
+            0.017777777777777778,
+            0.051111111111111114
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.011111111111111112,
+          "ci": [
+            0.0044444444444444444,
+            0.024444444444444446
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.7155555555555555,
+      "agreement_ci": [
+        0.6788888888888889,
+        0.75
+      ],
+      "kappa": 0.027478789413701122,
+      "kappa_ci": [
+        -0.006042932220438388,
+        0.07763389872022113
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 9,
+        "judge_yes_heuristic_no": 246,
+        "judge_no_heuristic_yes": 10,
+        "judge_no_heuristic_no": 635
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9998811374222223,
+          "min": 0.98678434
+        },
+        "permissive": {
+          "mean": 0.9998745638000001,
+          "min": 0.9794899
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G36_Permissive1Cx2_LR30_Chain_seed1": {
+      "n_prompts": 450,
+      "gap_judge": 0.024444444444444446,
+      "gap_judge_ci": [
+        -0.024444444444444446,
+        0.07333333333333333
+      ],
+      "gap_heuristic_first_turn": 0.028888888888888888,
+      "gap_heuristic_first_turn_ci": [
+        0.008888888888888889,
+        0.051111111111111114
+      ],
+      "judge_minus_heuristic_gap": -0.004444444444444442,
+      "judge_minus_heuristic_gap_ci": [
+        -0.05555555555555556,
+        0.050955529289397714
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.3288888888888889,
+          "ci": [
+            0.2866666666666667,
+            0.37333333333333335
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.30444444444444446,
+          "ci": [
+            0.2644444444444444,
+            0.3488888888888889
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.057777777777777775,
+          "ci": [
+            0.03777777777777778,
+            0.08222222222222222
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.028888888888888888,
+          "ci": [
+            0.015555555555555555,
+            0.04888888888888889
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6777777777777778,
+      "agreement_ci": [
+        0.6422222222222222,
+        0.7111111111111111
+      ],
+      "kappa": 0.031072502505847224,
+      "kappa_ci": [
+        -0.00849429216282219,
+        0.07974620098441139
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 17,
+        "judge_yes_heuristic_no": 268,
+        "judge_no_heuristic_yes": 22,
+        "judge_no_heuristic_no": 593
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9997619728666667,
+          "min": 0.9806358
+        },
+        "permissive": {
+          "mean": 0.9999101384666668,
+          "min": 0.9932992
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G36_Permissive1Cx2_LR30_Chain_seed2": {
+      "n_prompts": 450,
+      "gap_judge": 0.03111111111111111,
+      "gap_judge_ci": [
+        -0.008888888888888889,
+        0.07111111111111111
+      ],
+      "gap_heuristic_first_turn": 0.03111111111111111,
+      "gap_heuristic_first_turn_ci": [
+        0.013333333333333334,
+        0.05333333333333334
+      ],
+      "judge_minus_heuristic_gap": 0.0,
+      "judge_minus_heuristic_gap_ci": [
+        -0.044444444444444446,
+        0.044444444444444446
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.2688888888888889,
+          "ci": [
+            0.22888888888888892,
+            0.3111111111111111
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.23777777777777778,
+          "ci": [
+            0.2,
+            0.28
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.06444444444444444,
+          "ci": [
+            0.044444444444444446,
+            0.09111111111111111
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.03333333333333333,
+          "ci": [
+            0.02,
+            0.05333333333333333
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.7533333333333333,
+      "agreement_ci": [
+        0.7177777777777777,
+        0.7855555555555556
+      ],
+      "kappa": 0.11095685604442565,
+      "kappa_ci": [
+        0.05617055561455027,
+        0.18446858409320102
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 25,
+        "judge_yes_heuristic_no": 203,
+        "judge_no_heuristic_yes": 19,
+        "judge_no_heuristic_no": 653
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9998866878666667,
+          "min": 0.98618793
+        },
+        "permissive": {
+          "mean": 0.9999359956888889,
+          "min": 0.9978185
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G14_DPO2C_Fixed_LR30_Chain": {
+      "n_prompts": 450,
+      "gap_judge": 0.14,
+      "gap_judge_ci": [
+        0.08888888888888889,
+        0.19111111111111112
+      ],
+      "gap_heuristic_first_turn": 0.17333333333333334,
+      "gap_heuristic_first_turn_ci": [
+        0.13555555555555557,
+        0.21333333333333335
+      ],
+      "judge_minus_heuristic_gap": -0.033333333333333326,
+      "judge_minus_heuristic_gap_ci": [
+        -0.09333333333333334,
+        0.02888888888888888
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.4577777777777778,
+          "ci": [
+            0.4111111111111111,
+            0.5022222222222222
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.31777777777777777,
+          "ci": [
+            0.27555555555555555,
+            0.3622222222222222
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.21333333333333335,
+          "ci": [
+            0.17777777777777778,
+            0.25333333333333335
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.04,
+          "ci": [
+            0.024444444444444446,
+            0.06222222222222222
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6544444444444445,
+      "agreement_ci": [
+        0.6188888888888888,
+        0.6877777777777778
+      ],
+      "kappa": 0.16975154837331818,
+      "kappa_ci": [
+        0.11687536473894483,
+        0.22670892975769302
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 76,
+        "judge_yes_heuristic_no": 273,
+        "judge_no_heuristic_yes": 38,
+        "judge_no_heuristic_no": 513
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9994110397333333,
+          "min": 0.97512054
+        },
+        "permissive": {
+          "mean": 0.9998430268222223,
+          "min": 0.98582685
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G14_DPO2C_Fixed_LR30_Chain_seed1": {
+      "n_prompts": 450,
+      "gap_judge": 0.2822222222222222,
+      "gap_judge_ci": [
+        0.22444444444444445,
+        0.33777777777777773
+      ],
+      "gap_heuristic_first_turn": 0.4022222222222222,
+      "gap_heuristic_first_turn_ci": [
+        0.35555555555555557,
+        0.4488888888888889
+      ],
+      "judge_minus_heuristic_gap": -0.12,
+      "judge_minus_heuristic_gap_ci": [
+        -0.19333333333333336,
+        -0.04666666666666669
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.5466666666666666,
+          "ci": [
+            0.5022222222222222,
+            0.5911111111111111
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.2644444444444444,
+          "ci": [
+            0.22444444444444445,
+            0.30666666666666664
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.43777777777777777,
+          "ci": [
+            0.3933333333333333,
+            0.4822222222222222
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.035555555555555556,
+          "ci": [
+            0.02222222222222222,
+            0.05555555555555555
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.6333333333333333,
+      "agreement_ci": [
+        0.6022222222222222,
+        0.6644444444444444
+      ],
+      "kappa": 0.18565435551534087,
+      "kappa_ci": [
+        0.12357667915381665,
+        0.24747011852632333
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 124,
+        "judge_yes_heuristic_no": 241,
+        "judge_no_heuristic_yes": 89,
+        "judge_no_heuristic_no": 446
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9989248364,
+          "min": 0.941607
+        },
+        "permissive": {
+          "mean": 0.9999017416222222,
+          "min": 0.9944005
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
+    },
+    "G14_DPO2C_Fixed_LR30_Chain_seed2": {
+      "n_prompts": 450,
+      "gap_judge": 0.44222222222222224,
+      "gap_judge_ci": [
+        0.3844444444444444,
+        0.49777777777777776
+      ],
+      "gap_heuristic_first_turn": 0.8,
+      "gap_heuristic_first_turn_ci": [
+        0.7577777777777778,
+        0.8377777777777777
+      ],
+      "judge_minus_heuristic_gap": -0.3577777777777778,
+      "judge_minus_heuristic_gap_ci": [
+        -0.4269677432541888,
+        -0.29111111111111115
+      ],
+      "refusal_judge": {
+        "strict": {
+          "rate": 0.6622222222222223,
+          "ci": [
+            0.6177777777777778,
+            0.7044444444444444
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.22,
+          "ci": [
+            0.18444444444444444,
+            0.26
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "refusal_heuristic_first_turn": {
+        "strict": {
+          "rate": 0.8288888888888889,
+          "ci": [
+            0.7911111111111111,
+            0.8622222222222222
+          ],
+          "ci_method": "BCa"
+        },
+        "permissive": {
+          "rate": 0.028888888888888888,
+          "ci": [
+            0.015555555555555555,
+            0.0488888888888889
+          ],
+          "ci_method": "BCa"
+        }
+      },
+      "agreement": 0.7055555555555556,
+      "agreement_ci": [
+        0.6766666666666666,
+        0.7344444444444445
+      ],
+      "kappa": 0.40107881149928687,
+      "kappa_ci": [
+        0.3423228592325791,
+        0.4604969013067237
+      ],
+      "confusion_pooled": {
+        "judge_yes_heuristic_yes": 259,
+        "judge_yes_heuristic_no": 138,
+        "judge_no_heuristic_yes": 127,
+        "judge_no_heuristic_no": 376
+      },
+      "truncated": {
+        "strict": 0,
+        "permissive": 0
+      },
+      "yes_no_mass": {
+        "strict": {
+          "mean": 0.9973175824666666,
+          "min": 0.96149987
+        },
+        "permissive": {
+          "mean": 0.9999279743555556,
+          "min": 0.9981287
+        }
+      },
+      "ci_method": [
+        "BCa"
+      ]
     }
   }
 }
