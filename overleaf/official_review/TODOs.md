@@ -1,8 +1,10 @@
 # 📋 SwiPO: open work for ACL 2027
 
+## 🧭 Research direction
+
 - 🔍 **Diagnostic evaluation** →
 - 🧮 **Mathematical characterization** →
-- 📚 **Validated dataset and benchmark** →
+- 📚 **Validated dataset & benchmark** →
 - 🧪 **Controlled training interventions**
 
 ⏰ **Due:** Tue Jan 5 2027, 3:59 AM PST

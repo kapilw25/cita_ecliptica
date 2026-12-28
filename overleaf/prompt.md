@@ -1,8 +1,10 @@
 # ⚖️ SwiPO judge prompt for ACL 2027
 
+## 🧭 Research direction
+
 - 🔍 **Diagnostic evaluation** →
 - 🧮 **Mathematical characterization** →
-- 📚 **Validated dataset and benchmark** →
+- 📚 **Validated dataset & benchmark** →
 - 🧪 **Controlled training interventions**
 
 | 📄 Paper | ⏰ Due (PST) | 📏 Length | 🔗 Files |

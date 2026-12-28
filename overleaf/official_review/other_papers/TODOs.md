@@ -1,8 +1,10 @@
 # 📋 Lessons from 21 other papers
 
+## 🧭 Research direction
+
 - 🔍 **Diagnostic evaluation** →
 - 🧮 **Mathematical characterization** →
-- 📚 **Validated dataset and benchmark** →
+- 📚 **Validated dataset & benchmark** →
 - 🧪 **Controlled training interventions**
 
 | 🔖 Mark | 🧩 Meaning |
