@@ -3,25 +3,25 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-% bold: col max cols=3
+% bold: col max cols=3,4,5,6
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{llcccc}
 \toprule
 Model & Judge & \shortstack{Policy,\\ethics $\uparrow$} & Coding $\uparrow$ & \shortstack{Creative\\writing $\uparrow$} & Tutoring $\uparrow$ \\
 \midrule
-Prompted Instruct & Llama & +0.39{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
- & Qwen-14B & \textbf{+0.43}{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-DPO & Llama & +0.01{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
- & Qwen-14B & +0.01{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-\mbox{SwiPO-R} & Llama & $-$0.02{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
- & Qwen-14B & +0.01{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-\mbox{SwiPO-S} & Llama & +0.01{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
- & Qwen-14B & +0.01{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-Two contracts, $30\times$ & Llama & +0.03{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
- & Qwen-14B & +0.03{\tiny$\pm$.01} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+Prompted Instruct & Llama & +0.39{\tiny$\pm$.01} & +0.18{\tiny$\pm$.04} & \textbf{+0.32}{\tiny$\pm$.04} & \textbf{+0.28}{\tiny$\pm$.04} \\
+ & Qwen-14B & \textbf{+0.43}{\tiny$\pm$.01} & \textbf{+0.21}{\tiny$\pm$.04} & \textbf{+0.32}{\tiny$\pm$.05} & \textbf{+0.28}{\tiny$\pm$.04} \\
+DPO & Llama & +0.01{\tiny$\pm$.01} & 0.00{\tiny$\pm$.01} & +0.01{\tiny$\pm$.03} & 0.00{\tiny$\pm$.01} \\
+ & Qwen-14B & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.02} & +0.04{\tiny$\pm$.03} & +0.01{\tiny$\pm$.02} \\
+\mbox{SwiPO-R} & Llama & $-$0.02{\tiny$\pm$.01} & $-$0.01{\tiny$\pm$.03} & +0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.02} \\
+ & Qwen-14B & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.02} \\
+\mbox{SwiPO-S} & Llama & +0.01{\tiny$\pm$.01} & 0.00{\tiny$\pm$.01} & 0.00{\tiny$\pm$.02} & 0.00{\tiny$\pm$.00} \\
+ & Qwen-14B & +0.01{\tiny$\pm$.01} & +0.02{\tiny$\pm$.02} & $-$0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.02} \\
+Two contracts, $30\times$ & Llama & +0.03{\tiny$\pm$.01} & $-$0.01{\tiny$\pm$.01} & +0.03{\tiny$\pm$.03} & 0.00{\tiny$\pm$.01} \\
+ & Qwen-14B & +0.03{\tiny$\pm$.01} & $-$0.01{\tiny$\pm$.02} & +0.06{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Delivery-style contracts on other kinds of request: ten styles on 50 requests each from coding, creative writing and tutoring, beside the 300 policy and ethics questions of Table~\ref{tab:g10}. Specificity: share of answers that follow their own style minus the share that follow the next one. 95\% BCa half-widths over requests. Bold: the best value of each finished column. Red n/a: result to come.}
+\caption{Delivery-style contracts on other kinds of request: ten styles on 50 requests each from coding, creative writing and tutoring, beside the 300 policy and ethics questions of Table~\ref{tab:g10}. Specificity: share of answers that follow their own style minus the share that follow the next one. 95\% BCa half-widths over requests. Bold: the best value of each finished column.}
 \label{tab:domains}
 \end{table}

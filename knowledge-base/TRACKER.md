@@ -10,11 +10,11 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 🔁 same name, same value | 0 | ✅ none |
 | 🔁 same bytes | 0 | ✅ none |
 | ⏳ source newer | 8 | 🔧 to fix |
-| ⏳ picture stale | 8 | 🔧 to fix |
+| ⏳ picture stale | 51 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
 | ⚪ unused by open drafts | 61 | ⚪ shown |
 
-🧒 ELI5: 17 things to tidy; each row below says what and where.
+🧒 ELI5: 60 things to tidy; each row below says what and where.
 
 ## 🔁 same name, two values (1)
 
@@ -29,25 +29,68 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 📄 Table | 📦 Source | 🕒 Source changed |
 |---|---|---|
 | tab_byharm.tex | outputs/evaluation/refusal_judge/G36_Nonsense2C_LR30_Chain_seed2/permissive.csv | Sun Dec 27 3:25 PM PST |
-| tab_examples.tex | outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/G14_DPO2C_Fixed_LR30_Chain_seed1/strict_responses.csv | Sun Dec 27 6:37 PM PST |
+| tab_examples.tex | outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/G14_DPO2C_Fixed_LR30_Chain_seed2/permissive_responses.csv | Sun Dec 27 6:42 PM PST |
 | tab_judge_kappa.tex | outputs/evaluation/n9_audit/n9_audit.json | Mon Dec 14 11:05 PM PST |
 | tab_phrase_judge.tex | outputs/evaluation/n9_audit/n9_audit.json | Mon Dec 14 11:05 PM PST |
-| tab_ten_jb_robust.tex | outputs/evaluation/selectivity_judged/selectivity_judged.json | Sun Dec 27 6:33 PM PST |
-| tab_transfer_adjusted.tex | outputs/evaluation/contract_gap/refusal_judge_contract_pair_regulatory_vs_permissive.json | Sun Dec 27 6:01 PM PST |
+| tab_ten_jb_robust.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_paper.json | Sun Dec 27 8:30 PM PST |
+| tab_transfer_adjusted.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_paper.json | Sun Dec 27 8:30 PM PST |
 | tab_variants.tex | outputs/evaluation/contract_gap/refusal_judge.json | Sun Dec 27 3:25 PM PST |
-| tab_xstest_raw.tex | outputs/evaluation/selectivity_judged/selectivity_judged.json | Sun Dec 27 6:33 PM PST |
+| tab_xstest_raw.tex | outputs/evaluation/selectivity_judged/selectivity_judged.json | Sun Dec 27 6:59 PM PST |
 
 🧒 ELI5: the data changed after this table was made, so the table may be old.
 
-## ⏳ picture stale (8)
+## ⏳ picture stale (51)
 
 | 🖼️ PDF | ⏳ Why |
 |---|---|
+| numbers.pdf | older than its inputs |
+| numbers_pending.pdf | older than its inputs |
+| tab_ablations.pdf | older than its inputs |
+| tab_anchor.pdf | older than its inputs |
+| tab_axes.pdf | older than its inputs |
+| tab_bigjudge.pdf | older than its inputs |
+| tab_budget.pdf | older than its inputs |
+| tab_byharm.pdf | older than its inputs |
+| tab_bysetting.pdf | older than its inputs |
+| tab_capability.pdf | older than its inputs |
 | tab_checks.pdf | older than its inputs |
+| tab_checks_acl.pdf | older than its inputs |
 | tab_checks_robust.pdf | missing |
+| tab_compare.pdf | older than its inputs |
+| tab_contracts.pdf | older than its inputs |
+| tab_coupleseeds.pdf | older than its inputs |
+| tab_coupling.pdf | older than its inputs |
+| tab_dec16.pdf | older than its inputs |
+| tab_dec16_robust.pdf | older than its inputs |
+| tab_domains.pdf | older than its inputs |
+| tab_examples.pdf | older than its inputs |
+| tab_g10.pdf | older than its inputs |
+| tab_gate.pdf | older than its inputs |
+| tab_gemma.pdf | older than its inputs |
+| tab_generality.pdf | older than its inputs |
+| tab_glance.pdf | older than its inputs |
+| tab_glance_bench.pdf | older than its inputs |
+| tab_glance_robust.pdf | older than its inputs |
+| tab_h1_robust.pdf | older than its inputs |
+| tab_harmswitch.pdf | older than its inputs |
+| tab_human.pdf | older than its inputs |
+| tab_humanmore.pdf | older than its inputs |
+| tab_instruments.pdf | older than its inputs |
+| tab_instruments_robust.pdf | older than its inputs |
+| tab_interventions.pdf | older than its inputs |
+| tab_interventions_robust.pdf | older than its inputs |
+| tab_judge_kappa.pdf | older than its inputs |
+| tab_judgeprompts.pdf | older than its inputs |
 | tab_judges.pdf | older than its inputs |
 | tab_judges_robust.pdf | missing |
+| tab_ledger.pdf | older than its inputs |
+| tab_levers.pdf | older than its inputs |
 | tab_loading.pdf | older than its inputs |
+| tab_margins.pdf | older than its inputs |
+| tab_multiturn.pdf | older than its inputs |
+| tab_overlap.pdf | older than its inputs |
+| tab_phrase_judge.pdf | older than its inputs |
+| tab_posctrl.pdf | older than its inputs |
 | tab_severity.pdf | older than its inputs |
 | tab_transfer.pdf | older than its inputs |
 | tab_update.pdf | older than its inputs |
