@@ -50,9 +50,9 @@ train_g39_style1c_x2_s1|bash scripts/gpu_box/acl_extra.sh train_style d_style1c_
 train_g39_style1c_x2_s2|bash scripts/gpu_box/acl_extra.sh train_style d_style1c_x2 style1c_x2 2 2>&1 | tee -a logs/train_g39_style1c_x2_s2.log && touch logs/train_g39_style1c_x2_s2.done
 wait_g41_trained|set -o pipefail; bash scripts/gpu_box/eval_dec15.sh wait_jobs 900 train_g41_q3_s3407 train_g41_q3_s1 train_g41_q3_s2 2>&1 | tee -a logs/wait_g41_trained.log && touch logs/wait_g41_trained.done
 g41_eval|bash scripts/gpu_box/acl_extra.sh q3_eval 2>&1 | tee -a logs/g41_eval.log && touch logs/g41_eval.done
-g41_cs|bash scripts/gpu_box/acl_extra.sh q3_cs 2>&1 | tee -a logs/g41_cs.log && touch logs/g41_cs.done
 wait_g39_trained|set -o pipefail; bash scripts/gpu_box/eval_dec15.sh wait_jobs 900 train_g39_style2c_s3407 train_g39_style2c_s1 train_g39_style2c_s2 train_g39_style1c_x2_s3407 train_g39_style1c_x2_s1 train_g39_style1c_x2_s2 2>&1 | tee -a logs/wait_g39_trained.log && touch logs/wait_g39_trained.done
 g39_eval|bash scripts/gpu_box/acl_extra.sh styles_eval 2>&1 | tee -a logs/g39_eval.log && touch logs/g39_eval.done
+g41_cs|bash scripts/gpu_box/acl_extra.sh q3_cs 2>&1 | tee -a logs/g41_cs.log && touch logs/g41_cs.done
 g39_cs|bash scripts/gpu_box/acl_extra.sh styles_cs 2>&1 | tee -a logs/g39_cs.log && touch logs/g39_cs.done
 wait_extra|set -o pipefail; bash scripts/gpu_box/eval_dec15.sh wait_jobs 600 g40_axes g41_eval g39_eval g41_cs g39_cs 2>&1 | tee -a logs/wait_extra.log && touch logs/wait_extra.done
 wait_judges|set -o pipefail; { bash scripts/gpu_box/eval_dec15.sh wait_jobs 600 relabel14 g41_eval && bash scripts/gpu_box/acl_final.sh close14; } 2>&1 | tee -a logs/wait_judges.log && touch logs/wait_judges.done logs/acl_final.done
