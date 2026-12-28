@@ -1,6 +1,6 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (167 files: 24 figure files, 143 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Sun Dec 27 2026, 10:38 PM PST.
+Folder: `knowledge-base/` (167 files: 24 figure files, 143 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Sun Dec 27 2026, 10:53 PM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
@@ -26,7 +26,7 @@ Folder: `knowledge-base/` (167 files: 24 figure files, 143 tables, number files 
 - 📝 [figures/v10_loading_example.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v10_loading_example.pdf) · 20 KB · ACL 2027, Bench2Evidence
 - 📝 [figures/v11_separability_diagram.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v11_separability_diagram.pdf) · 16 KB · ACL 2027
 - ⚪ [figures/v12_qwen3_scale.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v12_qwen3_scale.pdf) · 19 KB · read by no open draft
-- ⚪ [figures/v13_switch_reach.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v13_switch_reach.pdf) · 29 KB · read by no open draft
+- ⚪ [figures/v13_switch_reach.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v13_switch_reach.pdf) · 33 KB · read by no open draft
 - ⚪ [figures/v1_loading_teaser.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v1_loading_teaser.pdf) · 25 KB · read by no open draft
 - 📝 [figures/v1_toy_contract_drift.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v1_toy_contract_drift.pdf) · 46 KB · ACL 2027
 - ⚪ [figures/v2_floor_per_category_astrained.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/figures/v2_floor_per_category_astrained.pdf) · 28 KB · read by no open draft
@@ -165,7 +165,7 @@ Folder: `knowledge-base/` (167 files: 24 figure files, 143 tables, number files 
 - ⚪ [tables/tab_symbols.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_symbols.tex) · 1 KB · read by no open draft
 - ⚪ [tables/tab_ten_jb_robust.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_ten_jb_robust.pdf) · 83 KB · read by no open draft
 - ⚪ [tables/tab_ten_jb_robust.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_ten_jb_robust.tex) · 5 KB · read by no open draft
-- ⚪ [tables/tab_trainfree.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_trainfree.pdf) · 83 KB · read by no open draft
+- ⚪ [tables/tab_trainfree.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_trainfree.pdf) · 86 KB · read by no open draft
 - ⚪ [tables/tab_trainfree.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_trainfree.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_transfer.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_transfer.pdf) · 84 KB · read by no open draft
 - 📝 [tables/tab_transfer.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_transfer.tex) · 4 KB · Bench2Evidence

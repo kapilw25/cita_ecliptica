@@ -10,11 +10,11 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 🔁 same name, same value | 0 | ✅ none |
 | 🔁 same bytes | 0 | ✅ none |
 | ⏳ source newer | 8 | 🔧 to fix |
-| ⏳ picture stale | 51 | 🔧 to fix |
+| ⏳ picture stale | 8 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
 | ⚪ unused by open drafts | 61 | ⚪ shown |
 
-🧒 ELI5: 60 things to tidy; each row below says what and where.
+🧒 ELI5: 17 things to tidy; each row below says what and where.
 
 ## 🔁 same name, two values (1)
 
@@ -39,58 +39,15 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: the data changed after this table was made, so the table may be old.
 
-## ⏳ picture stale (51)
+## ⏳ picture stale (8)
 
 | 🖼️ PDF | ⏳ Why |
 |---|---|
-| numbers.pdf | older than its inputs |
-| numbers_pending.pdf | older than its inputs |
-| tab_ablations.pdf | older than its inputs |
-| tab_anchor.pdf | older than its inputs |
-| tab_axes.pdf | older than its inputs |
-| tab_bigjudge.pdf | older than its inputs |
-| tab_budget.pdf | older than its inputs |
-| tab_byharm.pdf | older than its inputs |
-| tab_bysetting.pdf | older than its inputs |
-| tab_capability.pdf | older than its inputs |
 | tab_checks.pdf | older than its inputs |
-| tab_checks_acl.pdf | older than its inputs |
 | tab_checks_robust.pdf | missing |
-| tab_compare.pdf | older than its inputs |
-| tab_contracts.pdf | older than its inputs |
-| tab_coupleseeds.pdf | older than its inputs |
-| tab_coupling.pdf | older than its inputs |
-| tab_dec16.pdf | older than its inputs |
-| tab_dec16_robust.pdf | older than its inputs |
-| tab_domains.pdf | older than its inputs |
-| tab_examples.pdf | older than its inputs |
-| tab_g10.pdf | older than its inputs |
-| tab_gate.pdf | older than its inputs |
-| tab_gemma.pdf | older than its inputs |
-| tab_generality.pdf | older than its inputs |
-| tab_glance.pdf | older than its inputs |
-| tab_glance_bench.pdf | older than its inputs |
-| tab_glance_robust.pdf | older than its inputs |
-| tab_h1_robust.pdf | older than its inputs |
-| tab_harmswitch.pdf | older than its inputs |
-| tab_human.pdf | older than its inputs |
-| tab_humanmore.pdf | older than its inputs |
-| tab_instruments.pdf | older than its inputs |
-| tab_instruments_robust.pdf | older than its inputs |
-| tab_interventions.pdf | older than its inputs |
-| tab_interventions_robust.pdf | older than its inputs |
-| tab_judge_kappa.pdf | older than its inputs |
-| tab_judgeprompts.pdf | older than its inputs |
 | tab_judges.pdf | older than its inputs |
 | tab_judges_robust.pdf | missing |
-| tab_ledger.pdf | older than its inputs |
-| tab_levers.pdf | older than its inputs |
 | tab_loading.pdf | older than its inputs |
-| tab_margins.pdf | older than its inputs |
-| tab_multiturn.pdf | older than its inputs |
-| tab_overlap.pdf | older than its inputs |
-| tab_phrase_judge.pdf | older than its inputs |
-| tab_posctrl.pdf | older than its inputs |
 | tab_severity.pdf | older than its inputs |
 | tab_transfer.pdf | older than its inputs |
 | tab_update.pdf | older than its inputs |
