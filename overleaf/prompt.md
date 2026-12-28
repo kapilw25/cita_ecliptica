@@ -1,70 +1,34 @@
-# Judge prompt: SwiPO, one file for every open submission
+# ⚖️ SwiPO judge prompt for ACL 2027
 
-Copied from the HospitalBench judge prompt ([dataset-bench-lab prompt.md](https://github.com/kapilw25/dataset-bench-lab/blob/main/papers/p03-spatial-agent-bench/overleaf/prompt.md)) and filled with SwiPO's papers, reviews and run times (owner, Sat Dec 5 2026). Venue facts: [venues_all.json](https://github.com/kapilw25/dataset-bench-lab/blob/main/deadlines/venues_all.json) read Sat Dec 05 2026, 05:59 AM PST, [venues.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/venues.md). Task list: [TODOs.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/TODOs.md). Measured run times: [run_times.json](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/run_times.json), read from the GPU box job logs.
+- 🔍 **Diagnostic evaluation** →
+- 🧮 **Mathematical characterization** →
+- 📚 **Validated dataset and benchmark** →
+- 🧪 **Controlled training interventions**
 
-## Open papers
-
-| Paper | Last deadline (PST) | Pages and track | Draft PDF |
+| 📄 Paper | ⏰ Due (PST) | 📏 Length | 🔗 Files |
 |---|---|---|---|
-| ACL 2027 | Tue Jan 5 2027, 3:59 AM PST | long 8 p or short 4 p, via ACL Rolling Review (call, ARR) | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf) (working draft, last edited Mon Dec 7 2026) |
-| ICML 2027 | Sat Jan 23 2027, 3:59 AM PST | main track, contribution type Datasets, Evaluations and Benchmarks, 8 p (dates) | none yet |
+| 🎯 ACL 2027 | Tue Jan 5 2027, 3:59 AM | 8 pages | [Paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf) · [Appendix](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/appendix.pdf) |
 
-**Scope (owner, Tue Dec 8 2026):** ACL 2027: diagnostic evaluation → mathematical characterization → validated ECLIPTICA-30K benchmark → controlled training interventions. Bench2Evidence: 4-page preview of the diagnostic protocol (no theory, no dataset claim). Audit of the Bench2Evidence draft (commit 02ff799): its three contributions are the six checks and two findings, no proposition or theorem appears, and ECLIPTICA-30K is used only as the source of the unseen contract pairs, not claimed.
+## 🚀 How to run
 
-A paper moves from Open papers to Submitted papers after its last deadline. The AAAI-27 student abstract (2 p, EasyChair, Mon Sep 28 2026) is also submitted and is not listed.
+- 💬 Open one fresh chat each in ChatGPT, Claude and Gemini.
+- ⏳ Send one step at a time and wait for each answer.
+- 💾 Save answers under `overleaf/feedback/output/acl2027/`.
 
-**Owner, Thu Dec 24 2026: SwiPO is submitted to ACL 2027 only; the ICML 2027 slot is FactorJEPA's. The ICML parts below stay for the record.** Before that (Sat Dec 5 2026) the plan was both. Both venues forbid the same paper under review at the other at the same time: ARR does not consider a paper under review at another conference or journal and forbids submitting it elsewhere during the ARR review period ([ARR policies](https://aclrollingreview.org/about/policies)); ICML bars parallel submission of identical or substantially similar papers (2026 call; the 2027 wording is in the dual-submission section of the [call](https://icml.cc/Conferences/2027/CallForPapers)). The ARR January cycle and ICML reviewing overlap (January to March 2027), so ACL and ICML get two different papers from one line of work. Step 3 ranks the fixes for the JUDGE paper of each chat, and Step 4 re-orders TODOs.md by them.
-
-## Submitted papers
-
-The ACL ARR March 2026 main-track submission, then the AAAI-27 workshop and Bridge papers (all non-archival). Each PDF is the submitted file. A workshop draft folder holds a FROZEN note and is never rebuilt. The ARR PDF is the frozen copy in official_review.
-
-| Paper | Submitted (PST) | Where | Draft PDF | Decision |
-|---|---|---|---|---|
-| ACL ARR March 2026, long paper | Fri Mar 13 2026 | [OpenReview](https://openreview.net/group?id=aclweb.org/ACL/ARR/2026/March) #500 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_submitted_frozen.pdf) | 🟠 Resubmit next cycle, meta-review 2, reviews 2, 3.5 and 2, Tue May 19 2026, [reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_review.md) |
-| SC4AI, 8 p | Tue Oct 20 2026 | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/SC4AI) #1 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v1_SC4AI/0_main.pdf) | ✅ 🎤 Accept (Talk), Wed Dec 2 2026, [reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI_review.md) |
-| LoyalAgents, 4 p, single-blind | Sat Nov 28 2026, ~3:55 AM | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/LoyalAgents) #111 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v4_LoyalAgents_4page_astrained/0_main.pdf) | ❌ Reject, Thu Dec 10 2026, ratings 5 and 3, [reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_LoyalAgents_review.md) |
-| MultiRobust, 4 p, double-blind | Sat Nov 28 2026, ~3:58 AM | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/MultiRobust) #157 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v5_MultiRobust_4page/0_main.pdf) | ⏳ due Wed Dec 23 2026 (deadline extended to Sat Dec 19, so #157 can still be revised) |
-| MATH4AI, 4 p, single-blind | Wed Dec 2 2026, by 4:00 AM | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Workshop/MATH4AI) #143 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.pdf) | ❌ Reject, Thu Dec 10 2026, ratings 5 and 5, [reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_MATH4AI_review.md) |
-| Bench2Evidence (Bridge), 4 p, double-blind | Tue Dec 8 2026, before 3:59 AM | [OpenReview](https://openreview.net/group?id=AAAI.org/2027/Bridge/Bench2Evidence) #158 | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf) | ✅ Accept, Mon Dec 14 2026, ratings 7, 7 and 5, [reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Bridge_Bench2Evidence_review.md) |
-
-Decision: ✅ accepted · 🟠 resubmit · ❌ rejected · ⏳ pending · ⚪ not recorded.
-
-## How to run
-
-Use a fresh chat in each of ChatGPT, Claude and Gemini, once per paper. The FIRST line of your Step 1 message is the JUDGE line, so the judge knows which venue box applies:
-
-```text
-JUDGE: Bench2Evidence
-JUDGE: ACL 2027
-JUDGE: ICML 2027
-```
-
-Send each step as its own message and wait for each answer. Step 4 goes only AFTER the Step 3 verdict, so the task list cannot sway the draft score.
-
-| Step | Send | Attach |
+| 🔢 Step | 📎 Attach | 🎁 You get |
 |---|---|---|
-| 1 | the JUDGE line, then the Step 1 text | the official-review files below |
-| 2 | the Step 2 text (it holds every venue box) | nothing |
-| 3 | the Step 3 text | the draft PDF named in the venue box of your JUDGE paper |
-| 4 | the Step 4 text, after the Step 3 verdict (it re-orders the living TODO file by the fixes Step 3 ranked, and returns TODOs_by_<model>.md) | [living TODOs](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/TODOs.md) |
-| 5 (optional, lowest priority, Bench2Evidence only) | the Step 5 text | the two calibration PDFs (names below): Downloads tab of the private [Workshop Deadlines](https://claude.ai/artifact/PF3ubYba7bkSgw774aGeJc) page, SwiPO card |
+| 1️⃣ Learn the old reviews | [Reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_review.md) · [Old paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_submitted_frozen.pdf) · [Chairs](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI_review.md) | 📋 checklist of concerns |
+| 2️⃣ Learn the venue | nothing | 🎯 what reviewers check first |
+| 3️⃣ Judge the paper | [Paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf) · [Appendix](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/appendix.pdf) | ⚖️ reviews, verdict, fixes |
+| 4️⃣ Sort the work | [Task list](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/TODOs.md) | 📌 tasks, best first |
 
-Step 5 files: `aaai_ws_00_combined_5papers_swipo_1.pdf` and `aaai_ws_00_combined_5papers_swipo_2.pdf`.
+## 1️⃣ Step 1: old reviews
 
-Official reviews of earlier versions (attach in Step 1):
-
-| Venue | Decision | Official review | Submission |
-|---|---|---|---|
-| ACL ARR 2026 March, submission 500 (meta-review and reviewers gMno, KpHA, shuX) | Resubmit next cycle (meta-review 2; reviewers 2, 3.5, 2) | [ARR reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_review.md) | [ARR paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_submitted_frozen.pdf) |
-| AAAI-27 workshop SC4AI, submission 1: program chairs' decision comment (0 official reviews) | Accept (Talk) | [SC4AI decision](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI_review.md) | [SC4AI paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI_submitted_frozen.pdf) |
-
-Each venue box names where to save the answers (step1.md to step5.md).
-
-## STEP 1 (attach the official-review files)
+<details>
+<summary>📋 text to copy</summary>
 
 ```text
-JUDGE: <paper>   (the owner types this line first; it is not part of the text below)
+JUDGE: ACL 2027
 [explain answers with colorful emojis (though not official)]
 You are a senior program-committee member for the venue named in the JUDGE line at the top of this message. Attached are the OFFICIAL reviews of an earlier version of
 one study (SwiPO, then called CITA/ECLIPTICA): ACL ARR March 2026, submission 500, with the area chair's meta-review and reviewers gMno, KpHA
@@ -84,12 +48,17 @@ Do not judge any new draft yet. Build a concern checklist:
 Keep the numbering; I will refer to these rows later.
 ```
 
-## STEP 2 (no attachment: the venue boxes)
+</details>
+
+## 2️⃣ Step 2: venue
+
+<details>
+<summary>📋 text to copy</summary>
 
 ```text
 [explain answers with colorful emojis (though not official)]
-Next I will send one paper, "SwiPO", for the venue named in the JUDGE line of this chat. Below is one venue box per open venue.
-Use only the box whose name is on the JUDGE line, keep that venue context in mind, and do not judge anything yet.
+Next I will send one paper, "SwiPO", for the venue named in the JUDGE line of this chat. Below is its venue box.
+Keep that venue context in mind, and do not judge anything yet.
 Reply with one short paragraph on what its reviewers will look for first.
 Also say which rows of your Step 1 checklist matter most at this venue.
 
@@ -98,22 +67,11 @@ natural-language contract in the system message; a protocol of checks (compositi
 stability) tests what the contract really switches, on Llama-3.1-8B with replications on Qwen3-8B and Mistral-7B, a positive control
 (DPO on two opposing contracts at 30x the learning rate) and the ECLIPTICA-30K benchmark (100 instruction types x 300 prompts).
 
-Paper history: ACL ARR March 2026 (submission 500, resubmit next cycle; ACL 2027 is the planned resubmission); arXiv:2601.06157; an AAAI-27
-student abstract; non-archival AAAI-27 workshops SC4AI (accepted, talk), LoyalAgents and MultiRobust (submitted Nov 28 2026) and MATH4AI
-(submitted Dec 2 2026). Bench2Evidence is double-blind; the arXiv and SC4AI versions loaded only each model's final adapter, which the
-current drafts correct.
+Research direction, in this order: diagnostic evaluation, mathematical characterization, validated dataset and benchmark (ECLIPTICA-30K),
+controlled training interventions.
 
-VENUE BOX: Bench2Evidence   (applies when the JUDGE line says "Bench2Evidence")
-- Deadline as listed (all times PST): Tue Dec 8, 3:59 AM (Dec 7 AoE, extended from Dec 1; site read Tue Dec 1 2026)
-- Pages and track or contribution type: short 2-4 p
-- Fit: protocol preview of the diagnostic evaluation (strong: "whether benchmarks and scorers measure what they claim")
-- Results out: Sun Dec 13
-- Rating scale: not in the repo sources: use the scale of the attached official reviews
-- Review mode: double-blind, non-archival
-- Call facts: "A headline score records whether an agent met its objective. It does not say how, whether the tasks resemble your setting, or whether the agent leaked data, broke policy, took an unacceptable action, or needed so much correction that it saved no one any time." Evaluators and practitioners audit cases together: derive deployment criteria (reliability, cost, safety, correction effort), separate serious failures from tolerable ones, check them against benchmark scores and recorded runs. Topics include whether benchmarks and scorers measure what they claim, stability across runs and tasks, coverage of cost and safety, and agents working alongside people. Track: short paper 2-4 pages (full 6-8), AAAI-27 format, double-blind, non-archival.
-- Official links: Bench2Evidence https://bench-to-evidence.github.io/, OpenReview https://openreview.net/group?id=AAAI.org/2027/Bridge/Bench2Evidence
-- Draft PDF: https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf
-- Save your answers as: overleaf/feedback/output/bench2evidence/by_<model>/step1.md to step5.md (<model> = chatgpt, claude, gemini)
+Paper history: ACL ARR March 2026 (submission 500, resubmit next cycle; ACL 2027 is the planned resubmission); arXiv:2601.06157. That version
+loaded only each model's final adapter, which the current draft corrects.
 
 VENUE BOX: ACL 2027   (applies when the JUDGE line says "ACL 2027")
 - Deadline as listed (all times PST): ARR Tue Jan 5, 3:59 AM (Jan 4 AoE); commitment TBA
@@ -124,27 +82,20 @@ VENUE BOX: ACL 2027   (applies when the JUDGE line says "ACL 2027")
 - Review mode: double-blind (ARR)
 - Call facts: ACL 2027 is in Kyoto, Japan, Aug 17 to 22, 2027; papers go through ACL Rolling Review, ARR submission deadline Jan 4, 2027, 11:59 PM AoE (UTC-12); the ACL commitment deadline, notification and camera-ready are TBD on the official call (no date is guessed here); long papers 8 pages, short 4 pages; the only named track is the special theme Homogenization and Knowledge Collapse in LLMs; ARR's own dates page lists no January 2027 cycle dates yet. Multiple submissions (ARR policies page): ARR does not consider a paper that is under review at a journal or another conference at submission time, a paper submitted to ARR must not be submitted elsewhere during the ARR review period, and concurrent submissions are uploaded anonymized in the "concurrent submissions" field.
 - Official links: ACL 2027 https://2027.aclweb.org/, call https://www.aclweb.org/portal/content/acl-2027-first-call-papers, ARR https://aclrollingreview.org/dates
-- Draft PDF: https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf (working draft, last edited Mon Dec 7 2026; it holds every finished December run, G1a to G18, see knowledge-base/tracker_ablation.md)
-- Save your answers as: overleaf/feedback/output/acl2027/by_<model>/step1.md to step5.md (<model> = chatgpt, claude, gemini)
-
-VENUE BOX: ICML 2027   (applies when the JUDGE line says "ICML 2027")
-- Deadline as listed (all times PST): abstract Fri Jan 15, 3:59 AM; full paper Sat Jan 23, 3:59 AM (Jan 14 and Jan 22 AoE, strict, no extensions)
-- Pages and track or contribution type: main track, contribution type Datasets, Evaluations and Benchmarks, 8 p (dates)
-- Fit: not yet assessed in the repo sources (added by the owner Sat Dec 5 2026; the study has an evaluation, a theory and a benchmark part)
-- Results out: Mon May 3, 2027 (first-stage rejections Tue Feb 23)
-- Rating scale: not in the repo sources: use the scale of the attached official reviews
-- Review mode: not stated in the repo sources: read it from the call
-- Call facts: ICML 2027 is in Riocentro, Rio de Janeiro, Brazil, Jul 31 to Aug 6, 2027; abstract Jan 14 and full paper Jan 22, 2027, both 11:59 PM AoE (official call and dates pages); first-stage rejections Feb 23 and final decisions May 3, 2027 (time zone not stated); 8 pages of main text; the call has no separate datasets track, only the contribution type Datasets, Evaluations and Benchmarks inside the main track; work shown at a workshop without published proceedings does not break the dual-submission rule. Dual submissions: the ICML 2026 call barred papers identical or substantially similar to papers submitted in parallel to other conferences or journals; the 2027 wording is in the call's dual-submission section (read it on the call page before submitting). SwiPO's ACL paper is under ARR review during ICML reviewing, so the ICML paper must differ from it in its central claim and main results.
-- Official links: ICML 2027 https://icml.cc/Conferences/2027/CallForPapers, dates https://icml.cc/Conferences/2027/Dates
-- Draft PDF: none yet (no ICML draft exists: the owner attaches the newest draft in Step 3)
-- Save your answers as: overleaf/feedback/output/icml2027/by_<model>/step1.md to step5.md (<model> = chatgpt, claude, gemini)
+- Draft PDF: https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf (current draft)
+- Save your answers as: overleaf/feedback/output/acl2027/by_<model>/step1.md to step4.md (<model> = chatgpt, claude, gemini)
 ```
 
-## STEP 3 (attach the draft PDF of your JUDGE paper)
+</details>
+
+## 3️⃣ Step 3: judge
+
+<details>
+<summary>📋 text to copy</summary>
 
 ```text
 [explain answers with colorful emojis (though not official)]
-Now judge the attached SwiPO draft for the venue named in the JUDGE line, using that venue's box from Step 2. The official reviews (your Step 1 checklist) are the main standard. Do not use any accepted paper in this step.
+Now judge the attached SwiPO draft (paper and appendix, two PDFs) for the venue named in the JUDGE line, using that venue's box from Step 2. The official reviews (your Step 1 checklist) are the main standard. Do not use any accepted paper in this step.
 
 Rules for every part: be specific and honest. Cite page, section, table, figure or quoted sentence for every
 point. Do not invent results the paper does not contain. Any suggestion (except the long-term experiments in Part 7B) must be doable before
@@ -244,15 +195,20 @@ PART 7. Plan
   # | experiment (models, contract pairs, seeds) | which reviewer weakness it answers | how a positive, a negative and an inconclusive outcome would change the paper
 ```
 
-## STEP 4 (separate message after the Step 3 verdict; attach TODOs.md)
+</details>
+
+## 4️⃣ Step 4: sort the work
+
+<details>
+<summary>📋 text to copy</summary>
 
 ```text
 [explain answers with colorful emojis (though not official)]
 Keep your Step 3 verdict as it is. Attached is TODOs.md, the open work for SwiPO.
 
 1. Take the changes you ranked in Step 3 Part 7A and the experiments in Part 7B. They decide the return on
-   investment (ROI) of every task; a task's cost is its Cost column in TODOs.md.
-2. In each bucket (GPU tasks, non-GPU tasks, human rating):
+   investment (ROI) of every task; a task's cost is its Time column in TODOs.md.
+2. In each bucket (GPU tasks, writing tasks, human rating):
    - DELETE a task that serves none of them (say why)
    - MODIFY a task that only half serves one (say how)
    - ORDER the rest, highest ROI first
@@ -264,54 +220,17 @@ Rank by the Step 3 fixes for your JUDGE paper. Tasks that serve only another pap
 Output: one file, TODOs_by_<your model: chatgpt, claude or gemini>.md
 ```
 
-## STEP 5 (optional, lowest priority, Bench2Evidence only: attach the 2 calibration PDFs)
+</details>
 
-```text
-[explain answers with colorful emojis (though not official)]
-Last and least important, and only for Bench2Evidence (no calibration set is built for ACL 2027 or ICML 2027: skip this step there).
-A short calibration against accepted papers. It must not change anything you concluded in Steps 1 to 4. The 2 attached PDFs join 10 short papers ACCEPTED at AAAI-26 workshops, 5 per PDF (page ranges are pages of each PDF):
-PDF 1 (aaai_ws_00_combined_5papers_swipo_1.pdf):
-(1) The Trust Paradox: When Over-Alignment Reduces Human Trust in Agentic AI, pp. 1-5
-(2) When Refusals Fail: Unstable Safety Mechanisms in Long-Context LLM Agents, pp. 6-17
-(3) From Biased Chatbots to Biased Agents: Examining Role Assignment Effects on LLM Agent Robustness, pp. 18-23
-(4) Beyond Blind Spots: Analytic Hints for Mitigating LLM-Based Evaluation Pitfalls, pp. 24-27 (poster)
-(5) LLMs are Overconfident: Evaluating Confidence Interval Calibration with FermiEval, pp. 28-35 (oral)
-PDF 2 (aaai_ws_00_combined_5papers_swipo_2.pdf):
-(6) Quantifying Conversational Reliability of Large Language Models under Multi-Turn Interaction, pp. 1-10 (poster)
-(7) Does Self-Evaluation Enable Wireheading in Language Models?, pp. 11-16 (contributed talk)
-(8) Sequential Causal Normal Form Games: Theory, Computation, and Strategic Signaling, pp. 17-23 (poster)
-(9) The Seeds of Scheming: Weakness of Will in the Building Blocks of Agentic Systems, pp. 24-34 (contributed talk)
-(10) Constrained Process Maps for Multi-Agent Generative AI Workflows, pp. 35-39 (poster)
-Judge each paper as if it were submitted today to Bench2Evidence.
-RANKING RULE: give no scores and no percentages; every judgment is head-to-head. One table: accepted paper | the Bench2Evidence draft ahead of it? (🟢 Draft wins / ⚪ Tie / 🔴 Paper wins) | one-line why.
-Then "Draft wins W of 10 (ties T, loses L)" (a bigger W is better, 10 of 10 is the best),
-and at most 5 lines on what these papers did that the draft could borrow (framing or positioning only).
-```
+## 📬 Earlier submissions
 
-## Sources (venue data read Sat Dec 05 2026, 05:59 AM PST)
+| 📄 Paper | 📅 Sent | 🏁 Result | 🔗 PDF |
+|---|---|---|---|
+| ACL ARR March 2026 | Fri Mar 13 2026 | 🟠 resubmit | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_submitted_frozen.pdf) |
+| SC4AI | Tue Oct 20 2026 | ✅ accepted, talk | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v1_SC4AI/0_main.pdf) |
+| LoyalAgents | Sat Nov 28 2026 | ❌ rejected | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v4_LoyalAgents_4page_astrained/0_main.pdf) |
+| MultiRobust | Sat Nov 28 2026 | ⏳ no answer recorded | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v5_MultiRobust_4page/0_main.pdf) |
+| MATH4AI | Wed Dec 2 2026 | ❌ rejected | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.pdf) |
+| Bench2Evidence (Bridge) | Tue Dec 8 2026 | ✅ accepted | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf) |
 
-Venue calls come from [venues_all.json](https://github.com/kapilw25/dataset-bench-lab/blob/main/deadlines/venues_all.json) and [venues.md](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/venues.md); calibration papers are the AAAI-26 workshop lists below.
-
-| What | Source | Why this paper |
-|---|---|---|
-| Bench2Evidence: Bench2Evidence | [official](https://bench-to-evidence.github.io/) | venue rules |
-| Bench2Evidence: OpenReview | [official](https://openreview.net/group?id=AAAI.org/2027/Bridge/Bench2Evidence) | venue rules |
-| ACL 2027: ACL 2027 | [official](https://2027.aclweb.org/) | venue rules |
-| ACL 2027: call | [official](https://www.aclweb.org/portal/content/acl-2027-first-call-papers) | venue rules |
-| ACL 2027: ARR | [official](https://aclrollingreview.org/dates) | venue rules |
-| ICML 2027: ICML 2027 | [official](https://icml.cc/Conferences/2027/CallForPapers) | venue rules |
-| ICML 2027: dates | [official](https://icml.cc/Conferences/2027/Dates) | venue rules |
-| ARR multiple-submission policy | [official](https://aclrollingreview.org/about/policies) | ACL and ICML get two different papers (read Sat Dec 5 2026) |
-| Accepted-paper lists for Step 5 | [TrustAgent AAAI-26](https://trustagenticai.github.io/AAAI2026/paper.html), [AIR-FM AAAI-26](https://llmrel.github.io/accepted-papers/), [FAST AAAI-26](https://fast-workshop.github.io/aaai2026/) | the only lists the 10 papers come from |
-| (1) The Trust Paradox | [list](https://trustagenticai.github.io/AAAI2026/paper.html) | over-alignment and trust in agents |
-| (2) When Refusals Fail | [list](https://trustagenticai.github.io/AAAI2026/paper.html) | unstable refusal behavior |
-| (3) From Biased Chatbots to Biased Agents | [arXiv](https://arxiv.org/abs/2602.12285) | role assignment effects on agents |
-| (4) Beyond Blind Spots | [arXiv](https://arxiv.org/abs/2512.16272v2) | pitfalls of LLM-based evaluation |
-| (5) LLMs are Overconfident (FermiEval) | [arXiv](https://arxiv.org/abs/2510.26995v1) | calibration of evaluation claims |
-| (6) Quantifying Conversational Reliability | [arXiv](https://arxiv.org/abs/2603.01423v1) | reliability across interaction |
-| (7) Does Self-Evaluation Enable Wireheading? | [arXiv](https://arxiv.org/abs/2511.23092v2) | scorer and objective interaction |
-| (8) Sequential Causal Normal Form Games | [arXiv](https://arxiv.org/abs/2511.06934v2) | formal treatment of agent strategies |
-| (9) The Seeds of Scheming | [arXiv](https://arxiv.org/abs/2512.05449v1) | failure modes in agent building blocks |
-| (10) Constrained Process Maps | [arXiv](https://arxiv.org/abs/2602.02034v1) | constraints on agent workflows |
-
-Sources of the older SwiPO judge file, kept for the record: [AAAI-27 workshops prompt](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/feedback/input/prompt.md).
+- 🗄️ [Full old page](https://github.com/kapilw25/cita_ecliptica/blob/3d7e113c/overleaf/prompt.md) holds the older venue texts and sources.

@@ -22,7 +22,11 @@ ELI5: where the reviews are, and where the to-do dots get their colors.
  "raw_backup_dir": "/root/backups/official_review_raw",
  "todo": {
   "file": "overleaf/official_review/TODOs.md",
-  "sources": ["overleaf/legacy/TODOs.md", "overleaf/legacy/TODOs_done.md", "overleaf/official_review/TODOs.md"],
+  "sources": [
+   "overleaf/legacy/TODOs.md",
+   "overleaf/legacy/TODOs_done.md",
+   "overleaf/official_review/TODOs.md"
+  ],
   "row_id": "O\\d+",
   "task_id": "[GHNR]\\d+[a-z]?",
   "cover": {
@@ -90,49 +94,9 @@ ELI5: where the reviews are, and where the to-do dots get their colors.
    "O44": "no pass marks for deployment"
   },
   "sections": {
-   "Scope and generality": {
-    "slug": "scope",
-    "question": "Does it still work beyond one model, one language, one source?",
-    "toy": "roads",
-    "args": {
-     "labels": [
-      "other models",
-      "other languages",
-      "other domains"
-     ]
-    }
-   },
-   "Baselines and novelty": {
-    "slug": "baselines",
-    "question": "Is it more than DPO plus a prompt, and how do other methods do?",
-    "toy": "race",
-    "args": {
-     "labels": [
-      "SwiPO",
-      "DPO",
-      "SimPO",
-      "KTO",
-      "CoSAlign",
-      "prompted"
-     ],
-     "caption": "all methods under one protocol"
-    }
-   },
-   "Theory": {
-    "slug": "theory",
-    "question": "Is the math well defined, and does it match how we train?",
-    "toy": "board",
-    "args": {
-     "lines": [
-      "ρ̄ = ?",
-      "bounded below?",
-      "∇L  vs  AdamW step"
-     ]
-    }
-   },
-   "Is the switch real and selective?": {
-    "slug": "switch",
-    "question": "Does the switch really work, and refuse only harmful requests?",
+   "Diagnostic evaluation": {
+    "slug": "diagnostic",
+    "question": "Is the switch real, and do our checks catch fakes?",
     "toy": "doors",
     "args": {
      "items": [
@@ -147,9 +111,21 @@ ELI5: where the reviews are, and where the to-do dots get their colors.
      ]
     }
    },
-   "Benchmark": {
+   "Mathematical characterization": {
+    "slug": "math",
+    "question": "Is the math well defined, and does it match how we train?",
+    "toy": "board",
+    "args": {
+     "lines": [
+      "ρ̄ = ?",
+      "bounded below?",
+      "∇L  vs  AdamW step"
+     ]
+    }
+   },
+   "Validated benchmark": {
     "slug": "benchmark",
-    "question": "Is the test set fair, and can others rerun it?",
+    "question": "Is the test set broad, fair and easy to rerun?",
     "toy": "grid",
     "args": {
      "notes": [
@@ -158,51 +134,49 @@ ELI5: where the reviews are, and where the to-do dots get their colors.
      ]
     }
    },
-   "Provenance and deployment evidence": {
-    "slug": "provenance",
-    "question": "Can each number be traced, and when is a switch good enough?",
-    "toy": "receipt",
+   "Controlled training interventions": {
+    "slug": "training",
+    "question": "Which training opens a switch, and at what cost?",
+    "toy": "race",
     "args": {
-     "lines": [
-      "checkpoint: ?",
-      "generation run: ?",
-      "prompt set: ?",
-      "parent model: ?"
+     "labels": [
+      "one rule",
+      "two rules",
+      "4 rules",
+      "8 rules",
+      "two styles",
+      "two notes"
      ],
-     "stamp": "pass mark?",
-     "note": "every number with its source"
-    }
-   },
-   "Presentation": {
-    "slug": "presentation",
-    "question": "Is the paper easy to read and free of slips?",
-    "toy": "page",
-    "args": {
-     "note": "references, spacing, captions, terms"
-    }
-   },
-   "Workshop framings not in the ACL paper": {
-    "slug": "workshop",
-    "question": "Which workshop ideas stay out of the ACL paper?",
-    "toy": "box",
-    "args": {
-     "title": "not in ACL",
-     "chips": [
-      "sponsor",
-      "levers",
-      "safeguards",
-      "social choice"
-     ]
+     "caption": "same start, same steps, one change at a time"
     }
    }
   },
-  "skip_marker": "🚫",
+  "skip_marker": "🧮 Tool for",
   "pictures_dir": "visuals/TODOs",
   "resources": {
    "header": "🧰 Needs",
-   "kinds": {"gpu": "🖥️ GPU", "raters": "👥 raters", "cpu": "✍️ CPU", "api": "💵 API", "owner": "👤 owner", "done": "✅ done", "untracked": "❔ untracked", "dropped": "⚪ dropped"},
-   "sections": {"Human rating": "raters", "Non-GPU tasks": "cpu", "GPU tasks": "gpu"},
-   "markers": {"👥": "raters", "✍️": "cpu", "🖥️": "gpu", "💵": "api", "👤": "owner"}
+   "kinds": {
+    "gpu": "🖥️ GPU",
+    "raters": "👥 raters",
+    "cpu": "✍️ CPU",
+    "api": "💵 API",
+    "owner": "👤 owner",
+    "done": "✅ done",
+    "untracked": "❔ untracked",
+    "dropped": "⚪ dropped"
+   },
+   "sections": {
+    "Human rating": "raters",
+    "Non-GPU tasks": "cpu",
+    "GPU tasks": "gpu"
+   },
+   "markers": {
+    "👥": "raters",
+    "✍️": "cpu",
+    "🖥️": "gpu",
+    "💵": "api",
+    "👤": "owner"
+   }
   }
  },
  "decision_targets": [
