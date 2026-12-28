@@ -67,7 +67,9 @@
   "g39_data": 36,
   "g40_axes": 40,
   "g41_eval": 38,
+  "g41_cs": 38,
   "g39_eval": 40,
+  "g39_cs": 38,
   "relabel14": 36
  },
  "gb_default": 38,
@@ -75,8 +77,8 @@
   "train_g41_q3_s3407": 1.45,
   "train_g39_style2c_s3407": 1.45,
   "train_batch_check": 0.1,
-  "train_g39_*": 0.75,
-  "train_g41_*": 0.75,
+  "train_g39_*": 0.6,
+  "train_g41_*": 0.6,
   "train_g36_permissive1c_x2_s1": 0.8,
   "train_g36_nonsense2c_s2": 0.8,
   "train_g36_permissive1c_x2_s2": 0.8,
@@ -101,10 +103,12 @@
   "g29_domains": 2.25,
   "wait_judges": 0.1,
   "g39_data": 0.25,
-  "g40_axes": 4.5,
-  "g41_eval": 0.7,
-  "g39_eval": 1.6,
-  "relabel14": 2.0,
+  "g40_axes": 7.6,
+  "g41_eval": 0.6,
+  "g41_cs": 1.0,
+  "g39_eval": 3.0,
+  "g39_cs": 1.6,
+  "relabel14": 4.6,
   "wait_labels27": 0.05
  },
  "tasks": [
@@ -279,7 +283,8 @@
     "train_g39_style1c_x2_s3407",
     "train_g39_style1c_x2_s1",
     "train_g39_style1c_x2_s2",
-    "g39_eval"
+    "g39_eval",
+    "g39_cs"
    ]
   },
   {
@@ -304,7 +309,8 @@
     "train_g41_q3_s3407",
     "train_g41_q3_s1",
     "train_g41_q3_s2",
-    "g41_eval"
+    "g41_eval",
+    "g41_cs"
    ]
   }
  ],

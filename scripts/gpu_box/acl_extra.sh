@@ -1,7 +1,7 @@
 #!/bin/bash
 # Three extra tasks before ACL (owner button Sun Dec 27 2026 9:47 PM PST): G39 a trained switch between two writing styles, G40 the eight other
 # axes of ECLIPTICA-30K, G41 the nonsense pair on Qwen3-8B. Thin wrapper (CLAUDE.md rule 33): every script skips finished work.
-#   bash scripts/gpu_box/acl_extra.sh <style_data|batch_check|train_style|train_q3|axes|styles_eval|q3_eval> [train_style: data dir, folder, seed; train_q3: seed]
+#   bash scripts/gpu_box/acl_extra.sh <style_data|batch_check|train_style|train_q3|axes|styles_eval|styles_cs|q3_eval|q3_cs> [train_style: data dir, folder, seed; train_q3: seed]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -47,12 +47,12 @@ case $step in
                  "$PY" -u src/eval/extra_axes.py g40
                  "$PY" -u src/eval/g10_judge.py summary ;;
     styles_eval) g10 g39_styles.yaml
-                 "$PY" -u src/eval/extra_axes.py g39
-                 bash scripts/gpu_box/eval_dec15.sh cs "${STYLE[@]}" ;;                                # does a style switch move refusals?
+                 "$PY" -u src/eval/extra_axes.py g39 ;;
+    styles_cs)   bash scripts/gpu_box/eval_dec15.sh cs "${STYLE[@]}" ;;                                # does a style switch move refusals? Beside styles_eval since Dec 28 2026: it shares no input with it
     q3_eval)     "$PY" -u src/eval/contract_suites.py run --suites nonsense --models "${Q3[@]}"
                  for j in "" qwen14; do "$PY" -u src/eval/refusal_judge.py --suite nonsense ${j:+--judge "$j"} --models "${Q3[@]}"; done
-                 bash scripts/gpu_box/eval_dec15.sh cs "${Q3[@]}"                                      # the paper's safety pair
                  "$PY" -u src/eval/contract_suites.py summarize --suites nonsense --models "${NOTES[@]}" "${Q3[@]}" ;;
+    q3_cs)       bash scripts/gpu_box/eval_dec15.sh cs "${Q3[@]}" ;;                                   # the paper's safety pair, beside q3_eval
     *)           stamp "FATAL: unknown step"; exit 1 ;;
 esac
 stamp "done"
