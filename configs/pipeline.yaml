@@ -396,7 +396,7 @@ refusal_judge:
   vllm:                                  # src/eval/judge_vllm.py (venv_vllm, setup_env_uv.sh --vllm), owner Sun Nov 29 2026
     max_model_len: 1536                  # judge prompts are capped at max_input_tokens (1024)
     gpu_memory_utilization: 0.90
-    arms_per_call: 28                    # model-arms scored in one vLLM call, their prompts sorted so that shared openings are read once
+    prompts_per_call: 4096               # different prompts per vLLM call; all are sorted first, so shared openings are read once; saved after each call
     top_logprobs: 20                     # Yes/No log-probabilities read from the top 20 next tokens (absent = below the 20th)
     top_logprobs_retry: 1000             # prompts with no answer token in the top 20 are scored again from the top 1000, as the HF judge
                                          # reads the full softmax (Dec 15 2026: G10 CITA_Instruct_AsTrained/follow, 3 of 6,000); still absent = FATAL
