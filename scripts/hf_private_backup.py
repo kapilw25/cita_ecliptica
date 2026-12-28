@@ -1,5 +1,5 @@
 """Copy local model and result folders to one PRIVATE Hugging Face repo and prove every file by sha256 or git blob id. Never deletes anything. CPU.
-    keyrun HF_TOKEN -- venv_CITA/bin/python -u scripts/hf_private_backup.py --repo kapilw25/swipo-private-backup outputs/training box_back_up/2026-12-27 2>&1 | tee -a logs/hf_private_backup.log
+    keyrun HF_TOKEN -- venv_CITA/bin/python -u scripts/hf_private_backup.py --repo anonymousML123/swipo-private-backup outputs/training box_back_up/2026-12-27 2>&1 | tee -a logs/hf_private_backup.log
 """
 import argparse
 import hashlib
