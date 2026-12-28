@@ -4,7 +4,7 @@ The rented RTX PRO 6000 (vast.ai instance 68311447, Sun Dec 27 2026). Its utiliz
 
 ```json
 {
- "host": "23.246.154.113",
+ "host": "swipobox",
  "port": 9029,
  "user": "root",
  "sample_seconds": 30,
