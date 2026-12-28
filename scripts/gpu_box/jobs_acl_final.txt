@@ -39,6 +39,8 @@ train_g39_style2c_s3407|bash scripts/gpu_box/acl_extra.sh train_style d_style2c 
 wait_labels27|set -o pipefail; bash scripts/gpu_box/acl_final.sh labels27 2>&1 | tee -a logs/wait_labels27.log && touch logs/wait_labels27.done
 g40_axes|bash scripts/gpu_box/acl_extra.sh axes 2>&1 | tee -a logs/g40_axes.log && touch logs/g40_axes.done
 relabel14|bash scripts/gpu_box/acl_final.sh relabel14 2>&1 | tee -a logs/relabel14.log && touch logs/relabel14.done
+train_batch_check|bash scripts/gpu_box/acl_extra.sh batch_check 2>&1 | tee -a logs/train_batch_check.log && touch logs/train_batch_check.done
+wait_batch_check|set -o pipefail; bash scripts/gpu_box/eval_dec15.sh wait_jobs 60 train_batch_check 2>&1 | tee -a logs/wait_batch_check.log && touch logs/wait_batch_check.done
 train_g39_style2c_s1|bash scripts/gpu_box/acl_extra.sh train_style d_style2c style2c 1 2>&1 | tee -a logs/train_g39_style2c_s1.log && touch logs/train_g39_style2c_s1.done
 train_g41_q3_s1|bash scripts/gpu_box/acl_extra.sh train_q3 1 2>&1 | tee -a logs/train_g41_q3_s1.log && touch logs/train_g41_q3_s1.done
 train_g39_style1c_x2_s3407|bash scripts/gpu_box/acl_extra.sh train_style d_style1c_x2 style1c_x2 3407 2>&1 | tee -a logs/train_g39_style1c_x2_s3407.log && touch logs/train_g39_style1c_x2_s3407.done

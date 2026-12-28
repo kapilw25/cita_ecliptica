@@ -1,13 +1,14 @@
 #!/bin/bash
 # Three extra tasks before ACL (owner button Sun Dec 27 2026 9:47 PM PST): G39 a trained switch between two writing styles, G40 the eight other
 # axes of ECLIPTICA-30K, G41 the nonsense pair on Qwen3-8B. Thin wrapper (CLAUDE.md rule 33): every script skips finished work.
-#   bash scripts/gpu_box/acl_extra.sh <style_data|train_style|train_q3|axes|styles_eval|q3_eval> [train_style: data dir, folder, seed; train_q3: seed]
+#   bash scripts/gpu_box/acl_extra.sh <style_data|batch_check|train_style|train_q3|axes|styles_eval|q3_eval> [train_style: data dir, folder, seed; train_q3: seed]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 PY=venv_CITA/bin/python
 VPY=venv_vllm/bin/python
 LR=0.0001622345911142531   # 30x the released rate, as in G14, G16, G18 and G36
+LLAMA=kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct,kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct
 STYLE=(G39_Style2C_LR30_Chain G39_Style2C_LR30_Chain_seed1 G39_Style2C_LR30_Chain_seed2
        G39_Style1Cx2_LR30_Chain G39_Style1Cx2_LR30_Chain_seed1 G39_Style1Cx2_LR30_Chain_seed2)
 Q3=(G41_Q3_8b_Nonsense2C_LR30_Chain G41_Q3_8b_Nonsense2C_LR30_Chain_seed1 G41_Q3_8b_Nonsense2C_LR30_Chain_seed2)
@@ -16,8 +17,10 @@ step=${1:?usage: acl_extra.sh <step>}
 stamp() { echo "$(date -u +%FT%TZ) acl_extra $step: $*"; }
 train() {  # train <data dir> <out> <chain> [extra flags]: DPO (lambda 0) on the merged chain, settings of G36
     [ -f "$2/lora_model_CITA_Instruct/adapter_model.safetensors" ] && { stamp "$2 exists"; exit 0; }
+    local shape=(--per-device-batch 1 --grad-accum 8)                             # 8 pairs per step in both layouts, same order, same seed
+    if [ -f logs/batch4x2.ok ] || [ "$step" = batch_check ]; then shape=(--per-device-batch 4 --grad-accum 2); fi   # about twice as fast (Dec 27 2026)
     "$PY" -u src/train/cita.py --mode full --use-instruction true --seed "$seed" --attn-implementation sdpa --no-push --no-mid-eval --lambda-kl 0 \
-        --learning-rate "$LR" --base_model "$3" --data-dir "outputs/training_data/g1_contracts/$1" --output-dir "$2" "${@:4}"
+        --learning-rate "$LR" --base_model "$3" --data-dir "outputs/training_data/g1_contracts/$1" --output-dir "$2" "${shape[@]}" "${@:4}"
 }
 g10() {    # the G10 code on another config: frozen files, answers in vLLM, both judges, summary
     export G10_CONFIG=$1
@@ -31,11 +34,15 @@ case $step in
                  "$VPY" -u src/eval/contract_pairs_vllm.py --io_dir outputs/training_data/g1_contracts/d_style/io
                  "$PY" -u src/train/g39_style_pairs.py build ;;
     train_style) seed=$4; train "$2" "outputs/training/g39/$3_lr30_chain_seed$4" \
-                     kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct,kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct ;;
+                     "$LLAMA" ;;
     train_q3)    seed=$2; q=outputs/training/qwen3/8b
                  train d_nonsense2c "outputs/training/g41/nonsense2c_lr30_chain_seed$2" \
-                     "$q/SFT_Instruct/lora_model_SFT_Instruct,$q/DPO_Instruct/lora_model_DPO_Instruct" --base-model-id Qwen/Qwen3-8B-Base \
-                     --per-device-batch 1 --grad-accum 8 ;;
+                     "$q/SFT_Instruct/lora_model_SFT_Instruct,$q/DPO_Instruct/lora_model_DPO_Instruct" --base-model-id Qwen/Qwen3-8B-Base ;;
+    batch_check) seed=3407; run=logs/batch_check_run.log                                               # the first steps of the running style2c seed 3407, in the 4 x 2 layout
+                 train d_style2c outputs/tmp_merged_batch_check "$LLAMA" > "$run" 2>&1 & p=$!
+                 while kill -0 "$p" 2>/dev/null && [ "$(tr '\r' '\n' < "$run" | grep -ac "'loss'")" -lt 62 ]; do sleep 3; done
+                 pkill -TERM -P "$p"; wait "$p" || stamp "the short run is stopped after its first steps"
+                 "$PY" -u scripts/gpu_box/batch_check.py logs/train_g39_style2c_s3407.log "$run" --ok logs/batch4x2.ok ;;
     axes)        g10 g40_axes.yaml
                  "$PY" -u src/eval/extra_axes.py g40
                  "$PY" -u src/eval/g10_judge.py summary ;;
