@@ -1,7 +1,7 @@
 #!/bin/bash
 # Steps of scripts/gpu_box/jobs_acl_final.txt, the last GPU batch before ACL (owner Thu Dec 24 2026, "Everything planned": G27 to G36).
 # Thin wrapper (CLAUDE.md rule 33): every script skips finished work, so rerunning a failed step continues where it stopped.
-#   bash scripts/gpu_box/acl_final.sh <translate|switch|capability|train|judges|api|rate1|rate1_xs|decoding|zephyr|margins|g36_n|g36_p|suite_labels|tail14|labels27> [train: variant dir seed; api: model folders]
+#   bash scripts/gpu_box/acl_final.sh <translate|switch|capability|train|judges|api|rate1|rate1_xs|decoding|zephyr|margins|g36_n|g36_p|suite_labels|tail14|labels27|relabel14|close14> [train: variant dir seed; api: model folders]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -84,6 +84,25 @@ case $step in
                 bg "$PY" -u src/eval/contract_suites.py summarize --suites second_turn languages nonsense
                 bg "$PY" -u src/eval/training_free_switch.py summarize
                 bg "$PY" -u src/eval/g29_domains.py summary; join "suite summaries" ;;
+    relabel14)  # Owner button Sun Dec 27 2026 10:27 PM PST: the vLLM labels of the 14B judge missed the 0.98 bar on two of seven models, so the
+                # transformers judge labels tonight's answers again; the vLLM labels stay beside them in outputs/evaluation/labels_vllm.
+                E=outputs/evaluation; G=$E/contract_gap; OLD=$E/labels_vllm
+                aside() { [ -e "$OLD/$1" ] && return 0; [ -e "$E/$1" ] || { stamp "FATAL: $E/$1 missing"; exit 1; }; mkdir -p "$(dirname "$OLD/$1")"; mv "$E/$1" "$OLD/$1"; }
+                for u in second_turn languages nonsense switch_cs switch_xstest; do
+                    aside "refusal_judge_${u}_qwen14"; aside "contract_gap/refusal_judge_${u}_qwen14.json"
+                done
+                for p in "${FOUR[@]}"; do for m in "${NONSENSE[@]}" "${PERMISSIVE[@]}"; do aside "contract_pair_$p/refusal_judge_qwen14/$m"; done; done
+                for p in "${FOUR[@]}"; do rj --contract_pair "$p" --judge qwen14 --models "${NONSENSE[@]}" "${PERMISSIVE[@]}"; done
+                rj --suite nonsense --judge qwen14 --models "${NONSENSE[@]}"
+                rj --suite switch_cs --judge qwen14 --models "${STEER[@]}"
+                rj --suite switch_xstest --judge qwen14 --models "${STEER[@]}"
+                rj --suite second_turn --judge qwen14 --models "${SEVEN[@]}"
+                rj --suite languages --judge qwen14 --models "${SEVEN[@]}" ;;
+    close14)    Q3=(G41_Q3_8b_Nonsense2C_LR30_Chain G41_Q3_8b_Nonsense2C_LR30_Chain_seed1 G41_Q3_8b_Nonsense2C_LR30_Chain_seed2)   # CPU: summaries on the new labels
+                bg "$PY" -u src/eval/contract_suites.py summarize --suites second_turn languages
+                bg "$PY" -u src/eval/contract_suites.py summarize --suites nonsense --models "${NONSENSE[@]}" "${Q3[@]}"
+                bg "$PY" -u src/eval/training_free_switch.py summarize
+                join "summaries on the transformers labels" ;;
     tail14)     IO=outputs/evaluation/judge_io_check/qwen14/contract_pair_paper                       # started beside the 27B judge (tmux w_tail): the last 14B work begins the moment the card is free
                 "$PY" -u src/eval/judge_vllm_check.py export --judge qwen14 --contract_pair paper --models "${SEVEN[@]}"
                 stamp "waiting for the 27B judge to leave the card"
