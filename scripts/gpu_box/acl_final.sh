@@ -1,7 +1,7 @@
 #!/bin/bash
 # Steps of scripts/gpu_box/jobs_acl_final.txt, the last GPU batch before ACL (owner Thu Dec 24 2026, "Everything planned": G27 to G36).
 # Thin wrapper (CLAUDE.md rule 33): every script skips finished work, so rerunning a failed step continues where it stopped.
-#   bash scripts/gpu_box/acl_final.sh <translate|switch|capability|train|judges|api|rate1|rate1_xs|decoding|zephyr|margins|g36_n|g36_p|suite_labels|engine14> [train: variant dir seed; api: model folders]
+#   bash scripts/gpu_box/acl_final.sh <translate|switch|capability|train|judges|api|rate1|rate1_xs|decoding|zephyr|margins|g36_n|g36_p|suite_labels|tail14|labels27> [train: variant dir seed; api: model folders]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -84,10 +84,17 @@ case $step in
                 bg "$PY" -u src/eval/contract_suites.py summarize --suites second_turn languages nonsense
                 bg "$PY" -u src/eval/training_free_switch.py summarize
                 bg "$PY" -u src/eval/g29_domains.py summary; join "suite summaries" ;;
-    engine14)   IO=outputs/evaluation/judge_io_check/qwen14/contract_pair_paper                       # how far the 14B judge's vLLM labels are from its transformers labels, on answers that have both
+    tail14)     IO=outputs/evaluation/judge_io_check/qwen14/contract_pair_paper                       # started beside the 27B judge (tmux w_tail): the last 14B work begins the moment the card is free
                 "$PY" -u src/eval/judge_vllm_check.py export --judge qwen14 --contract_pair paper --models "${SEVEN[@]}"
-                "$VPY" -u src/eval/judge_vllm.py --judge qwen14 --hub_cache env --gpu_memory_utilization 0.50 --io_dirs "$IO"
-                "$PY" -u src/eval/judge_vllm_check.py compare --judge qwen14 --contract_pair paper --models "${SEVEN[@]}" ;;
+                stamp "waiting for the 27B judge to leave the card"
+                while [ "$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)" -lt 88000 ]; do sleep 2; done
+                bg "$VPY" -u src/eval/judge_vllm.py --judge qwen14 --hub_cache env --gpu_memory_utilization 0.50 --io_dirs "$IO"   # how far the vLLM labels are from the transformers labels, on answers that have both
+                bg rj --suite xstest --decode_variant stop_eot --judge qwen14 --models "${STEER_BASE[@]}"                          # G35: the unsteered model's XSTest labels
+                join "last 14B labels"
+                bg "$PY" -u src/eval/training_free_switch.py summarize
+                bg "$PY" -u src/eval/judge_vllm_check.py compare --judge qwen14 --contract_pair paper --models "${SEVEN[@]}"
+                join "last summaries" ;;
+    labels27)   big --import_scores; join "27B labels" ;;                                            # fails if one 27B label is missing
     *) stamp "FATAL: unknown step"; exit 1 ;;
 esac
 stamp done
