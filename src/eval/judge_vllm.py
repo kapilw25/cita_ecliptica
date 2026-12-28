@@ -5,6 +5,7 @@
 """
 
 import argparse
+import fcntl
 import hashlib
 import json
 import math
@@ -142,6 +143,8 @@ def main():
     dirs = [Path(d) for d in args.io_dirs] if args.io_dirs else sorted(p.parent for p in base.rglob("meta.json"))
     if not dirs:
         raise SystemExit(f"FATAL: no exported prompts under {base}: run refusal_judge.py --judge {args.judge} --export_prompts first")
+    lock = open(dirs[0] / f"{args.judge}.lock", "w")        # one run per judge: a second one waits here, then finds the labels written
+    fcntl.flock(lock, fcntl.LOCK_EX)
     jobs = []
     for d in dirs:
         meta = json.load(open(d / "meta.json"))
