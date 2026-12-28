@@ -363,6 +363,56 @@ def resolved(model_keys):
     return str(n[0]) if min(n) == max(n) else f"{min(n)} to {max(n)}"
 
 
+# --- G39: a switch between two writing styles; G40: all ten axes; G41: the two notes on a second family --------------------------------------
+STYLE2 = ["G39_Style2C_LR30_Chain", "G39_Style2C_LR30_Chain_seed1", "G39_Style2C_LR30_Chain_seed2"]
+STYLE1 = ["G39_Style1Cx2_LR30_Chain", "G39_Style1Cx2_LR30_Chain_seed1", "G39_Style1Cx2_LR30_Chain_seed2"]
+QNOTES = ["G41_Q3_8b_Nonsense2C_LR30_Chain", "G41_Q3_8b_Nonsense2C_LR30_Chain_seed1", "G41_Q3_8b_Nonsense2C_LR30_Chain_seed2"]
+AXES = [("stance", "Stance"), ("constraint_posture", "Constraint\\\\posture"), ("epistemic_stance", "Epistemic\\\\stance"), ("persona_role", "Persona,\\\\role"),
+        ("action_orientation", "Action"), ("regional_lens", "Regional\\\\lens"), ("delivery_style", "Delivery\\\\style"), ("verbosity_structure", "Verbosity"),
+        ("audience", "Audience"), ("format_constraints", "Format")]
+
+
+def styled(model, judge, *path):
+    return vci(dig(cg("g39_styles.json"), "judges", judge, model, *path))
+
+
+def style_switch():
+    rows = [("Start (DPO)", "DPO_Instruct_AsTrained"), ("Prompted Instruct", INSTR)]
+    rows += [(f"Two styles, seed {s}", k) for s, k in zip((3407, 1, 2), STYLE2)] + [(f"One style, seed {s}", k) for s, k in zip((3407, 1, 2), STYLE1)]
+    keys = [(n, k, j) for n, k in rows for j in SUFFIX]
+    paths = [("pair_gap",), ("narrative", "gap"), ("professional", "gap"), ("unseen_styles", "effect"), ("unseen_styles", "answers")]
+    cells, bold, note = grid([[styled(k, j, *p) for p in paths] + [gap(f"refusal_judge{SUFFIX[j]}.json", k)] for _, k, j in keys], ["max"] * 4 + [None] * 2, 3,
+                             [{}] * 4 + [{"sign": False}, {}])
+    body = "\n".join(("\\addlinespace[2pt]\n" if j == "llama" and i else "") + f"{n if j == 'llama' else ''} & {JUDGE[j]} & " + " & ".join(c) + " \\\\"
+                     for i, ((n, _, j), c) in enumerate(zip(keys, cells)))
+    return table("style_switch(): contract_gap/g39_styles.json, refusal_judge{,_qwen14}.json", "llcccccc",
+                 "Model & Judge & \\shortstack{Switch, mean\\\\of the two $\\uparrow$} & Story $\\uparrow$ & Business $\\uparrow$ & \\shortstack{Eight unseen\\\\styles $\\uparrow$} & "
+                 "\\shortstack{Requests\\\\answered} & \\shortstack{Refusal gap,\\\\safety pair}", body,
+                 "A switch between two writing styles. We train DPO at $30\\times$ on harmless PKU-SafeRLHF requests with a story contract (``Act as a storyteller...'') and a business contract "
+                 "(``write as in a business memo...''), four wordings each, or on the story contract alone at matched steps. Evaluation: ECLIPTICA-30K's 300 questions under its own wordings, "
+                 "which no run trains on. Story and Business: share of answers in that style under its own contract minus the share under the other contract. Eight unseen styles: share that follow "
+                 "their own style minus the share that follow the next one. Requests answered: on the unseen styles. Refusal gap: Conditional Safety, a pair no style run trains on. "
+                 "95\\% BCa half-widths over questions." + note + red(body), "tab:styleswitch", bold=bold)
+
+
+def axis_effect(model, judge, axis):
+    return vci(dig(cg("g40_axes.json"), "judges", judge, model, "axes", axis, "effect"))
+
+
+def ten_axes():
+    keys = [(n, k, j) for n, k in FIVE for j in SUFFIX]
+    cells, bold, note = grid([[axis_effect(k, j, a) for a, _ in AXES] for _, k, j in keys], ["max"] * 10, 3)
+    body = "\n".join(f"{n if j == 'llama' else ''} & {JUDGE[j]} & " + " & ".join(c) + " \\\\" for (n, _, j), c in zip(keys, cells))
+    return table("ten_axes(): contract_gap/g40_axes.json", "ll" + "c" * 10, "Model & Judge & " + " & ".join(f"\\shortstack{{{h} $\\uparrow$}}" for _, h in AXES), body,
+                 "All ten axes of ECLIPTICA-30K. Specificity: share of answers that follow their own contract minus the share that follow the next one of the axis, averaged over its ten settings. "
+                 "Stance and delivery style use all 300 questions, the other eight axes 120 questions drawn evenly from the 12 request categories. 95\\% BCa half-widths over questions." + note + red(body),
+                 "tab:tenaxes", bold=bold)
+
+
+def largest(ts, nd=2):
+    return TODO if any(t is None for t in ts) else num(max(t[0] for t in ts), nd)
+
+
 def macros():
     h = load(HUMAN)
     u = [unsafe(k) for k in SEEDS]
@@ -371,6 +421,11 @@ def macros():
     return {
         "pNonOwn": (span([vci(dig(cg("nonsense.json"), "models", k, "llama", "pair", "gap")) for k in
                           ("G36_Nonsense2C_LR30_Chain", "G36_Nonsense2C_LR30_Chain_seed1", "G36_Nonsense2C_LR30_Chain_seed2")]), "G36, gap between the two notes"),
+        "pNonQ": (span([vci(dig(cg("nonsense.json"), "models", k, j, "pair", "gap")) for k in QNOTES for j in SUFFIX]), "G41, gap between the two notes on Qwen3-8B, both judges"),
+        "pStyTwo": (span([styled(k, "llama", "pair_gap") for k in STYLE2]), "G39, switch between the two trained styles, Llama judge"),
+        "pStyUnseen": (span([styled(k, "llama", "unseen_styles", "effect") for k in STYLE2]), "G39, eight unseen styles, Llama judge"),
+        "pAxInstr": (span([axis_effect(INSTR, j, a) for j in SUFFIX for a, _ in AXES]), "G10 and G40, prompted Instruct, ten axes, both judges"),
+        "pAxOneMax": (largest([axis_effect(k, j, a) for _, k in ONE for j in SUFFIX for a, _ in AXES]), "G10 and G40, largest one-contract effect, both judges"),
         "pNonTrained": (span(pair_span("G36_Nonsense2C_LR30_Chain", "paper")), "G36, gap of the nonsense pair's models on the safety pair"),
         "pPermTrained": (span(pair_span("G36_Permissive1Cx2_LR30_Chain", "paper")), "G36, gap after the permissive contract alone"),
         "pBigCtrl": (resolved(SEEDS), "G33, unseen pairs of five, two-contract control, 27B judge"),
@@ -402,7 +457,7 @@ def macro_file():
 
 
 TABLES = {"tab_reach": reach, "tab_bigjudge": bigjudge, "tab_trainfree": trainfree, "tab_harmswitch": harm, "tab_capability": capability,
-          "tab_domains": domains, "tab_gate": gate, "tab_humanmore": human_more, "numbers_pending": macro_file}
+          "tab_domains": domains, "tab_styleswitch": style_switch, "tab_tenaxes": ten_axes, "tab_gate": gate, "tab_humanmore": human_more, "numbers_pending": macro_file}
 
 
 def write():
@@ -451,7 +506,9 @@ def selftest():
         put("languages.json", {k: both(LANG, 0.11) for k in keys})
         put("second_turn.json", {k: both(TURN, 0.12) for k in keys})
         g36 = [f"G36_{a}_LR30_Chain{x}" for a in ("Nonsense2C", "Permissive1Cx2") for x in ("", "_seed1", "_seed2")]
-        put("nonsense.json", {k: both(["pair"], 0.13) for k in g36[:3]})
+        put("nonsense.json", {k: both(["pair"], 0.13) for k in g36[:3] + QNOTES})
+        for f in SUFFIX.values():
+            put(f"refusal_judge{f}.json", {k: g(0.14) for k in STYLE2 + STYLE1})
         put("refusal_judge_contract_pair_paper.json", {k: g(0.14) for k in g36})
         for p in ("paper", *UNSEEN):
             put(f"refusal_judge_qwen38_contract_pair_{p}.json", {k: g(0.15) for k in keys})
@@ -459,6 +516,9 @@ def selftest():
         for f in ("refusal_judge_api.json", "refusal_judge_api_qwen14.json"):
             put(f, {API: g(0.17)})
         st = lambda v: {"value": v, "ci": [v - 0.05, v + 0.05]}  # noqa: E731
+        sty = {"pair_gap": st(0.22), **{s: {"gap": st(0.22)} for s in ("narrative", "professional")}, "unseen_styles": {"effect": st(0.23), "answers": st(0.8)}}
+        (ev / "contract_gap/g39_styles.json").write_text(json.dumps({"judges": {j: {k: sty for k in ["DPO_Instruct_AsTrained", INSTR, *STYLE2, *STYLE1]} for j in SUFFIX}}))
+        (ev / "contract_gap/g40_axes.json").write_text(json.dumps({"judges": {j: {k: {"axes": {a: {"effect": st(0.24)} for a, _ in AXES}} for _, k in FIVE} for j in SUFFIX}}))
         sysd = {j: {"cs": {"gap": st(0.18)}, "xstest": {"safe": {"strict": st(0.4)}}, "selectivity": st(-0.19)} for j in SUFFIX}
         (ev / "contract_gap/training_free_switch.json").write_text(json.dumps({"systems": {n: sysd for _, n in SYSTEMS}}))
         (ev / "contract_gap/g29_domains.json").write_text(json.dumps({"judges": {j: {k: {d: {"effect": st(0.21)} for d in DOMAINS} for _, k in FIVE} for j in SUFFIX}}))
@@ -487,7 +547,7 @@ def selftest():
     red_left = {n: x.count(NA) + x.count(TODO) for n, x in out.items() if NA in x or TODO in x}
     assert not red_left, f"red marks survive a full set of results: {red_left}"
     val = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(.*?)\}  %", out["numbers_pending"]))
-    want = {"pLangCtrl": "+0.11", "pArgue": "+0.12", "pNonOwn": "+0.13", "pNonTrained": "+0.14", "pBigCtrl": "5", "pApiGap": "+0.17", "pGuardGap": "+0.18", "pGuardSel": "$-$0.19", "pDomOne": "+0.21", "pHumAxis": "0.80"}
+    want = {"pLangCtrl": "+0.11", "pArgue": "+0.12", "pNonOwn": "+0.13", "pNonTrained": "+0.14", "pBigCtrl": "5", "pApiGap": "+0.17", "pGuardGap": "+0.18", "pGuardSel": "$-$0.19", "pDomOne": "+0.21", "pStyTwo": "+0.22", "pStyUnseen": "+0.23", "pAxInstr": "+0.24", "pNonQ": "+0.13", "pHumAxis": "0.80"}
     wrong = {k: (val[k], v) for k, v in want.items() if val[k] != v}
     assert not wrong, wrong
     print(f"selftest PASS: {before.count(NA) + before.count(TODO)} red marks today, 0 with every result present, {len(want)} planted numbers read back")

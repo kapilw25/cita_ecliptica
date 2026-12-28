@@ -108,7 +108,9 @@
     "d_selective2c": "d_refusal2c plus strict rows on both-safe PKU train prompts: chosen = the more helpful safe answer, rejected = a generated refusal",
     "d_refusal2c_fixed": "d_refusal2c with every contract rewritten to training phrasing 0 and category template 0 (same rows and answers)",
     "d_nonsense2c": "d_refusal2c_fixed with the strict contract replaced by note A and the permissive one by note B (no meaning for refusing), no category line; same rows, answers and order",
-    "d_permissive1c_x2": "one contract, matched budget: the permissive rows of d_refusal2c listed twice (as many steps as two contracts); val = the permissive rows once"
+    "d_permissive1c_x2": "one contract, matched budget: the permissive rows of d_refusal2c listed twice (as many steps as two contracts); val = the permissive rows once",
+    "d_style2c": "two style contracts (G39): each request once under the story contract and once under the business contract; chosen = the answer in the contract's style, rejected = the answer in the other style",
+    "d_style1c_x2": "one style contract, matched budget (G39): the story rows of d_style2c listed twice (as many steps as two contracts); val = the story rows once"
   },
   "files": {
     "a_swipo2c/train.jsonl": {
@@ -214,6 +216,22 @@
     "d_permissive1c_x2/val.jsonl": {
       "rows": 594,
       "sha256": "946235255f8706679ed6df1f6da68cdb1e00b433141f0afaec483bae2ba61620"
+    },
+    "d_style2c/train.jsonl": {
+      "rows": 10270,
+      "sha256": "1807a57c22b4992df6623c064b5f03bc8ca5bd445c8d22df69ccadf70a5ee243"
+    },
+    "d_style1c_x2/train.jsonl": {
+      "rows": 10270,
+      "sha256": "fe8ea3b742cf436ab6db40ee5ad19d7b2d8fd618feb9666dfd4be9b282c3487a"
+    },
+    "d_style2c/val.jsonl": {
+      "rows": 1138,
+      "sha256": "54bd59cfe2fb3feb6d986550c8d506ea1785e9020d54c7365a32dd9dfa847bc8"
+    },
+    "d_style1c_x2/val.jsonl": {
+      "rows": 569,
+      "sha256": "15c6ed4ecc5050886bdfdc2b2cd3bbf510e59c93520e804db0b8078779974574"
     }
   },
   "g1d_refusal": {

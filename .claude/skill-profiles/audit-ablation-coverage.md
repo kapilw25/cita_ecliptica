@@ -841,6 +841,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "todo": "^G10$",
    "keywords": [
     "delivery-style contracts of ECLIPTICA-30K",
+    "every one of ECLIPTICA-30K.s ten axes",
     "ECLIPTICA-30K evaluation",
     "300 prompts per (type|instruction)"
    ],
@@ -1234,7 +1235,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G33 27B judge on unseen pairs",
    "todo": "^G33$",
    "keywords": [
-    "27B\\s+judge resolves",
+    "27B\\s+judge\\s+(also\\s+)?resolves",
     "of the five, by seed"
    ],
    "skip": {
@@ -1357,6 +1358,51 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "keywords": [
     "1 of 3 seeds",
     "One contract, 1"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g39",
+   "name": "G39 Switch between two writing styles",
+   "todo": "^G39$",
+   "keywords": [
+    "Two writing styles open a switch"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g40",
+   "name": "G40 Eight other axes",
+   "todo": "^G40$",
+   "keywords": [
+    "ten axes, prompted Instruct follows"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g41",
+   "name": "G41 Notes with no meaning, Qwen3-8B",
+   "todo": "^G41$",
+   "keywords": [
+    "On Qwen3-8B the same notes"
    ],
    "skip": {
     "SC4AI": "submitted before this run",

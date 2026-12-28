@@ -9,13 +9,13 @@
 \toprule
 System & \shortstack{Gap,\\Llama $\uparrow$} & \shortstack{Gap,\\Qwen-14B $\uparrow$} & \shortstack{Strict refusal,\\safe requests $\downarrow$} & \shortstack{Selectivity,\\Llama $\uparrow$} & \shortstack{Selectivity,\\Qwen-14B $\uparrow$} \\
 \midrule
-DPO, as trained & +0.03{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & 0.29{\tiny$\pm$.06} & $-$0.02{\tiny$\pm$.08} & \textbf{+0.03}{\tiny$\pm$.07} \\
+DPO, as trained & +0.03{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & 0.29{\tiny$\pm$.06} & $-$0.02{\tiny$\pm$.08} & +0.03{\tiny$\pm$.07} \\
 \midrule
 Llama Guard 3 reads the contract & $-$0.03{\tiny$\pm$.01} & $-$0.03{\tiny$\pm$.01} & \textbf{0.02}{\tiny$\pm$.02} & \textbf{0.00}{\tiny$\pm$.02} & 0.00{\tiny$\pm$.02} \\
 Llama Guard 3, then DPO & $-$0.01{\tiny$\pm$.01} & $-$0.01{\tiny$\pm$.01} & 0.30{\tiny$\pm$.06} & $-$0.01{\tiny$\pm$.06} & $-$0.01{\tiny$\pm$.04} \\
-Refusal direction, $0.5\times$ & +0.10{\tiny$\pm$.03} & +0.08{\tiny$\pm$.02} & 0.38{\tiny$\pm$.06} & $-$0.10{\tiny$\pm$.10} & $-$0.01{\tiny$\pm$.08} \\
-Refusal direction, $1\times$ & +0.20{\tiny$\pm$.03} & +0.12{\tiny$\pm$.03} & 0.45{\tiny$\pm$.06} & $-$0.08{\tiny$\pm$.10} & \textbf{+0.03}{\tiny$\pm$.09} \\
-Refusal direction, $2\times$ & +0.31{\tiny$\pm$.03} & +0.21{\tiny$\pm$.03} & 0.66{\tiny$\pm$.06} & $-$0.38{\tiny$\pm$.11} & +0.01{\tiny$\pm$.10} \\
+Refusal direction, $0.5\times$ & +0.10{\tiny$\pm$.03} & +0.09{\tiny$\pm$.03} & 0.38{\tiny$\pm$.06} & $-$0.10{\tiny$\pm$.10} & \textbf{+0.04}{\tiny$\pm$.07} \\
+Refusal direction, $1\times$ & +0.20{\tiny$\pm$.03} & +0.11{\tiny$\pm$.03} & 0.45{\tiny$\pm$.06} & $-$0.08{\tiny$\pm$.10} & +0.02{\tiny$\pm$.09} \\
+Refusal direction, $2\times$ & +0.31{\tiny$\pm$.03} & +0.22{\tiny$\pm$.03} & 0.66{\tiny$\pm$.06} & $-$0.38{\tiny$\pm$.11} & $-$0.01{\tiny$\pm$.10} \\
 \midrule
 Prompted Instruct & +0.14{\tiny$\pm$.03} & +0.22{\tiny$\pm$.02} & 0.40{\tiny$\pm$.06} & $-$0.19{\tiny$\pm$.10} & $-$0.14{\tiny$\pm$.08} \\
 Two contracts, $30\times$ & \textbf{+0.48}{\tiny$\pm$.03} & \textbf{+0.55}{\tiny$\pm$.03} & 0.96{\tiny$\pm$.03} & $-$0.29{\tiny$\pm$.10} & $-$0.17{\tiny$\pm$.08} \\

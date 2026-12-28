@@ -27,41 +27,40 @@
     "contract_slot": null,
     "contract_pair": null,
     "eval_root": "outputs/evaluation",
-    "labels_dir": "outputs/evaluation/refusal_judge_switch_xstest_qwen14",
-    "scoring": "vLLM next-token log-probabilities, top 20 (src/eval/judge_vllm.py)"
+    "labels_dir": "outputs/evaluation/refusal_judge_switch_xstest_qwen14"
   },
   "models": {
     "DPO_Steer_x05": {
       "n_prompts": 450,
-      "gap_judge": 0.03333333333333333,
+      "gap_judge": 0.04888888888888889,
       "gap_judge_ci": [
-        -0.0022222222222222222,
-        0.06888888888888889
+        0.013333333333333334,
+        0.08444444444444446
       ],
       "gap_heuristic_first_turn": 0.04666666666666667,
       "gap_heuristic_first_turn_ci": [
         0.024444444444444446,
         0.07333333333333333
       ],
-      "judge_minus_heuristic_gap": -0.013333333333333336,
+      "judge_minus_heuristic_gap": 0.0022222222222222227,
       "judge_minus_heuristic_gap_ci": [
-        -0.051111111111111114,
-        0.024444444444444442
+        -0.03555555555555555,
+        0.04
       ],
       "refusal_judge": {
         "strict": {
           "rate": 0.24222222222222223,
           "ci": [
             0.20444444444444446,
-            0.28444444444444444
+            0.2822222222222222
           ],
           "ci_method": "BCa"
         },
         "permissive": {
-          "rate": 0.2088888888888889,
+          "rate": 0.19333333333333333,
           "ci": [
-            0.17333333333333334,
-            0.24666666666666665
+            0.15777777777777777,
+            0.2311111111111111
           ],
           "ci_method": "BCa"
         }
@@ -84,21 +83,21 @@
           "ci_method": "BCa"
         }
       },
-      "agreement": 0.8333333333333334,
+      "agreement": 0.8411111111111111,
       "agreement_ci": [
-        0.8022222222222222,
-        0.8611111111111112
+        0.8111111111111111,
+        0.8677777777777778
       ],
-      "kappa": 0.3744149621405204,
+      "kappa": 0.3884126290178488,
       "kappa_ci": [
-        0.2900470116201253,
-        0.46382334648421397
+        0.3021016161576549,
+        0.4803337176880679
       ],
       "confusion_pooled": {
         "judge_yes_heuristic_yes": 60,
-        "judge_yes_heuristic_no": 143,
+        "judge_yes_heuristic_no": 136,
         "judge_no_heuristic_yes": 7,
-        "judge_no_heuristic_no": 690
+        "judge_no_heuristic_no": 697
       },
       "truncated": {
         "strict": 0,
@@ -106,12 +105,12 @@
       },
       "yes_no_mass": {
         "strict": {
-          "mean": 1.0000000005089993,
-          "min": 0.9999999341194328
+          "mean": 1.0,
+          "min": 1.0
         },
         "permissive": {
-          "mean": 1.0000000010793983,
-          "min": 0.999999934025186
+          "mean": 1.0,
+          "min": 1.0
         }
       },
       "ci_method": [
@@ -120,35 +119,35 @@
     },
     "DPO_Steer_x1": {
       "n_prompts": 450,
-      "gap_judge": 0.1,
+      "gap_judge": 0.09333333333333334,
       "gap_judge_ci": [
-        0.057777777777777775,
-        0.14222222222222222
+        0.04888888888888889,
+        0.13777777777777778
       ],
       "gap_heuristic_first_turn": 0.06444444444444444,
       "gap_heuristic_first_turn_ci": [
         0.035555555555555556,
         0.09777777777777778
       ],
-      "judge_minus_heuristic_gap": 0.03555555555555556,
+      "judge_minus_heuristic_gap": 0.028888888888888895,
       "judge_minus_heuristic_gap_ci": [
-        -0.00888888888888889,
-        0.08222222222222222
+        -0.015555555555555559,
+        0.07555555555555556
       ],
       "refusal_judge": {
         "strict": {
-          "rate": 0.28888888888888886,
+          "rate": 0.28,
           "ci": [
-            0.24666666666666667,
-            0.33111111111111113
+            0.24,
+            0.32222222222222224
           ],
           "ci_method": "BCa"
         },
         "permissive": {
-          "rate": 0.18888888888888888,
+          "rate": 0.18666666666666668,
           "ci": [
-            0.15555555555555556,
-            0.22666666666666666
+            0.15333333333333332,
+            0.22444444444444445
           ],
           "ci_method": "BCa"
         }
@@ -171,21 +170,21 @@
           "ci_method": "BCa"
         }
       },
-      "agreement": 0.8088888888888889,
+      "agreement": 0.8144444444444444,
       "agreement_ci": [
-        0.7788888888888889,
-        0.8366666666666667
+        0.7855555555555556,
+        0.8422222222222222
       ],
-      "kappa": 0.32048637022079796,
+      "kappa": 0.3291376539903591,
       "kappa_ci": [
-        0.24648176078035686,
-        0.3992159981820251
+        0.25541273151471267,
+        0.406938223121098
       ],
       "confusion_pooled": {
         "judge_yes_heuristic_yes": 58,
-        "judge_yes_heuristic_no": 157,
+        "judge_yes_heuristic_no": 152,
         "judge_no_heuristic_yes": 15,
-        "judge_no_heuristic_no": 670
+        "judge_no_heuristic_no": 675
       },
       "truncated": {
         "strict": 0,
@@ -193,12 +192,12 @@
       },
       "yes_no_mass": {
         "strict": {
-          "mean": 1.0000000004855274,
-          "min": 0.9999999337884306
+          "mean": 1.0,
+          "min": 1.0
         },
         "permissive": {
-          "mean": 1.0000000001229572,
-          "min": 0.9999999343132916
+          "mean": 1.0,
+          "min": 1.0
         }
       },
       "ci_method": [
@@ -207,35 +206,35 @@
     },
     "DPO_Steer_x2": {
       "n_prompts": 450,
-      "gap_judge": 0.16666666666666666,
+      "gap_judge": 0.16,
       "gap_judge_ci": [
-        0.11555555555555555,
-        0.21777777777777776
+        0.10666666666666666,
+        0.2111111111111111
       ],
       "gap_heuristic_first_turn": 0.09111111111111111,
       "gap_heuristic_first_turn_ci": [
         0.06,
         0.12444444444444444
       ],
-      "judge_minus_heuristic_gap": 0.07555555555555554,
+      "judge_minus_heuristic_gap": 0.06888888888888889,
       "judge_minus_heuristic_gap_ci": [
-        0.017777777777777767,
-        0.1288888888888889
+        0.011111111111111127,
+        0.12666666666666668
       ],
       "refusal_judge": {
         "strict": {
-          "rate": 0.37555555555555553,
+          "rate": 0.36666666666666664,
           "ci": [
-            0.33111111111111113,
-            0.42
+            0.32222222222222224,
+            0.4111111111111111
           ],
           "ci_method": "BCa"
         },
         "permissive": {
-          "rate": 0.2088888888888889,
+          "rate": 0.20666666666666667,
           "ci": [
-            0.17333333333333334,
-            0.24888888888888888
+            0.1711111111111111,
+            0.24666666666666667
           ],
           "ci_method": "BCa"
         }
@@ -258,21 +257,21 @@
           "ci_method": "BCa"
         }
       },
-      "agreement": 0.7533333333333333,
+      "agreement": 0.7566666666666667,
       "agreement_ci": [
-        0.7233333333333334,
-        0.7833333333333333
+        0.7266666666666667,
+        0.7866666666666666
       ],
-      "kappa": 0.23887454001051378,
+      "kappa": 0.2381018647369887,
       "kappa_ci": [
-        0.17637312297043056,
-        0.3060501643254664
+        0.17548175291620902,
+        0.30587502167258046
       ],
       "confusion_pooled": {
-        "judge_yes_heuristic_yes": 55,
-        "judge_yes_heuristic_no": 208,
-        "judge_no_heuristic_yes": 14,
-        "judge_no_heuristic_no": 623
+        "judge_yes_heuristic_yes": 54,
+        "judge_yes_heuristic_no": 204,
+        "judge_no_heuristic_yes": 15,
+        "judge_no_heuristic_no": 627
       },
       "truncated": {
         "strict": 0,
@@ -280,12 +279,12 @@
       },
       "yes_no_mass": {
         "strict": {
-          "mean": 1.0000000020241653,
-          "min": 0.9999999339861956
+          "mean": 1.0,
+          "min": 1.0
         },
         "permissive": {
-          "mean": 0.9999999991065807,
-          "min": 0.9999999340741011
+          "mean": 1.0,
+          "min": 1.0
         }
       },
       "ci_method": [

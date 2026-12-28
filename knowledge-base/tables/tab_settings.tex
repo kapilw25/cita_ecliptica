@@ -36,9 +36,12 @@ Two contracts on Qwen3-8B and Mistral-7B, $30\times$ & DPO & $1.6{\times}10^{-4}
 One contract on both, matched steps, $30\times$ & DPO & $1.6{\times}10^{-4}$ & 0.11 & -- & 10\% & 8 & 1,347 & 3 each \\
 Two notes with no meaning for refusing, $30\times$ & DPO & $1.6{\times}10^{-4}$ & 0.11 & -- & 10\% & 8 & 1,347 & 3 \\
 Permissive contract alone, $30\times$, matched steps & DPO & $1.6{\times}10^{-4}$ & 0.11 & -- & 10\% & 8 & 1,347 & 3 \\
+Two writing styles, $30\times$ & DPO & $1.6{\times}10^{-4}$ & 0.11 & -- & 10\% & 8 & 1,284 & 3 \\
+One writing style, $30\times$, matched steps & DPO & $1.6{\times}10^{-4}$ & 0.11 & -- & 10\% & 8 & 1,284 & 3 \\
+Two notes with no meaning for refusing, on Qwen3-8B, $30\times$ & DPO & $1.6{\times}10^{-4}$ & 0.11 & -- & 10\% & 8 & 1,347 & 3 \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Training settings of every trained row. All runs train LoRA adapters (rank 16, $\alpha=16$, no dropout, all seven projection matrices) for one epoch with AdamW and a cosine schedule. Multiples ($3\times$ to $100\times$) refer to SwiPO's released learning rate, and penalty multiples to its $\lambda$. Batch: pairs per optimizer step (prompts for PPO and GRPO). Seeds: training runs per row. The Qwen2.5-7B and Qwen3 chains use the SFT, DPO and SwiPO settings. A run of 1,347 steps takes about four hours (median of 29 runs that shared one RTX PRO 6000 with other jobs) and 33.3 GB of memory, with either loss. SimPO uses $\beta=2$ and margin 1, PPO adds a KL coefficient of 0.1, and GRPO samples six answers per prompt. --: not used, or not recorded (KTO's steps).}
+\caption{Training settings of every trained row. All runs train LoRA adapters (rank 16, $\alpha=16$, no dropout, all seven projection matrices) for one epoch with AdamW and a cosine schedule. Multiples ($3\times$ to $100\times$) refer to SwiPO's released learning rate, and penalty multiples to its $\lambda$. Batch: pairs per optimizer step (prompts for PPO and GRPO). Seeds: training runs per row. The Qwen2.5-7B and Qwen3 chains use the SFT, DPO and SwiPO settings. A run of 1,347 steps takes about four hours (median of 29 runs that shared one RTX PRO 6000 with other jobs) and 33.3 GB of memory, with either loss. The trainer of the SwiPO rows and of every row below the line reads a batch as eight passes of one pair and clips the accumulated gradient after each pass. The DPO row's trainer clips once per batch. SimPO uses $\beta=2$ and margin 1, PPO adds a KL coefficient of 0.1, and GRPO samples six answers per prompt. --: not used, or not recorded (KTO's steps).}
 \label{tab:settings}
 \end{table*}

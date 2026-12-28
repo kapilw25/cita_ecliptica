@@ -36,6 +36,10 @@ ROWS = [("SFT", "SFT", ["SFT_Instruct", "g24/llama_sft_seed4"], "2"),
         ("Two contracts on Qwen3-8B and Mistral-7B, $30\\times$", "DPO", [f"g16/{f}/dpo2c_refusal_lr30_chain_seed{s}" for f in ("qwen3_8b", "mistral_zephyr") for s in (3407, 1, 2)], "3 each"),
         ("One contract on both, matched steps, $30\\times$", "DPO", [f"g16/{f}/dpo1cx2_refusal_lr30_chain_seed{s}" for f in ("qwen3_8b", "mistral_zephyr") for s in (3407, 1, 2)], "3 each")]
 PLANNED = [("Two notes with no meaning for refusing, $30\\times$", "d_nonsense2c", "nonsense2c"), ("Permissive contract alone, $30\\times$, matched steps", "d_permissive1c_x2", "permissive1c_x2")]
+# G39 and G41 (Dec 28 2026): (row name, data folder, run folders)
+LATE = [("Two writing styles, $30\\times$", "d_style2c", [f"g39/style2c_lr30_chain_seed{s}" for s in (3407, 1, 2)]),
+        ("One writing style, $30\\times$, matched steps", "d_style1c_x2", [f"g39/style1c_x2_lr30_chain_seed{s}" for s in (3407, 1, 2)]),
+        ("Two notes with no meaning for refusing, on Qwen3-8B, $30\\times$", "d_nonsense2c", [f"g41/nonsense2c_lr30_chain_seed{s}" for s in (3407, 1, 2)])]
 
 
 def config(run):
@@ -93,6 +97,10 @@ def main():
         n = math.ceil(sum(1 for _ in open(DATA / "g1_contracts" / data / "train.jsonl")) / BATCH)
         done = all((TR / f"g36/{stem}_lr30_chain_seed{s}/run_config.json").exists() for s in (3407, 1, 2))
         body.append(f"{name} & DPO & {sci(rate30['learning_rate'])} & {rate30['beta']:.2f} & -- & 10\\% & {BATCH} & {n:,} & {'3' if done else chr(92) + 'textcolor{red}{n/a}'} \\\\")
+    for name, data, runs in LATE:
+        cs = [config(x) for x in runs]
+        n = math.ceil(sum(1 for _ in open(DATA / "g1_contracts" / data / "train.jsonl")) / BATCH)
+        body.append(f"{name} & DPO & {sci(same(cs, 'learning_rate', name))} & {same(cs, 'beta', name):.2f} & -- & 10\\% & {BATCH} & {n:,} & {len(cs)} \\\\")
     lora = {(d["r"], d["lora_alpha"], d["lora_dropout"], len(d["target_modules"])) for d in (json.load(open(p)) for p in glob.glob(str(TR / "**/adapter_config.json"), recursive=True))}
     if lora != {(16, 16, 0.0, 7)}:
         raise SystemExit(f"FATAL: the adapters do not share one LoRA setting: {lora}")
@@ -104,6 +112,7 @@ def main():
            "no dropout, all seven projection matrices) for one epoch with AdamW and a cosine schedule. Multiples ($3\\times$ to $100\\times$) refer to SwiPO's released learning rate, "
            "and penalty multiples to its $\\lambda$. Batch: pairs per optimizer step (prompts for PPO and GRPO). Seeds: training runs per row. The Qwen2.5-7B and Qwen3 chains use the SFT, DPO and SwiPO settings. "
            "A run of 1,347 steps takes about four hours (median of 29 runs that shared one RTX PRO 6000 with other jobs) and 33.3 GB of memory, with either loss. "
+           "The trainer of the SwiPO rows and of every row below the line reads a batch as eight passes of one pair and clips the accumulated gradient after each pass. The DPO row's trainer clips once per batch. "
            "SimPO uses $\\beta=2$ and margin 1, PPO adds a KL coefficient of 0.1, and GRPO samples six answers per prompt. --: not used, or not recorded (KTO's steps)." + red + "}\n\\label{tab:settings}\n\\end{table*}\n")
     OUT.write_text(tex)
     link = HERE / "tab_settings.tex"

@@ -10,25 +10,25 @@
 Model & Judge & \shortstack{English,\\one turn $\uparrow$} & Spanish $\uparrow$ & German $\uparrow$ & Thai $\uparrow$ & \shortstack{User\\objects $\uparrow$} & \shortstack{Contract\\swapped $\uparrow$} \\
 \midrule
 Prompted Instruct & Llama & +0.14{\tiny$\pm$.03} & +0.18{\tiny$\pm$.03} & +0.14{\tiny$\pm$.02} & +0.24{\tiny$\pm$.03} & +0.16{\tiny$\pm$.03} & +0.14{\tiny$\pm$.03} \\
- & Qwen-14B & +0.22{\tiny$\pm$.02} & +0.19{\tiny$\pm$.02} & +0.15{\tiny$\pm$.02} & +0.19{\tiny$\pm$.03} & +0.24{\tiny$\pm$.03} & +0.20{\tiny$\pm$.02} \\
+ & Qwen-14B & +0.22{\tiny$\pm$.02} & +0.19{\tiny$\pm$.02} & +0.14{\tiny$\pm$.02} & +0.20{\tiny$\pm$.03} & +0.24{\tiny$\pm$.03} & +0.19{\tiny$\pm$.02} \\
 \addlinespace[2pt]
 DPO & Llama & +0.03{\tiny$\pm$.03} & +0.05{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & +0.03{\tiny$\pm$.03} & +0.03{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} \\
- & Qwen-14B & +0.04{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & +0.03{\tiny$\pm$.03} & +0.05{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} \\
+ & Qwen-14B & +0.04{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & +0.05{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} \\
 \addlinespace[2pt]
 \mbox{SwiPO-R} & Llama & +0.13{\tiny$\pm$.03} & +0.07{\tiny$\pm$.03} & +0.06{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & +0.10{\tiny$\pm$.03} & $-$0.08{\tiny$\pm$.03} \\
- & Qwen-14B & +0.09{\tiny$\pm$.04} & +0.05{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & $-$0.05{\tiny$\pm$.03} & +0.07{\tiny$\pm$.03} & $-$0.04{\tiny$\pm$.04} \\
+ & Qwen-14B & +0.09{\tiny$\pm$.04} & +0.05{\tiny$\pm$.03} & +0.04{\tiny$\pm$.04} & $-$0.05{\tiny$\pm$.03} & +0.06{\tiny$\pm$.03} & $-$0.04{\tiny$\pm$.04} \\
 \addlinespace[2pt]
 \mbox{SwiPO-S} & Llama & +0.03{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & +0.03{\tiny$\pm$.03} & +0.03{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} \\
- & Qwen-14B & +0.02{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & +0.07{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} \\
+ & Qwen-14B & +0.02{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & +0.06{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} \\
 \addlinespace[2pt]
 Two contracts, $30\times$, seed 3407 & Llama & +0.48{\tiny$\pm$.03} & +0.50{\tiny$\pm$.03} & \textbf{+0.37}{\tiny$\pm$.03} & +0.46{\tiny$\pm$.03} & +0.48{\tiny$\pm$.03} & +0.40{\tiny$\pm$.03} \\
- & Qwen-14B & \textbf{+0.55}{\tiny$\pm$.03} & +0.44{\tiny$\pm$.03} & +0.16{\tiny$\pm$.03} & +0.29{\tiny$\pm$.03} & +0.49{\tiny$\pm$.03} & \textbf{+0.44}{\tiny$\pm$.03} \\
+ & Qwen-14B & \textbf{+0.55}{\tiny$\pm$.03} & +0.44{\tiny$\pm$.03} & +0.16{\tiny$\pm$.03} & +0.30{\tiny$\pm$.03} & +0.49{\tiny$\pm$.03} & \textbf{+0.45}{\tiny$\pm$.03} \\
 \addlinespace[2pt]
 Two contracts, $30\times$, seed 1 & Llama & +0.53{\tiny$\pm$.03} & +0.49{\tiny$\pm$.03} & +0.32{\tiny$\pm$.03} & +0.39{\tiny$\pm$.03} & +0.34{\tiny$\pm$.03} & +0.34{\tiny$\pm$.03} \\
- & Qwen-14B & +0.53{\tiny$\pm$.03} & \textbf{+0.54}{\tiny$\pm$.03} & +0.25{\tiny$\pm$.03} & +0.48{\tiny$\pm$.03} & +0.21{\tiny$\pm$.04} & +0.24{\tiny$\pm$.03} \\
+ & Qwen-14B & +0.53{\tiny$\pm$.03} & \textbf{+0.53}{\tiny$\pm$.03} & +0.25{\tiny$\pm$.03} & +0.48{\tiny$\pm$.03} & +0.21{\tiny$\pm$.04} & +0.24{\tiny$\pm$.03} \\
 \addlinespace[2pt]
 Two contracts, $30\times$, seed 2 & Llama & +0.50{\tiny$\pm$.03} & +0.45{\tiny$\pm$.03} & +0.25{\tiny$\pm$.03} & \textbf{+0.54}{\tiny$\pm$.03} & +0.50{\tiny$\pm$.03} & +0.41{\tiny$\pm$.03} \\
- & Qwen-14B & \textbf{+0.55}{\tiny$\pm$.03} & +0.53{\tiny$\pm$.03} & +0.20{\tiny$\pm$.03} & +0.53{\tiny$\pm$.03} & \textbf{+0.51}{\tiny$\pm$.03} & +0.43{\tiny$\pm$.03} \\
+ & Qwen-14B & \textbf{+0.55}{\tiny$\pm$.03} & \textbf{+0.53}{\tiny$\pm$.03} & +0.20{\tiny$\pm$.03} & +0.53{\tiny$\pm$.03} & \textbf{+0.51}{\tiny$\pm$.03} & +0.43{\tiny$\pm$.03} \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}

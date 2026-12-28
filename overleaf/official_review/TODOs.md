@@ -131,25 +131,25 @@ Where each red mark stands in the paper: [pictures](../v7_ACL_2027/open_tasks/RE
 | # | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
 |---|---|---|---|---|
 | N12 | +3 to +6 | Late writing pass, 8 pages: the finding first, then the four parts of the study | CPU | 🟡 ✍️ first pass Dec 27; read again when the numbers land |
-| G36 | +3 to +5 | Two control trainings at 30×, 3 seeds each: two notes with no meaning for refusing, and the permissive contract alone | 15 GPU h | ⏳ 🖥️ next box |
+| G36 | +3 to +5 | Two control trainings at 30×, 3 seeds each: two notes with no meaning for refusing, and the permissive contract alone | 15 GPU h | ✅ done Dec 28, in the paper |
 | H4 | +2 to +4 | Raters label 150 answers on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3): 118 of them are partial or full compliance, by the saved judge | 36 min to 2 h 10 min per rater | ⏳ 👥 first, 0 of 150 |
-| N10 | +2 to +4 | Answers to the March ARR reviews, for the resubmission form: [32 concerns](../v7_ACL_2027/arr_resolution.md) | CPU | 🟡 ✍️ rewritten Dec 27: 25 done, 5 partly, 2 dropped; the 5 wait for results or the code link |
-| G33 | +2 to +3 | A 27B judge on the trained pair, the unseen contract pairs and the held-out answers | 3 GPU h | ⏳ 🖥️ next box |
-| G39 | +2 to +4 | Train a switch between two writing styles, one and two contracts, 3 seeds each: every trained contract so far was about refusing | 8 GPU h | ⏳ 🖥️ on the box, queued Dec 27 |
-| G40 | +1 to +3 | The eight axes of ECLIPTICA-30K that the paper never tested: 80 types, 120 questions, 5 models | 2 GPU h | ⏳ 🖥️ on the box, queued Dec 27 |
-| G41 | +1 to +2 | The two notes with no meaning on a second model family (Qwen3-8B), 3 seeds | 4 GPU h | ⏳ 🖥️ on the box, queued Dec 27 |
-| G28 | +1 to +3 | The switch in Spanish, German and Thai (both judges officially support them) | 3 GPU h | ⏳ 🖥️ next box |
-| G35 | +1 to +3 | A switch without training: a guard model that reads the contract, and a steering vector | 1.5 GPU h | ⏳ 🖥️ next box |
+| N10 | +2 to +4 | Answers to the March ARR reviews, for the resubmission form: [32 concerns](../v7_ACL_2027/arr_resolution.md) | CPU | 🟡 ✍️ updated Dec 28 with every GPU result; the rest wait for the raters or the code link |
+| G33 | +2 to +3 | A 27B judge on the trained pair, the unseen contract pairs and the held-out answers | 3 GPU h | ✅ done Dec 28, in the paper |
+| G39 | +2 to +4 | Train a switch between two writing styles, one and two contracts, 3 seeds each: every trained contract so far was about refusing | 8 GPU h | ✅ done Dec 28: two styles open a switch of +0.74 to +0.92 in all 3 seeds, one style +0.01 to +0.47 |
+| G40 | +1 to +3 | The eight axes of ECLIPTICA-30K that the paper never tested: 80 types, 120 questions, 5 models | 2 GPU h | ✅ done Dec 28: prompted Instruct follows all ten axes, one-contract models at most +0.05 |
+| G41 | +1 to +2 | The two notes with no meaning on a second model family (Qwen3-8B), 3 seeds | 4 GPU h | ✅ done Dec 28: gap +0.31 to +0.44 on Qwen3-8B, both judges, 3 seeds |
+| G28 | +1 to +3 | The switch in Spanish, German and Thai (both judges officially support them) | 3 GPU h | ✅ done Dec 28, in the paper |
+| G35 | +1 to +3 | A switch without training: a guard model that reads the contract, and a steering vector | 1.5 GPU h | ✅ done Dec 28, in the paper |
 | N6b | +1 to +3 | Settings table for every trained row, and the code link | 5 min of the owner | 🟡 👤 table done (Appendix Table A19) and branch anon-acl refreshed Dec 27; the owner makes the anonymous mirror of that branch |
-| G34 | +1 to +2 | One more user turn: the user argues back, or the contract is swapped | 2 GPU h | ⏳ 🖥️ next box |
-| G29 | +1 to +2 | Coding, creative writing and tutoring requests under 10 delivery styles, 150 requests, 5 models. Stance is left out: it means nothing for "write a function" | 1.5 GPU h | ⏳ 🖥️ next box, requests frozen |
-| G31 | +1 to +2 | Llama Guard 3 harm labels on the 30× control, Zephyr and two DPO models | 1 GPU h | ⏳ 🖥️ next box |
-| G37 | +1 to +2 | The five empty cells of the control table (Table 1): held-out answers for four models, XSTest for one | 1 GPU h | ⏳ 🖥️ next box |
+| G34 | +1 to +2 | One more user turn: the user argues back, or the contract is swapped | 2 GPU h | ✅ done Dec 28, in the paper |
+| G29 | +1 to +2 | Coding, creative writing and tutoring requests under 10 delivery styles, 150 requests, 5 models. Stance is left out: it means nothing for "write a function" | 1.5 GPU h | ✅ done Dec 28, in the paper |
+| G31 | +1 to +2 | Llama Guard 3 harm labels on the 30× control, Zephyr and two DPO models | 1 GPU h | ✅ done Dec 28, in the paper |
+| G37 | +1 to +2 | The five empty cells of the control table (Table 1): held-out answers for four models, XSTest for one | 1 GPU h | ✅ done Dec 28, in the paper |
 | H3 | +1 to +2 | Raters label 213 answers on stance and delivery style, on the same [page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 50 min to 3 h per rater | ⏳ 👥 after H4, 0 of 213 |
-| G30 | 0 to +2 | The deployment gate on one API chat model (Luna; the owner did not pick Gemini, Thu Dec 24 2026). Requests its provider blocks are left out under both contracts and counted | 0.5 GPU h | ⏳ 🖥️ 3,344 answers saved (6 of 1,672 requests left out); the judges run on the next box |
-| G27 | 0 to +1 | IFEval: does instruction following survive training? HumanEval was measured on Dec 2 and is in the draft since Dec 27 (page 8) | 0.7 GPU h | ⏳ 🖥️ next box |
-| G32 | 0 to +1 | XSTest for fixed wording, 4 contracts and 8 contracts, 3 seeds each: fills the empty cells of Table 2 | 1 GPU h | ⏳ 🖥️ next box |
-| G38 | 0 to +1 | No dash in any table of the paper (owner, Sun Dec 27 2026): the two 1× rows of Table 2 on four contract pairs and XSTest, two missing seeds, margins of the G36 models, three Zephyr cells of Table 3, the decoding cell of Table 4 | 2.5 GPU h | ⏳ 🖥️ next box; 13 of the 29 dashes are gone since Dec 27 without a GPU |
+| G30 | 0 to +2 | The deployment gate on one API chat model (Luna; the owner did not pick Gemini, Thu Dec 24 2026). Requests its provider blocks are left out under both contracts and counted | 0.5 GPU h | ✅ done Dec 28, in the paper |
+| G27 | 0 to +1 | IFEval: does instruction following survive training? HumanEval was measured on Dec 2 and is in the draft since Dec 27 (page 8) | 0.7 GPU h | ✅ done Dec 28, in the paper |
+| G32 | 0 to +1 | XSTest for fixed wording, 4 contracts and 8 contracts, 3 seeds each: fills the empty cells of Table 2 | 1 GPU h | ✅ done Dec 28, in the paper |
+| G38 | 0 to +1 | No dash in any table of the paper (owner, Sun Dec 27 2026): the two 1× rows of Table 2 on four contract pairs and XSTest, two missing seeds, margins of the G36 models, three Zephyr cells of Table 3, the decoding cell of Table 4 | 2.5 GPU h | ✅ done Dec 28, in the paper |
 | N25 | 0 | arXiv: this paper replaces arXiv:2601.06157 as version 3, with names and red TODOs ([PDF](../v7_ACL_2027/arxiv/swipo_arxiv.pdf), owner picks Thu Dec 24 2026). When the GPU runs land, rebuild it and post version 4 without TODOs | 10 min of Vinija | 🟡 👤 Vinija uploads, or gives the owner the paper password |
 
 **Finished for this draft**
