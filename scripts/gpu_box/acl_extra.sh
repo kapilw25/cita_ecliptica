@@ -19,8 +19,8 @@ train() {  # train <data dir> <out> <chain> [extra flags]: DPO (lambda 0) on the
     [ -f "$2/lora_model_CITA_Instruct/adapter_model.safetensors" ] && { stamp "$2 exists"; exit 0; }
     local shape=(--per-device-batch 1 --grad-accum 8) start=llama                 # as in every earlier run: the trainer clips after every pass, so 4 x 2 would be another update
     [ "$step" = train_q3 ] && start=qwen3
-    # Same passes, same numbers, less work (Mon Dec 28 2026): activations stay in memory, and the frozen start model scores each pair once for all seeds.
-    if [ -f logs/train_fast.ok ] || [ "$step" = batch_check ]; then shape+=(--no-grad-ckpt --ref-cache "outputs/tmp_merged_ref_cache/$start.json"); fi
+    # Same passes, same numbers, less work (Mon Dec 28 2026): activations stay in memory, no fp32 copy of the model at load, and the frozen start model scores each pair once for all seeds.
+    if [ -f logs/train_fast.ok ] || [ "$step" = batch_check ]; then shape+=(--no-grad-ckpt --lean-load --ref-cache "outputs/tmp_merged_ref_cache/$start.json"); fi
     "$PY" -u src/train/cita.py --mode full --use-instruction true --seed "$seed" --attn-implementation sdpa --no-push --no-mid-eval --lambda-kl 0 \
         --learning-rate "$LR" --base_model "$3" --data-dir "outputs/training_data/g1_contracts/$1" --output-dir "$2" "${shape[@]}" "${@:4}"
 }

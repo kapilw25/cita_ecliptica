@@ -155,7 +155,8 @@ def setup_lora(
     lora_alpha: int = 16,
     use_gradient_checkpointing: bool = True,
     lora_dropout: float = 0.0,
-    target_modules: Optional[List[str]] = None
+    target_modules: Optional[List[str]] = None,
+    lean_load: bool = False
 ):
     """
     Apply LoRA adapters to model for efficient fine-tuning
@@ -167,6 +168,7 @@ def setup_lora(
         use_gradient_checkpointing: Enable gradient checkpointing (default: True)
         lora_dropout: LoRA dropout rate (default: 0.0)
         target_modules: List of modules to apply LoRA to (default: all attention + MLP)
+        lean_load: Freeze the base model without the detour through fp32 (same weights, half the memory at load)
 
     Returns:
         Model with LoRA adapters applied
@@ -191,10 +193,16 @@ def setup_lora(
     torch.cuda.empty_cache()
 
     # Prepare model for training (enables gradient checkpointing)
-    model = prepare_model_for_kbit_training(
-        model,
-        use_gradient_checkpointing=use_gradient_checkpointing,
-    )
+    if lean_load:  # freeze only: the call below also copies an unquantized model to fp32 (32 GB for 8B), which cita.py turns back into bf16 right after
+        if getattr(model, "quantization_method", None) is not None:
+            raise ValueError("lean_load is for unquantized models")
+        for param in model.parameters():
+            param.requires_grad = False
+    else:
+        model = prepare_model_for_kbit_training(
+            model,
+            use_gradient_checkpointing=use_gradient_checkpointing,
+        )
 
     # Default target modules (Llama architecture)
     if target_modules is None:
