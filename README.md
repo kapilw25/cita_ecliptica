@@ -14,7 +14,7 @@
 | After one style | 1 to 96% | 0 to 47% | 0 to 47% |
 | After two styles | 72 to 96% | 85 to 98% | 74 to 96% |
 
-- 🧪 300 requests, three training runs each, two AI judges: lowest to highest.
+- 🧪 300 requests, three runs per trained style row, two AI judges: lowest to highest.
 - 🎛️ **Switch** = share in the asked style minus share when asked for the other.
 - 📐 95% intervals are in `scores.json`.
 
