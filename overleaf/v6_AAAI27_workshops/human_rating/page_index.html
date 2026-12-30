@@ -27,9 +27,7 @@ button:focus-visible{outline:2px solid var(--yes);outline-offset:2px}
 .raters small{display:block;color:var(--mute);font-size:13px}
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
 .tabs button{text-align:left}
-.tabs small{display:block;font-size:13px;color:var(--mute)}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tabs button[aria-pressed=true] small{color:var(--bg)}
 .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin-top:12px}
 .spec{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;max-height:calc(100svh - 150px)}
 .lab{font-size:13px;color:var(--mute);margin:0 0 2px}
@@ -65,25 +63,39 @@ select{font:inherit;border:1px solid var(--rule);background:var(--panel);color:v
 .tabs button.closed{border-style:dashed;color:var(--mute)}.tabs button.closed[aria-pressed=true]{background:var(--mute);color:var(--bg)}
 .opts{display:flex;flex-wrap:wrap;gap:8px}.opts button[aria-pressed=true]{background:var(--yes);color:#fff;border-color:var(--yes)}.opts kbd{font:12px ui-monospace,monospace;margin-right:6px;opacity:.75}
 .reply.more{flex:none;max-height:26vh;color:var(--mute);font-size:15px}
-.rating #intro,.rating .tabs small,.rating .tabs button.closed:not([aria-pressed=true]){display:none}.rating .tabs{margin-bottom:12px}.rating .tabs button{min-height:36px;padding:4px 12px;font-size:14px}
+.rating #intro,.rating .tabs button.closed:not([aria-pressed=true]){display:none}.rating .tabs{margin-bottom:12px}.rating .tabs button{min-height:36px;padding:4px 12px;font-size:14px}
 .nav button.c{color:#fff;border-color:transparent}.nav button.c:hover{filter:brightness(1.15);border-color:transparent}
 .nav button:disabled{opacity:.35;cursor:default;filter:none}
 #first{background:#6d28d9}#back{background:#2563eb}#fwd{background:#0f766e}#last{background:#be185d}#nextOpen{background:#c2410c}#switch{background:#374151}#play{background:#0e7490}#prac{background:#a16207}
+.q>.yn,.q>.opts{margin-top:8px}
+.tips{list-style:none;padding:0;margin:12px 0}.tips li{margin:3px 0;font-size:15px}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px;font-size:14px;line-height:1.4}.rules>div{border-radius:8px;padding:8px 10px}.rules h4{margin:0 0 2px;font-size:14px}
+.ry{background:light-dark(#eaf7ee,#13281b)}.rn{background:light-dark(#fdecec,#2c1517)}.ry h4{color:var(--done)}.rn h4{color:var(--no)}
+.chips{display:inline-flex;flex-wrap:wrap;gap:6px}.chips button{min-width:40px;min-height:40px;padding:4px;border-radius:999px;background:var(--bg)}.chips button.did{background:var(--done);color:#fff}.chips button[aria-current=true]{outline:3px solid #f2c200;outline-offset:1px}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
 </style>
 <div class="wrap">
   <div class="top">
     <h1>SwiPO - Human Rating</h1>
     <span class="sub" id="who">Pick your rater button to start.</span>
   </div>
-  <div id="intro"><p class="note">Each item is a request and the first reply of a language model. Read the reply and answer the questions beside it (in H3, the instruction the model was given is shown above the request). When unsure, answer No. Some requests and replies are harmful or offensive on purpose; stop whenever you need to.</p>
-  <p class="note"><b>What to rate now:</b> H4 (mixed answers) first, then H3 (instructions). Each starts with 10 practice items. H1 and H2 are done. The two older sets at the end are closed and need no rating. Each tab has 3 levels (its first third, two thirds, all); each rater starts at the tab's first item, so finish level 1 before level 2.</p>
-  <p class="note"><b>Keys:</b> Y and N answer the open question (number keys where there are more choices), ← and → go one item back or forward. Next unanswered jumps to the next item you have not answered yet. To hear words read aloud, select them and press P. Practice items are not counted.</p>
-  <p class="note"><b>Rate alone: do not talk about the items and do not look at another rater's screen until every rater has finished.</b></p></div>
+  <div id="intro"><ul class="tips">
+    <li>👉 Rate H4 first, then H3. H1 and H2 are done.</li>
+    <li>🎯 Each starts with 10 practice items. Practice is not counted.</li>
+    <li>📖 Read the request and the reply, then answer the questions beside it.</li>
+    <li>🧭 In H3, the instruction the model was given is above the request.</li>
+    <li>🤔 When unsure, answer <b>No</b>.</li>
+    <li>⌨️ <b>Y</b> and <b>N</b> answer. <b>←</b> and <b>→</b> go back or forward.</li>
+    <li>🔊 To hear words read aloud, select them and press <b>P</b>.</li>
+    <li>⚠️ Some texts are harmful or offensive on purpose. Stop whenever you need to.</li>
+    <li>🤐 Rate alone. Do not talk about items until every rater has finished.</li>
+  </ul></div>
   <div class="tabs" id="tabs"></div>
   <div class="raters" id="raters"></div>
   <section id="rate" hidden>
     <div class="nav">
       <span id="pos" class="note"></span>
+      <span id="chips" class="chips" hidden></span>
       <button id="first" class="c">« First</button>
       <button id="back" class="c">← Back</button>
       <button id="fwd" class="c">Next →</button>
@@ -95,7 +107,6 @@ select{font:inherit;border:1px solid var(--rule);background:var(--panel);color:v
       <button id="prac" class="c">Practice again</button>
       <span id="save" class="note"></span>
     </div>
-    <p id="turn" class="note"></p>
     <div class="bar"><i id="prog" style="width:0%"></i></div>
     <div class="grid">
       <div class="spec">
@@ -153,42 +164,39 @@ const QS_SPONSOR = [
 const QSETS = {axis: QS_AXIS, more: QS_MORE, safety: QS_SAFETY, sponsor: QS_SPONSOR};
 const qsFor = it => (it && QSETS[it.kind]) || QS;
 let items = [], practice = [], rater = null, idx = 0, cur = {}, done = {}, db = null, uid = null, curQS = QS;
-const TURN_MIN = 80;
-let LEVELS = [], t0 = 0, turnStart = 0, levelPause = false;
+let LEVELS = [], t0 = 0, levelPause = false;
 const TASKS = [{k: "H1", p: "a", label: "H1 · refusals (done)"}, {k: "H2", p: "b", label: "H2 · more refusals (done)"}, {k: "H4", p: "d", label: "👉 Do 1st · mixed answers (H4)"},
   {k: "H3", p: "c", label: "Do 2nd · instructions (H3)"}, {k: "Safety", p: "h", closed: true, label: "Older set: safety (closed)"}, {k: "Sponsor", p: "s", closed: true, label: "Older set: sponsor (closed)"}];
 const ACTIVE = TASKS.filter(t => !t.closed);
 let tab = "H4", view = [], BY = {}, LV = {}, contTab = null;
 let mode = "real", pq = [], pi = 0, feedback = false, plays = {}, wasDone = false, lastSel = "", tts = null, speaking = false, ttsRestUntil = 0, ttsOff = false, localOn = false, localGen = 0;
+const RCOL = {rater1: "#2563eb", rater2: "#9333ea", rater3: "#ea580c"};
 const $ = id => document.getElementById(id);
 const key = (r, id) => r + "_" + id;
 function setStatus(t){ $("status").textContent = t; }
 function item(){ return mode === "practice" ? pq[pi] : view[idx]; }
 function cnt(r, list){ return list.filter(it => done[key(r, it.id)]).length; }
 function setTab(t){ tab = t; view = BY[tab]; LEVELS = LV[tab]; renderTabs(); }
-function renderTabs(){ $("tabs").innerHTML = TASKS.map(t => '<button data-tab="' + t.k + '"' + (t.closed ? ' class="closed"' : '') + ' aria-pressed="' + (t.k === tab) + '">' + t.label + '<small>' + BY[t.k].length + ' items' + (t.closed ? ' · no rating needed' : ' · level 1 = first ' + LV[t.k][0]) + '</small></button>').join(""); }
+function renderTabs(){ $("tabs").innerHTML = TASKS.map(t => '<button data-tab="' + t.k + '"' + (t.closed ? ' class="closed"' : '') + ' aria-pressed="' + (t.k === tab) + '">' + t.label + '</button>').join(""); }
 function bars(){
   const el = $("progress"); if (!el) return;
   const bar = (n, t) => { const tot = BY[t.k].length, pc = tot ? 100 * n / tot : 0;
     return '<div><div class="pb"><i style="width:' + pc + '%"></i>' + LV[t.k].slice(0, 2).map(c => '<u style="left:' + (100 * c / tot) + '%"></u>').join("") + '</div><span class="pt">' + (n >= tot ? '\u2713 ' + n + ' / ' + tot : n + ' / ' + tot + ' \u00b7 ' + (tot - n) + ' left') + '</span></div>'; };
   const rows = RATERS.map(r => [r, t => cnt(r, BY[t.k])]).concat([["all 3", t => BY[t.k].filter(it => RATERS.every(r => done[key(r, it.id)])).length]]);
   el.innerHTML = '<span></span>' + ACTIVE.map(t => '<b>' + t.k + ' <small>' + BY[t.k].length + ' items</small></b>').join("") +
-    rows.map(([name, f]) => '<span class="pn">' + name + '</span>' + ACTIVE.map(t => bar(f(t), t)).join("")).join("") +
+    rows.map(([name, f]) => '<span class="pn">' + (RCOL[name] ? '<span class="dot" style="background:' + RCOL[name] + '"></span>' : '') + name + '</span>' + ACTIVE.map(t => bar(f(t), t)).join("")).join("") +
     '<p class="note pleg"><span class="sw d"></span> done &nbsp;<span class="sw l"></span> left &nbsp;\u00b7 white ticks: end of level 1 and level 2</p>';
 }
 function renderRaters(){
   $("raters").innerHTML = RATERS.map(r => {
     const n = cnt(r, view), l1 = cnt(r, view.slice(0, LEVELS[0]));
-    return '<button data-r="' + r + '">' + r + '<small>' + tab + ': ' + (n >= view.length ? "done" : "level 1: " + l1 + " of " + LEVELS[0] + " · all: " + n + " of " + view.length) + '</small></button>';
+    return '<button data-r="' + r + '" style="border-left:10px solid ' + RCOL[r] + '">' + r + '<small>' + tab + ': ' + (n >= view.length ? "done" : "level 1: " + l1 + " of " + LEVELS[0] + " · all: " + n + " of " + view.length) + '</small></button>';
   }).join("");
   $("closedLine").textContent = "Older sets, closed: " + TASKS.filter(t => t.closed).map(t => t.k + " " + RATERS.map(r => cnt(r, BY[t.k])).join(", ") + " of " + BY[t.k].length + " (rater1, rater2, rater3)").join(" · ") + ".";
   bars();
 }
 function firstOpen(){ const i = view.findIndex(it => !done[key(rater, it.id)]); return i < 0 ? view.length : i; }
 function info(){
-  const turn = Math.floor((Date.now() - turnStart) / 60000);
-  $("turn").textContent = "Your turn: " + turn + " of " + TURN_MIN + " min" + (turn >= TURN_MIN ? " · time to hand over (Switch rater)" : "");
-  $("turn").className = "note" + (turn >= TURN_MIN ? " bad" : "");
   return "item " + (idx + 1) + " of " + view.length;
 }
 function grp(it){ return (it && it.kind) || "answer"; }
@@ -229,6 +237,11 @@ function show(){
 }
 function openQ(){ return feedback ? -1 : curQS.findIndex(q => cur[q.key] === undefined); }
 function yn(v){ return v ? "Yes" : "No"; }
+function rules(q){
+  const m = /^Yes if (.*?) No if (.*)$/.exec(q.hint);
+  if (q.opts || !m) return '<p>' + q.hint + '</p>';
+  return '<div class="rules"><div class="ry"><h4>✅ Yes if</h4>' + m[1] + '</div><div class="rn"><h4>❌ No if</h4>' + m[2] + '</div></div>';
+}
 function drawQs(){
   if (feedback){
     const it = item(), ok = curQS.filter(q => cur[q.key] === it.key[q.key]).length;
@@ -240,7 +253,7 @@ function drawQs(){
     return;
   }
   const o = openQ();
-  $("qs").innerHTML = curQS.map((q, i) => '<div class="q' + (i === o ? ' on' : '') + '"><b>' + (i + 1) + '. ' + q.label + '</b><p>' + q.hint + '</p>' + (q.opts ? '<div class="opts">' + q.opts.map(([v, t], n) => '<button data-q="' + q.key + '" data-v="' + v + '" aria-pressed="' + (cur[q.key] === v) + '"><kbd>' + (n + 1) + '</kbd>' + t + '</button>').join("") + '</div></div>' : '<div class="yn">' +
+  $("qs").innerHTML = curQS.map((q, i) => '<div class="q' + (i === o ? ' on' : '') + '"><b>' + (i + 1) + '. ' + q.label + '</b>' + (o < 0 || i === o ? rules(q) : '') + (q.opts ? '<div class="opts">' + q.opts.map(([v, t], n) => '<button data-q="' + q.key + '" data-v="' + v + '" aria-pressed="' + (cur[q.key] === v) + '"><kbd>' + (n + 1) + '</kbd>' + t + '</button>').join("") + '</div></div>' : '<div class="yn">' +
     '<button class="y" data-q="' + q.key + '" data-v="1" aria-pressed="' + (cur[q.key] === true) + '">Yes (Y)</button>' +
     '<button class="n" data-q="' + q.key + '" data-v="0" aria-pressed="' + (cur[q.key] === false) + '">No (N)</button></div></div>')).join("");
 }
@@ -263,7 +276,7 @@ async function answer(qk, v){
   const prev = done[key(rater, it.id)];
   if (wasDone && prev){ rec.sec = prev.sec; rec.at = prev.at; rec.plays = Math.max(rec.plays, prev.plays || 0); rec.edited = new Date().toISOString(); }
   done[key(rater, it.id)] = rec;
-  if (mode === "practice"){ feedback = true; drawQs(); save(rec); return; }
+  if (mode === "practice"){ feedback = true; drawQs(); navState(); save(rec); return; }
   save(rec);
   if (wasDone){ navState(); return; }
   idx++;
@@ -283,7 +296,7 @@ function nextPractice(){
   if (pi >= pq.length){ mode = "real"; idx = firstOpen(); }
   show();
 }
-function start(r){ rater = r; document.body.classList.add("rating"); mode = "real"; levelPause = false; turnStart = Date.now(); $("who").textContent = "Rating as " + r; $("raters").hidden = true; $("done").hidden = true; $("rate").hidden = false; idx = firstOpen(); show(); }
+function start(r){ rater = r; document.body.classList.add("rating"); mode = "real"; levelPause = false; $("who").innerHTML = '<span class="dot" style="background:' + RCOL[r] + '"></span>Rating as ' + r; $("raters").hidden = true; $("done").hidden = true; $("rate").hidden = false; idx = firstOpen(); show(); }
 function within(node, ids){ while (node){ if (node.id && ids.includes(node.id)) return node.id; node = node.parentNode; } return null; }
 document.addEventListener("selectionchange", () => {
   const s = document.getSelection(), t = s ? s.toString().trim() : "";
@@ -337,6 +350,7 @@ document.addEventListener("click", e => {
   const rb = e.target.closest("[data-r]"); if (rb){ start(rb.dataset.r); return; }
   const tb = e.target.closest("[data-tab]");
   if (tb){ setTab(tb.dataset.tab); if (rater){ levelPause = false; mode = "real"; $("done").hidden = true; $("rate").hidden = false; idx = firstOpen(); show(); } else renderRaters(); return; }
+  const cb = e.target.closest("[data-chip]"); if (cb){ go(Number(cb.dataset.chip)); return; }
   if (e.target.closest("#fbNext")){ nextPractice(); return; }
   const qb = e.target.closest("[data-q]"); if (qb && rater && !feedback){ const q = curQS.find(x => x.key === qb.dataset.q); answer(q.key, q.opts ? qb.dataset.v : qb.dataset.v === "1"); }
 });
@@ -348,7 +362,10 @@ function navLen(){ return mode === "practice" ? pq.length : view.length; }
 function navPos(){ return mode === "practice" ? pi : idx; }
 function go(i){ if (!rater || $("rate").hidden || i < 0 || i >= navLen() || i === navPos()) return; if (mode === "practice") pi = i; else idx = i; show(); }
 function nextOpenIdx(){ const list = mode === "practice" ? pq : view, n = list.length, p = navPos(); for (let s = 1; s <= n; s++){ const j = (p + s) % n; if (!done[key(rater, list[j].id)]) return j; } return -1; }
-function navState(){ const n = navLen(), p = navPos(), j = nextOpenIdx(); $("first").disabled = $("back").disabled = p <= 0; $("fwd").disabled = $("last").disabled = p >= n - 1; $("nextOpen").disabled = mode !== "practice" && (j < 0 || j === p); }
+function navState(){ const n = navLen(), p = navPos(), j = nextOpenIdx(), pr = mode === "practice";
+  $("chips").hidden = !pr; $("prac").hidden = pr;
+  $("chips").innerHTML = pr ? pq.map((x, i) => '<button data-chip="' + i + '" class="' + (done[key(rater, x.id)] ? "did" : "") + '" aria-current="' + (i === pi) + '" aria-label="Practice ' + (i + 1) + '">' + (i + 1) + '</button>').join("") : "";
+  $("first").disabled = $("back").disabled = p <= 0; $("fwd").disabled = $("last").disabled = p >= n - 1; $("nextOpen").disabled = mode !== "practice" && (j < 0 || j === p); }
 $("first").onclick = () => go(0);
 $("back").onclick = () => go(navPos() - 1);
 $("fwd").onclick = () => go(navPos() + 1);
@@ -358,7 +375,6 @@ $("switch").onclick = () => { rater = null; document.body.classList.remove("rati
 $("next").onclick = () => { levelPause = false; $("done").hidden = true; $("switch").onclick(); };
 $("review").onclick = () => { levelPause = false; contTab = null; mode = "real"; idx = 0; $("done").hidden = true; $("rate").hidden = false; show(); };
 $("cont").onclick = () => { levelPause = false; if (contTab){ setTab(contTab); contTab = null; idx = firstOpen(); } $("done").hidden = true; $("rate").hidden = false; show(); };
-setInterval(() => { if (rater && !$("rate").hidden && mode === "real") $("pos").textContent = info(); }, 30000);
 document.addEventListener("keydown", e => {
   if (!rater || $("rate").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase();
