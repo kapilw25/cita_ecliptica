@@ -1,8 +1,10 @@
 # 🔴 Where every open task stands in the ACL paper
 
-**Update, Mon Dec 28 2026:** ✅ every GPU task below is done and in the [current paper](../draft/0_main.pdf). Still open: 👥 H4, 👥 H3 and 🔗 N6b. The pictures show the draft of Sun Dec 27.
-
-Written by [make_open_tasks.py](make_open_tasks.py) from [this version of the paper](https://github.com/kapilw25/cita_ecliptica/blob/d1cd7372/overleaf/v7_ACL_2027/draft/0_main.pdf). Red boxes mark the red **TODO** and **n/a**. The line numbers are the grey ones in the paper's margin.
+- ✅ Every GPU task and H4 are in the [current paper](../draft/0_main.pdf)
+- 🔴 Open: H3 and N6b
+- 🖼️ Pictures show [this draft](https://github.com/kapilw25/cita_ecliptica/blob/d1cd7372/overleaf/v7_ACL_2027/draft/0_main.pdf) of Sun Dec 27
+- 🟥 Red boxes mark each red **TODO** and **n/a**
+- 🔢 Line numbers are the grey ones in the margin
 
 | 🔢 | ❓ Question | 👷 Who | 📍 Where in the paper | 🖼️ Picture |
 |---|---|---|---|---|

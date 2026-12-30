@@ -14,10 +14,10 @@
 | # | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
 |---|---|---|---|---|
 | N12 | +3 to +6 | Late writing pass, 8 pages | 1 h | 🟡 ✍️ one last read |
-| H4 | +2 to +4 | Raters label 150 answers on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 36 min to 2 h each | ⏳ 👥 first, 0 of 150 |
-| N10 | +2 to +4 | Answers to the March reviews: [32 concerns](../v7_ACL_2027/arr_resolution.md) | CPU | 🟡 ✍️ waits for raters and code link |
+| H4 | +2 to +4 | Raters label 150 answers on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 36 min to 2 h each | 🟢 all 3 raters done, in the paper |
+| N10 | +2 to +4 | Answers to the March reviews: [32 concerns](../v7_ACL_2027/arr_resolution.md) | CPU | 🟡 ✍️ waits for H3 and code link |
 | N6b | +1 to +3 | Anonymous code link, branch anon-acl | 5 min | 🟡 👤 you make the mirror |
-| H3 | +1 to +2 | Raters label 213 answers, same [page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 50 min to 3 h each | ⏳ 👥 after H4, 0 of 213 |
+| H3 | +1 to +2 | Raters label 213 answers, same [page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 50 min to 3 h each | ⏳ 👥 next, 0 of 213 |
 | N25 | 0 | arXiv version 3 upload | 10 min | 🟡 👤 Vinija uploads |
 
 - 📈 **pp** = my guess of extra acceptance chance; guesses overlap, never add them.
