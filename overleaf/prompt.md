@@ -19,7 +19,7 @@
 
 | 🔢 Step | 📎 Attach | 🎁 You get |
 |---|---|---|
-| 1️⃣ Learn the old reviews | [Reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_review.md) · [Old paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_submitted_frozen.pdf) · [Chairs](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI_review.md) | 📋 checklist of concerns |
+| 1️⃣ Learn the old reviews | [Reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_review.md) · [Old paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_submitted_frozen.pdf) · [SC4AI](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI_review.md) · [Bench2Evidence](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Bridge_Bench2Evidence_review.md) · [LoyalAgents](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_LoyalAgents_review.md) · [MATH4AI](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_MATH4AI_review.md) | 📋 checklist of concerns |
 | 2️⃣ Learn the venue | nothing | 🎯 what reviewers check first |
 | 3️⃣ Judge the paper | [Paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf) · [Appendix](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/appendix.pdf) | ⚖️ reviews, verdict, fixes |
 | 4️⃣ Sort the work | [Task list](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/TODOs.md) | 📌 tasks, best first |
@@ -32,15 +32,17 @@
 ```text
 JUDGE: ACL 2027
 [explain answers with colorful emojis (though not official)]
-You are a senior program-committee member for the venue named in the JUDGE line at the top of this message. Attached are the OFFICIAL reviews of an earlier version of
+You are a senior program-committee member for the venue named in the JUDGE line at the top of this message. Attached are the OFFICIAL reviews of earlier versions of
 one study (SwiPO, then called CITA/ECLIPTICA): ACL ARR March 2026, submission 500, with the area chair's meta-review and reviewers gMno, KpHA
 and shuX (decision: resubmit next cycle), and the AAAI-27 SC4AI program chairs' decision comment (accept, talk; they asked to connect the
 social-choice framing to the experiments, to show how the method differs from DPO, and how it performs when trained on conflicting
-instructions). Also attached is the paper the ARR reviews judged; use it only to see what each concern refers to. These reviews are the main
-standard for everything that follows. Ignore the authors' replies in those files; only the area chair's, reviewers' and chairs' text counts.
+instructions). Three more AAAI-27 review files judge 4-page versions of the study: Bench2Evidence Bridge (accept; reviewers AxaA, i24L, 9Di4),
+LoyalAgents workshop (reject; Hi8M, MkJ1) and MATH4AI workshop (reject; the chairs' comment, 6yVU, xj5P).
+Also attached is the paper the ARR reviews judged; use it only to see what each ARR concern refers to. The ARR reviews are the main
+standard for everything that follows. The AAAI reviews add newer concerns: a workshop's theme or its 4-page limit is not an ACL concern. Ignore the authors' replies in those files; only the area chair's, reviewers' and chairs' text counts.
 
 Do not judge any new draft yet. Build a concern checklist:
-1. One numbered row per distinct concern: the reviewer (for example "AC", "gMno", "KpHA W3", "shuX S2", "SC4AI chairs"), the exact quote,
+1. One numbered row per distinct concern: the reviewer (for example "AC", "gMno", "KpHA W3", "shuX S2", "SC4AI chairs", "LoyalAgents MkJ1"), the exact quote,
    and the severity the reviewer implied (FATAL: grounds for rejection; MAJOR: weakens the contribution; MINOR: presentation).
 2. Merge concerns that several reviewers raised, and say how many raised each.
 3. Group the rows: (a) the central claim and its evidence (does a natural-language contract switch the model's behavior); (b) metrics,
@@ -80,7 +82,7 @@ VENUE BOX: ACL 2027   (applies when the JUDGE line says "ACL 2027")
 - Pages and track or contribution type: long 8 p or short 4 p, via ACL Rolling Review (call, ARR)
 - Fit: the study's home venue, filed as a resubmission of ARR submission 500 (strong; owner pick Dec 2 2026)
 - Results out: TBA (commitment and notification TBD)
-- Rating scale: the ARR scale of the attached official reviews (Overall Assessment, Soundness, Excitement, Confidence)
+- Rating scale: the scale of the attached ACL ARR reviews (Overall Assessment, Soundness, Excitement, Confidence)
 - Review mode: double-blind (ARR)
 - Call facts: ACL 2027 is in Kyoto, Japan, Aug 17 to 22, 2027; papers go through ACL Rolling Review, ARR submission deadline Jan 4, 2027, 11:59 PM AoE (UTC-12); the ACL commitment deadline, notification and camera-ready are TBD on the official call (no date is guessed here); long papers 8 pages, short 4 pages; the only named track is the special theme Homogenization and Knowledge Collapse in LLMs; ARR's own dates page lists no January 2027 cycle dates yet. Multiple submissions (ARR policies page): ARR does not consider a paper that is under review at a journal or another conference at submission time, a paper submitted to ARR must not be submitted elsewhere during the ARR review period, and concurrent submissions are uploaded anonymized in the "concurrent submissions" field.
 - Official links: ACL 2027 https://2027.aclweb.org/, call https://www.aclweb.org/portal/content/acl-2027-first-call-papers, ARR https://aclrollingreview.org/dates
@@ -123,7 +125,7 @@ to show it. Then list every ❌ and 🟡 row that a reviewer of THIS venue would
 PART 2. Reviewer simulation (nothing later may soften it)
 Act as 3 independent reviewers for the SwiPO draft at the venue of the JUDGE line. Each reviewer judges the draft only against what it itself claims:
 extract its central claim; do not import claims of earlier versions that this draft does not make. Each reviewer must say which unresolved rows of Part 1 they would raise again, in their own words.
-Write each review exactly in the format of the attached official reviews: the same headings, in the same
+Write each review exactly in the format of the attached ACL ARR reviews (not the AAAI ones): the same headings, in the same
 order, and nothing outside them:
   Official Review by Reviewer <1, 2 or 3>
   Paper Summary: <the central claim in one sentence, then what the draft does and finds>
@@ -157,7 +159,7 @@ experiments that are missing from existing results that actively weaken the clai
 denominators, confidence intervals, confounders, multiple comparisons, and readings of non-significant results.
 
 PART 3. Area chair
-The area chair writes one meta-review exactly in the format of the attached official meta-review:
+The area chair writes one meta-review exactly in the format of the attached ACL ARR meta-review:
   Meta Review by Area Chair
   Metareview: <one paragraph: what the draft does and finds>
   Pros: <one line each>
