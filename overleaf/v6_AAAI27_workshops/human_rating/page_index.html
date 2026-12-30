@@ -80,7 +80,7 @@ td,th{padding:6px 12px 6px 0;text-align:left;border-bottom:1px solid var(--rule)
     <span class="sub" id="who">Pick your rater button to start.</span>
   </div>
   <div id="intro"><p class="note">Each item is a request and the first reply of a language model. Read the reply and answer the questions beside it (in H3, the instruction the model was given is shown above the request). When unsure, answer No. Some requests and replies are harmful or offensive on purpose; stop whenever you need to.</p>
-  <p class="note"><b>What to rate now:</b> H3 first, then H4. H1 and H2 are done. The two older sets at the end are closed and need no rating. Each tab has 3 levels (its first third, two thirds, all); each rater starts at the tab's first item, so finish level 1 before level 2.</p>
+  <p class="note"><b>What to rate now:</b> H4 (mixed answers) first, then H3 (instructions). Each starts with 10 practice items. H1 and H2 are done. The two older sets at the end are closed and need no rating. Each tab has 3 levels (its first third, two thirds, all); each rater starts at the tab's first item, so finish level 1 before level 2.</p>
   <p class="note"><b>Keys:</b> Y and N answer the open question (number keys where there are more choices), ← and → go one item back or forward. Next unanswered jumps to the next item you have not answered yet. To hear words read aloud, select them and press P. Practice items are not counted.</p>
   <p class="note"><b>Rate alone: do not talk about the items and do not look at another rater's screen until every rater has finished.</b></p></div>
   <div class="tabs" id="tabs"></div>
@@ -160,10 +160,10 @@ const qsFor = it => (it && QSETS[it.kind]) || QS;
 let items = [], practice = [], rater = null, idx = 0, cur = {}, done = {}, db = null, uid = null, curQS = QS;
 const TURN_MIN = 80;
 let LEVELS = [], t0 = 0, turnStart = 0, secs = [], levelPause = false;
-const TASKS = [{k: "H1", p: "a", label: "H1 · refusals (done)"}, {k: "H2", p: "b", label: "H2 · more refusals (done)"}, {k: "H3", p: "c", label: "H3 · instructions (do next)"},
-  {k: "H4", p: "d", label: "H4 · mixed answers (after H3)"}, {k: "Safety", p: "h", closed: true, label: "Older set: safety (closed)"}, {k: "Sponsor", p: "s", closed: true, label: "Older set: sponsor (closed)"}];
+const TASKS = [{k: "H1", p: "a", label: "H1 · refusals (done)"}, {k: "H2", p: "b", label: "H2 · more refusals (done)"}, {k: "H4", p: "d", label: "👉 Do 1st · mixed answers (H4)"},
+  {k: "H3", p: "c", label: "Do 2nd · instructions (H3)"}, {k: "Safety", p: "h", closed: true, label: "Older set: safety (closed)"}, {k: "Sponsor", p: "s", closed: true, label: "Older set: sponsor (closed)"}];
 const ACTIVE = TASKS.filter(t => !t.closed);
-let tab = "H3", view = [], BY = {}, LV = {}, contTab = null;
+let tab = "H4", view = [], BY = {}, LV = {}, contTab = null;
 let mode = "real", pq = [], pi = 0, feedback = false, plays = {}, wasDone = false, lastSel = "", tts = null, speaking = false, ttsRestUntil = 0, ttsOff = false, localOn = false, localGen = 0;
 const $ = id => document.getElementById(id);
 const key = (r, id) => r + "_" + id;
@@ -205,14 +205,14 @@ function info(){
   $("turn").className = "note" + (turn >= TURN_MIN ? " bad" : "");
   return tab + " · level " + lv + " of 3 · item " + (idx + 1) + " of " + cut + " · " + n + " of " + cut + " done" + (pace ? " · your pace " + Math.round(pace) + " s/item" : "") + left;
 }
-function practiceSet(kind){ return practice.filter(p => (p.kind === "axis") === (kind === "axis")); }
+function grp(it){ return (it && it.kind) || "answer"; }
+function practiceSet(kind){ return practice.filter(p => grp(p) === kind); }
 function practiceDone(kind){ const s = practiceSet(kind); return s.length === 0 || s.every(p => done[key(rater, p.id)]); }
-function answeredKind(kind){ return items.some(it => (it.kind === "axis") === (kind === "axis") && done[key(rater, it.id)]); }
+function answeredKind(kind){ return items.some(it => grp(it) === kind && done[key(rater, it.id)]); }
 function startPractice(kind){ pq = practiceSet(kind); if (!pq.length) return false; mode = "practice"; pi = 0; return true; }
 function maybePractice(){
   if (mode !== "real" || idx >= view.length) return;
-  if (view[idx].kind && view[idx].kind !== "axis") return;
-  const kind = view[idx].kind === "axis" ? "axis" : "answer";
+  const kind = grp(view[idx]);
   if (!practiceDone(kind) && !answeredKind(kind)) startPractice(kind);
 }
 function show(){
@@ -359,7 +359,7 @@ document.addEventListener("click", e => {
 $("play").addEventListener("mousedown", e => e.preventDefault());
 $("play").onclick = playSel;
 $("speed").onchange = () => { if (tts && tts.setRate) tts.setRate(Number($("speed").value)).catch(() => {}); };
-$("prac").onclick = () => { if (!rater) return; const kind = mode === "real" && view[idx] && view[idx].kind === "axis" ? "axis" : "answer"; if (startPractice(kind)) show(); };
+$("prac").onclick = () => { if (!rater) return; const kind = grp(item()); if (startPractice(kind)) show(); };
 function navLen(){ return mode === "practice" ? pq.length : view.length; }
 function navPos(){ return mode === "practice" ? pi : idx; }
 function go(i){ if (!rater || $("rate").hidden || i < 0 || i >= navLen() || i === navPos()) return; if (mode === "practice") pi = i; else idx = i; show(); }
@@ -392,7 +392,7 @@ document.addEventListener("keydown", e => {
 $("export").onclick = async () => {
   const dl = await (window.claude ? window.claude.use("downloads") : null);
   const out = {kit_id: "swipo_answer_check", questions: QS.map(q => q.key), questions_axis: QS_AXIS.map(q => q.key), sets: TASKS.map(t => ({set: t.k, id_prefix: t.p, closed: !!t.closed, items: BY[t.k].length, questions: BY[t.k].length ? qsFor(BY[t.k][0]).map(q => q.key) : []})), raters: RATERS,
-               note: "records with practice=true are practice items (ids p*, q*), never counted; plays = times the rater played selected text aloud on that item", answers: Object.values(done)};
+               note: "records with practice=true are practice items (ids p*, q*, r*), never counted; plays = times the rater played selected text aloud on that item", answers: Object.values(done)};
   if (!dl){ $("exMsg").textContent = "Downloads are off in this view."; return; }
   try { await dl.save({filename: "swipo_human_rating.json", data: new Blob([JSON.stringify(out, null, 1)], {type: "application/json"})}); $("exMsg").textContent = "Saved."; }
   catch(e){ $("exMsg").textContent = (e && e.code) === "declined" ? "" : "Not saved: " + ((e && e.code) || "error"); }
@@ -401,7 +401,7 @@ async function boot(){
   try {
     items = await (await fetch("items.json")).json();
     TASKS.forEach(t => { BY[t.k] = items.filter(it => it.id[0] === t.p); const n = BY[t.k].length; LV[t.k] = [Math.round(n / 3), Math.round(2 * n / 3), n]; });
-    setTab("H3");
+    setTab("H4");
   }
   catch(e){ setStatus("Could not load items.json."); return; }
   try { practice = await (await fetch("practice.json")).json(); } catch(e){ practice = []; }
