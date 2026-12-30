@@ -1,6 +1,6 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (171 files: 24 figure files, 147 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Mon Dec 28 2026, 1:23 PM PST.
+Folder: `knowledge-base/` (171 files: 24 figure files, 147 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Wed Dec 30 2026, 8:08 AM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
@@ -102,7 +102,7 @@ Folder: `knowledge-base/` (171 files: 24 figure files, 147 tables, number files 
 - ⚪ [tables/tab_harmswitch.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_harmswitch.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_human.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_human.pdf) · 90 KB · read by no open draft
 - 📝 [tables/tab_human.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_human.tex) · 3 KB · ACL 2027
-- ⚪ [tables/tab_humanmore.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_humanmore.pdf) · 82 KB · read by no open draft
+- ⚪ [tables/tab_humanmore.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_humanmore.pdf) · 83 KB · read by no open draft
 - ⚪ [tables/tab_humanmore.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_humanmore.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_instruments.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_instruments.pdf) · 89 KB · read by no open draft
 - 📝 [tables/tab_instruments.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_instruments.tex) · 2 KB · ACL 2027
