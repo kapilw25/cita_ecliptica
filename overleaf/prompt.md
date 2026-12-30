@@ -226,13 +226,13 @@ Output: one file, TODOs_by_<your model: chatgpt, claude or gemini>.md
 
 ## 📬 Earlier submissions
 
-| 📄 Paper | 📅 Sent | 🏁 Result | 🔗 PDF |
-|---|---|---|---|
-| ACL ARR March 2026 | Fri Mar 13 2026 | 🟠 resubmit | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_submitted_frozen.pdf) |
-| SC4AI | Tue Oct 20 2026 | ✅ accepted, talk | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v1_SC4AI/0_main.pdf) |
-| LoyalAgents | Sat Nov 28 2026 | ❌ rejected | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v4_LoyalAgents_4page_astrained/0_main.pdf) |
-| MultiRobust | Sat Nov 28 2026 | ⏳ no answer recorded | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v5_MultiRobust_4page/0_main.pdf) |
-| MATH4AI | Wed Dec 2 2026 | ❌ rejected | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.pdf) |
-| Bench2Evidence (Bridge) | Tue Dec 8 2026 | ✅ accepted | [PDF](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf) |
+| 🏛️ Venue | 📅 Sent | 🏁 Result |
+|---|---|---|
+| [ACL ARR March 2026](https://openreview.net/group?id=aclweb.org/ACL/ARR/2026/March/Authors) | Fri Mar 13 2026 | 🟠 resubmit |
+| [AAAI workshop: SC4AI](https://openreview.net/group?id=AAAI.org/2027/Workshop/SC4AI/Authors) | Tue Oct 20 2026 | ✅ accepted, talk |
+| [AAAI workshop: LoyalAgents](https://openreview.net/group?id=AAAI.org/2027/Workshop/LoyalAgents/Authors) | Sat Nov 28 2026 | ❌ rejected |
+| [AAAI workshop: MultiRobust](https://openreview.net/group?id=AAAI.org/2027/Workshop/MultiRobust/Authors) | Sat Nov 28 2026 | ⏳ no answer recorded |
+| [AAAI workshop: MATH4AI](https://openreview.net/group?id=AAAI.org/2027/Workshop/MATH4AI/Authors) | Wed Dec 2 2026 | ❌ rejected |
+| [AAAI Bridge: Bench2Evidence](https://openreview.net/group?id=AAAI.org/2027/Bridge/Bench2Evidence/Authors) | Tue Dec 8 2026 | ✅ accepted |
 
 - 🗄️ [Full old page](https://github.com/kapilw25/cita_ecliptica/blob/3d7e113c/overleaf/prompt.md) holds the older venue texts and sources.
