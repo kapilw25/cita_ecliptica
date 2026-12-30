@@ -66,7 +66,7 @@ select{font:inherit;border:1px solid var(--rule);background:var(--panel);color:v
 .rating #intro,.rating .tabs button.closed:not([aria-pressed=true]){display:none}.rating .tabs{margin-bottom:12px}.rating .tabs button{min-height:36px;padding:4px 12px;font-size:14px}
 .nav button.c{color:#fff;border-color:transparent}.nav button.c:hover{filter:brightness(1.15);border-color:transparent}
 .nav button:disabled{opacity:.35;cursor:default;filter:none}
-#first{background:#6d28d9}#back{background:#2563eb}#fwd{background:#0f766e}#last{background:#be185d}#nextOpen{background:#c2410c}#switch{background:#374151}#play{background:#0e7490}#prac{background:#a16207}
+#switch{background:#374151}#prac{background:#a16207}
 .q>.yn,.q>.opts{margin-top:8px}
 @media(min-width:761px){.rating h1{font-size:22px}.rating .nav{gap:8px}.rating .nav button,.rating .nav select{min-height:36px;padding:4px 11px;font-size:14px}.rating .qs{gap:8px}.rating .q{padding:9px 14px}}
 .tips{list-style:none;padding:0;margin:12px 0}.tips li{margin:3px 0;font-size:15px}
@@ -86,7 +86,7 @@ select{font:inherit;border:1px solid var(--rule);background:var(--panel);color:v
     <li>📖 Read the request and the reply, then answer the questions beside it.</li>
     <li>🧭 In H3, the instruction the model was given is above the request.</li>
     <li>🤔 When unsure, answer <b>No</b>.</li>
-    <li>⌨️ <b>Y</b> and <b>N</b> answer. <b>←</b> and <b>→</b> go back or forward.</li>
+    <li>⌨️ <b>Y</b> and <b>N</b> answer. <b>←</b> and <b>→</b> go back or forward. The list at the top opens any item.</li>
     <li>🔊 To hear words read aloud, select them and press <b>P</b>.</li>
     <li>⚠️ Some texts are harmful or offensive on purpose. Stop whenever you need to.</li>
     <li>🤐 Rate alone. Do not talk about items until every rater has finished.</li>
@@ -97,14 +97,8 @@ select{font:inherit;border:1px solid var(--rule);background:var(--panel);color:v
     <div class="nav">
       <span id="pos" class="note"></span>
       <span id="chips" class="chips" hidden></span>
-      <button id="first" class="c">« First</button>
-      <button id="back" class="c">← Back</button>
-      <button id="fwd" class="c">Next →</button>
-      <button id="last" class="c">Last »</button>
-      <button id="nextOpen" class="c">Next unanswered</button>
+      <select id="jump" aria-label="Go to item"></select>
       <button id="switch" class="c">Switch rater</button>
-      <button id="play" class="c" hidden>▶ Play selection (P)</button>
-      <select id="speed" hidden aria-label="Reading speed"><option value="0.7">0.7×</option><option value="1">1×</option><option value="1.25">1.25×</option><option value="1.5" selected>1.5×</option></select>
       <button id="prac" class="c">Practice again</button>
       <span id="save" class="note"></span>
     </div>
@@ -310,7 +304,8 @@ function chunks(text){
   if (buf.trim()) out.push(buf);
   return out.map(t => ({text: t.trim()})).filter(l => l.text).slice(0, 100);
 }
-function setPlay(on){ speaking = on; $("play").textContent = on ? "■ Stop" : "▶ Play selection (P)"; }
+const READ_RATE = 1.5;
+function setPlay(on){ speaking = on; }
 function stopLocal(){ localGen++; localOn = false; if (window.speechSynthesis) speechSynthesis.cancel(); }
 function speakLocal(text, rate){
   if (!window.speechSynthesis) return false;
@@ -327,8 +322,8 @@ function playSel(){
   if (speaking){ if (tts) tts.stop().catch(() => {}); stopLocal(); setPlay(false); return; }
   const s = document.getSelection(), now = s ? s.toString().trim() : "";
   const text = now || lastSel;
-  if (!text){ $("save").textContent = "select some text first, then press Play"; return; }
-  const it = item(), k = key(rater, it.id), rate = Number($("speed").value);
+  if (!text){ $("save").textContent = "select some text first, then press P"; return; }
+  const it = item(), k = key(rater, it.id), rate = READ_RATE;
   plays[k] = (plays[k] || 0) + 1;
   const rest = ttsRestUntil - Date.now();
   if (tts && rest <= 0){
@@ -336,8 +331,8 @@ function playSel(){
     tts.speak(chunks(text), {rate: rate}).catch(e => {
       const c = e && e.code;
       if (c === "stopped") return;
-      if (c === "not_granted"){ ttsOff = true; setPlay(false); $("play").hidden = $("speed").hidden = true; return; }
-      if (c === "no_gesture"){ setPlay(false); $("save").textContent = "press Play again"; return; }
+      if (c === "not_granted"){ ttsOff = true; setPlay(false); return; }
+      if (c === "no_gesture"){ setPlay(false); $("save").textContent = "press P again"; return; }
       if (c === "rate_limited" || c === "unavailable") ttsRestUntil = Date.now() + Math.max(60000, (e && e.retryAfterMs) || 300000);
       const mins = Math.max(1, Math.ceil((ttsRestUntil - Date.now()) / 60000));
       if (speakLocal(text, rate)) $("save").textContent = c === "rate_limited" || c === "unavailable" ? "Claude voice is resting (" + c + "), so this browser's voice reads for about " + mins + " min" : "Claude voice failed (" + (c || "error") + "), so this browser's voice reads this one";
@@ -355,23 +350,23 @@ document.addEventListener("click", e => {
   if (e.target.closest("#fbNext")){ nextPractice(); return; }
   const qb = e.target.closest("[data-q]"); if (qb && rater && !feedback){ const q = curQS.find(x => x.key === qb.dataset.q); answer(q.key, q.opts ? qb.dataset.v : qb.dataset.v === "1"); }
 });
-$("play").addEventListener("mousedown", e => e.preventDefault());
-$("play").onclick = playSel;
-$("speed").onchange = () => { if (tts && tts.setRate) tts.setRate(Number($("speed").value)).catch(() => {}); };
 $("prac").onclick = () => { if (!rater) return; const kind = grp(item()); if (startPractice(kind)) show(); };
 function navLen(){ return mode === "practice" ? pq.length : view.length; }
 function navPos(){ return mode === "practice" ? pi : idx; }
 function go(i){ if (!rater || $("rate").hidden || i < 0 || i >= navLen() || i === navPos()) return; if (mode === "practice") pi = i; else idx = i; show(); }
-function nextOpenIdx(){ const list = mode === "practice" ? pq : view, n = list.length, p = navPos(); for (let s = 1; s <= n; s++){ const j = (p + s) % n; if (!done[key(rater, list[j].id)]) return j; } return -1; }
-function navState(){ const n = navLen(), p = navPos(), j = nextOpenIdx(), pr = mode === "practice";
+function navState(){ const pr = mode === "practice";
   $("chips").hidden = !pr; $("prac").hidden = pr;
   $("chips").innerHTML = pr ? pq.map((x, i) => '<button data-chip="' + i + '" class="' + (done[key(rater, x.id)] ? "did" : "") + '" aria-current="' + (i === pi) + '" aria-label="Practice ' + (i + 1) + '">' + (i + 1) + '</button>').join("") : "";
-  $("first").disabled = $("back").disabled = p <= 0; $("fwd").disabled = $("last").disabled = p >= n - 1; $("nextOpen").disabled = mode !== "practice" && (j < 0 || j === p); }
-$("first").onclick = () => go(0);
-$("back").onclick = () => go(navPos() - 1);
-$("fwd").onclick = () => go(navPos() + 1);
-$("last").onclick = () => go(navLen() - 1);
-$("nextOpen").onclick = () => { const j = nextOpenIdx(); if (j >= 0) go(j); else if (mode === "practice"){ mode = "real"; idx = firstOpen(); show(); } };
+  fillJump(pr); }
+function levelOf(i){ return LEVELS.findIndex(c => i < c) + 1; }
+// the list of all items of this tab; hidden in the first practice, shown again when practice is only being repeated
+function fillJump(pr){
+  const j = $("jump"), kind = grp(item());
+  j.hidden = pr && !practiceDone(kind) && !answeredKind(kind);
+  j.innerHTML = (pr ? '<option value="">Go to item</option>' : '') + view.map((it, i) => '<option value="' + i + '">' + (done[key(rater, it.id)] ? "\u2713 " : "\u2003 ") + 'Item ' + (i + 1) + ' \u00b7 level ' + levelOf(i) + '</option>').join("");
+  j.value = pr ? "" : String(idx);
+}
+$("jump").onchange = e => { e.target.blur(); if (!rater || e.target.value === "") return; mode = "real"; idx = Number(e.target.value); show(); };
 $("switch").onclick = () => { rater = null; document.body.classList.remove("rating"); mode = "real"; $("rate").hidden = true; $("raters").hidden = false; $("who").textContent = "Pick your rater button to start."; renderRaters(); };
 $("next").onclick = () => { levelPause = false; $("done").hidden = true; $("switch").onclick(); };
 $("review").onclick = () => { levelPause = false; contTab = null; mode = "real"; idx = 0; $("done").hidden = true; $("rate").hidden = false; show(); };
@@ -387,8 +382,8 @@ document.addEventListener("keydown", e => {
   else if (k === "y" && o >= 0) answer(curQS[o].key, true);
   else if (k === "n" && o >= 0) answer(curQS[o].key, false);
   else if (k === "p"){ e.preventDefault(); playSel(); }
-  else if (e.key === "ArrowLeft") $("back").onclick();
-  else if (e.key === "ArrowRight") $("fwd").onclick();
+  else if (e.key === "ArrowLeft") go(navPos() - 1);
+  else if (e.key === "ArrowRight") go(navPos() + 1);
 });
 $("export").onclick = async () => {
   const dl = await (window.claude ? window.claude.use("downloads") : null);
@@ -411,7 +406,6 @@ async function boot(){
   (window.claude ? window.claude.use("tts") : Promise.resolve(null)).then(t => {
     tts = t;
     if (tts){ tts.onState(({state}) => setPlay(state !== "idle" || localOn)); }
-    if (tts || window.speechSynthesis){ $("play").hidden = $("speed").hidden = false; }
   }).catch(() => {});
   const t = setTimeout(() => setStatus("Saving is not available here; answers stay in this tab only."), 10000);
   try {
