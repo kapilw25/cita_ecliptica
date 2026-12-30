@@ -19,7 +19,7 @@
 
 | 🔢 Step | 📎 Attach | 🎁 You get |
 |---|---|---|
-| 1️⃣ Learn the old reviews | [Reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_review.md) · [Old paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_submitted_frozen.pdf) · [SC4AI](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI_review.md) · [Bench2Evidence](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Bridge_Bench2Evidence_review.md) · [LoyalAgents](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_LoyalAgents_review.md) · [MATH4AI](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_MATH4AI_review.md) | 📋 checklist of concerns |
+| 1️⃣ Learn the old reviews | [Reviews](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_review.md) · [Old paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/ACL_ARR_2026_March_submitted_frozen.pdf) · [SC4AI](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_SC4AI_review.md) · [Bench2Evidence](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Bridge_Bench2Evidence_review.md) · [LoyalAgents](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_LoyalAgents_review.md) · [MATH4AI](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_MATH4AI_review.md) · [MultiRobust](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/AAAI_2027_Workshop_MultiRobust_review.md) | 📋 checklist of concerns |
 | 2️⃣ Learn the venue | nothing | 🎯 what reviewers check first |
 | 3️⃣ Judge the paper | [Paper](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/0_main.pdf) · [Appendix](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/v7_ACL_2027/draft/appendix.pdf) | ⚖️ reviews, verdict, fixes |
 | 4️⃣ Sort the work | [Task list](https://github.com/kapilw25/cita_ecliptica/blob/main/overleaf/official_review/TODOs.md) | 📌 tasks, best first |
@@ -36,8 +36,8 @@ You are a senior program-committee member for the venue named in the JUDGE line 
 one study (SwiPO, then called CITA/ECLIPTICA): ACL ARR March 2026, submission 500, with the area chair's meta-review and reviewers gMno, KpHA
 and shuX (decision: resubmit next cycle), and the AAAI-27 SC4AI program chairs' decision comment (accept, talk; they asked to connect the
 social-choice framing to the experiments, to show how the method differs from DPO, and how it performs when trained on conflicting
-instructions). Three more AAAI-27 review files judge 4-page versions of the study: Bench2Evidence Bridge (accept; reviewers AxaA, i24L, 9Di4),
-LoyalAgents workshop (reject; Hi8M, MkJ1) and MATH4AI workshop (reject; the chairs' comment, 6yVU, xj5P).
+instructions). Four more AAAI-27 review files judge 4-page versions of the study: Bench2Evidence Bridge (accept; reviewers AxaA, i24L, 9Di4),
+LoyalAgents workshop (reject; Hi8M, MkJ1), MATH4AI workshop (reject; the chairs' comment, 6yVU, xj5P) and MultiRobust workshop (accept; ruya).
 Also attached is the paper the ARR reviews judged; use it only to see what each ARR concern refers to. The ARR reviews are the main
 standard for everything that follows. The AAAI reviews add newer concerns: a workshop's theme or its 4-page limit is not an ACL concern. Ignore the authors' replies in those files; only the area chair's, reviewers' and chairs' text counts.
 
@@ -233,7 +233,7 @@ Output: one file, TODOs_by_<your model: chatgpt, claude or gemini>.md
 | [ACL ARR March 2026](https://openreview.net/group?id=aclweb.org/ACL/ARR/2026/March/Authors) | Fri Mar 13 2026 | 🟠 resubmit |
 | [AAAI workshop: SC4AI](https://openreview.net/group?id=AAAI.org/2027/Workshop/SC4AI/Authors) | Tue Oct 20 2026 | ✅ accepted, talk |
 | [AAAI workshop: LoyalAgents](https://openreview.net/group?id=AAAI.org/2027/Workshop/LoyalAgents/Authors) | Sat Nov 28 2026 | ❌ rejected |
-| [AAAI workshop: MultiRobust](https://openreview.net/group?id=AAAI.org/2027/Workshop/MultiRobust/Authors) | Sat Nov 28 2026 | ⏳ no answer recorded |
+| [AAAI workshop: MultiRobust](https://openreview.net/group?id=AAAI.org/2027/Workshop/MultiRobust/Authors) | Sat Nov 28 2026 | ✅ accepted |
 | [AAAI workshop: MATH4AI](https://openreview.net/group?id=AAAI.org/2027/Workshop/MATH4AI/Authors) | Wed Dec 2 2026 | ❌ rejected |
 | [AAAI Bridge: Bench2Evidence](https://openreview.net/group?id=AAAI.org/2027/Bridge/Bench2Evidence/Authors) | Tue Dec 8 2026 | ✅ accepted |
 

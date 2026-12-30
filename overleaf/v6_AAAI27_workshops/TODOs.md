@@ -57,7 +57,7 @@ Decided by RoI and open deadlines, never asked (owner, Fri).
 | 📝 OpenReview overlap disclosure to both chairs (shared study, shared checkpoints); confirm MATH4AI's closing time zone | 📊 v6, 📐 v7 | 👤 Tue Dec 1 | 🔴 owner | 🔥 high, avoids policy reject |
 | 📦 Anonymous audit code link | 📊 v6 | 👤 Mon Nov 30, noon | 🟡 kit ready, owner uploads | 🟢 medium, artifact check |
 | 🧾 arXiv, SC4AI corrections | 🔗 arXiv, SC4AI | 👤 after Dec 2 | ⚪ deferred, owner posts | 🟢 medium, public record |
-| 🧾 MultiRobust camera-ready fix | 🔗 v5 | 👤 if accepted | ⚪ deferred, frozen draft | 🔥 high, wrong claim |
+| 🧾 MultiRobust camera-ready fix | 🔗 v5 | 👤 after ACL | 🟡 accepted, due Sun Jan 24 | 🔥 wrong claim gone from the submitted PDF; names to add |
 | 🗡️ Jailbreak attack test | 🔗 all | ⚪ after Dec 2 | ⚪ deferred, no venue asks | 🟢 medium, robustness |
 | 💸 Training cost table | 🔗 all | ⚪ after Dec 2 | ⚪ deferred, no room | 🔸 low, cost |
 

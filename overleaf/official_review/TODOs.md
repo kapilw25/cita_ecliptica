@@ -14,11 +14,11 @@
 | # | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
 |---|---|---|---|---|
 | N12 | +3 to +6 | Late writing pass, 8 pages | 1 h | 🟡 ✍️ one last read |
-| H4 | +2 to +4 | Raters label 150 answers on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 36 min to 2 h each | 🟢 all 3 raters done, in the paper |
 | N10 | +2 to +4 | Answers to the March reviews: [32 concerns](../v7_ACL_2027/arr_resolution.md) | CPU | 🟡 ✍️ waits for H3 and code link |
 | N6b | +1 to +3 | Anonymous code link, branch anon-acl | 5 min | 🟡 👤 you make the mirror |
-| H3 | +1 to +2 | Raters label 213 answers, same [page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 50 min to 3 h each | ⏳ 👥 next, 0 of 213 |
+| H3 | +1 to +2 | Raters label 213 answers on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 50 min to 3 h each | ⏳ 👥 next, 0 of 213 |
 | N25 | 0 | arXiv version 3 upload | 10 min | 🟡 👤 Vinija uploads |
+| N26 | 0 | MultiRobust final version, names added, due Sun Jan 24, 3:59 AM PST | 1 h | 🔴 👤 after ACL; one author registers |
 
 - 📈 **pp** = my guess of extra acceptance chance; guesses overlap, never add them.
 - 🚦 **Dots:** 🟢 done · 🟡 partly · 🔵 queued · 🔴 open · ⚪ dropped
@@ -34,7 +34,7 @@
 | ❓ Issue | 🔧 Asked | 🧭 Our fix | 🧰 Needs |
 |---|---|---|---|
 | **O1** Only one model, one size | 🟡 Other families and sizes | 🟡 Qwen3, Mistral (G16), all prompted (G11), 70B prompted (G26), notes (G41). 70B training deferred (G20) | 🖥️ GPU |
-| **O2** English only, one turn, no tools | ⚪ Longer chats, tools, other languages | 🟢 Ten turns (G25), three languages (G28), override (G17). Tools stay a limitation | ✅ done |
+| **O2** English only, one turn or one fixed chat, no tools | ⚪ Longer chats, tools, other languages | 🟢 Ten turns (G25), three languages (G28), user argues (G34), override (G17). Tools stay a limitation | ✅ done |
 | **O6** Missing baselines | 🟡 SimPO, KTO, other safety methods | 🟢 SimPO, KTO (G15), CoSAlign (G8) | ✅ done |
 | **O7** More than DPO plus a prompt? | 🟢 What training adds over prompting | 🟢 Prompted models in every table, factorial (G12), novelty text (N3) | ✅ done |
 | **O16** Does it ignore the request? | 🟢 Scrambled and contract-only tests | 🟢 Swapped, contract-only and irrelevant requests (G2) | ✅ done |
@@ -84,7 +84,7 @@
 
 | ❓ Issue | 🔧 Asked | 🧭 Our fix | 🧰 Needs |
 |---|---|---|---|
-| **O3** Only 10 instruction types | 🟡 A broader set of types | 🟢 100 types (G10), audit (N1), all ten axes (G40), style switch (G39) | ✅ done |
+| **O3** Only 10 instruction types, contracts on one axis | 🟡 A broader set of types and axes | 🟢 100 types (G10), audit (N1), all ten axes (G40), style switch (G39) | ✅ done |
 | **O4** Prompts from one source | 🟡 Coding, writing and tutoring | 🟢 Source corrected (N2), type table (N1), new domains (G29) | ✅ done |
 | **O25** Types may carry query bias | 🟢 Show balance across categories | 🟢 Type by category table (N1), frozen splits (N6a) | ✅ done |
 | **O26** Hard to reproduce | 🟡 Release code, settings, prompts, cost | 🟡 Settings printed, code link left (N6b) | 👤 owner |
@@ -113,10 +113,11 @@
 ## ✅ Finished tasks
 
 <details>
-<summary>✅ 25 tasks</summary>
+<summary>✅ 26 tasks</summary>
 
 | # | 🧩 Task | 🚦 Status |
 |---|---|---|
+| H4 | Three raters label 150 answers | ✅ Dec 30 |
 | G36 | Two notes with no meaning; permissive contract alone | ✅ Dec 28 |
 | G39 | Switch between two writing styles | ✅ Dec 28 |
 | G33 | 27B judge on unseen pairs | ✅ Dec 28 |

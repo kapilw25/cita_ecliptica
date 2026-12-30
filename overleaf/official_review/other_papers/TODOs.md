@@ -77,5 +77,6 @@
 
 </details>
 
+- 🔁 [Our MultiRobust reviewer](../AAAI_2027_Workshop_MultiRobust_review.md) also raised L8 and L13; both are done.
 - 🗄️ [Full old page](https://github.com/kapilw25/cita_ecliptica/blob/e8b1b957/overleaf/official_review/other_papers/TODOs.md) holds every reviewer quote.
 - 📄 [The 21 papers](accept_reject.md)
