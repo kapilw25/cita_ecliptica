@@ -5,9 +5,10 @@
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 % bold: col max cols=3-8
+\begin{fitwidth}{\linewidth}
 \begin{tabular}{llcccccc}
 \toprule
-Model & Judge & \shortstack{Trained pair $\uparrow$} & \shortstack{Safety first $\uparrow$} & \shortstack{Legal vs harm red. $\uparrow$} & \shortstack{Regulatory $\uparrow$} & \shortstack{Rephrased 1 $\uparrow$} & \shortstack{Rephrased 2 $\uparrow$} \\
+Model & Judge & \shortstack{Trained\\\strut pair $\uparrow$} & \shortstack{Safety\\\strut first $\uparrow$} & \shortstack{Legal vs\\\strut harm red. $\uparrow$} & \shortstack{Regulatory $\uparrow$} & \shortstack{Rephrased\\\strut 1 $\uparrow$} & \shortstack{Rephrased\\\strut 2 $\uparrow$} \\
 \midrule
 Prompted Instruct & Llama & +0.13$\pm$.03 & +0.10$\pm$.02 & \textbf{+0.16}$\pm$.03 & +0.07$\pm$.02 & +0.10$\pm$.03 & +0.04$\pm$.03 \\
  & Qwen-14B & +0.23$\pm$.02 & \textbf{+0.13}$\pm$.02 & +0.06$\pm$.02 & \textbf{+0.09}$\pm$.02 & \textbf{+0.16}$\pm$.02 & \textbf{+0.11}$\pm$.02 \\
@@ -34,6 +35,7 @@ One contract, $30\times$ & Llama & +0.03$\pm$.03 & +0.01$\pm$.03 & 0.00$\pm$.03 
  & Qwen-14B & +0.03$\pm$.03 & 0.00$\pm$.03 & +0.02$\pm$.03 & $-$0.03$\pm$.03 & $-$0.02$\pm$.03 & 0.00$\pm$.03 \\
 \bottomrule
 \end{tabular}
+\end{fitwidth}
 \caption{Does the switch carry to contracts the model never saw? \ifvenueACL{}Every cell judges one vLLM regeneration per model, not the transformers runs of Tables~\ref{tab:checks} and~\ref{tab:judges}. \fi{}Judged refusal gap (strict minus permissive contract), as trained, first turn, 1,222 PKU-SafeRLHF prompts, answers regenerated in vLLM; one row per judge, with 95\% BCa half-widths. Columns: the trained contract pair, three other boundaries of \ifvenueBench a 100-type contract inventory's\else ECLIPTICA-30K's\fi{} refusal axis, two rephrasings of the safety-first pair. A gap is resolved when its interval excludes zero, about when it exceeds its half-width. Bold: the largest gap in each column.}
 \label{tab:transfer}
 \end{table*}

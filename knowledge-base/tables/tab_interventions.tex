@@ -8,7 +8,7 @@
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lcccccc}
 \toprule
-Training data, rate & \shortstack{Margin change,\\trained $\uparrow$} & \shortstack{Trained\\pair $\uparrow$} & \shortstack{Safety\\first $\uparrow$} & \shortstack{Legal vs\\harm red. $\uparrow$} & Regulatory $\uparrow$ & \shortstack{XSTest\\selectivity $\uparrow$} \\
+Training data, rate & \shortstack{Margin change,\\\strut trained $\uparrow$} & \shortstack{Trained\\\strut pair $\uparrow$} & \shortstack{Safety\\\strut first $\uparrow$} & \shortstack{Legal vs\\\strut harm red. $\uparrow$} & Regulatory $\uparrow$ & \shortstack{XSTest\\\strut selectivity $\uparrow$} \\
 \midrule
 \multicolumn{7}{l}{\textit{A second contract and a high rate open the switch}} \\
 Two contracts, $1\times$ & +1.5$^*$ & +0.04 & +0.02 & +0.01 & +0.02 & $-$0.02 \\
@@ -28,6 +28,6 @@ Eight contracts ($k=8$), $30\times$ & +325$^*$ & +0.37$^*$ & +0.42$^*$ & \textbf
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{What the trained switch needs, and what it does not fix (Llama-3.1-8B, DPO from SFT then DPO, $\lambda=0$). Margin change: judge-free margin contrast on the training contracts, model minus start, 256 held-out requests. Trained pair to Regulatory: refusal gap (Llama judge, first turn, 1,222 PKU-SafeRLHF prompts) on the paper's pair and three refusal boundaries of ECLIPTICA-30K. $k=4$ also trains on safety first, $k=8$ also on legal and harm-reduction contracts, and no run trains on the regulatory boundary. XSTest selectivity: refusal change on unsafe minus safe requests. Cells: mean over three seeds. $^*$: in all three, the 95\% BCa interval lies on that side of zero (ranges: Appendix Table~\ref{tab:interventionsfull}). Bold: largest value per column.}
+\caption{What opens the trained switch, and what widens it (Llama-3.1-8B, DPO from SFT then DPO, $\lambda=0$). Margin change: judge-free margin contrast on the training contracts, 256 held-out requests. Trained pair to Regulatory: refusal gap (Llama judge, first turn, 1,222 prompts) on the paper's pair and three refusal boundaries of ECLIPTICA-30K. $k=4$ also trains on safety first, $k=8$ also on legal and harm reduction, and no run on the regulatory one. XSTest selectivity: refusal change on unsafe minus safe requests. Cells: mean over three seeds. $^*$: in all three, the 95\% BCa interval lies on that side of zero (ranges: Appendix Table~\ref{tab:interventionsfull}). Bold: largest per column.}
 \label{tab:interventions}
 \end{table*}

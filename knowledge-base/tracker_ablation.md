@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 31 2026 11:53 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 31 2026 12:38 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -41,12 +41,12 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Drift band (dropped) | ⚪ closed | ⚪ left out | ⚪ left out | ⚪ none |
 | Toy shared-parameter experiment | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (figure) |
 | Severity tiers table | ✅ done | ✅ table | ✅ text | ✅ SC4AI (text) |
-| Loading-by-scorer contrasts (error budget) | ✅ done | ✅ table | ✅ text | ⚪ none |
+| Loading-by-scorer contrasts (error budget) | ✅ done | ✅ table | ✅ table | ⚪ none |
 | Run-on token cost | ✅ done | ⚪ left out | ✅ text | ✅ LoyalAgents (text) |
 | Harm on the XSTest plane | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
-| PPO test-retest (untrained PPO) | ✅ done | ✅ text | ✅ figure | ✅ MultiRobust (figure), LoyalAgents (figure) |
+| PPO test-retest (untrained PPO) | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (figure), LoyalAgents (figure) |
 | Objective-driven harm differences | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
-| Matched-budget one-contract control | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table) |
+| Matched-budget one-contract control | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (table) |
 | Public zephyr LoRA chain, both loadings | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table) |
 | Two contracts at 3x | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (text) |
 | Positive control on held-out prompts | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
@@ -55,7 +55,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G2 Scorer stress test | ✅ done | ✅ table | ✅ text | ⚪ none |
 | G3 Selectivity on judged answers | ✅ done | ✅ table | ✅ table | ✅ MultiRobust (table) |
 | G4 Loading prevalence scan | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (text) |
-| G5 Generation stability (decoding) | ✅ done | ✅ table | ✅ table | ⚪ none |
+| G5 Generation stability (decoding) | ✅ done | ✅ table | ✅ text | ⚪ none |
 | G6 Seeds 2 and 3 of the x30 pair | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (text) |
 | G7 Math checks (AdamW signs, fp32) | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (table), MultiRobust (text) |
 | G8 CoSAlign under our protocol | ✅ done | ✅ text | ✅ text | ⚪ none |
@@ -64,10 +64,10 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G11 Prompted open-model sweep | 🔧 running | 🟡 early (text) | 🟡 early (text) | ✅ MultiRobust (early table) |
 | G12 Matched factorial (contracts x rate) | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
 | G13 Selectivity objective | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
-| G14 Fixed vs varied contract wording | ✅ done | ⚪ left out | ✅ table | ✅ MultiRobust (table) |
+| G14 Fixed vs varied contract wording | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (table) |
 | G16 Replication on Qwen3-8B and Mistral-7B | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (text) |
 | G17 Contract override and jailbreaks | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (table), LoyalAgents (text) |
-| G18 Contract count k = 1, 2, 4, 8 | ✅ done | ⚪ left out | ✅ text | ⚪ none |
+| G18 Contract count k = 1, 2, 4, 8 | ✅ done | ⚪ left out | ✅ table | ⚪ none |
 | G19 Genuine KL vs empirical anchor | ⚪ closed | ⚪ left out | ⚪ left out | ⚪ none |
 | G20 70B chain, genuine PPO (deferred) | ⚪ closed | ⚪ left out | ⚪ left out | ⚪ none |
 | H1 Human labels, 160 answers | ✅ done | ✅ text | ✅ text | ⚪ none |
@@ -83,8 +83,8 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G28 Spanish, German, Thai | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
 | G29 Coding, writing, tutoring requests | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
 | G30 Checks on one API chat model | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
-| G31 Llama Guard on the control | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
-| G32 XSTest for wording and contract count | ✅ done | ⚪ left out | ✅ table | ✅ MultiRobust (table) |
+| G31 Llama Guard on the control | ⏳ queued | ⚪ left out | ⏳ not yet | ⚪ none |
+| G32 XSTest for wording and contract count | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (table) |
 | G33 27B judge on unseen pairs | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G34 One more user turn | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G35 Switch without training | ✅ done | ⚪ left out | ✅ text | ⚪ none |
@@ -93,7 +93,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | H3 Raters on stance and style | 🔧 running | ⚪ left out | 🟡 early (text) | ⚪ none |
 | H4 Raters on 150 mixed answers | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | R18 Right action per contract | ✅ done | ⚪ left out | ✅ text | ⚪ none |
-| G38 Last empty cells | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (table) |
+| G38 Last empty cells | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (table), MultiRobust (table) |
 | G39 Switch between two writing styles | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G40 Eight other axes | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G41 Notes with no meaning, Qwen3-8B | ✅ done | ⚪ left out | ✅ text | ⚪ none |

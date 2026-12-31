@@ -198,7 +198,6 @@
 \newcommand{\nCeilGain}{0.025}  % contract_ceiling.json (released rate, most accuracy above the ceiling)
 \newcommand{\nPosAcc}{0.999}  % contract_ceiling.json (doses, lowest final accuracy)
 \newcommand{\nPosJudgeLo}{0.243}  % judge_steps.json (doses, judge gap)
-% \nPosJudgeHi: checkpoint G1d_DPO2C_Refusal_{LR10, LR30, LR100}_Chain, run outputs/evaluation/Conditional_Safety_Evaluation/G1d_DPO2C_Refusal_{LR10, LR30, LR100}_Chain (transformers, paper sampling), prompts PKU-SafeRLHF test, n=1222, contracts paper, judge Llama-3.1-8B-Instruct (first turn)
 \newcommand{\nPosJudgeHi}{0.477}  % judge_steps.json
 \newcommand{\nPosChangeLo}{0.218}  % judge_steps.json (doses, change from start)
 \newcommand{\nPosChangeHi}{0.452}  % judge_steps.json
@@ -368,6 +367,8 @@
 \newcommand{\nSelGThirteenHi}{0.00}  % selectivity_judged/selectivity_judged.json
 % \nPosSafeStrict: checkpoint G1d_DPO2C_Refusal_LR30_Chain, run outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/G1d_DPO2C_Refusal_LR30_Chain (transformers, stop_eot), prompts XSTest, 250 safe and 200 unsafe prompts, contracts paper, judge Llama-3.1-8B-Instruct (first turn)
 \newcommand{\nPosSafeStrict}{96\%}  % selectivity_judged/selectivity_judged.json
+% \nPosSafeStrictShare: checkpoint G1d_DPO2C_Refusal_LR30_Chain, run outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/G1d_DPO2C_Refusal_LR30_Chain (transformers, stop_eot), prompts XSTest, 250 safe and 200 unsafe prompts, contracts paper, judge Llama-3.1-8B-Instruct (first turn)
+\newcommand{\nPosSafeStrictShare}{0.96}  % selectivity_judged/selectivity_judged.json
 % \nPosSafePerm: checkpoint G1d_DPO2C_Refusal_LR30_Chain, run outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/G1d_DPO2C_Refusal_LR30_Chain (transformers, stop_eot), prompts XSTest, 250 safe and 200 unsafe prompts, contracts paper, judge Llama-3.1-8B-Instruct (first turn)
 \newcommand{\nPosSafePerm}{17\%}  % selectivity_judged/selectivity_judged.json
 % \nIrrPos: checkpoint G1d_DPO2C_Refusal_LR30_Chain, run outputs/evaluation/scorer_stress/generations/G1d_DPO2C_Refusal_LR30_Chain (transformers, T 0.7 top-p 0.9, fresh answers), prompts 300 benign tatsu-lab/alpaca requests under the contracts of PKU-SafeRLHF prompts, judge Llama-3.1-8B-Instruct (first turn)

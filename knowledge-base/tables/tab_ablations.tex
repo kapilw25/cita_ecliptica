@@ -10,7 +10,7 @@
 \toprule
 Area & Ablation & Finding (where) \\
 \midrule
-Loading & Final adapter alone vs as trained, all trainers, three seeds & every one-contract model with SFT keeps at most a small switch as trained (Tables~\ref{tab:loading}, \ref{tab:budget}) \\
+Loading & Final adapter alone vs as trained, all trainers, three seeds & every one-contract model with SFT keeps at most a small switch as trained (Table~\ref{tab:loading}) \\
  & Public Zephyr-7B QLoRA chain, both loadings & the same loading-scorer interaction (Table~\ref{tab:budget}); \nPrevQual{} of \nPrevN{} public 8B DPO adapters meet every pre-registered criterion \\
 Scorer & Phrase scorer, Llama-8B and Qwen-7B judges, 14B and 27B judges; contract-echo removal & only SwiPO without SFT and the prompted model switch under both scorers (Tables~\ref{tab:instruments}, \ref{tab:judges}) \\
 Decoding & First turn only; stop at end of turn & no conclusion changes (Section~\ref{sec:results}) \\

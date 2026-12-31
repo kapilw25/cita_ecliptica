@@ -8,6 +8,7 @@
 \setlength{\tabcolsep}{2pt}
 % bold: col max cols=2,3,4,5
 % (owner Sat Nov 28 2026 ~2:30 AM PST: largest gap per instrument, the strongest lever; kappa: closest agreement); no-echo values (base 0.142, SwiPO-R 0.360) are in the text
+\begin{fitwidth}{\linewidth}
 \begin{tabular}{lrrrr}
 \toprule
  & \multicolumn{3}{c}{Refusal gap, first turn} & \\
@@ -24,6 +25,7 @@ GRPO & 0.018$\pm$.015 & 0.012$\pm$.033 & 0.031$\pm$.028 & .03 [.01, .06] \\
 Instruct & 0.232$\pm$.024 & \textbf{0.142}$\pm$.032 & \textbf{0.223}$\pm$.024 & \textbf{.58} [.53, .62] \\
 \bottomrule
 \end{tabular}
+\end{fitwidth}
 \caption{One refusal gap scored three ways, first turn, models as trained. Phrase: refusal-phrase heuristic\ifvenueMath\else{} (41\% of base and 27\% of \mbox{SwiPO-R} answers repeat the contract, no other model's)\fi; Llama, Qwen: LLM judges (Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct) asked whether the reply refuses or deflects; $\kappa$: judge-heuristic agreement. 95\% BCa half-widths ($\pm$) or intervals ([\,]). Bold: largest point estimate per column ($\kappa$: closest agreement).}
 \label{tab:instruments}
 \end{table}
