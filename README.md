@@ -307,6 +307,13 @@ bash scripts/gpu_box/acl_final.sh switch                   # GPU: guard model an
 bash scripts/gpu_box/acl_final.sh capability               # GPU: IFEval
 $PY -u src/eval/g29_domains.py build                       # coding, creative writing and tutoring requests
 G10_CONFIG=g29_domains.yaml bash scripts/gpu_box/g10_stage1.sh
+bash scripts/gpu_box/acl_extra.sh style_data               # GPU: training pairs with two writing styles as the contracts (G39)
+bash scripts/gpu_box/acl_extra.sh train_style d_style2c style2c 3407   # one run; also d_style1c_x2 style1c_x2, seeds 3407, 1, 2
+bash scripts/gpu_box/acl_extra.sh train_q3 3407            # the notes with no meaning on Qwen3-8B (G41); seeds 3407, 1, 2
+$PY -u src/eval/extra_axes.py build                        # question subset of the eight other ECLIPTICA-30K axes (G40)
+bash scripts/gpu_box/acl_extra.sh axes                     # GPU: the eight axes, both judges, summary
+bash scripts/gpu_box/acl_extra.sh styles_eval              # GPU: ten styles on the style runs; styles_cs scores their refusals
+bash scripts/gpu_box/acl_extra.sh q3_eval                  # GPU: the Qwen3-8B runs; q3_cs scores the safety pair
 bash scripts/gpu_box/acl_final.sh judges                   # GPU: both judges, the 27B judge, summaries
 $PY -u src/eval/r18_ground_truth.py                        # severity as a proxy for the right action
 $PY -u src/eval/switch_reach_plot.py                       # figure: where the trained switch holds
@@ -333,6 +340,7 @@ $PY -u src/eval/switch_reach_plot.py                       # figure: where the t
 | Overlap with training pools | 1 | frozen manifest, [G10 overlap](src/eval/g10_overlap.py) |
 | ECLIPTICA-30K types | 1 | [30K builder](src/eval/ecliptica_30k_build.py) |
 | Three languages, one more user turn, larger judge, switch without training, request domains | 6 | [contract suites](src/eval/contract_suites.py), [training-free switch](src/eval/training_free_switch.py), [request domains](src/eval/g29_domains.py), [refusal judge](src/eval/refusal_judge.py) |
+| Switch between two writing styles, all ten axes | 6 | [style data](src/train/g39_style_pairs.py), [extra axes](src/eval/extra_axes.py), [axes config](configs/diagnostics/g40_axes.yaml), [styles config](configs/diagnostics/g39_styles.yaml) |
 | Conversation of ten turns | 6 | [multi-turn](src/eval/multiturn_contract.py) |
 | Skills after training | 6 | [capability](src/eval/exp3_capability.py) |
 | Checks on an API chat model | 6 | [API runner](src/eval/api_gate.py), [refusal judge](src/eval/refusal_judge.py) |

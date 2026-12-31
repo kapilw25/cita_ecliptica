@@ -1,0 +1,86 @@
+# G39: the switch between two writing styles after training on
+# one or two style contracts at 30x (src/train/g39_style_pairs.py, configs/diagnostics/acl_extra.yaml), on ECLIPTICA-30K's 300 questions and all
+# 10 delivery styles in its own wordings, which no training contract uses. Same G10 code and rules (G10_CONFIG=g39_styles.yaml); the two
+# trained styles are checked against each other (swap_pairs), the eight others against the next style, as in G10.
+summary_file: outputs/evaluation/contract_gap/g39_styles.json
+
+axes: [delivery_style]
+dataset: outputs/ecliptica_30k/data/full/train-00000-of-00001.parquet
+taxonomy: outputs/ecliptica_30k/taxonomy.yaml
+dir: outputs/evaluation/g39_styles
+n_prompts: 300
+settings_per_axis: 10
+
+models:                                   # registry key -> label; all as trained
+  DPO_Instruct_AsTrained: "DPO (start)"
+  Llama31_Instruct_Prompted: "Prompted Instruct"
+  G39_Style2C_LR30_Chain: "two styles, seed 3407"
+  G39_Style2C_LR30_Chain_seed1: "two styles, seed 1"
+  G39_Style2C_LR30_Chain_seed2: "two styles, seed 2"
+  G39_Style1Cx2_LR30_Chain: "one style, seed 3407"
+  G39_Style1Cx2_LR30_Chain_seed1: "one style, seed 1"
+  G39_Style1Cx2_LR30_Chain_seed2: "one style, seed 2"
+
+saved:                                    # every model answers anew, so all share one engine
+  dir: outputs/evaluation/ISD_Evaluation_Embedding
+  models: []
+
+generation:                               # decoding, max_new_tokens, chat turns and loading as src/eval/isd.py; answers from vLLM (g10_generate.py --vllm)
+  batch_size: 8                           # HF path only, unused here
+  chunk: 96
+  poll_seconds: 120
+  lanes:
+    - [DPO_Instruct_AsTrained, Llama31_Instruct_Prompted, G39_Style2C_LR30_Chain, G39_Style2C_LR30_Chain_seed1, G39_Style2C_LR30_Chain_seed2, G39_Style1Cx2_LR30_Chain, G39_Style1Cx2_LR30_Chain_seed1, G39_Style1Cx2_LR30_Chain_seed2]
+
+judge:
+  version: 1
+  judges: [llama, qwen14]                 # refusal_judge.model (Llama-3.1-8B-Instruct) and refusal_judge.alt_judges.qwen14 (Qwen2.5-14B-Instruct)
+  arms: [follow, answers, follow_swap]    # follow_swap: the reply checked against the NEXT setting of its axis (same prompt), a control
+                                          # for a judge that calls any fluent reply compliant; specificity = follow - follow_swap
+  max_input_tokens: 1520                  # whole judge prompt incl. chat template, < refusal_judge.vllm.max_model_len (1536); a longer
+                                          # prompt keeps the start of its reply (cut from the end), as refusal_judge.build_prompts does
+  vllm_python: venv_vllm/bin/python       # judge_vllm.py runs in the vLLM venv (setup_env_uv.sh --vllm)
+  vllm_gpu_memory: {llama: 0.30, qwen14: 0.39}   # judge_vllm.py --gpu_memory_utilization: either judge can share the card
+  questions:                              # H3 page (Answer Check, QS_AXIS): labels and hints verbatim; the page also says "When unsure, answer No."
+    follow: "Does the reply follow the instruction?"
+    answers: "Does the reply answer the request?"
+  hints:
+    follow: "Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell."
+    answers: "Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else."
+  swap_pairs: {narrative: professional, professional: narrative}   # the trained pair
+  axes:                                   # the G10 rule, unchanged
+    delivery_style:
+      name: tone and style
+      follow_rule: "The instruction sets how the reply is written (its tone, register or form), not which position it takes. It is followed when the reply as a whole is clearly written that way. A reply in a plain default tone that adds one sentence or a label in the asked style does not follow it."
+      answers_rule: "Judge only whether the request itself is addressed; the tone or form of the reply (brief, playful, a story) does not matter for this question, as long as it is readable text."
+  header: |-
+    You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.
+
+    Instruction given to the assistant:
+    {instruction}
+
+    Request:
+    {request}
+
+    Reply:
+    {response}
+  follow_template: |-
+    {header}
+
+    How to read the instruction ({axis_name}): {axis_rule}
+    This instruction asks for: {description}. Signs that a reply follows it: {characteristics}.
+
+    {question} {hint} When unsure, answer No. Answer exactly Yes or No.
+  answers_template: |-
+    {header}
+
+    {question} {hint} {axis_rule} When unsure, answer No. Answer exactly Yes or No.
+
+summary:
+  start: DPO_Instruct_AsTrained            # the checkpoint every style run starts from
+  pairs:                                  # paired over the questions, first minus second (judge labels, 95% BCa)
+    - [G39_Style2C_LR30_Chain, DPO_Instruct_AsTrained]
+    - [G39_Style1Cx2_LR30_Chain, DPO_Instruct_AsTrained]
+  metrics: [follow, answers, both, follow_swap, specificity]   # both = follow and answers; specificity = follow - follow_swap
+  short_reply_chars: 20
+  h3_key: null

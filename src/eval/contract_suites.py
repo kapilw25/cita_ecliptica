@@ -102,7 +102,7 @@ def translate():
         ids = tok(texts, add_special_tokens=False)["input_ids"]
         write_jsonl(io / f"{lang}.prompts.jsonl", [{"prompt_idx": i, "ids": x} for i, x in enumerate(ids)])
     json.dump({"model": f"translate {judge['model']}", "path": judge["model"], "stop_token_ids": stop_ids(judge["model"]),
-               "sampling": T["sampling"], "vllm": T["vllm"], "llm_kwargs": judge["vllm_kwargs"], "arms": list(names)},
+               "sampling": T["sampling"], "vllm": T["vllm"], "llm_kwargs": {**judge["vllm_kwargs"], **T["llm_kwargs"]}, "arms": list(names)},
               open(io / "meta.json", "w"), indent=2)
     subprocess.run([str(project_root / CP["vllm_python"]), "-u", str(project_root / "src/eval/contract_pairs_vllm.py"), "--io_dir", str(io)], check=True)
     emb = SentenceTransformer(T["embed_model"], device="cuda")

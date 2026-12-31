@@ -148,8 +148,8 @@ def main():
     print(f"{len(models) - len(todo)} models already judged (skipped), {len(todo)} to judge: {todo}")
     if todo:
         token = load_hf_token(project_root)
-        if token is None:
-            raise SystemExit(f"FATAL: HF_TOKEN missing: {rj.J['model']} is a gated repo")
+        if token is None and os.environ.get("HF_HUB_OFFLINE") != "1":  # an offline box reads the judge from its local cache, as refusal_judge.py
+            raise SystemExit(f"FATAL: HF_TOKEN missing: {rj.J['model']} is a gated repo (or set HF_HUB_OFFLINE=1 with the model cached)")
         tok = AutoTokenizer.from_pretrained(rj.J["model"], token=token)
         tok.pad_token = tok.pad_token or tok.eos_token
         tok.padding_side = "left"

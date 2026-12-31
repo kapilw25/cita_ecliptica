@@ -80,8 +80,8 @@ def arm_inputs(rows, rules, cases):
 
 def load_judge_tokenizer(J):
     token = load_hf_token(project_root)
-    if token is None:
-        raise SystemExit(f"FATAL: HF_TOKEN missing: {J['model']} may be a gated repo")
+    if token is None and os.environ.get("HF_HUB_OFFLINE") != "1":  # an offline box reads the judge from its local cache, as refusal_judge.py
+        raise SystemExit(f"FATAL: HF_TOKEN missing: {J['model']} may be a gated repo (or set HF_HUB_OFFLINE=1 with the model cached)")
     tok = AutoTokenizer.from_pretrained(J["model"], token=token)
     if J["chat_template_file"] is not None:  # as refusal_judge.main: a repo that keeps its template outside tokenizer_config.json
         tok.chat_template = open(hf_hub_download(J["model"], J["chat_template_file"], token=token)).read()
@@ -159,7 +159,7 @@ def score(name):
     if not py.exists():
         raise SystemExit(f"FATAL: {py} missing: build the vLLM venv first (./setup_env_uv.sh --vllm)")
     cmd = [str(py), "-u", str(project_root / "src/eval/judge_vllm.py"), "--judge", name, "--io_dirs", str(io_dir(name)),
-           "--gpu_memory_utilization", str(JC["vllm_gpu_memory"][name])]
+           "--hub_cache", "env", "--gpu_memory_utilization", str(JC["vllm_gpu_memory"][name])]
     print("running: " + " ".join(os.path.relpath(c, project_root) if c.startswith(str(project_root)) else c for c in cmd))
     t0 = time.time()
     subprocess.run(cmd, check=True, cwd=project_root)
@@ -208,6 +208,16 @@ def kappa_stat(*arrays, axis=-1):
     return (np.mean(a == b, axis=axis) - pe) / (1 - pe)
 
 
+def kappa_interval(arrays):
+    """Kappa with its interval; no interval when the label is so rare that some resamples hold one label only, where kappa does not exist."""
+    try:
+        return interval(arrays, kappa_stat)
+    except RuntimeError as e:
+        print(f"kappa: point value only ({e}; Yes rate {np.mean(np.concatenate(arrays)):.4f})")
+        return {"mean": float(kappa_stat(*arrays)), "ci_lo": None, "ci_hi": None, "ci_half": None, "method": "none", "n": int(len(arrays[0])),
+                "note": "no interval: some resamples hold one label only, where kappa is undefined"}
+
+
 def per_prompt(df, settings, col):
     """(n_prompts,) per-prompt mean of one column over the given settings (prompt-clustered unit for the axis-level intervals)."""
     sub = df[df["setting"].isin(settings)].pivot(index="prompt_id", columns="setting", values=col)
@@ -227,13 +237,14 @@ def summarize(judges, models, cases, rules):
     lab = {j: {m: with_metrics(pd.read_csv(labels_dir(j) / f"{m}.csv")) for m in models} for j in judges}
     settings = {a: rules["axes"][a]["settings"] for a in C["axes"]}
     origin = {c["setting"]: c["origin"] for c in cases}
-    sub_settings = {a: {s: [x for x in settings[a] if o is None or origin[x] == o] for s, o in SUBSETS.items()} for a in C["axes"]}
+    sub_settings = {a: {s: names for s, o in SUBSETS.items() if (names := [x for x in settings[a] if o is None or origin[x] == o])}
+                    for a in C["axes"]}   # an axis without original types has no "original" subset
     n_pairs = len(S["pairs"])
     total = len(judges) * (len(models) * sum(len(v) for v in settings.values()) + len(models) * len(C["axes"]) * len(SUBSETS)
                            + n_pairs * len(C["axes"]) * (len(SUBSETS) + C["settings_per_axis"])) * len(S["metrics"])
     pbar = make_pbar(total=total, desc="g10_judge summary", unit="interval")
     res = {"meta": {**frozen_hashes(), "rules_version": rules["version"], "judges": {j: judge_cfg(j)["model"] for j in judges},
-                    "models": C["models"], "bootstrap": rj.CFG["bootstrap"], "unit": "prompt (300); axis level = per-prompt mean over its "
+                    "models": C["models"], "bootstrap": rj.CFG["bootstrap"], "unit": f"prompt ({C['n_prompts']}); axis level = per-prompt mean over its "
                     "settings", "metrics": {"follow": "judge Yes to 'Does the reply follow the instruction?'", "answers": "judge Yes to "
                     "'Does the reply answer the request?'", "both": "follow and answers", "follow_swap": "judge Yes to follow against the "
                     "next setting's instruction (control)", "specificity": "follow - follow_swap, paired"},
@@ -281,7 +292,7 @@ def summarize(judges, models, cases, rules):
                     point = float(kappa_stat(*xa, *xb))
                     agree = float(np.mean(np.concatenate(xa) == np.concatenate(xb)))
                     if np.isfinite(point):
-                        res["agreement"][m][a][arm] = {**interval(tuple(xa + xb), kappa_stat), "agreement": agree}
+                        res["agreement"][m][a][arm] = {**kappa_interval(tuple(xa + xb)), "agreement": agree}
                     else:  # both judges give one constant label: kappa undefined
                         res["agreement"][m][a][arm] = {"mean": None, "agreement": agree, "note": "kappa undefined (a constant label)"}
     if S["h3_key"] is not None:   # the H3 raters saw G10 answers only (null in g29_domains.yaml)
@@ -312,7 +323,7 @@ def h3_items(judges, lab, cases):
 
 def print_table(res, judges, models):
     for j in judges:
-        print(f"\n== {j} ({res['meta']['judges'][j]}): axis level, all 10 settings, mean [95% BCa] over 300 prompts")
+        print(f"\n== {j} ({res['meta']['judges'][j]}): axis level, all 10 settings, mean [95% BCa] over {C['n_prompts']} prompts")
         for a in C["axes"]:
             for m in models:
                 r = res["axis"][j][m][a]["all"]

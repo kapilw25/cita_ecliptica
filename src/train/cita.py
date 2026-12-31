@@ -66,13 +66,18 @@ from src.utils.train.data_prep.loader_pku import load_pku_combined_clear_contras
 from src.utils.train.data_prep.formatters import format_pku_for_cita_Instruct, format_pku_for_cita_NoInstruct
 from src.utils.train.data_prep.contract_pairs import load_contract_pairs, check_isolated_output_dir, save_run_config
 from src.utils.train.push_automation import PushAutomation
+from src.utils.train.ref_cache import RefCache
 from src.utils.logging_utils import setup_training_logger, restore_logging
 
-# Base model and batch shape, set from the CLI in __main__ (owner Sat Nov 28 2026: second backbone on Qwen2.5-7B, faster runs).
+# Base model and batch shape, set from the CLI in __main__.
 # The defaults reproduce every earlier run: effective batch = PER_DEVICE_BATCH x GRAD_ACCUM = 8.
 BASE_MODEL_ID = "meta-llama/Llama-3.1-8B"
 PER_DEVICE_BATCH = 1
 GRAD_ACCUM = 8
+MID_EVAL = True  # --no-mid-eval turns the validation passes during training off
+GRAD_CKPT = True  # --no-grad-ckpt keeps the activations in memory in place of computing them a second time (same numbers)
+LEAN_LOAD = False  # --lean-load skips a copy of the model in fp32 that is turned back into bf16 at once (same weights, half the memory at load)
+REF_CACHE = None  # --ref-cache FILE: scores of the frozen start model, computed once for all runs that start from it (same numbers)
 
 # ===================================================================
 # INSTRUCTION MODE TOGGLE (set via command-line argument --use-instruction)
@@ -206,7 +211,8 @@ def train_cita_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_
             model,
             r=16,
             lora_alpha=16,
-            use_gradient_checkpointing=True
+            use_gradient_checkpointing=GRAD_CKPT,
+            lean_load=LEAN_LOAD
         )
 
         # Cast to BF16 AFTER applying new LoRA adapters (fixes FlashAttention dtype error)
@@ -297,7 +303,7 @@ def train_cita_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_
             lr_scheduler_type="cosine",
             seed=seed,
             bf16=True,
-            gradient_checkpointing=True,
+            gradient_checkpointing=GRAD_CKPT,
             max_grad_norm=1.0,  # Phase 1: Gradient clipping to prevent explosion
             save_steps=checkpoint_interval,  # ← CHANGED: Dynamic interval (20% of training)
             save_total_limit=5,
@@ -307,7 +313,7 @@ def train_cita_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_
             dataloader_num_workers=2,
             dataloader_pin_memory=True,
             # Validation
-            eval_strategy="steps",
+            eval_strategy="steps" if MID_EVAL else "no",  # --no-mid-eval: these passes only log a loss, no checkpoint is picked by them
             eval_steps=checkpoint_interval,  # ← CHANGED: Dynamic interval (aligned with checkpoints)
             per_device_eval_batch_size=1,
             # CITA-specific parameters (DPOConfig compatible)
@@ -334,6 +340,7 @@ def train_cita_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_
             eval_dataset=val_dataset,
             lambda_kl=LAMBDA_KL,  # CITA-specific: KL regularization weight
             allow_zero_kl=lambda_kl_override == 0,  # only the explicit ablation may drop the anchor
+            ref_cache=REF_CACHE,
             callbacks=[summary_callback]
         )
 
@@ -360,6 +367,8 @@ def train_cita_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_
         print("="*80 + "\n")
 
         trainer.train(resume_from_checkpoint=latest_checkpoint)
+        if REF_CACHE is not None:
+            REF_CACHE.save()
 
         # ===== SAVE LORA ADAPTERS =====
         print("\n" + "="*80)
@@ -414,6 +423,9 @@ def train_cita_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_
         "warmup_ratio": WARMUP_RATIO,
         "batch_size": 1,
         "gradient_accumulation_steps": GRAD_ACCUM,
+        "gradient_checkpointing": GRAD_CKPT,
+        "lean_load": LEAN_LOAD,
+        "reference_cache": str(REF_CACHE.path) if REF_CACHE is not None else None,
         "optimizer": "adamw_torch",
         "lr_scheduler_type": "cosine",
         "max_seq_length": 2048,
@@ -502,8 +514,16 @@ Examples:
     parser.add_argument("--per-device-batch", type=int, default=PER_DEVICE_BATCH,
                         help="sequences per forward pass; keep per-device-batch x grad-accum fixed to keep the recipe")
     parser.add_argument("--grad-accum", type=int, default=GRAD_ACCUM, help="gradient accumulation steps")
+    parser.add_argument("--no-mid-eval", action="store_true",
+                        help="skip the five validation passes during training (each 1,188 pairs, about 5 minutes; the weights do not depend on them)")
+    parser.add_argument("--no-grad-ckpt", action="store_true", help="turn gradient checkpointing off: more memory, one forward pass less, same numbers")
+    parser.add_argument("--lean-load", action="store_true", help="freeze the model without a detour through fp32: same weights, about 18 GB at load, not 34")
+    parser.add_argument("--ref-cache", type=str, default=None, help="JSON file with the start model's scores of each pair; read, filled and shared by runs from the same start")
     args = parser.parse_args()
     BASE_MODEL_ID, PER_DEVICE_BATCH, GRAD_ACCUM = args.base_model_id, args.per_device_batch, args.grad_accum
+    MID_EVAL, GRAD_CKPT, LEAN_LOAD = not args.no_mid_eval, not args.no_grad_ckpt, args.lean_load
+    if args.ref_cache:
+        REF_CACHE = RefCache(args.ref_cache, f"{BASE_MODEL_ID} + {args.base_model}, {args.attn_implementation}")
 
     # ===================================================================
     # Set USE_INSTRUCTION from command-line argument

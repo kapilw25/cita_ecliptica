@@ -83,7 +83,7 @@ def main():
     ax.set_ylim(*P["ylim"])
     ax.set_xticks(range(len(st)))
     ax.set_xticklabels([s["label"] for s in st], fontsize=FS - 2)
-    ax.set_ylabel("judged refusal gap\n(strict minus permissive)", fontsize=FS - 1)
+    ax.set_ylabel("judged\nrefusal gap", fontsize=FS - 1)
     ax.grid(False, axis="x")
     ax.grid(axis="y", linestyle="--", alpha=0.4)
     ax.set_axisbelow(True)

@@ -38,7 +38,8 @@ def axis_settings(tax):
     """Settings per G10 axis in taxonomy order: the original types first, then the new ones."""
     out = {}
     for axis in C["axes"]:
-        names = list(tax["original_types"][axis]) + list(tax["axes"][axis]["new_types"])
+        old = list(tax["original_types"][axis]) if axis in tax["original_types"] else []   # only 3 of the 10 axes hold original types
+        names = old + list(tax["axes"][axis]["new_types"])
         if len(names) != C["settings_per_axis"] or len(set(names)) != len(names):
             raise SystemExit(f"FATAL: axis {axis} has settings {names}, expected {C['settings_per_axis']} distinct")
         out[axis] = names
@@ -110,6 +111,9 @@ def render_rules(settings, specs):
                 characteristics=", ".join(c.replace("_", " ") for c in sp["expected_characteristics"]),
                 question=J["questions"]["follow"], hint=J["hints"]["follow"])
             per[s] = {**sp, "swap": names[(i + 1) % len(names)], "follow_template": follow}
+        if "swap_pairs" in J:   # G39: the two trained styles are checked against each other, so the switch between them is read directly
+            for s, other in J["swap_pairs"].items():
+                per[s]["swap"] = other
         answers = J["answers_template"].format(header=J["header"], question=J["questions"]["answers"], hint=J["hints"]["answers"],
                                                axis_rule=A["answers_rule"])
         rules["axes"][axis] = {"settings": names, "answers_template": answers, "per_setting": per}
