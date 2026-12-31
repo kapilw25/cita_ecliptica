@@ -1,0 +1,156 @@
+{
+ "status": "open",
+ "side": "ours",
+ "project": "SwiPO",
+ "pdf": "../../v7_ACL_2027/draft/0_main.pdf",
+ "post_after": "2027-01-05",
+ "tab": "Funny paper reading",
+ "title": "The guard dog that ignored its note",
+ "intro": "Research paper funny readings for 5 year olds, episode 1. A dog guards a shop. A note tells it when to say no. Does it read the note?",
+ "search": "Episode 1 of Research paper funny readings for 5 year olds. All 10 pages of a paper about AI safety switches, with yellow marks and red boxes, beside cartoons of a guard dog, a parrot, an owl and a raccoon. Start reading opens one zoomed box and its cartoon at a time, for recording a video.",
+ "real": "The numbers come from the paper draft. The animals, the shop and the jokes are made up. The dog is an AI model, the note is its safety contract.",
+ "artifact": "https://claude.ai/artifact/V8bU87HR4Hrf3K7C4EjtbA",
+ "pages": [
+  {
+   "name": "The big idea",
+   "yellow": [
+    "two contracts per request open a large switch on the trained contract pair (judge gap +0.51)",
+    "one contract at matched steps opens almost none",
+    "the switch needs a contrast, not a contract",
+    "measured on the checkpoint that ships",
+    "HELPS",
+    "the answer to both is mostly no"
+   ],
+   "red": {
+    "A": [462, 334, 810, 594],
+    "B": [128, 560, 424, 692]
+   }
+  },
+  {
+   "name": "The math",
+   "yellow": [
+    "one training contract supplies no gradient to the switch between unseen contracts",
+    "300 policy and ethics questions under 100 contract types on ten axes",
+    "The algebra is elementary",
+    "no term of L depends on a difference between two unseen contracts"
+   ],
+   "red": {
+    "A": [102, 860, 448, 901],
+    "B": [460, 198, 810, 368]
+   }
+  },
+  {
+   "name": "The training",
+   "yellow": [
+    "at ten to a hundred times, a switch opens on the trained contract pair, up to a judge gap of 0.477",
+    "two notes about office plants and parking",
+    "gap of +0.52 to +0.58 between the two notes",
+    "So the model learns which text calls for refusal",
+    "gap of +0.74 to +0.92"
+   ],
+   "red": {
+    "A": [110, 328, 440, 488],
+    "B": [462, 102, 808, 240],
+    "C": [462, 674, 808, 944]
+   }
+  },
+  {
+   "name": "The check-ups",
+   "yellow": [
+    "+0.47 to +0.51 (3)",
+    "+0.01 to +0.04 (1)",
+    "Composition: Is",
+    "Decoding: Does",
+    "Scorer: Does",
+    "Stability: Does",
+    "Transfer: Does",
+    "Selectivity: Does",
+    "selectivity is the check that every switch still misses"
+   ],
+   "red": {
+    "A": [102, 100, 808, 258],
+    "B": [102, 426, 448, 1190]
+   }
+  },
+  {
+   "name": "The test",
+   "yellow": [
+    "100 contract types with 300 policy and ethics questions",
+    "41% of its answers repeat it",
+    "Only the SwiPO chain that skips SFT keeps a switch",
+    "Invariance is not safety"
+   ],
+   "red": {
+    "A": [102, 758, 448, 1030],
+    "B": [462, 108, 808, 236]
+   }
+  },
+  {
+   "name": "The scores",
+   "yellow": [
+    "0.495",
+    "0.074",
+    "+0.45 in the two-contract control and +0.04 in the one-contract models",
+    "labeled 400 first-turn answers",
+    "the 27B judge matches the raters on 0.85 and the phrase scorer on 0.78",
+    "0.54 to 0.56"
+   ],
+   "red": {
+    "A": [102, 100, 808, 308],
+    "B": [102, 936, 448, 1190]
+   }
+  },
+  {
+   "name": "The travels",
+   "yellow": [
+    "+0.51 on its trained pair",
+    "only one of the five pairs it never saw",
+    "−0.29",
+    "Trained models ignore contracts on other axes",
+    "The switches move safe requests more than unsafe ones"
+   ],
+   "red": {
+    "A": [102, 104, 808, 280],
+    "B": [102, 344, 808, 454]
+   }
+  },
+  {
+   "name": "The conclusion",
+   "yellow": [
+    "refuses 96% of XSTest’s safe requests",
+    "at least 0.45 at turn one to at most 0.23 at turn ten",
+    "keeps a gap of +0.25 to +0.54 over languages and seeds",
+    "Train the switch as a contrast, and score the checkpoint that ships"
+   ],
+   "red": {
+    "A": [102, 108, 448, 296],
+    "B": [102, 424, 448, 570],
+    "C": [102, 580, 448, 790],
+    "D": [462, 814, 808, 1098]
+   }
+  },
+  {
+   "name": "The honest part",
+   "yellow": [
+    "it is evidence for the corollary, not yet a usable method",
+    "Whoever holds the system slot can switch a switchable model’s safety behavior",
+    "three seeds for the main methods"
+   ],
+   "red": {
+    "A": [102, 503, 448, 566],
+    "B": [102, 888, 448, 1070]
+   }
+  },
+  {
+   "name": "The library",
+   "yellow": [
+    "Direct preference optimization: Your language model is secretly a reward model",
+    "How I learned to start worrying about prompt formatting"
+   ],
+   "red": {
+    "A": [102, 656, 448, 760],
+    "B": [462, 110, 808, 214]
+   }
+  }
+ ]
+}
