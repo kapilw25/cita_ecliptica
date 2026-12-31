@@ -38,7 +38,7 @@ safety alignment, preference optimization, system prompts, evaluation methodolog
 Research Area Keywords
 
 ```text
-safety, fine-tuning, prompting, robustness
+safety, fine-tuning, prompting, robustness, transfer
 ```
 
 Previous URL
@@ -50,7 +50,7 @@ https://openreview.net/forum?id=QxSUhHvdoI
 Existing Preprints
 
 ```text
-https://arxiv.org/abs/2601.06157
+https://arxiv.org/abs/2612.41630, https://arxiv.org/abs/2601.06157
 ```
 
 ## ☑️ Choices
@@ -71,9 +71,9 @@ https://arxiv.org/abs/2601.06157
 |---|---|
 | Authors | add all co-authors, in final order |
 | Service Contributor | Vasu Sharma, OpenReview profile |
-| Author changes | only if the list differs from March |
-| Same or new reviewers | March scores: 2, 3.5, 2 |
-| Same or new area chair | March area chair gave 2 |
+| Author changes | two authors added, text given in chat |
+| Same or new reviewers | same: 29 of 32 concerns fixed |
+| Same or new area chair | same area chair |
 | Public anonymous preprint | March answer was yes |
 | Visa and country | the presenter's own facts |
 | Consents and checklist | read, then agree for all authors |
