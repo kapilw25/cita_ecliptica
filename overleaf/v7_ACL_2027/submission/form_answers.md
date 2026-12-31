@@ -1,0 +1,78 @@
+# 📝 ACL form: what goes in each box
+
+- 🔗 [Open the form](https://openreview.net/group?id=aclweb.org/ACL/ARR/2027/January)
+- ⏰ Paper and author list lock Tue Jan 5, 3:59 AM PST
+- 🕐 Other boxes stay editable 48 hours longer
+
+## 📎 Files
+
+| 📦 Box | 📄 File |
+|---|---|
+| PDF | `acl_submission.pdf` |
+| PDF Source Files | `paper_source.zip` |
+| Explanation Of Revisions PDF | `arr_revisions.pdf` |
+| Software | `code_anonymous.zip` |
+| Data | leave empty |
+
+## ✍️ Text to paste
+
+Title
+
+```text
+Can One Contract Teach a Switch? Contract-Conditioned Preference Training, and How Evaluations Manufacture Switches
+```
+
+Abstract
+
+```text
+A deployer who rewrites a safety contract in the system message expects a contract-conditioned model to change its behavior. We show when preference training can deliver that switch. When each contract has its own parameters, a contract-conditioned preference loss splits into one term per contract. Training on one contract then leaves the switch between two unseen contracts unsupervised: it can move only through parameters the contracts share. On Llama-3.1-8B, two contracts per request open a large switch on the trained contract pair (judge gap +0.51), while one contract at matched steps opens almost none. Two office notes that say nothing about refusing open one just as large, and two writing styles open one as well: the switch needs a contrast, not a contract. We then show that an earlier evaluation itself made most of the switches it reported for one-contract models. Loading each model without the adapters it was trained on and scoring refusal by phrases both inflate the refusal shift, and the errors interact. Our checks find that a prompted instruction-tuned model switches the right way on all five contract pairs it never saw, while the trained switch nearly vanishes outside its own safety boundary. On ECLIPTICA-30K, our benchmark of 100 contract types, models trained on one contract barely respond to any of its ten axes. Contract switching must be trained as a contrast, and measured on the checkpoint that ships.
+```
+
+Keywords
+
+```text
+safety alignment, preference optimization, system prompts, evaluation methodology, benchmark
+```
+
+Research Area Keywords
+
+```text
+safety, fine-tuning, prompting, robustness
+```
+
+Previous URL
+
+```text
+https://openreview.net/forum?id=QxSUhHvdoI
+```
+
+Existing Preprints
+
+```text
+https://arxiv.org/abs/2601.06157
+```
+
+## ☑️ Choices
+
+| ❓ Box | ✅ Pick | 💡 Why |
+|---|---|---|
+| Paper Type | Long | 8 pages |
+| Research Area | Language Modeling | same as March; safety is listed there |
+| Contribution Types | Model analysis & interpretability | main contribution |
+| Languages Studied | English, Spanish, German, Thai | all four tested |
+| Preprint Status | There is a non-anonymous preprint | arXiv is public |
+| Preferred Venue | ACL | target |
+| License | CC BY 4.0 | only option |
+
+## 👤 Only you can answer
+
+| ❓ Box | 💡 Help |
+|---|---|
+| Authors | add all co-authors, in final order |
+| Service Contributor | Vasu Sharma, OpenReview profile |
+| Author changes | only if the list differs from March |
+| Same or new reviewers | March scores: 2, 3.5, 2 |
+| Same or new area chair | March area chair gave 2 |
+| Public anonymous preprint | March answer was yes |
+| Visa and country | the presenter's own facts |
+| Consents and checklist | read, then agree for all authors |
