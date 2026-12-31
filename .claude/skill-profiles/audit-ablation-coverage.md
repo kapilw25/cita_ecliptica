@@ -181,7 +181,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "Positive control, learning-rate doses",
    "todo": "Positive control, learning-rate",
    "keywords": [
-    "ten to a hundred times",
+    "ten to a hundred times", "widest at thirty",
     "Two contracts, 10"
    ],
    "skip": {

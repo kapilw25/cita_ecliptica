@@ -7,38 +7,38 @@
 
 | 🔢 Point | 👤 Reviewer | 🗂️ Row | 🚦 Status | 📍 Where |
 |---|---|---|---|---|
-| #01 | KpHA | O7 | ✅ done | Tables 2, 3 and A14 |
-| #02 | shuX | O16, O36 | ✅ done | Section 6 (selectivity), Tables 4 and A13 |
-| #03 | gMno, AC | O20 | ✅ done | Section 4, Tables 4 and A3 |
+| #01 | KpHA | O7 | ✅ done | Tables 1, 2 and A14 |
+| #02 | shuX | O16, O36 | ✅ done | Section 6 (selectivity), Tables 3 and A13 |
+| #03 | gMno, AC | O20 | ✅ done | Section 4, Tables 3 and A3 |
 | #04 | gMno | O21 | ✅ done | Section 6 (selectivity), Table A13, Appendix A |
-| #05 | shuX | O23 | ✅ done | Tables 2, 4 and A42 |
-| #06 | shuX | O22 | ✅ done | Tables A29, A1 and A30 |
+| #05 | shuX | O23 | ✅ done | Tables 1, 3 and A43 |
+| #06 | shuX | O22 | ✅ done | Tables A30, A1 and A31 |
 | #07 | AC, shuX | O25 | ✅ done | Tables A6 and A5 |
-| #08 | AC, gMno | O6 | ✅ done | Section 6, Table A42 |
+| #08 | AC, gMno | O6 | ✅ done | Section 6, Table A43 |
 | #09 | gMno | O6 | ⚪ dropped | Related Work names the neighboring lines |
-| #10 | gMno | O6 | ✅ done | Section 6, Tables A28 and A14 |
-| #11 | shuX | O9 | ⚪ dropped | Section 2, Table A42 |
-| #12 | shuX | O24 | ✅ done | Table A39 |
+| #10 | gMno | O6 | ✅ done | Section 6, Tables A29 and A14 |
+| #11 | shuX | O9 | ⚪ dropped | Section 2, Table A43 |
+| #12 | shuX | O24 | ✅ done | Table A40 |
 | #13 | KpHA | O26 | ✅ done | Table A10 |
 | #14 | KpHA | O7, O42 | ✅ done | Figure 1, Section 5 |
 | #15 | AC, gMno, shuX | O7, O35 | ✅ done | Sections 1 and 2, Related Work, Table A12 |
-| #16 | shuX | O9, O11 | ✅ done | Section 2, Tables A44, A45 and A16 |
-| #17 | AC, KpHA, shuX, gMno | O1 | 🟡 partly | Tables A41, A28 and A20, Figure A2 |
+| #16 | shuX | O9, O11 | ✅ done | Section 2, Tables A45, A46 and A16 |
+| #17 | AC, KpHA, shuX, gMno | O1 | 🟡 partly | Figure 3 (size and family panels), Section 6, Tables A42 and A29, Figure A2 |
 | #18 | AC, KpHA, gMno | O3 | ✅ done | Section 5, Tables A6, A24 and A23 |
-| #19 | KpHA | O4 | ✅ done | Section 5, Table A38 |
-| #20 | gMno | O2 | ✅ done | Table A15, Figure 3 |
-| #21 | KpHA, shuX | O5 | ✅ done | Tables 2 and A18 |
-| #22 | gMno, shuX | O26 | ✅ done | Tables A10, A26 and A32 |
+| #19 | KpHA | O4 | ✅ done | Section 5, Table A39 |
+| #20 | gMno | O2 | ✅ done | Table A15, Figure 4 |
+| #21 | KpHA, shuX | O5 | ✅ done | Figure 3, Tables 1 and A18 |
+| #22 | gMno, shuX | O26 | ✅ done | Tables A10, A26 and A33 |
 | #23 | shuX | O27 | ✅ done | Section 1 |
-| #24 | KpHA | O29 | ✅ done | all captions, Table A34 |
+| #24 | KpHA | O29 | ✅ done | all captions, Table A35 |
 | #25 | KpHA | O29 | ✅ done | Section 2, Figure 2, Appendix B |
-| #26 | KpHA | O30 | ✅ done | Table 3 |
+| #26 | KpHA | O30 | ✅ done | Table 2 |
 | #27 | KpHA | O29 | ✅ done | Section 2 |
 | #28 | KpHA | O29 | ✅ done | Figures 1 and 2 |
 | #29 | AC, gMno | O27 | ✅ done | References |
 | #30 | gMno | O27 | ✅ done | References |
 | #31 | gMno | O28 | ✅ done | whole paper |
-| #32 | shuX | none | ✅ done | Ethics Statement |
+| #32 | shuX | none | ✅ done | Ethical Considerations |
 
 ## 🔒 Only for the form's field on earlier versions, never in the PDF
 

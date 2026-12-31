@@ -15,7 +15,7 @@ Loading & Final adapter alone vs as trained, all trainers, three seeds & every o
 Scorer & Phrase scorer, Llama-8B and Qwen-7B judges, 14B and 27B judges; contract-echo removal & only SwiPO without SFT and the prompted model switch under both scorers (Tables~\ref{tab:instruments}, \ref{tab:judges}) \\
 Decoding & First turn only; stop at end of turn & no conclusion changes (Section~\ref{sec:results}) \\
 Objective & DPO, PPO, GRPO, SwiPO (two chains), SimPO, KTO; no penalty ($\lambda=0$); penalty $10\times$ to $1000\times$ & no one-contract loss opens a switch after SFT; large penalties collapse (Table~\ref{tab:robust}) \\
-Scale and backbone & Llama-3.1-8B, Qwen2.5-7B, Qwen3 at 0.6B, 4B, 8B, 14B & SFT shrinks the switch; a resolved gap remains from 4B up (Table~\ref{tab:judges}, Figure~\ref{fig:qwen3scale}) \\
+Scale and backbone & Llama-3.1-8B, Qwen2.5-7B, Qwen3 at 0.6B, 4B, 8B, 14B & SFT shrinks the switch; a resolved gap remains from 4B up (Table~\ref{tab:judges}, Figures~\ref{fig:knobs} and~\ref{fig:qwen3scale}) \\
 Seeds and sampling & Three seeds (DPO, both SwiPO chains); three resampled answers & the order of models holds (seeds: Table~\ref{tab:robust}; resamples: Section~\ref{sec:results}) \\
 Data & 2,444 held-out prompts and their 2,139 clean ones; XSTest; by harm type & results replicate (Tables~\ref{tab:posctrl_acl}, \ref{tab:dec16}); the control's switch is absent where it refuses under both contracts (Table~\ref{tab:byharm}) \\
 Contrast supervision & Two contracts at $1\times$ to $100\times$; one contract at $30\times$, plain and at matched steps & the switch opens only with two contracts, between $3\times$ and $10\times$ (Table~\ref{tab:posctrl_acl}) \\
