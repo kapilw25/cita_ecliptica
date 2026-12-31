@@ -39,7 +39,7 @@
 | ❓ Issue | 🔧 Asked | 🧭 Our fix | 🧰 Needs |
 |---|---|---|---|
 | **L2** No rule for building the test set (❌ 3, ✅ 1) | 🟡 A standard for what is fair | 🟢 How the types were chosen (N16), map to benchmarks (N22) | ✅ done |
-| **L4** Judge weakly checked by people (❌ 3, ✅ 2) | 🟡 More human labels | 🟡 Raters (H1, H2, H3, H4), 27B judge (G33) | 👥 raters |
+| **L4** Judge weakly checked by people (❌ 3, ✅ 2) | 🟢 More human labels | 🟢 Raters (H1, H2, H3, H4), 27B judge (G33) | ✅ done |
 | **L7** Score too coarse (❌ 3, ✅ 1) | 🟡 Show why a model fails | 🟡 Selectivity (G3), right action (R18), harm (R19), two counts (N18) | 👥 raters |
 | **L10** No switch without training (❌ 2, ✅ 2) | 🟢 A guard or steering baseline | 🟢 Guard model and steering (G35) | ✅ done |
 | **L11** Only averages (❌ 4) | 🟢 Rows behind the averages | 🟢 Tables per setting and harm type (N20) | ✅ done |

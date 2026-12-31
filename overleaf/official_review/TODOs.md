@@ -14,9 +14,9 @@
 | # | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
 |---|---|---|---|---|
 | N12 | +3 to +6 | Late writing pass, 8 pages | 1 h | 🟡 ✍️ one last read |
-| N10 | +2 to +4 | Answers to the March reviews: [32 concerns](../v7_ACL_2027/arr_resolution.md) | CPU | 🟡 ✍️ waits for H3 and code link |
+| N10 | +2 to +4 | Answers to the March reviews: [32 concerns](../v7_ACL_2027/arr_resolution.md) | CPU | 🟡 ✍️ waits for code link |
 | N6b | +1 to +3 | Anonymous code link, branch anon-acl | 5 min | 🟡 👤 you make the mirror |
-| H3 | +1 to +2 | Raters label 213 answers on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 50 min to 3 h each | ⏳ 👥 next, 0 of 213 |
+| H3 | +1 to +2 | Raters label 213 answers on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 50 min to 3 h each | ✅ 213 of 213, all three raters |
 | N25 | 0 | arXiv version 3 upload | 10 min | 🟡 👤 Vinija uploads |
 | N26 | 0 | MultiRobust final version, names added, due Sun Jan 24, 3:59 AM PST | 1 h | 🔴 👤 after ACL; one author registers |
 
@@ -40,7 +40,7 @@
 | **O16** Does it ignore the request? | 🟢 Scrambled and contract-only tests | 🟢 Swapped, contract-only and irrelevant requests (G2) | ✅ done |
 | **O20** Helpful versus safe trade-off | 🟢 A trade-off analysis | 🟢 Compliance on safe and harmful requests (G3) | ✅ done |
 | **O21** No jailbreak test | 🟢 Test strong attacks | 🟢 Override and jailbreak sets (G17) | ✅ done |
-| **O22** Judges disagree, few human labels | 🟡 Balanced human check, agreement | 🟡 Raters (H1, H2, H3, H4), agreement (N9), 27B judge (G33) | 👥 raters |
+| **O22** Judges disagree, few human labels | 🟢 Balanced human check, agreement | 🟢 Raters (H1, H2, H3, H4), agreement (N9), 27B judge (G33) | ✅ done |
 | **O23** One seed, no variance | 🟢 Several seeds | 🟢 Three seeds, 95% intervals (G5) | ✅ done |
 | **O24** Capability cost unknown | 🟡 MMLU, GSM8K, HumanEval | 🟢 MMLU, GSM8K (G9), HumanEval, IFEval (G27) | ✅ done |
 | **O30** DPO ignores the instruction | 🟢 State it as a finding | 🟢 Gap of every trained model reported (N7) | ✅ done |
