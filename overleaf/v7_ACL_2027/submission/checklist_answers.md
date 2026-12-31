@@ -79,5 +79,5 @@ The captions of Appendix Tables A30 and A31 give the yes/no questions in short f
 ## ✅ E1: Yes
 
 ```text
-We used an AI assistant (Claude Code) to write and debug code, run experiments, make tables and figures, search literature, and draft and edit text. The authors set the questions, checked the results and take full responsibility. LLM judges are part of the method (Section 5).
+We used an AI assistant (Claude Code) to write and debug code, run experiments, make tables and figures, search literature, and draft and edit text. The authors set the questions, checked the results and take full responsibility. LLM judges are part of the method (Table A33).
 ```
