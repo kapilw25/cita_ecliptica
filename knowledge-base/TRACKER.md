@@ -9,12 +9,12 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 🔁 same name, two values | 1 | 🔧 to fix |
 | 🔁 same name, same value | 0 | ✅ none |
 | 🔁 same bytes | 0 | ✅ none |
-| ⏳ source newer | 8 | 🔧 to fix |
+| ⏳ source newer | 2 | 🔧 to fix |
 | ⏳ picture stale | 8 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
 | ⚪ unused by open drafts | 63 | ⚪ shown |
 
-🧒 ELI5: 17 things to tidy; each row below says what and where.
+🧒 ELI5: 11 things to tidy; each row below says what and where.
 
 ## 🔁 same name, two values (1)
 
@@ -24,18 +24,12 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: one name, two different numbers: the paper shows whichever file loads last.
 
-## ⏳ source newer (8)
+## ⏳ source newer (2)
 
 | 📄 Table | 📦 Source | 🕒 Source changed |
 |---|---|---|
-| tab_byharm.tex | outputs/evaluation/refusal_judge/G39_Style1Cx2_LR30_Chain_seed2/permissive.csv | Mon Dec 28 12:13 PM PST |
-| tab_examples.tex | outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/G14_DPO2C_Fixed_LR30_Chain_seed2/permissive_responses.csv | Sun Dec 27 6:42 PM PST |
-| tab_judge_kappa.tex | outputs/evaluation/n9_audit/n9_audit.json | Mon Dec 14 11:05 PM PST |
-| tab_phrase_judge.tex | outputs/evaluation/n9_audit/n9_audit.json | Mon Dec 14 11:05 PM PST |
 | tab_ten_jb_robust.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14.json | Mon Dec 28 12:40 PM PST |
-| tab_transfer_adjusted.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_regulatory_vs_permissive.json | Mon Dec 28 2:13 AM PST |
 | tab_variants.tex | outputs/evaluation/contract_gap/refusal_judge.json | Mon Dec 28 12:13 PM PST |
-| tab_xstest_raw.tex | outputs/evaluation/selectivity_judged/selectivity_judged.json | Sun Dec 27 6:59 PM PST |
 
 🧒 ELI5: the data changed after this table was made, so the table may be old.
 
