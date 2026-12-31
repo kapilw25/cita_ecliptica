@@ -29,52 +29,52 @@
 \begin{document}
 \maketitle
 
-\noindent Details behind single sentences of the paper: runs, settings, prompts and per-model tables. The paper states every finding itself.
+\noindent This appendix gives the details behind single sentences of the paper: runs, settings, prompts and per-model tables. The paper states every finding itself.
 
 \input{app_further}
 
-% two-column tables first, then one-column ones: LaTeX keeps each kind in order, so mixing them leaves half-empty pages
-\input{tab_ledger}
+% two-column tables first, then one-column ones (LaTeX keeps all floats in order); one group below fills one page, so no page is half empty
+\input{tab_settings}
+\input{tab_byharm}
+
+\input{tab_compare}
+\input{tab_dec16}
+\input{tab_trainfree}
 
 \input{tab_reach}
-
-\input{tab_bigjudge}
-
-\input{tab_settings}
-
+\input{../common/tab_update}
 \input{../common/tab_levers}
 
-\input{tab_dec16}
+\input{tab_bysetting}
+\input{tab_examples}
+
+\input{../common/tab_transfer}
+\input{tab_gemma}
+\input{tab_bigjudge}
 
 \input{tab_styleswitch}
-
 \input{tab_tenaxes}
-
 \input{tab_g10}
 
-\input{tab_gemma}
+\input{tab_contracts}
+\input{tab_interventions_full}
 
+\input{tab_ledger}
+
+\input{tab_human}
+\input{tab_humanmore}
+\input{tab_multiturn}
+
+\input{tab_judgeprompts}
 \input{tab_ablations}
 
 \input{tab_variants}
-
-\input{../common/tab_transfer}
-
-\input{../common/tab_update}
-
-\input{tab_human}
-
-\input{tab_humanmore}
-
-\input{tab_multiturn}
 
 \FloatBarrier
 % the two source tables of the merged main table, with their own labels
 {\let\mainlabel\label\renewcommand{\label}[1]{\mainlabel{full:#1}}\input{../common/tab_loading}
 
 \input{../common/tab_instruments}}
-
-\input{tab_trainfree}
 
 \input{tab_harmswitch}
 
@@ -86,21 +86,21 @@
 
 \input{../common/tab_judges}
 
-\input{../common/fig_qwen3_scale}
-
 \input{tab_robustness}
+
+\input{../common/fig_qwen3_scale}
 
 \input{tab_r18}
 
 \input{tab_replicate}
 
+\FloatBarrier
 \input{../common/tab_coupling}
 
 \input{../common/tab_coupleseeds}
 
 \input{../common/tab_severity}
 
-\FloatBarrier
 \bibliography{../common/cita,acl_extra}
 
 \end{document}

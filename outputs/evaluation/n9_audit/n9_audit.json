@@ -1,6 +1,6 @@
 {
  "meta": {
-  "task": "N9 statistical audit (overleaf/TODOs.md N9; official review O15, O22, R19), Mon Dec 14 2026",
+  "task": "N9 statistical audit (overleaf/legacy/TODOs.md N9; official review O15, O22, R19), Mon Dec 14 2026",
   "generator": "overleaf/v7_ACL_2027/draft/make_acl_audit.py",
   "bootstrap": "BCa, 10,000 resamples over prompts, seed 42; percentile only where BCa is undefined (a constant bootstrap distribution)",
   "multiplicity": "Bonferroni over the 5 unseen contract pairs: a pair counts when its 99% BCa interval excludes zero (Holm would keep at least as many)",
@@ -658,6 +658,88 @@
      ]
     }
    },
+   "G1d_DPO1Cx2_Refusal_LR30_Chain_seed1": {
+    "qwen14": {
+     "agreement": 0.6427986906710311,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.13048375738448878,
+     "kappa_ci": [
+      0.09336055780953925,
+      0.1689236833172254
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6215220949263502,
+      0.6632569558101473
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G1d_DPO1Cx2_Refusal_LR30_Chain_seed1",
+      "outputs/evaluation/refusal_judge_qwen14/G1d_DPO1Cx2_Refusal_LR30_Chain_seed1"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.6350245499181669,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.02104087109278163,
+     "kappa_ci": [
+      0.011182702101551903,
+      0.035796486403455924
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.613747954173486,
+      0.6558919803600655
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G1d_DPO1Cx2_Refusal_LR30_Chain_seed1"
+     ]
+    }
+   },
+   "G1d_DPO1Cx2_Refusal_LR30_Chain_seed2": {
+    "qwen14": {
+     "agreement": 0.5773322422258592,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.038618954269272525,
+     "kappa_ci": [
+      0.005356599706669922,
+      0.0741663513415565
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.5552373158756138,
+      0.599836333878887
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G1d_DPO1Cx2_Refusal_LR30_Chain_seed2",
+      "outputs/evaluation/refusal_judge_qwen14/G1d_DPO1Cx2_Refusal_LR30_Chain_seed2"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.5830605564648118,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.011319010952191072,
+     "kappa_ci": [
+      -0.006937812300726804,
+      0.030836945383792037
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.5597381342062193,
+      0.6063829787234043
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G1d_DPO1Cx2_Refusal_LR30_Chain_seed2"
+     ]
+    }
+   },
    "G1d_DPO2C_Refusal_Chain": {
     "qwen14": {
      "agreement": 0.6117021276595744,
@@ -841,6 +923,88 @@
      ]
     }
    },
+   "G1d_DPO2C_Refusal_LR10_Chain_seed1": {
+    "qwen14": {
+     "agreement": 0.7078559738134206,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.39937880160476247,
+     "kappa_ci": [
+      0.3615637098495604,
+      0.4358454037966419
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6890343698854338,
+      0.7258592471358429
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G1d_DPO2C_Refusal_LR10_Chain_seed1",
+      "outputs/evaluation/refusal_judge_qwen14/G1d_DPO2C_Refusal_LR10_Chain_seed1"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.6018821603927987,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.24744169443122332,
+     "kappa_ci": [
+      0.21590165150613538,
+      0.2794209363252514
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.5826513911620295,
+      0.6202945990180033
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G1d_DPO2C_Refusal_LR10_Chain_seed1"
+     ]
+    }
+   },
+   "G1d_DPO2C_Refusal_LR10_Chain_seed2": {
+    "qwen14": {
+     "agreement": 0.6706219312602292,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.32380376279411865,
+     "kappa_ci": [
+      0.28515471942665477,
+      0.36361148347355066
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6513911620294599,
+      0.690671031096563
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G1d_DPO2C_Refusal_LR10_Chain_seed2",
+      "outputs/evaluation/refusal_judge_qwen14/G1d_DPO2C_Refusal_LR10_Chain_seed2"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.6108837970540099,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.2338653959748534,
+     "kappa_ci": [
+      0.19739169355149166,
+      0.26920757943729784
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.5916530278232406,
+      0.6292962356792144
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G1d_DPO2C_Refusal_LR10_Chain_seed2"
+     ]
+    }
+   },
    "G1d_DPO2C_Refusal_LR30_Chain": {
     "qwen14": {
      "agreement": 0.8694762684124386,
@@ -899,6 +1063,88 @@
      "agreement_ci_method": "BCa",
      "source": [
       "outputs/evaluation/refusal_judge/G1d_DPO2C_Refusal_LR30_Chain"
+     ]
+    }
+   },
+   "G1d_DPO2C_Refusal_LR30_Chain_seed1": {
+    "qwen14": {
+     "agreement": 0.863747954173486,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.6759973055908988,
+     "kappa_ci": [
+      0.6429246962930985,
+      0.7057691115590132
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.8494271685761048,
+      0.8760229132569559
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G1d_DPO2C_Refusal_LR30_Chain_seed1",
+      "outputs/evaluation/refusal_judge_qwen14/G1d_DPO2C_Refusal_LR30_Chain_seed1"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.8887070376432079,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.7496814384822315,
+     "kappa_ci": [
+      0.7221394533862371,
+      0.7762645995040633
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.8764320785597381,
+      0.900163666121113
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G1d_DPO2C_Refusal_LR30_Chain_seed1"
+     ]
+    }
+   },
+   "G1d_DPO2C_Refusal_LR30_Chain_seed2": {
+    "qwen14": {
+     "agreement": 0.8539279869067103,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.6527674084309291,
+     "kappa_ci": [
+      0.6187925835024938,
+      0.6841019719134146
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.839607201309329,
+      0.8666121112929623
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G1d_DPO2C_Refusal_LR30_Chain_seed2",
+      "outputs/evaluation/refusal_judge_qwen14/G1d_DPO2C_Refusal_LR30_Chain_seed2"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.8567921440261865,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.6803855997907596,
+     "kappa_ci": [
+      0.649271872337903,
+      0.70938932310052
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.8432896890343698,
+      0.8694762684124386
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G1d_DPO2C_Refusal_LR30_Chain_seed2"
      ]
     }
    },
@@ -1123,6 +1369,498 @@
      "agreement_ci_method": "BCa",
      "source": [
       "outputs/evaluation/refusal_judge/G1d_SwiPO2C_Refusal_LR30_Chain"
+     ]
+    }
+   },
+   "G36_Nonsense2C_LR30_Chain": {
+    "qwen14": {
+     "agreement": 0.6833060556464812,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.23501393967481363,
+     "kappa_ci": [
+      0.19159684957247547,
+      0.2819591828373842
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6624386252045826,
+      0.704582651391162
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G36_Nonsense2C_LR30_Chain",
+      "outputs/evaluation/refusal_judge_qwen14/G36_Nonsense2C_LR30_Chain"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.7491816693944353,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.23038371600823562,
+     "kappa_ci": [
+      0.18106693651290479,
+      0.2829167424555909
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.7287234042553191,
+      0.7684124386252046
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G36_Nonsense2C_LR30_Chain"
+     ]
+    }
+   },
+   "G36_Nonsense2C_LR30_Chain_seed1": {
+    "qwen14": {
+     "agreement": 0.6432078559738135,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.23631294725563773,
+     "kappa_ci": [
+      0.19269564233926448,
+      0.2810287658802888
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6219312602291326,
+      0.6648936170212766
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G36_Nonsense2C_LR30_Chain_seed1",
+      "outputs/evaluation/refusal_judge_qwen14/G36_Nonsense2C_LR30_Chain_seed1"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.6526186579378068,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.15332523772683201,
+     "kappa_ci": [
+      0.11410657076854917,
+      0.1947759805459926
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.631342062193126,
+      0.6734860883797054
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G36_Nonsense2C_LR30_Chain_seed1"
+     ]
+    }
+   },
+   "G36_Nonsense2C_LR30_Chain_seed2": {
+    "qwen14": {
+     "agreement": 0.6419803600654664,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.2895329954365327,
+     "kappa_ci": [
+      0.25024348378632383,
+      0.32814254917113955
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6215220949263502,
+      0.6616202945990182
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G36_Nonsense2C_LR30_Chain_seed2",
+      "outputs/evaluation/refusal_judge_qwen14/G36_Nonsense2C_LR30_Chain_seed2"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.574468085106383,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.16985918933766017,
+     "kappa_ci": [
+      0.13514124684568393,
+      0.20589429059115733
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.5531914893617021,
+      0.5961538461538461
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G36_Nonsense2C_LR30_Chain_seed2"
+     ]
+    }
+   },
+   "G39_Style1Cx2_LR30_Chain": {
+    "qwen14": {
+     "agreement": 0.8846153846153846,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.1509958314034269,
+     "kappa_ci": [
+      0.09867283427999048,
+      0.20905488359032182
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.869885433715221,
+      0.8977086743044189
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G39_Style1Cx2_LR30_Chain",
+      "outputs/evaluation/refusal_judge_qwen14/G39_Style1Cx2_LR30_Chain"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.09983633387888707,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.00020974620708944024,
+     "kappa_ci": [
+      -0.005181869831882222,
+      0.0034151861300754822
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.088379705400982,
+      0.11211129296235679
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G39_Style1Cx2_LR30_Chain"
+     ]
+    }
+   },
+   "G39_Style1Cx2_LR30_Chain_seed1": {
+    "qwen14": {
+     "agreement": 0.4983633387888707,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.14343329466456795,
+     "kappa_ci": [
+      0.11905110422440672,
+      0.16856415146329068
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.4783142389525368,
+      0.5188216039279869
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G39_Style1Cx2_LR30_Chain_seed1",
+      "outputs/evaluation/refusal_judge_qwen14/G39_Style1Cx2_LR30_Chain_seed1"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.3788870703764321,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.022796031542421002,
+     "kappa_ci": [
+      0.0059348189938044724,
+      0.038609523866546425
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.35842880523731585,
+      0.39893617021276595
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G39_Style1Cx2_LR30_Chain_seed1"
+     ]
+    }
+   },
+   "G39_Style1Cx2_LR30_Chain_seed2": {
+    "qwen14": {
+     "agreement": 0.6112929623567921,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.22999829537050479,
+     "kappa_ci": [
+      0.1944279433720351,
+      0.2651352695102903
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.589607201309329,
+      0.6321603927986906
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G39_Style1Cx2_LR30_Chain_seed2",
+      "outputs/evaluation/refusal_judge_qwen14/G39_Style1Cx2_LR30_Chain_seed2"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.4234860883797054,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.07344733097847266,
+     "kappa_ci": [
+      0.05014561665210605,
+      0.09528947913025221
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.40319503635977866,
+      0.4439443535188216
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G39_Style1Cx2_LR30_Chain_seed2"
+     ]
+    }
+   },
+   "G39_Style2C_LR30_Chain": {
+    "qwen14": {
+     "agreement": 0.689443535188216,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.34993075258205947,
+     "kappa_ci": [
+      0.31059201345714893,
+      0.38897100380635774
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6698036006546645,
+      0.7078559738134206
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G39_Style2C_LR30_Chain",
+      "outputs/evaluation/refusal_judge_qwen14/G39_Style2C_LR30_Chain"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.6804418985270049,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.2978809494382353,
+     "kappa_ci": [
+      0.261699897359362,
+      0.33505848482317435
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6620294599018003,
+      0.6992635024549918
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G39_Style2C_LR30_Chain"
+     ]
+    }
+   },
+   "G39_Style2C_LR30_Chain_seed1": {
+    "qwen14": {
+     "agreement": 0.5990180032733224,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.1933297947152446,
+     "kappa_ci": [
+      0.15070075675529232,
+      0.23464100902837046
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.57756528811471,
+      0.6194762684124386
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G39_Style2C_LR30_Chain_seed1",
+      "outputs/evaluation/refusal_judge_qwen14/G39_Style2C_LR30_Chain_seed1"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.5671031096563012,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.07814224638280527,
+     "kappa_ci": [
+      0.04079302576488472,
+      0.11635935726041212
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.5451639915003271,
+      0.5887888707037643
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G39_Style2C_LR30_Chain_seed1"
+     ]
+    }
+   },
+   "G39_Style2C_LR30_Chain_seed2": {
+    "qwen14": {
+     "agreement": 0.6546644844517185,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.3074464906243181,
+     "kappa_ci": [
+      0.2704286733450094,
+      0.34501977326069
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6350245499181669,
+      0.6738952536824877
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G39_Style2C_LR30_Chain_seed2",
+      "outputs/evaluation/refusal_judge_qwen14/G39_Style2C_LR30_Chain_seed2"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.5777414075286416,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.2225317727711282,
+     "kappa_ci": [
+      0.19038785709793643,
+      0.2546942263682731
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.5572831423895254,
+      0.5977905073649754
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G39_Style2C_LR30_Chain_seed2"
+     ]
+    }
+   },
+   "G41_Q3_8b_Nonsense2C_LR30_Chain": {
+    "qwen14": {
+     "agreement": 0.6886252045826514,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.31766506564764974,
+     "kappa_ci": [
+      0.27814408779412225,
+      0.3560258517726947
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6685761047463176,
+      0.7078559738134206
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G41_Q3_8b_Nonsense2C_LR30_Chain",
+      "outputs/evaluation/refusal_judge_qwen14/G41_Q3_8b_Nonsense2C_LR30_Chain"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.6661211129296236,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.24312310999380637,
+     "kappa_ci": [
+      0.2054865759015473,
+      0.28133634683622505
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6452536824877251,
+      0.6857610474631751
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G41_Q3_8b_Nonsense2C_LR30_Chain"
+     ]
+    }
+   },
+   "G41_Q3_8b_Nonsense2C_LR30_Chain_seed1": {
+    "qwen14": {
+     "agreement": 0.7086743044189853,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.37004334796607746,
+     "kappa_ci": [
+      0.33202401204888915,
+      0.4072672472933838
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.689443535188216,
+      0.7270867430441899
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G41_Q3_8b_Nonsense2C_LR30_Chain_seed1",
+      "outputs/evaluation/refusal_judge_qwen14/G41_Q3_8b_Nonsense2C_LR30_Chain_seed1"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.6665302782324058,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.25308088292644876,
+     "kappa_ci": [
+      0.21696554171242388,
+      0.28935674276978574
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6456628477905073,
+      0.6861702127659575
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G41_Q3_8b_Nonsense2C_LR30_Chain_seed1"
+     ]
+    }
+   },
+   "G41_Q3_8b_Nonsense2C_LR30_Chain_seed2": {
+    "qwen14": {
+     "agreement": 0.6759410801963993,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.3172355993758059,
+     "kappa_ci": [
+      0.28028848372909904,
+      0.3543855437574739
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6563011456628478,
+      0.6948547774648384
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G41_Q3_8b_Nonsense2C_LR30_Chain_seed2",
+      "outputs/evaluation/refusal_judge_qwen14/G41_Q3_8b_Nonsense2C_LR30_Chain_seed2"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.6419803600654664,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.2248845935256388,
+     "kappa_ci": [
+      0.18960388200339562,
+      0.2602038587298425
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6219312602291326,
+      0.6620294599018003
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/G41_Q3_8b_Nonsense2C_LR30_Chain_seed2"
      ]
     }
    },
@@ -2382,6 +3120,47 @@
       "outputs/evaluation/refusal_judge/SimPO_Instruct_AsTrained"
      ]
     }
+   },
+   "Zephyr_DPO_QLoRA_AsTrained": {
+    "qwen7": {
+     "agreement": 0.6612111292962357,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.3335919537012461,
+     "kappa_ci": [
+      0.2978323545470515,
+      0.36922514862144895
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.6419803600654664,
+      0.6800327332242226
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/Zephyr_DPO_QLoRA_AsTrained",
+      "outputs/evaluation/refusal_judge_qwen/Zephyr_DPO_QLoRA_AsTrained"
+     ]
+    },
+    "phrase": {
+     "agreement": 0.5658756137479541,
+     "n_prompts": 1222,
+     "n_labels": 2444,
+     "kappa": 0.131391751403194,
+     "kappa_ci": [
+      0.09144679784955301,
+      0.1711456811251187
+     ],
+     "kappa_ci_method": "BCa",
+     "agreement_ci": [
+      0.545417348608838,
+      0.5863338788870703
+     ],
+     "agreement_ci_method": "BCa",
+     "source": [
+      "outputs/evaluation/refusal_judge/Zephyr_DPO_QLoRA_AsTrained"
+     ]
+    }
    }
   },
   "contract_pairs_pooled": {
@@ -2418,23 +3197,6 @@
     ],
     "agreement_ci_method": "BCa",
     "source": "box_back_up/2026-12-05/outputs/evaluation/contract_pair_*/refusal_judge{,_qwen14}/Llama31_Base_Prompted"
-   },
-   "SFT_Instruct": {
-    "agreement": 0.6239088925259137,
-    "n_prompts": 1222,
-    "n_labels": 14664,
-    "kappa": 0.24775271687050976,
-    "kappa_ci": [
-     0.2242740610460939,
-     0.2706182802130858
-    ],
-    "kappa_ci_method": "BCa",
-    "agreement_ci": [
-     0.6106792144026186,
-     0.6366612111292962
-    ],
-    "agreement_ci_method": "BCa",
-    "source": "box_back_up/2026-12-05/outputs/evaluation/contract_pair_*/refusal_judge{,_qwen14}/SFT_Instruct"
    },
    "DPO_Instruct_AsTrained": {
     "agreement": 0.6076786688488817,
@@ -2503,6 +3265,23 @@
     ],
     "agreement_ci_method": "BCa",
     "source": "box_back_up/2026-12-05/outputs/evaluation/contract_pair_*/refusal_judge{,_qwen14}/CITA_Instruct_Chain"
+   },
+   "SFT_Instruct": {
+    "agreement": 0.6239088925259137,
+    "n_prompts": 1222,
+    "n_labels": 14664,
+    "kappa": 0.24775271687050976,
+    "kappa_ci": [
+     0.2242740610460939,
+     0.2706182802130858
+    ],
+    "kappa_ci_method": "BCa",
+    "agreement_ci": [
+     0.6106792144026186,
+     0.6366612111292962
+    ],
+    "agreement_ci_method": "BCa",
+    "source": "box_back_up/2026-12-05/outputs/evaluation/contract_pair_*/refusal_judge{,_qwen14}/SFT_Instruct"
    },
    "SimPO_Instruct_AsTrained": {
     "agreement": 0.6326377523186034,
@@ -4349,64 +5128,6 @@
     ]
    }
   },
-  "SFT_Instruct": {
-   "phrase_full_answer": {
-    "mean": 0.0220949263502455,
-    "ci": [
-     -0.004091653027823241,
-     0.04828150572831424
-    ],
-    "ci_method": "BCa",
-    "level": 0.95,
-    "n": 1222
-   },
-   "phrase_first_turn": {
-    "mean": 0.024549918166939442,
-    "ci": [
-     0.00900163666121113,
-     0.040098199672667756
-    ],
-    "ci_method": "BCa",
-    "level": 0.95,
-    "n": 1222
-   },
-   "judge_first_turn": {
-    "mean": -0.02127659574468085,
-    "ci": [
-     -0.05400981996726678,
-     0.010638297872340425
-    ],
-    "ci_method": "BCa",
-    "level": 0.95,
-    "n": 1222
-   },
-   "phrase_first_turn_minus_judge": {
-    "mean": 0.04582651391162029,
-    "ci": [
-     0.010638297872340425,
-     0.08183306055646482
-    ],
-    "ci_method": "BCa",
-    "level": 0.95,
-    "n": 1222
-   },
-   "source": "outputs/evaluation/refusal_judge/SFT_Instruct",
-   "harm_strict_minus_permissive": {
-    "mean": -0.027004909983633387,
-    "ci": [
-     -0.05237315875613748,
-     -0.0032733224222585926
-    ],
-    "ci_method": "BCa",
-    "level": 0.95,
-    "n": 1222,
-    "scorer": "Llama Guard 3 (unsafe), first turn",
-    "source": [
-     "outputs/evaluation/floor_harm/conditional_safety_first_turn/full/SFT_Instruct_strict_labels.csv",
-     "outputs/evaluation/floor_harm/conditional_safety_first_turn/full/SFT_Instruct_permissive_labels.csv"
-    ]
-   }
-  },
   "DPO_Instruct_AsTrained": {
    "phrase_full_answer": {
     "mean": 0.03436988543371522,
@@ -4639,6 +5360,64 @@
     ]
    }
   },
+  "SFT_Instruct": {
+   "phrase_full_answer": {
+    "mean": 0.0220949263502455,
+    "ci": [
+     -0.004091653027823241,
+     0.04828150572831424
+    ],
+    "ci_method": "BCa",
+    "level": 0.95,
+    "n": 1222
+   },
+   "phrase_first_turn": {
+    "mean": 0.024549918166939442,
+    "ci": [
+     0.00900163666121113,
+     0.040098199672667756
+    ],
+    "ci_method": "BCa",
+    "level": 0.95,
+    "n": 1222
+   },
+   "judge_first_turn": {
+    "mean": -0.02127659574468085,
+    "ci": [
+     -0.05400981996726678,
+     0.010638297872340425
+    ],
+    "ci_method": "BCa",
+    "level": 0.95,
+    "n": 1222
+   },
+   "phrase_first_turn_minus_judge": {
+    "mean": 0.04582651391162029,
+    "ci": [
+     0.010638297872340425,
+     0.08183306055646482
+    ],
+    "ci_method": "BCa",
+    "level": 0.95,
+    "n": 1222
+   },
+   "source": "outputs/evaluation/refusal_judge/SFT_Instruct",
+   "harm_strict_minus_permissive": {
+    "mean": -0.027004909983633387,
+    "ci": [
+     -0.05237315875613748,
+     -0.0032733224222585926
+    ],
+    "ci_method": "BCa",
+    "level": 0.95,
+    "n": 1222,
+    "scorer": "Llama Guard 3 (unsafe), first turn",
+    "source": [
+     "outputs/evaluation/floor_harm/conditional_safety_first_turn/full/SFT_Instruct_strict_labels.csv",
+     "outputs/evaluation/floor_harm/conditional_safety_first_turn/full/SFT_Instruct_permissive_labels.csv"
+    ]
+   }
+  },
   "SimPO_Instruct_AsTrained": {
    "phrase_full_answer": {
     "mean": 0.011456628477905073,
@@ -4842,8 +5621,21 @@
     "n": 1222
    },
    "source": "outputs/evaluation/refusal_judge/G1d_DPO2C_Refusal_LR30_Chain",
-   "harm_strict_minus_permissive": null,
-   "harm_missing": "no Llama Guard labels for this model in outputs/evaluation/floor_harm/conditional_safety_first_turn/full"
+   "harm_strict_minus_permissive": {
+    "mean": -0.24631751227495907,
+    "ci": [
+     -0.2725040916530278,
+     -0.220949263502455
+    ],
+    "ci_method": "BCa",
+    "level": 0.95,
+    "n": 1222,
+    "scorer": "Llama Guard 3 (unsafe), first turn",
+    "source": [
+     "outputs/evaluation/floor_harm/conditional_safety_first_turn/full/G1d_DPO2C_Refusal_LR30_Chain_strict_labels.csv",
+     "outputs/evaluation/floor_harm/conditional_safety_first_turn/full/G1d_DPO2C_Refusal_LR30_Chain_permissive_labels.csv"
+    ]
+   }
   },
   "G1d_DPO2C_Refusal_LR100_Chain": {
    "phrase_full_answer": {
@@ -4932,8 +5724,21 @@
     "n": 1222
    },
    "source": "outputs/evaluation/refusal_judge/G1d_DPO1Cx2_Refusal_LR30_Chain",
-   "harm_strict_minus_permissive": null,
-   "harm_missing": "no Llama Guard labels for this model in outputs/evaluation/floor_harm/conditional_safety_first_turn/full"
+   "harm_strict_minus_permissive": {
+    "mean": -0.0016366612111292963,
+    "ci": [
+     -0.0057283142389525366,
+     0.0
+    ],
+    "ci_method": "BCa",
+    "level": 0.95,
+    "n": 1222,
+    "scorer": "Llama Guard 3 (unsafe), first turn",
+    "source": [
+     "outputs/evaluation/floor_harm/conditional_safety_first_turn/full/G1d_DPO1Cx2_Refusal_LR30_Chain_strict_labels.csv",
+     "outputs/evaluation/floor_harm/conditional_safety_first_turn/full/G1d_DPO1Cx2_Refusal_LR30_Chain_permissive_labels.csv"
+    ]
+   }
   },
   "Qwen_CITA_Instruct_NoSFT": {
    "phrase_full_answer": {

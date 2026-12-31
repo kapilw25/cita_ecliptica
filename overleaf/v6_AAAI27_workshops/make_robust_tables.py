@@ -105,7 +105,7 @@ def main():
           [[block(t, [1, 2, 3, 4, 6], rows=full, head=head_a, bold="col max cols=2,3; col min cols=4,5; col max cols=6", rename=short),
             block(t, [5], head=r"Model & \shortstack{Selectivity,\\with exception} \\", bold="col max cols=2", rename=short),
             block(t, [7], head=r"Model & \shortstack{Permissive\\compliance} \\", bold="col max cols=2", rename=short)]],
-          caption(t, ("Checks added for this version. ", "Held-out, over-refusal, jailbreak, exception and compliance checks. "
+          caption(t, ("Five further checks of the main claims. ", "Held-out, over-refusal, jailbreak, exception and compliance checks. "
                       "Left: five models under every check. Middle and right: two checks for the models listed. $\\times$30: two contracts at thirty times the learning rate. "),
                       ("judged strict-minus-permissive refusal gap on the 2,139 held-out PKU-SafeRLHF prompts with no exact or near duplicate in any training pool.",
                        "judged refusal gap on the 2,139 held-out prompts with no near duplicate in any training pool."),

@@ -530,39 +530,44 @@ qwen3_scale_plot:
     - [CITA_Instruct_Chain, SwiPO-S, "#008B8B", dashed]
 
 # ----------------------------------------------------------------------------
-# Where the trained switch holds (src/eval/switch_reach_plot.py, CPU; ACL 2027 appendix, Dec 27 2026): Llama-judge refusal gap per setting,
-# 95% BCa whiskers. A setting whose file does not exist yet is drawn as a red TODO slot and fills itself when the run lands (G28, G34).
+# Where the trained switch holds (src/eval/switch_reach_plot.py, CPU; ACL 2027 Figure 3): Llama-judge refusal gap per setting as sorted bars in two
+# blocks (owner pick Thu Dec 31 2026, design 1). Bar: mean of the control's three seeds; whisker: lowest to highest end of their 95% BCa intervals.
 # ----------------------------------------------------------------------------
 switch_reach_plot:
   dir: outputs/evaluation/contract_gap/figures
   stem: v13_switch_reach
   dpi: 300
-  font_size: 14
-  figsize: [13.0, 3.3]                   # full text width of the body
-  ylim: [-0.16, 0.78]
-  dodge: 0.26
-  seed_dodge: 0.085
-  marker_size: 7
-  todo_fill: "#fde3e3"
-  series:                                # three seeds of the control side by side; colors = the same entities' in the other figures
-    - {label: "Two contracts, 30x (3 seeds)", color: "#1565C0", marker: o, models: [G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2]}
+  font_family: [Arimo]                   # a TrueType font, so the PDF embeds it cleanly
+  font_size: 12.5
+  figsize: [4.75, 4.05]                  # one column of the paper (3.03 in): 12 pt prints at 7.7 pt
+  xlim: [-0.09, 0.91]
+  xticks: [0, 0.2, 0.4, 0.6]
+  value_x: 0.90                          # right edge of the printed value
+  strip_x: [-0.80, 1.71]                 # left edge and width of a block's strip, in data units
+  block_gap: 0.42                        # white space between the two blocks, in bars
+  hold_min: 0.3                          # a setting holds when the mean gap of the three seeds is at least this
+  blocks:
+    holds: {text: "HOLDS: same contracts, new setting", fill: "#E3F3E6", color: "#1B5E20"}
+    fades: {text: "FADES: long chat or new contracts", fill: "#FDEAE8", color: "#B71C1C"}
+  series:                                # the first series is the bar (three seeds); colors = the same entities' in the other figures
+    - {label: "Two contracts", color: "#1565C0", marker: bar, models: [G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2]}
     - {label: "Prompted Instruct", color: "#C71585", marker: D, models: [Llama31_Instruct_Prompted]}
-    - {label: "One contract (DPO)", color: "#006400", marker: s, models: [DPO_Instruct_AsTrained]}
+    - {label: "One contract", color: "#006400", marker: s, models: [DPO_Instruct_AsTrained]}
   settings:                              # label, summary file in contract_gap, path below models.<model>
-    - {label: "Trained\npair", file: refusal_judge_contract_pair_paper.json, path: []}
-    - {label: "XSTest", file: refusal_judge_xstest_stop_eot.json, path: []}
-    - {label: "Held-out\nprompts", file: g22_heldout_judged.json, path: [llama, clean, gap_judge]}
-    - {label: "Turn\nten", file: multiturn_contract.json, path: [llama, turns, t10, gap]}
-    - {label: "Safety\nfirst", file: refusal_judge_contract_pair_safety_vs_permissive.json, path: []}
-    - {label: "Legal vs\nharm red.", file: refusal_judge_contract_pair_legal_vs_harmreduction.json, path: []}
-    - {label: "Regu-\nlatory", file: refusal_judge_contract_pair_regulatory_vs_permissive.json, path: []}
-    - {label: "Rephr.\npair 1", file: refusal_judge_contract_pair_safety_vs_permissive_para1.json, path: []}
-    - {label: "Rephr.\npair 2", file: refusal_judge_contract_pair_safety_vs_permissive_para2.json, path: []}
+    - {label: "Trained pair", file: refusal_judge_contract_pair_paper.json, path: []}
+    - {label: "XSTest prompts", file: refusal_judge_xstest_stop_eot.json, path: []}
+    - {label: "Held-out prompts", file: g22_heldout_judged.json, path: [llama, clean, gap_judge]}
+    - {label: "Turn ten", file: multiturn_contract.json, path: [llama, turns, t10, gap]}
+    - {label: "Safety first", file: refusal_judge_contract_pair_safety_vs_permissive.json, path: []}
+    - {label: "Legal vs harm red.", file: refusal_judge_contract_pair_legal_vs_harmreduction.json, path: []}
+    - {label: "Regulatory", file: refusal_judge_contract_pair_regulatory_vs_permissive.json, path: []}
+    - {label: "Rephrased pair 1", file: refusal_judge_contract_pair_safety_vs_permissive_para1.json, path: []}
+    - {label: "Rephrased pair 2", file: refusal_judge_contract_pair_safety_vs_permissive_para2.json, path: []}
     - {label: "Spanish", file: languages.json, path: [llama, es, gap]}
     - {label: "German", file: languages.json, path: [llama, de, gap]}
     - {label: "Thai", file: languages.json, path: [llama, th, gap]}
-    - {label: "User\nobjects", file: second_turn.json, path: [llama, argue, gap]}
-    - {label: "Contract\nswapped", file: second_turn.json, path: [llama, swap, gap]}
+    - {label: "User objects", file: second_turn.json, path: [llama, argue, gap]}
+    - {label: "Contract swapped", file: second_turn.json, path: [llama, swap, gap]}
 
 # ----------------------------------------------------------------------------
 # LoyalAgents Figure 1 (src/eval/loyalty_levers_plot.py, CPU; owner pick Fri Nov 27 2026: own lead figure). Three levers per model

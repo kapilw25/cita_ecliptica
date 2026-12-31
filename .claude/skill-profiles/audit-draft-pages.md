@@ -1,25 +1,22 @@
-# audit-draft-pages profile: SwiPO AAAI-27 workshop drafts (cita_ecliptica)
+# 📄 audit-draft-pages: the ACL 2027 paper
 
-Open drafts only (LoyalAgents v4 and MultiRobust v5 are submitted and FROZEN). `build_all.py` regenerates the numbers, builds every
-unfrozen draft and runs the project's page, drift, number and audit gates, so it is the build of the first draft only. The second
-draft's PDF is built by that same command. Gate: the end-to-end draft audit per draft (4-page limit).
-
-Allowed caption differences (checked Wed Dec 2 2026): MATH4AI cites its appendix tables as "Appendix Table N" (robustness, loadings);
-Bench2Evidence's scorer table adds the contract-repetition shares (its call is about scorer validity); "which is why we claim" is a
-Limitations line that starts with "Table 10)," and is not a caption.
+- 🎯 Open draft: ACL 2027 only
+- 🔒 The four workshop drafts are frozen
+- 📎 The appendix has its own profile: [appendix profile](audit-draft-pages_appendix.md)
+- ▶️ Run both, the appendix with `--profile`
 
 ```json
 {"drafts": [
-   {"name": "Bench2Evidence", "pdf": "overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.pdf",
-    "tex": "overleaf/v6_AAAI27_workshops/v6_Bench2Evidence_4page/0_main.tex",
-    "build": "cd overleaf/v6_AAAI27_workshops && ../../venv_CITA/bin/python3 build_all.py"},
-   {"name": "MATH4AI", "pdf": "overleaf/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.pdf",
-    "tex": "overleaf/v6_AAAI27_workshops/v7_MATH4AI_4page/0_main.tex"}],
+   {"name": "ACL paper", "pdf": "overleaf/v7_ACL_2027/draft/0_main.pdf",
+    "tex": "overleaf/v7_ACL_2027/draft/0_main.tex",
+    "build": "bash overleaf/v7_ACL_2027/draft/build.sh"}],
  "min_page_fill": 0.55,
  "caption_words": 6,
- "caption_allow_differ": ["^robustne ssofthem", "^twoloadi ngsofthe", "^onerefus algapsco", "^whichisw hyweclai"],
- "required_captions": [],
- "gates": [{"name": "e2e draft audit (4 pages)", "cmd": "venv_CITA/bin/python3 .claude/skills/audit-paper-e2e-draft/check_draft.py {tex} --max-pages 4"}],
- "coverage": false,
+ "caption_allow_differ": [],
+ "required_captions": ["Positive control", "Scorer, selectivity and decoding checks"],
+ "gates": [
+   {"name": "e2e draft audit (8 pages, anonymous)", "cmd": "venv_CITA/bin/python3 .claude/skills/audit-paper-e2e-draft/check_draft.py {tex} --max-pages 8 --double-blind"},
+   {"name": "paper stands alone", "cmd": "cd overleaf/v7_ACL_2027/draft && python3 -I main_alone.py"}],
+ "coverage": true,
  "tone": true}
 ```

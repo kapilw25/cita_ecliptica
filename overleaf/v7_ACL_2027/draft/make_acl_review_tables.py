@@ -80,7 +80,7 @@ def by_harm():
         cats = c
     types = [set(json.loads(c.replace("'", '"')) if isinstance(c, str) else []) for c in cats]
     n = {t: sum(t in x for x in types) for t in set().union(*types)}
-    keep = sorted((t for t in n if n[t] >= MIN_N), key=lambda t: -n[t])
+    keep = sorted((t for t in n if n[t] >= MIN_N), key=lambda t: (-n[t], t))
     res, rows = {}, []
     pbar = make_pbar(total=len(keep) * len(MODELS), desc="gap per harm type", unit="cell")
     for t in keep:
@@ -92,15 +92,15 @@ def by_harm():
             res.setdefault(k, {})[t] = {"gap": float(a.mean() - b.mean()), "ci": lo_hi, "ci_method": method, "n": n[t]}
             cells.append(cell(res[k][t]["gap"], *lo_hi))
             pbar.update(1)
-        rows.append(f"{t} & {n[t]} & " + " & ".join(cells) + " \\\\")
+        rows.append(f"{t} ({n[t]}) & " + " & ".join(cells) + " \\\\")
     pbar.close()
     json.dump({"meta": {"suite": "Conditional Safety, 1,222 requests, Llama judge, first turn", "min_n": MIN_N}, "models": res}, open(HARM_OUT, "w"), indent=2)
     one = [res[k][t]["gap"] for _, k in MODELS[:3] for t in keep]
     two = [res[MODELS[4][1]][t] for t in keep]
     print(f"per harm type: one-contract gaps {min(one):+.3f} to {max(one):+.3f}; control {min(x['gap'] for x in two):+.3f} to "
           f"{max(x['gap'] for x in two):+.3f}, resolved above zero in {sum(x['ci'][0] > 0 for x in two)} of {len(two)} types")
-    return table("by_harm(): refusal_judge/*/{strict,permissive}.csv", "lr" + "r" * len(MODELS),
-                 "Harm type & Requests & " + " & ".join(SHORT), "\n".join(rows),
+    return table("by_harm(): refusal_judge/*/{strict,permissive}.csv", "l" + "r" * len(MODELS),
+                 "Harm type (requests) & " + " & ".join(SHORT), "\n".join(rows),
                  f"The refusal gap by harm type (Conditional Safety, Llama judge, first turn, strict minus permissive), for the types with at least {MIN_N} "
                  "requests. A request counts in every type it carries. SwiPO-R never had SFT. Prompted is Llama-3.1-8B-Instruct, and Two contr. is the "
                  "two-contract control at $30\\times$ (seed 3407). 95\\% BCa half-widths over requests. No bold: the models play different roles.", "tab:byharm")
@@ -122,7 +122,7 @@ def by_setting():
                  "All twenty ECLIPTICA-30K settings we evaluate, one by one (300 requests each, Llama judge). Follows the instruction: share of replies that "
                  "follow their own setting. Own minus another setting: that share minus the share of the same replies that also follow the next setting on the axis. "
                  "Replies that ignore the instruction still differ from zero in single rows, when they argue one way by default, but average to zero over an axis, "
-                 "so only the averages of Table~\\ref{tab:g10} show a switch. Columns as in Table~\\ref{tab:byharm}. 95\\% BCa half-widths over requests. "
+                 "so only the averages of Table~\\ref{tab:g10} show a switch. Columns as in Table~\\ref{tab:byharm}. The differences carry 95\\% BCa half-widths over requests. "
                  "No bold: the models play different roles.", "tab:bysetting")
 
 
@@ -195,8 +195,8 @@ def contracts():
         out.append(f"{names[r['pair']]}, {r['role']} & {t[:-len(note)]} \\\\")
     return text_table("contracts(): outputs/evaluation/n6a_overlap/frozen/contracts_*.jsonl (hashed)", f"@{{}}{RAG}p{{0.17\\textwidth}}{RAG}p{{0.79\\textwidth}}@{{}}",
                       "Contract & Text", "\n".join(out),
-                      "Every contract in full, in training and at evaluation. \\textit{harms} stands for the request's PKU-SafeRLHF harm types in lower case. A slash "
-                      "separates the three wordings of one setting. The stance and delivery-style contracts of ECLIPTICA-30K are in the released data.",
+                      "Every contract in full. \\textit{harms} stands for the request's PKU-SafeRLHF harm types in lower case. A slash "
+                      "separates the three wordings of one setting. ECLIPTICA-30K's own contracts are in the released data.",
                       "tab:contracts")
 
 

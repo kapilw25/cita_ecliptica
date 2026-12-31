@@ -25,6 +25,34 @@ def expand_inputs(path: Path, seen=None) -> str:
     return re.sub(r"^[^%\n]*?\\input\{([^}]+)\}", lambda m: m.group(0).replace(m.group(0), sub(m)), text, flags=re.M)
 
 
+def split_rows(body: str) -> list:
+    """Rows of a tabular body: '\\\\' ends a row only outside braces, so a two-line \\shortstack header stays one cell (Dec 31 2026)."""
+    out, depth, start, i = [], 0, 0, 0
+    while i < len(body):
+        two = body[i:i + 2]
+        if two == "\\\\" and depth == 0:
+            out.append(body[start:i])
+            m = re.match(r"\[[^\]]*\]", body[i + 2:])
+            i += 2 + (m.end() if m else 0)
+            start = i
+            continue
+        if two[:1] == "\\":
+            i += 2
+            continue
+        depth += {"{": 1, "}": -1}.get(body[i], 0)
+        i += 1
+    return out + [body[start:]]
+
+
+def split_cells(row: str) -> list:
+    """Cells of one row, one entry per column: a \\multicolumn{n} cell is followed by n-1 empty ones, so column numbers stay right."""
+    out = []
+    for c in re.split(r"(?<!\\)&", row):
+        m = re.match(r"\s*\\multicolumn\{(\d+)\}", c)
+        out += [c.strip()] + [""] * (int(m.group(1)) - 1 if m else 0)
+    return out
+
+
 def strip_comment(line: str) -> str:
     return re.split(r"(?<!\\)%", line, maxsplit=1)[0]
 
@@ -32,6 +60,8 @@ def strip_comment(line: str) -> str:
 def cell_value(cell: str):
     """(value, decimals) of the number a cell starts with, ignoring bold, CI suffixes and math signs; None if not numeric."""
     s = re.sub(r"\{\\tiny[^{}]*\}", "", cell)
+    s = re.sub(r"^\s*\\multicolumn\{\d+\}\{[^{}]*\}", "", s)
+    s = re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", s)
     s = s.replace("\\textbf{", "").replace("$-$", "-").replace("$+$", "+").replace("{", "").replace("}", "")
     s = s.replace("$", "").strip()
     m = NUM.match(s)
@@ -45,7 +75,7 @@ def parse_rules(text: str):
     """'row max cols=2-6; col min cols=5 rows=\\ast' -> list of dicts."""
     rules = []
     for part in [p.strip() for p in text.split(";") if p.strip()]:
-        m = re.match(r"(row|col)\s+(max|min)\s+cols=([\d,\-]+)(?:\s+rows=(\S+))?$", part)
+        m = re.match(r"(row|col)\s+(max|min|zero)\s+cols=([\d,\-]+)(?:\s+rows=(\S+))?$", part)
         if not m:
             raise RuntimeError(f"unparsable bold rule: '{part}'")
         cols = []
@@ -90,7 +120,7 @@ def audit(text: str):
         name = label.group(1) if label else f"line {s + 1}"
         body_txt = "\n".join(strip_comment(ln) for ln in lines[s + 1:e])
         body_txt = body_txt.split("\\bottomrule")[0]  # note rows after \bottomrule are not data
-        chunks = re.split(r"\\\\(?:\[[^\]]*\])?", body_txt)
+        chunks = split_rows(body_txt)
         header, rows, in_body = [], [], False
         has_midrule = bool(re.search(r"(?<!c)\\midrule", body_txt))
         for ch in chunks:
@@ -99,7 +129,7 @@ def audit(text: str):
             clean = RULE_CMDS.sub("", ch).strip()
             if not clean:
                 continue
-            cells = [c.strip() for c in re.split(r"(?<!\\)&", clean)]
+            cells = split_cells(clean)
             (rows if (in_body or not has_midrule and header) else header).append(cells)
         numeric_rows = [r for r in rows if sum(cell_value(c) is not None and "." in c for c in r[1:]) >= 2]
         is_comparison = len(numeric_rows) >= 2
@@ -108,7 +138,10 @@ def audit(text: str):
             if is_comparison:
                 findings.append((name, "bold", "FAIL", "numeric comparison table with no '% bold:' rule above \\begin{tabular}"))
             continue
-        if ann["bold"].startswith("none"):
+        if ann["bold"].startswith("manual"):  # bold set by a rule no max or min states; the caption and the rule line say which
+            ok = bold_cells and caption and re.search(r"[Bb]old", caption.group(1))
+            findings.append((name, "bold", "PASS" if ok else "FAIL", ann["bold"] if ok else "rule says manual but no bold cell or no caption note"))
+        elif ann["bold"].startswith("none"):
             if bold_cells:
                 findings.append((name, "bold", "FAIL", f"rule says none but {len(bold_cells)} bold cell(s) present"))
             else:
@@ -116,7 +149,8 @@ def audit(text: str):
         else:
             expected, covered = set(), set()
             for rule in parse_rules(ann["bold"]):
-                pick = max if rule["mode"] == "max" else min
+                pick = {"max": max, "min": min, "zero": lambda vs: min(abs(v) for v in vs)}[rule["mode"]]  # zero: closest to zero wins
+                size = abs if rule["mode"] == "zero" else float
                 groups = []
                 if rule["axis"] == "row":
                     for i, r in enumerate(rows):
@@ -132,8 +166,8 @@ def audit(text: str):
                     if len(vals) < 2:
                         continue
                     best = pick(round(v, d) for v, d in vals.values())
-                    expected |= {k for k, (v, d) in vals.items() if round(v, d) == best}
-            actual = {(i, j + 1) for i, j in bold_cells}
+                    expected |= {k for k, (v, d) in vals.items() if size(round(v, d)) == best}
+            actual = {(i, j + 1) for i, j in bold_cells if not re.search(r"\d of \d", rows[i][j])}  # "178 of 210" is a share: polish_tables.py ranks it
             missing, wrong, outside = expected - actual, (actual & covered) - expected, actual - covered
             show = lambda ks: ", ".join(f"r{i + 1}c{j}={cell_value(rows[i][j - 1])[0]:g}" for i, j in sorted(ks)[:6])
             if missing:

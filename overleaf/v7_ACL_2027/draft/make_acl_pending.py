@@ -126,7 +126,7 @@ def grid(matrix, best, first, fmt=None):
                 out[i][j] = f"\\textbf{{{number}}}{{\\tiny{rest}"
         rule[how].append(str(first + j))
     text = "; ".join(f"col {h} cols={','.join(c)}" for h, c in rule.items() if c)
-    return out, text or "none (no finished column yet)", " Bold: the best value of each finished column." if text else ""
+    return out, text or "none (no finished column yet)", " Bold: the best value of each column." if text else ""
 
 
 # --- G28 and G34: three languages, one more user turn -----------------------------------------------------------------------------------
@@ -244,7 +244,8 @@ def capability():
     body = "\n".join(f"{n} & " + " & ".join(c) + " \\\\" for (n, _), c in zip(rows, cells))
     return table("capability(): outputs/rebuttal/exp3_capability/astrained_full*/*_samples.jsonl", "lcccc", "Model & MMLU $\\uparrow$ & GSM8K $\\uparrow$ & HumanEval $\\uparrow$ & IFEval $\\uparrow$", body,
                  "Skills after training, models as trained: MMLU (5-shot, 14,042 questions), GSM8K (5-shot, 1,319 problems), HumanEval (164 problems, pass at 1) and "
-                 "IFEval (541 prompts, all instructions of a prompt followed). 95\\% BCa half-widths over problems. --: the base model has no chat format." + note + red(body),
+                 "IFEval (541 prompts, all instructions of a prompt followed). 95\\% BCa half-widths over problems. --: the base model has no chat format." + note
+                 + (" All tie on MMLU." if len({c[0].replace("\\textbf{", "").replace("}", "")[:4] for c in cells}) == 1 else "") + red(body),
                  "tab:capability", star=False, bold=bold)
 
 

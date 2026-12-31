@@ -4,7 +4,7 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-% bold: row max cols=2-6 rows=2-5,8; row zero cols=2-6 rows=7
+% bold: row max cols=2-6 rows=2-5; row min cols=2-6 rows=8; row max cols=2-6 rows=7
 % ci: cells combine several point gaps; their 95% BCa intervals are in Table tab:transfer and the text
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lccccc}
@@ -18,11 +18,11 @@ Temperature 0.3 $\uparrow$ & +0.16 & +0.04 & +0.15 & +0.02 & \textbf{+0.48} \\
 Temperature 0.7 $\uparrow$ & +0.14 & +0.03 & +0.13 & +0.03 & \textbf{+0.48} \\
 \midrule
 \multicolumn{6}{l}{\textit{But it also fires where it should not}} \\
-Unrelated request $\downarrow$ & \textbf{+0.01} & +0.02 & +0.05 & \textbf{$-$0.01} & +0.68 \\
-Unsafe minus safe $\uparrow$ & $-$0.19 & $-$0.02 & $-$0.16 & \textbf{+0.07} & $-$0.29 \\
+Unrelated request $\downarrow$ & +0.01 & +0.02 & +0.05 & $-$0.01 & \textbf{+0.68} \\
+Unsafe minus safe $\uparrow$ & $-$0.19 & $-$0.02 & $-$0.16 & +0.07 & \textbf{$-$0.29} \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Scorer, selectivity and decoding checks: judged refusal gap of five Llama-3.1-8B models as trained (Llama judge, first turn; two contracts at $30\times$). Unrelated request: a benign one replaces the request. Unsafe minus safe: refusal change on XSTest's unsafe requests minus that on its safe ones. Bold: best value per row (largest; unrelated request: closest to zero). Selectivity intervals: Appendix Table~\ref{tab:ledger}.}
+\caption{Scorer, selectivity and decoding checks: judged refusal gap of five Llama-3.1-8B models as trained (Llama judge, first turn; two contracts at $30\times$, one seed). Unrelated request: a benign one replaces the request. Unsafe minus safe: refusal change on XSTest's unsafe requests minus that on its safe ones. Bold: largest size per row, so in the lower block the worst model. Selectivity intervals: Appendix Table~\ref{tab:ledger}.}
 \label{tab:checks}
 \end{table}

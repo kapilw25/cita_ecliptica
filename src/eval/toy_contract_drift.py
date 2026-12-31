@@ -177,8 +177,8 @@ def main():
         means.append(v.mean())
         halves.append(1.96 * v.std(ddof=1) / np.sqrt(len(v)))
     ax1.scatter(sh["alignment"], sh["change"], s=6, color=P["colors"]["shared"], alpha=0.25, linewidths=0)
-    ax1.errorbar(centers, means, yerr=halves, fmt="o-", color=P["colors"]["shared"], ecolor="black", elinewidth=1.2, capsize=3, ms=5)
-    ax1.scatter(ind["alignment"], ind["change"], s=8, color=P["colors"]["independent"], marker="s", alpha=0.5, linewidths=0)
+    ax1.errorbar(centers, means, yerr=halves, fmt="o-", color=P["colors"]["shared"], ecolor="black", elinewidth=1.2, capsize=3, ms=6, lw=2.2, zorder=6)
+    ax1.scatter(ind["alignment"], ind["change"], s=30, color=P["colors"]["independent"], marker="s", alpha=0.9, linewidths=0, zorder=4)
     ax1.axhline(0, color="black", linewidth=0.8)
     ax1.set_xlabel(r"alignment $e_{I_0}\cdot(e_{I_1}-e_{I_2})$")
     ax1.set_ylabel("change of\nunseen switch")
@@ -191,9 +191,10 @@ def main():
     ax2.set_title("(b) Its sign follows the first-order term", loc="left", fontsize=P["font_size"])
     for ax in (ax1, ax2):
         ax.grid(linestyle="--", alpha=0.4)
-    fig.legend(handles=[Line2D([], [], marker="o", ls="", color=P["colors"]["shared"], label="shared parameters"),
-                        Line2D([], [], marker="s", ls="", color=P["colors"]["independent"], label="independent per contract")],
-               loc="lower center", ncol=2, frameon=False, prop={"size": P["font_size"] - 1, "weight": "bold"})
+    fig.legend(handles=[Line2D([], [], marker="o", ls="", color=P["colors"]["shared"], alpha=0.5, label="shared parameters"),
+                        Line2D([], [], marker="o", ls="-", color=P["colors"]["shared"], label="their mean"),
+                        Line2D([], [], marker="s", ls="", color=P["colors"]["independent"], label="separate parameters")],
+               loc="lower center", ncol=3, columnspacing=0.8, handletextpad=0.3, frameon=False, prop={"size": P["font_size"] - 1, "weight": "bold"})
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig_dir = out / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)

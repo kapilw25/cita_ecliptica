@@ -331,7 +331,7 @@ def cells(name, members, earlier=None) -> tuple:
     status = ("reconstruction" if "reconstruction" in st else
               "run config" if st <= {"verified", "no adapter"} and "verified" in st else
               "no adapter" if st == {"no adapter"} else
-              f"run config ({sum(r['parent_status'] != 'verified' for r in recs)} of {len(recs)} only on the GPU box)")
+              f"run config ({sum(r['parent_status'] == 'verified' for r in recs)} of {len(recs)} runs)")
     row = {"name": name, "checkpoint_cell": ckpt, "base": base, "parent_cell": par_txt, "loading_cell": load, "earlier_cell": early,
            "status_cell": status, "members": recs,
            "sources": {"checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)", "parent": sorted({r["parent_evidence"] for r in recs}),
@@ -388,10 +388,11 @@ def main():
            "\n\\bottomrule\n\\end{tabular}\n"
            "\\caption{Every model variant this paper reports, with its checkpoint and the adapters it was trained on. As trained merges the "
            "parents into the base in the order shown and adds the variant's adapter last. Final adapter only puts that adapter on the base alone. "
-           f"The earlier evaluation (ECLIPTICA, arXiv:2601.06157) scored the released adapters on {n:,} prompts (its text says {text_n}) with "
+           "\\ifanon The earlier evaluation (reference withheld for review) scored\\else The earlier evaluation (ECLIPTICA, arXiv:2601.06157) scored\\fi{} "
+           f"the released adapters on {n:,} prompts (its text says {text_n}) with "
            f"{'an' if gap[0] in 'aeiou' else 'a'} {gap} gap on the full answer, and its stored answers are the final-adapter-only answers we rescore. We use a signed gap on the first "
            "turn and both loadings. Rows marked reconstruction could not be verified from a run configuration: the release runs did not record "
-           "their parent adapter and the earlier evaluation did not record its loader, so both are inferred from code and adapter names.}\n"
+           "their parent adapter and the earlier evaluation did not record its loader, so both are inferred from code and adapter names. CITA is SwiPO's earlier name.}\n"
            "\\label{tab:variants}\n\\end{table*}\n")
     for bad in (";", "---", "\u2014"):
         cap = tex[tex.index("\\caption"):]

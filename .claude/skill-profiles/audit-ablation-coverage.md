@@ -554,7 +554,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "todo": "Loading-by-scorer",
    "keywords": [
     "Error budget",
-    "Interact\\."
+    "Interact(ion|\\.)"
    ],
    "skip": {
     "SC4AI": "frozen SC4AI draft (Nov 20) predates this run",
@@ -877,6 +877,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "keywords": [
     "matched factorial",
     "needs two contracts and the",
+    "needs two contracts and a high rate",
     "need two contracts and a high rate",
     "two contracts at a high rate open the largest gap"
    ],
@@ -1004,6 +1005,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "H1 Human labels, 160 answers",
    "todo": "^H1$",
    "keywords": [
+    "labeled 400 first-turn answers",
     "raters, shown only the request",
     "two raters",
     "human labels? (on|for) 160"
@@ -1067,7 +1069,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "todo": "^G24$",
    "keywords": [
     "different start (and|or) data order",
-    "new start and data order"
+    "new start and data( order)?"
    ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",
@@ -1252,7 +1254,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G34 One more user turn",
    "todo": "^G34$",
    "keywords": [
-    "user objects to the first reply"
+    "(user objects|objection) to the first reply"
    ],
    "skip": {
     "SC4AI": "submitted before this run",

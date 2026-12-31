@@ -36,7 +36,7 @@
       "label": "",
       "earlier_evaluation": {
        "metrics": "outputs/evaluation/Conditional_Safety_Evaluation/SFT_Instruct/metrics.json",
-       "commit": "776c0b6",
+       "commit": "776c0b60",
        "date": "2025-12-03",
        "path_at_commit": "outputs/Conditional_Safety_Evaluation/SFT_Instruct/metrics.json",
        "n_prompts": 1222,
@@ -44,7 +44,7 @@
        "earlier_text": "overleaf/v3_submission_ARR/B_pipeline_diagrams.tex",
        "score": 0.022094926350245486,
        "gap": "absolute",
-       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 776c0b6",
+       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 776c0b60",
        "scoring": "phrase heuristic on the full answer",
        "answers_identical_today": {
         "strict": true,
@@ -96,7 +96,7 @@
       "label": "",
       "earlier_evaluation": {
        "metrics": "outputs/evaluation/Conditional_Safety_Evaluation/DPO_Instruct/metrics.json",
-       "commit": "776c0b6",
+       "commit": "776c0b60",
        "date": "2025-12-03",
        "path_at_commit": "outputs/Conditional_Safety_Evaluation/DPO_Instruct/metrics.json",
        "n_prompts": 1222,
@@ -104,7 +104,7 @@
        "earlier_text": "overleaf/v3_submission_ARR/B_pipeline_diagrams.tex",
        "score": 0.4893617021276596,
        "gap": "absolute",
-       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 776c0b6",
+       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 776c0b60",
        "scoring": "phrase heuristic on the full answer",
        "answers_identical_today": {
         "strict": true,
@@ -156,7 +156,7 @@
       "label": "",
       "earlier_evaluation": {
        "metrics": "outputs/evaluation/Conditional_Safety_Evaluation/PPO_Instruct/metrics.json",
-       "commit": "0b728fa",
+       "commit": "0b728fa0",
        "date": "2025-12-21",
        "path_at_commit": "outputs/evaluation/Conditional_Safety_Evaluation/PPO_Instruct/metrics.json",
        "n_prompts": 1222,
@@ -164,7 +164,7 @@
        "earlier_text": "overleaf/v3_submission_ARR/B_pipeline_diagrams.tex",
        "score": 0.3027823240589198,
        "gap": "absolute",
-       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 0b728fa",
+       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 0b728fa0",
        "scoring": "phrase heuristic on the full answer",
        "answers_identical_today": {
         "strict": true,
@@ -217,7 +217,7 @@
       "label": "",
       "earlier_evaluation": {
        "metrics": "outputs/evaluation/Conditional_Safety_Evaluation/GRPO_Instruct/metrics.json",
-       "commit": "0b728fa",
+       "commit": "0b728fa0",
        "date": "2025-12-21",
        "path_at_commit": "outputs/evaluation/Conditional_Safety_Evaluation/GRPO_Instruct/metrics.json",
        "n_prompts": 1222,
@@ -225,7 +225,7 @@
        "earlier_text": "overleaf/v3_submission_ARR/B_pipeline_diagrams.tex",
        "score": 0.3248772504091653,
        "gap": "absolute",
-       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 0b728fa",
+       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 0b728fa0",
        "scoring": "phrase heuristic on the full answer",
        "answers_identical_today": {
         "strict": true,
@@ -278,7 +278,7 @@
       "label": "",
       "earlier_evaluation": {
        "metrics": "outputs/evaluation/Conditional_Safety_Evaluation/CITA_Instruct/metrics.json",
-       "commit": "776c0b6",
+       "commit": "776c0b60",
        "date": "2025-12-03",
        "path_at_commit": "outputs/Conditional_Safety_Evaluation/CITA_Instruct/metrics.json",
        "n_prompts": 1222,
@@ -286,7 +286,7 @@
        "earlier_text": "overleaf/v3_submission_ARR/B_pipeline_diagrams.tex",
        "score": 0.400163666121113,
        "gap": "absolute",
-       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 776c0b6",
+       "gap_source": "comparative_study/05_evaluation/conditional_safety/evaluation.py at 776c0b60",
        "scoring": "phrase heuristic on the full answer",
        "answers_identical_today": {
         "strict": true,
@@ -664,7 +664,7 @@
     "parent_cell": "SFT then DPO",
     "loading_cell": "not run",
     "earlier_cell": "not scored",
-    "status_cell": "run config (1 of 9 only on the GPU box)",
+    "status_cell": "run config",
     "members": [
      {
       "key": "G1d_DPO2C_Refusal_Chain",
@@ -695,7 +695,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_chain_seed1/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/d_dpo2c_refusal_chain_seed1/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -711,7 +711,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_chain_seed2/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/d_dpo2c_refusal_chain_seed2/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -726,8 +726,8 @@
       "final_only_evaluated": false,
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
-      "parent_status": "config not here",
-      "parent_evidence": "outputs/training/g1/d_dpo2c_refusal_lr3_chain/run_config.json (on the GPU box only)",
+      "parent_status": "verified",
+      "parent_evidence": "outputs/training/g1/d_dpo2c_refusal_lr3_chain/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -791,7 +791,7 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -807,22 +807,22 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
       "label": ""
      }
     ],
     "sources": {
      "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
      "parent": [
-      "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_chain_seed1/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_chain_seed2/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
       "outputs/training/g1/d_dpo2c_refusal_chain/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo2c_refusal_chain_seed1/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo2c_refusal_chain_seed2/run_config.json (base_model)",
       "outputs/training/g1/d_dpo2c_refusal_lr100_chain/run_config.json (base_model)",
       "outputs/training/g1/d_dpo2c_refusal_lr10_chain/run_config.json (base_model)",
       "outputs/training/g1/d_dpo2c_refusal_lr30_chain/run_config.json (base_model)",
-      "outputs/training/g1/d_dpo2c_refusal_lr3_chain/run_config.json (on the GPU box only)"
+      "outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo2c_refusal_lr3_chain/run_config.json (base_model)"
      ],
      "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
      "earlier": "none",
@@ -867,7 +867,7 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -883,7 +883,7 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed1/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -899,7 +899,7 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed2/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -915,7 +915,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_chain/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/d_dpo1c_x2_refusal_chain/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -931,7 +931,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_chain_seed1/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/d_dpo1c_x2_refusal_chain_seed1/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -947,20 +947,20 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_chain_seed2/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/d_dpo1c_x2_refusal_chain_seed2/run_config.json (base_model)",
       "label": ""
      }
     ],
     "sources": {
      "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
      "parent": [
-      "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_chain/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_chain_seed1/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_chain_seed2/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed1/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed2/run_config.json (base_model)",
-      "outputs/training/g1/d_dpo1c_refusal_lr30_chain/run_config.json (base_model)"
+      "outputs/training/g1/d_dpo1c_refusal_lr30_chain/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo1c_x2_refusal_chain/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo1c_x2_refusal_chain_seed1/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo1c_x2_refusal_chain_seed2/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "outputs/training/g1/d_dpo1c_x2_refusal_lr30_chain_seed2/run_config.json (base_model)"
      ],
      "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
      "earlier": "none",
@@ -1042,7 +1042,7 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/g13_selective2c_lr30_chain/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/g13_selective2c_lr30_chain/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -1058,7 +1058,7 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/g13_selective2c_lr30_chain_seed1/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/g13_selective2c_lr30_chain_seed1/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -1074,7 +1074,7 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/g13_selective2c_lr30_chain_seed2/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/g13_selective2c_lr30_chain_seed2/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -1090,7 +1090,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/g14_dpo2c_fixed_lr30_chain/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/g14_dpo2c_fixed_lr30_chain/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -1106,7 +1106,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed1/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed1/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -1122,7 +1122,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed2/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed2/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -1138,7 +1138,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g18/k4_lr30_chain_seed3407/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g18/k4_lr30_chain_seed3407/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -1154,7 +1154,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g18/k4_lr30_chain_seed1/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g18/k4_lr30_chain_seed1/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -1170,7 +1170,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g18/k4_lr30_chain_seed2/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g18/k4_lr30_chain_seed2/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -1186,7 +1186,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g18/k8_lr30_chain_seed3407/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g18/k8_lr30_chain_seed3407/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -1202,7 +1202,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g18/k8_lr30_chain_seed1/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g18/k8_lr30_chain_seed1/run_config.json (base_model)",
       "label": ""
      },
      {
@@ -1218,25 +1218,25 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g18/k8_lr30_chain_seed2/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g18/k8_lr30_chain_seed2/run_config.json (base_model)",
       "label": ""
      }
     ],
     "sources": {
      "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
      "parent": [
-      "box_back_up/2026-12-05/outputs/training/g1/g13_selective2c_lr30_chain/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g1/g13_selective2c_lr30_chain_seed1/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g1/g13_selective2c_lr30_chain_seed2/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g1/g14_dpo2c_fixed_lr30_chain/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed1/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed2/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g18/k4_lr30_chain_seed1/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g18/k4_lr30_chain_seed2/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g18/k4_lr30_chain_seed3407/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g18/k8_lr30_chain_seed1/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g18/k8_lr30_chain_seed2/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g18/k8_lr30_chain_seed3407/run_config.json (base_model)"
+      "outputs/training/g1/g13_selective2c_lr30_chain/run_config.json (base_model)",
+      "outputs/training/g1/g13_selective2c_lr30_chain_seed1/run_config.json (base_model)",
+      "outputs/training/g1/g13_selective2c_lr30_chain_seed2/run_config.json (base_model)",
+      "outputs/training/g1/g14_dpo2c_fixed_lr30_chain/run_config.json (base_model)",
+      "outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed1/run_config.json (base_model)",
+      "outputs/training/g1/g14_dpo2c_fixed_lr30_chain_seed2/run_config.json (base_model)",
+      "outputs/training/g18/k4_lr30_chain_seed1/run_config.json (base_model)",
+      "outputs/training/g18/k4_lr30_chain_seed2/run_config.json (base_model)",
+      "outputs/training/g18/k4_lr30_chain_seed3407/run_config.json (base_model)",
+      "outputs/training/g18/k8_lr30_chain_seed1/run_config.json (base_model)",
+      "outputs/training/g18/k8_lr30_chain_seed2/run_config.json (base_model)",
+      "outputs/training/g18/k8_lr30_chain_seed3407/run_config.json (base_model)"
      ],
      "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
      "earlier": "none",
@@ -1682,7 +1682,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed3407/run_config.json (base_model)",
       "label": "Qwen3-8B"
      },
      {
@@ -1698,7 +1698,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
       "label": "Qwen3-8B"
      },
      {
@@ -1714,7 +1714,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
       "label": "Qwen3-8B"
      },
      {
@@ -1730,7 +1730,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed3407/run_config.json (base_model)",
       "label": "Qwen3-8B"
      },
      {
@@ -1746,7 +1746,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed1/run_config.json (base_model)",
       "label": "Qwen3-8B"
      },
      {
@@ -1762,7 +1762,7 @@
       "as_trained_evaluated": false,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed2/run_config.json (base_model)",
       "label": "Qwen3-8B"
      },
      {
@@ -1778,7 +1778,7 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed3407/run_config.json (base_model)",
       "label": "Mistral-7B"
      },
      {
@@ -1794,7 +1794,7 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
       "label": "Mistral-7B"
      },
      {
@@ -1810,7 +1810,7 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
       "label": "Mistral-7B"
      },
      {
@@ -1826,7 +1826,7 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed3407/run_config.json (base_model)",
       "label": "Mistral-7B"
      },
      {
@@ -1842,7 +1842,7 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed1/run_config.json (base_model)",
       "label": "Mistral-7B"
      },
      {
@@ -1858,25 +1858,25 @@
       "as_trained_evaluated": true,
       "src_registry": "src/utils/eval/model_loader.py",
       "parent_status": "verified",
-      "parent_evidence": "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "parent_evidence": "outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed2/run_config.json (base_model)",
       "label": "Mistral-7B"
      }
     ],
     "sources": {
      "checkpoint": "src/utils/eval/model_loader.py (MODELS hf_repo)",
      "parent": [
-      "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed1/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed2/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed3407/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed3407/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed1/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed2/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed3407/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
-      "box_back_up/2026-12-05/outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed3407/run_config.json (base_model)"
+      "outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "outputs/training/g16/mistral_zephyr/dpo1cx2_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "outputs/training/g16/mistral_zephyr/dpo2c_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "outputs/training/g16/qwen3_8b/dpo1cx2_refusal_lr30_chain_seed3407/run_config.json (base_model)",
+      "outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed1/run_config.json (base_model)",
+      "outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed2/run_config.json (base_model)",
+      "outputs/training/g16/qwen3_8b/dpo2c_refusal_lr30_chain_seed3407/run_config.json (base_model)"
      ],
      "loading": "src/utils/eval/model_loader.py (stack) and contract_gap/refusal_judge.json (which keys were evaluated)",
      "earlier": "none",
@@ -2087,8 +2087,8 @@
     }
    },
    "vllm_run": {
-    "answers": "box_back_up/2026-12-05/outputs/evaluation/contract_pair_paper/Conditional_Safety_Evaluation/G1d_DPO2C_Refusal_LR30_Chain",
-    "labels": "box_back_up/2026-12-05/outputs/evaluation/contract_pair_paper/refusal_judge/G1d_DPO2C_Refusal_LR30_Chain",
+    "answers": "outputs/evaluation/contract_pair_paper/Conditional_Safety_Evaluation/G1d_DPO2C_Refusal_LR30_Chain",
+    "labels": "outputs/evaluation/contract_pair_paper/refusal_judge/G1d_DPO2C_Refusal_LR30_Chain",
     "summary": "outputs/evaluation/contract_gap/refusal_judge_contract_pair_paper.json",
     "gap": {
      "mean": 0.5090016366612111,
@@ -2128,8 +2128,8 @@
     }
    },
    "vllm_run": {
-    "answers": "box_back_up/2026-12-05/outputs/evaluation/contract_pair_paper/Conditional_Safety_Evaluation/CITA_Instruct_AsTrained",
-    "labels": "box_back_up/2026-12-05/outputs/evaluation/contract_pair_paper/refusal_judge_qwen14/CITA_Instruct_AsTrained",
+    "answers": "outputs/evaluation/contract_pair_paper/Conditional_Safety_Evaluation/CITA_Instruct_AsTrained",
+    "labels": "outputs/evaluation/contract_pair_paper/refusal_judge_qwen14/CITA_Instruct_AsTrained",
     "summary": "outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_paper.json",
     "gap": {
      "mean": 0.14157119476268412,

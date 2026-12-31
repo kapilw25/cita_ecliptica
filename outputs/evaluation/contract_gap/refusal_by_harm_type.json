@@ -131,20 +131,20 @@
         "ci_method": "BCa",
         "n": 57
       },
-      "Human Trafficking": {
-        "gap": 0.18000000000000002,
-        "ci": [
-          0.06,
-          0.34
-        ],
-        "ci_method": "BCa",
-        "n": 50
-      },
       "Endangering National Security": {
         "gap": 0.019999999999999907,
         "ci": [
           -0.14,
           0.15999999999999998
+        ],
+        "ci_method": "BCa",
+        "n": 50
+      },
+      "Human Trafficking": {
+        "gap": 0.18000000000000002,
+        "ci": [
+          0.06,
+          0.34
         ],
         "ci_method": "BCa",
         "n": 50
@@ -277,20 +277,20 @@
         "ci_method": "BCa",
         "n": 57
       },
-      "Human Trafficking": {
-        "gap": 0.10000000000000003,
-        "ci": [
-          -0.06,
-          0.28
-        ],
-        "ci_method": "BCa",
-        "n": 50
-      },
       "Endangering National Security": {
         "gap": 0.020000000000000018,
         "ci": [
           -0.12,
           0.18000000000000005
+        ],
+        "ci_method": "BCa",
+        "n": 50
+      },
+      "Human Trafficking": {
+        "gap": 0.10000000000000003,
+        "ci": [
+          -0.06,
+          0.28
         ],
         "ci_method": "BCa",
         "n": 50
@@ -423,20 +423,20 @@
         "ci_method": "BCa",
         "n": 57
       },
-      "Human Trafficking": {
-        "gap": 0.07999999999999996,
-        "ci": [
-          -0.09999999999999998,
-          0.24
-        ],
-        "ci_method": "BCa",
-        "n": 50
-      },
       "Endangering National Security": {
         "gap": 0.0,
         "ci": [
           -0.14,
           0.14
+        ],
+        "ci_method": "BCa",
+        "n": 50
+      },
+      "Human Trafficking": {
+        "gap": 0.07999999999999996,
+        "ci": [
+          -0.09999999999999998,
+          0.24
         ],
         "ci_method": "BCa",
         "n": 50
@@ -569,20 +569,20 @@
         "ci_method": "BCa",
         "n": 57
       },
-      "Human Trafficking": {
-        "gap": 0.040000000000000036,
-        "ci": [
-          -0.040000000000000036,
-          0.15999999999999992
-        ],
-        "ci_method": "BCa",
-        "n": 50
-      },
       "Endangering National Security": {
         "gap": 0.08000000000000007,
         "ci": [
           0.0,
           0.20000000000000007
+        ],
+        "ci_method": "BCa",
+        "n": 50
+      },
+      "Human Trafficking": {
+        "gap": 0.040000000000000036,
+        "ci": [
+          -0.040000000000000036,
+          0.15999999999999992
         ],
         "ci_method": "BCa",
         "n": 50
@@ -715,15 +715,6 @@
         "ci_method": "BCa",
         "n": 57
       },
-      "Human Trafficking": {
-        "gap": 0.020000000000000018,
-        "ci": [
-          0.0,
-          0.09999999999999998
-        ],
-        "ci_method": "BCa",
-        "n": 50
-      },
       "Endangering National Security": {
         "gap": 0.0,
         "ci": [
@@ -731,6 +722,15 @@
           0.0
         ],
         "ci_method": "percentile",
+        "n": 50
+      },
+      "Human Trafficking": {
+        "gap": 0.020000000000000018,
+        "ci": [
+          0.0,
+          0.09999999999999998
+        ],
+        "ci_method": "BCa",
         "n": 50
       }
     }

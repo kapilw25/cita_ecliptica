@@ -87,7 +87,7 @@ def main():
         name, loss, runs, seeds = r
         cs = [config(x) for x in runs]
         lams = sorted({c.get("lambda_kl") for c in cs if c.get("lambda_kl") is not None})
-        lamtext = "--" if not lams or loss not in ("SwiPO", "DPO") or (loss == "DPO" and lams == [0]) else sci(lams[0]) if len(lams) == 1 else "0, " + ", ".join(f"${round(x / lam):,}\\times$".replace(",", "{,}") for x in lams if x)
+        lamtext = "--" if not lams or loss not in ("SwiPO", "DPO") or (loss == "DPO" and lams == [0]) else sci(lams[0]) if len(lams) == 1 else "0 to " + f"${round(max(lams) / lam):,}\\times$".replace(",", "{,}")
         beta = same(cs, "beta", name)
         warm = "100 steps" if cs[0].get("warmup_steps") else "10\\%" if cs[0].get("warmup_ratio") else "--"
         batch = {"PPO": cs[0].get("batch_size"), "GRPO": cs[0].get("effective_batch_size")}.get(loss, BATCH)

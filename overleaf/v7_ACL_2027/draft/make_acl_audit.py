@@ -347,7 +347,7 @@ def seeded(label: str, seed: str) -> str:
     """Row label of a multi-seed group: the model and its first seed on the first row, the seed alone below it."""
     if not seed:
         return label
-    return f"{label}, seed {seed}" if label else f"seed {seed}"
+    return f"{label}, seed {seed}" if label else f"\\hspace{{1em}}seed {seed}"
 
 
 def seed_label(suffix: str) -> str:
@@ -649,8 +649,8 @@ def tab_transfer_adjusted(b, e) -> str:
             "how many keep a gap above zero under a Bonferroni-adjusted 99\\% BCa interval (Adj.) per judge and under both judges, "
             "how many do so under both judges with the unadjusted 95\\% BCa intervals of Table~\\ref{tab:transfer}, and how many "
             "reverse under both judges after adjustment. Intervals are over the "
-            "1,222 prompts. Bold marks the largest range in each top column (ranked by its lower end) and the largest count in each "
-            "bottom column except the reversals, and -- marks a judge not run on that model.}\n"
+            "1,222 prompts. Bold marks the largest range in each top column (ranked by its lower end) the largest counts "
+            "and the fewest reversals (bottom), and -- marks a judge not run on that model.}\n"
             "\\label{tab:transfer_adjusted}\n\\end{table}\n")
 
 

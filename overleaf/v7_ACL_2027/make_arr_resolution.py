@@ -43,7 +43,7 @@ ROWS = [
     ("29", "AC, gMno", "Needs careful proofreading: repeated references such as TruthfulQA and RLHF", "O27", "One defect pass on references and framing, with the reference checker run on every entry", DONE, "References"),
     ("30", "gMno", "Hallucinated reference (OPT-IML)", "O27", "Removed. Every remaining reference was looked up", DONE, "References"),
     ("31", "gMno", "Spacing between text and figure or table captions was squeezed", "O28", "Template spacing kept, content cut instead", DONE, "whole paper"),
-    ("32", "shuX", "Societal or broader impact is not mentioned", "none", "The Ethics Statement says who controls the system slot and that only the checks we ran are recommended", DONE, "Ethics Statement"),
+    ("32", "shuX", "Societal or broader impact is not mentioned", "none", "The section Ethical Considerations says who controls the system slot and that only the checks we ran are recommended", DONE, "Ethics Statement"),
 ]
 TEXT = """## Explanation of revisions (draft for the ARR form)
 

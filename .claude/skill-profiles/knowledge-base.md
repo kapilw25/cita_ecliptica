@@ -25,6 +25,7 @@ lines in both PDFs, pages unchanged (4 and 10).
     "cd overleaf/v6_AAAI27_workshops && ../../venv_CITA/bin/python make_numbers.py",
     "cd overleaf/v7_ACL_2027/draft && ../../../venv_CITA/bin/python make_acl_tables.py",
     "cd overleaf/v7_ACL_2027/draft && ../../../venv_CITA/bin/python make_acl_pending.py",
+    "python3 -I overleaf/v7_ACL_2027/draft/polish_tables.py",
     "python3 knowledge-base/kb_tex_pdf.py",
     "python3 knowledge-base/kb_lists.py"
   ],

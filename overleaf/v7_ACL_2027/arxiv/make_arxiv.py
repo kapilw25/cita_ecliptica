@@ -26,7 +26,7 @@ EDITS = {
     "0_main.tex": [
         (r"\usepackage[review]{acl}", r"\usepackage{acl}", 1),
         (r"\author{Anonymous ACL submission}", AUTHORS, 1),
-        ("We then show that an earlier evaluation itself made", "We then show that our own earlier evaluation itself made", 1),
+        ("We trace most of the switch an earlier evaluation reported", "We trace most of the switch our own earlier evaluation reported", 1),
         ("because an evaluation of models trained on one contract reported", "because our earlier evaluation of models trained on one contract reported", 1),
         ("Most of the published switch comes from loading and scoring", "Most of the switch we published earlier comes from loading and scoring", 1),
         (r"\section{Separability and the One-Contract Corollary}", LINKS, 1)],
@@ -79,7 +79,7 @@ def collect(name, done):
     text = strip_comments(path.read_text(encoding="utf-8"))
     if name == "0_main.tex":       # arXiv wants one PDF: the appendix, a file of its own in the ACL draft, goes behind the references
         app = strip_comments((DRAFT / "appendix.tex").read_text(encoding="utf-8"))
-        app = app[app.index(r"\input{app_further}"):app.rindex(r"\FloatBarrier")]
+        app = app[app.index(r"\input{app_further}"):app.index(r"\bibliography{")]
         text = re.sub(r"\\usepackage\{xr-hyper\}%?\n|\\externaldocument\[\]\[nolink\]\{xr_appendix\}\n", "", text)
         text = text.replace(r"\end{document}", app + "\n" + r"\end{document}")
     text = re.sub(r"\\newif\\if(\w+)[^\n]*\n", lambda m: "" if m.group(1) in SWITCH else m.group(0), text)
@@ -133,7 +133,7 @@ def main():
     files = collect("0_main.tex", {})
     left = {n: w for n, t in files.items() for w in ("Anonymous", "withheld", "venueACL", "ifanon", "LoyalAgents", "MultiRobust", "MATH4AI", "Bench2Evidence") if w in t}
     if left: raise SystemExit(f"text of another version is left: {left}")
-    red = sum(len(re.findall(r"\\textcolor\{red\}", t)) for t in files.values())
+    red = sum(len(re.findall(r"\\textcolor\{red\}|\\TODO(?![a-zA-Z])", re.sub(r"(?m)^\s*\\newcommand.*$", "", t))) for t in files.values())   # uses, not the macro's own definition
     print(f"{red} red marks left")
     if red and not args.allow_red: raise SystemExit("FATAL: results still to come; --allow-red builds a test copy")
     with tempfile.TemporaryDirectory() as tmp:

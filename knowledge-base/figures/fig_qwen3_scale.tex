@@ -3,7 +3,7 @@
 % Numbers: outputs/evaluation/contract_gap/refusal_judge.json, keys Q3_<size>_<model>, Llama judge, first turn, 95% BCa. No numbers typed here.
 \begin{figure}[t]
 \centering
-\includegraphics[width=\ifvenueRobust 0.55\textwidth\else\ifvenueACL 0.93\fi\columnwidth\fi]{v12_qwen3_scale.pdf}
-\caption{\ifvenueACL SFT shrinks the prompted switch at every Qwen3 size, and SwiPO without SFT keeps a large one only at 8B and 14B.\else How does model size change the switch?\fi{} Refusal gap by the Llama judge (strict minus permissive contract), first turn, for the chain retrained on each Qwen3 base model, with 95\% BCa whiskers. Solid lines skip SFT (the prompted base and \mbox{SwiPO-R}), dashed lines come after it.\ifvenueACL\else{} Table~\ref{tab:judges} lists the values.\fi}
+\includegraphics[width=\ifvenueRobust 0.55\textwidth\else\ifvenueACL 0.84\fi\columnwidth\fi]{v12_qwen3_scale.pdf}
+\caption{\ifvenueACL SFT shrinks the prompted switch at every Qwen3 size, and SwiPO without SFT keeps a large one only at 8B and 14B.\else How does model size change the switch?\fi{} \ifvenueACL Llama judge, first turn, the chain retrained on each base model, 95\% BCa whiskers.\else Refusal gap by the Llama judge (strict minus permissive contract), first turn, for the chain retrained on each Qwen3 base model, with 95\% BCa whiskers.\fi{} Solid lines skip SFT (the prompted base and \mbox{SwiPO-R}), dashed lines come after it.\ifvenueACL\else{} Table~\ref{tab:judges} lists the values.\fi}
 \label{fig:qwen3scale}
 \end{figure}

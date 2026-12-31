@@ -433,6 +433,7 @@ def design_loading():
 def design_proposition():
     """MATH4AI Figure 1: the separability proposition as two small diagrams (separate vs shared parameters), no numbers."""
     F, Pr = D["final"], D["proposition"]
+    soft = "#4d4d4d"      # still lighter than the live box, but readable at print size
     W = P["figsize_w"]
     fig, ax = new(W)
     y = 9.0 - 0.02
@@ -455,13 +456,13 @@ def design_proposition():
                 bx = x + k * (bw + 0.05)
                 live = k == 0
                 rbox(ax, bx, yy, bw, ph, "#eeeeee" if live else "white", "#555555" if live else "#aaaaaa", ls="-" if live else "--")
-                lines_at(ax, bx + bw / 2, yy - PAD, [f"$\\theta_{k}$ for $I_{k}$"], ha="center", color=INK if live else GREY)
+                lines_at(ax, bx + bw / 2, yy - PAD, [f"$\\theta_{k}$ for $I_{k}$"], ha="center", color=INK if live else soft)
                 lines_at(ax, bx + bw / 2, yy - PAD - LINE, ["gradient" if live else "no gradient"], ha="center",
-                         color=GREEN if live else GREY, size=FS * 0.9)
+                         color=GREEN if live else soft, size=FS * 0.9)
                 if live:
                     ax.add_patch(FancyArrowPatch((bx + bw / 2, top), (bx + bw / 2, yy), color=GREEN, **arrow))
             yy -= ph + LINE + 0.06
-            out, face, edge, col = Pr["left_out"], "#f4f4f4", "#999999", GREY
+            out, face, edge, col = Pr["left_out"], "#f4f4f4", "#999999", soft
         else:
             sl = wrap(Pr["shared"], pw - 2 * PAD, 1.1)
             sh = len(sl) * LINE + 2 * PAD
