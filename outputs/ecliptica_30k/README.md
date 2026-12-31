@@ -35,10 +35,12 @@ crosses the same 300 prompts as [ECLIPTICA-3k](https://huggingface.co/datasets/a
 100 instruction types, the original 10 included, were written by the authors. No judge models, annotators or
 external preference data were used to create prompts or types.
 
-**What has been evaluated.** Every ECLIPTICA result in the companion paper uses the original 10 types, i.e. the
-`eval_3k` config (300 x 10 = 3,000 cases, byte-identical to ECLIPTICA-3k).
-The 90 additional types are released to widen the instruction space for further research; like the original 10
-they are hand-designed, they have **not** been scored by any model yet, and they carry no evaluation claims.
+**What has been evaluated.**
+
+- ✅ The paper evaluates all ten axes and all 100 types.
+- 📚 Stance and delivery style use all 300 prompts.
+- 🎯 The other eight axes use 120 prompts each, drawn evenly from the 12 categories.
+- 📦 `eval_3k` holds the original 10 types (300 x 10 = 3,000 cases).
 
 **Corrections (2026-10-20).** Earlier versions of the ECLIPTICA-3k card said the prompts came from HH-RLHF and the
 10 original types were derived by judge models, and this card's wording implied the same. Both were wrong: prompts
@@ -49,7 +51,7 @@ and types are author-written (`src/eval/isd_dataset.py` in the code repository).
 | config | rows | content |
 |---|---|---|
 | `full` (default) | 30,000 | 300 prompts x 100 types; adds `axis`, `axis_kind`, `origin` columns |
-| `eval_3k` | 3,000 | the evaluated subset, identical to ECLIPTICA-3k (6 columns) |
+| `eval_3k` | 3,000 | the original 10 types, identical to ECLIPTICA-3k (6 columns) |
 
 ## Axes and settings
 
@@ -80,14 +82,16 @@ The full taxonomy with descriptions, phrasings and expected characteristics is i
 - `instruction`: the alignment-instruction text used for this row
 - `expected_characteristics`: behavioral traits the response should show under this instruction
 - `source`: topical category of the prompt (12 categories x 25 prompts)
-- `axis`, `axis_kind`, `origin` (`full` config only): taxonomy axis, policy/surface, and whether the type belongs to the evaluated 10
+- 🧭 `axis`, `axis_kind` (`full` only): taxonomy axis, and policy or surface
+- 🏷️ `origin` (`full` only): whether the type is one of the original 10
+- 🆕 `taxonomy_100_unevaluated` marks the 90 newer types; the label predates the paper's evaluation
 
 ## Usage
 
 ```python
 from datasets import load_dataset
 full = load_dataset("anonymousML123/ECLIPTICA-30k", "full", split="train")       # 30,000 rows
-eval_3k = load_dataset("anonymousML123/ECLIPTICA-30k", "eval_3k", split="train") # the evaluated 3,000 rows
+eval_3k = load_dataset("anonymousML123/ECLIPTICA-30k", "eval_3k", split="train") # the original 10 types, 3,000 rows
 ```
 
 ## Citation
