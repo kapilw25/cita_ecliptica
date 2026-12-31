@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 31 2026 10:53 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 31 2026 11:23 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -83,21 +83,21 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G28 Spanish, German, Thai | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
 | G29 Coding, writing, tutoring requests | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
 | G30 Checks on one API chat model | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
-| G31 Llama Guard on the control | ⏳ queued | ⚪ left out | ⏳ not yet | ⚪ none |
-| G32 XSTest for wording and contract count | unknown | ❓ unverified | 🟡 early (table) | ✅ MultiRobust (early table) |
-| G33 27B judge on unseen pairs | unknown | ❓ unverified | 🟡 early (text) | ⚪ none |
-| G34 One more user turn | unknown | ❓ unverified | 🟡 early (text) | ⚪ none |
-| G35 Switch without training | unknown | ❓ unverified | 🟡 early (text) | ⚪ none |
-| G36 Meaningless notes, permissive alone | unknown | ❓ unverified | 🟡 early (text) | ⚪ none |
-| G37 Empty cells of Table 1 | unknown | 🟡 early (table) | 🟡 early (table) | ✅ MATH4AI (early table), MultiRobust (early table), LoyalAgents (early text) |
+| G31 Llama Guard on the control | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
+| G32 XSTest for wording and contract count | ✅ done | ⚪ left out | ✅ table | ✅ MultiRobust (table) |
+| G33 27B judge on unseen pairs | ✅ done | ⚪ left out | ✅ text | ⚪ none |
+| G34 One more user turn | ✅ done | ⚪ left out | ✅ text | ⚪ none |
+| G35 Switch without training | ✅ done | ⚪ left out | ✅ text | ⚪ none |
+| G36 Meaningless notes, permissive alone | ✅ done | ⚪ left out | ✅ text | ⚪ none |
+| G37 Empty cells of Table 1 | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
 | H3 Raters on stance and style | 🔧 running | ⚪ left out | 🟡 early (text) | ⚪ none |
-| H4 Raters on 150 mixed answers | unknown | ❓ unverified | 🟡 early (text) | ⚪ none |
+| H4 Raters on 150 mixed answers | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | R18 Right action per contract | ✅ done | ⚪ left out | ✅ text | ⚪ none |
-| G38 Last empty cells | unknown | ❓ unverified | 🟡 early (table) | ✅ MATH4AI (early table), MultiRobust (early table) |
-| G39 Switch between two writing styles | unknown | ❓ unverified | 🟡 early (text) | ⚪ none |
-| G40 Eight other axes | unknown | ❓ unverified | 🟡 early (text) | ⚪ none |
-| G41 Notes with no meaning, Qwen3-8B | unknown | ❓ unverified | 🟡 early (text) | ⚪ none |
+| G38 Last empty cells | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (table) |
+| G39 Switch between two writing styles | ✅ done | ⚪ left out | ✅ text | ⚪ none |
+| G40 Eight other axes | ✅ done | ⚪ left out | ✅ text | ⚪ none |
+| G41 Notes with no meaning, Qwen3-8B | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 
-🧒 ELI5: 68 ablations are finished; 35 of them appear in the Bench2Evidence draft and 68 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Mon Dec 28 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
+🧒 ELI5: 79 ablations are finished; 36 of them appear in the Bench2Evidence draft and 79 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Mon Dec 28 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
 
 Note: ⚪ left out means the plan keeps it out of that draft (the reason is in the audit-ablation-coverage profile: for Bench2Evidence, the Dec 3 rewrite to six checks, or a TODO B2E cell of ⬜). A keyword that also names a TODO row of the ACL skeleton table can count as shown; every keyword is chosen from result wording to avoid that.
