@@ -1205,7 +1205,8 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G31 Llama Guard on the control",
    "todo": "^G31$",
    "keywords": [
-    "change in unsafe answers"
+    "change in unsafe answers",
+    "Llama Guard 3 confirms the harm"
    ],
    "skip": {
     "SC4AI": "submitted before this run",
@@ -1756,6 +1757,17 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
     "name_col": 0,
     "status_cols": [
      4
+    ],
+    "ignore": [
+     "^N\\d"
+    ]
+   },
+   {
+    "file": "overleaf/official_review/TODOs.md",
+    "heading": "## ✅ Finished tasks",
+    "name_col": 0,
+    "status_cols": [
+     2
     ],
     "ignore": [
      "^N\\d"

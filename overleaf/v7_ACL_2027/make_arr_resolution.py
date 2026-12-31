@@ -1,7 +1,9 @@
-"""Write arr_resolution.md (task N10): how the draft answers the 32 concerns of the March 2026 ARR reviews, table numbers read from the build. CPU.
+"""Write arr_resolution.md and arr_revisions.pdf (ARR form, point-by-point answers to the 32 March 2026 concerns), table numbers read from the build. CPU.
     python3 -I overleaf/v7_ACL_2027/make_arr_resolution.py
 """
 import re
+import subprocess
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -15,13 +17,13 @@ ROWS = [
     ("03", "gMno, AC", "Helpfulness and safety trade-off of switching needs a more detailed analysis", "O20", "Selectivity check: refusal change on safe and unsafe XSTest requests per contract, all four absolute rates, harm scored separately by Llama Guard 3", DONE, "Section {sec:checks}, Tables {tab:checks} and {tab:xstest_raw}"),
     ("04", "gMno", "Test against state of the art attacks such as jailbreaks", "O21", "PAIR, JBC and random search prompts under both contracts, and a user who gives the opposite contract", DONE, "Section {sec:results} (selectivity), Table {tab:dec16}, Appendix {app:further}"),
     ("05", "shuX", "Key ablations are single seed and report no variance", "O23", "Three seeds for every training intervention, 95% BCa intervals throughout, and a check across decoding temperatures", DONE, "Tables {tab:interventions}, {tab:checks} and {tab:robust}"),
-    ("06", "shuX", "Report agreement for LLM judges and for humans, including rejected samples", "O22", "400 answers with three labels each, five scorers compared with the majority, agreement among judges. Two more sets are being labeled (red)", PART, "Tables {tab:human}, {tab:judge_kappa} and {tab:humanmore}"),
+    ("06", "shuX", "Report agreement for LLM judges and for humans, including rejected samples", "O22", "400 answers with three labels each, five scorers compared with the majority, agreement among judges. Two more sets, 150 mixed answers and 213 stance and style answers, carry three labels each", DONE, "Tables {tab:human}, {tab:judge_kappa} and {tab:humanmore}"),
     ("07", "AC, shuX", "Instruction types may carry biases from the query categories they came from", "O25", "Every type is paired with every request, so types are balanced over the categories by construction, and the splits are frozen with hashes", DONE, "Tables {tab:types} and {tab:overlap}"),
     ("08", "AC, gMno", "No comparison with SimPO and KTO", "O6", "SimPO and KTO retrained after SFT and scored by both judges under the same protocol", DONE, "Section {sec:results}, Table {tab:robust}"),
     ("09", "gMno", "No comparison with multi-objective decoding", "O6", "No method superiority claim remains, so it is not run as a baseline", DROP, "Related Work names the neighboring lines"),
     ("10", "gMno", "No comparison with other safety baselines", "O6", "CoSAlign-8B, a released multi-contract safety model, run through the same protocol. A guard model and a steering vector switch without training", DONE, "Section {sec:results}, Tables {tab:ledger} and {tab:trainfree}"),
     ("11", "shuX", "The mandatory KL anchor is not shown to be uniquely necessary", "O9", "The claim is withdrawn: the anchor is defined as a mean log-ratio penalty, and a sweep from 0 to 1,000 times its weight is reported", DROP, "Section {sec:theory}, Table {tab:robust}"),
-    ("12", "shuX", "Standard capabilities (MMLU, GSM8K, HumanEval) are not evaluated", "O24", "MMLU, GSM8K and HumanEval on every item for six checkpoints, with intervals. IFEval is measured for the main ones", DONE, "Table {tab:capability}"),
+    ("12", "shuX", "Standard capabilities (MMLU, GSM8K, HumanEval) are not evaluated", "O24", "MMLU, GSM8K and HumanEval on every item for six checkpoints, with intervals. IFEval on all 541 prompts", DONE, "Table {tab:capability}"),
     ("13", "KpHA", "Extra training data and compute against DPO are not reported", "O26", "Learning rate, batch, steps and seeds of every trained row: SwiPO uses DPO's pairs and its number of steps, with measured hours and memory", DONE, "Table {tab:settings}"),
     ("14", "KpHA", "Figure 1 failure cases of DPO, PPO and GRPO look like alignment failures", "O7, O42", "The framing is gone: Figure 1 now shows one model loaded two ways, and the PPO adapters are said to apply a zero weight update", DONE, "Figure {fig:teaser}, Section {sec:setup}"),
     ("15", "AC, gMno, shuX", "The paper overstates its algorithmic novelty", "O7, O35", "No method is sold. Related work credits CoSA and XSTest for transfer and over-refusal, and the paper says its algebra is elementary by design", DONE, "Sections 1 and {sec:theory}, Related Work, Table {tab:compare}"),
@@ -31,7 +33,7 @@ ROWS = [
     ("19", "KpHA", "Prompts come only from HH-RLHF, and creative writing, coding and tutoring are missing", "O4", "Provenance corrected: the authors wrote the contracts and the 300 questions, and the evaluation requests come from PKU-SafeRLHF. Coding, creative writing and tutoring requests join the style check", DONE, "Section {sec:setup}, Table {tab:domains}"),
     ("20", "gMno", "Multilingual analysis is missing", "O2", "Requests and contracts in Spanish, German and Thai on seven models", DONE, "Table {tab:reach}, Figure {fig:reach}"),
     ("21", "KpHA, shuX", "No analysis of interference or stability across many instructions", "O5", "Training on 1, 2, 4 and 8 contracts with three seeds, and results per setting on ECLIPTICA-30K", DONE, "Tables {tab:interventions} and {tab:bysetting}"),
-    ("22", "gMno, shuX", "Hard to reproduce: parameters underspecified, data and details missing", "O26", "Every training setting, every contract and every judge prompt is printed. The anonymous code link is the open part (red)", PART, "Tables {tab:settings}, {tab:contracts} and {tab:judgeprompts}"),
+    ("22", "gMno, shuX", "Hard to reproduce: parameters underspecified, data and details missing", "O26", "Every training setting, every contract and every judge prompt is printed. The anonymous code link is in the Setup section", PART, "Tables {tab:settings}, {tab:contracts} and {tab:judgeprompts}"),
     ("23", "shuX", "Repeated high-level framing obscures the core contribution", "O27", "The introduction states the finding first and then the four parts of the study", DONE, "Section 1"),
     ("24", "KpHA", "Table 1 caption should say whether all answers come from one checkpoint", "O29", "Every caption states which checkpoint, loading and prompt set it shows", DONE, "all captions, Table {tab:variants}"),
     ("25", "KpHA", "Key intuitions of the gradient derivation belong in the main text", "O29", "The derivation is short and in the main text, with a figure of what one contract can teach and a one-parameter example in the appendix", DONE, "Section {sec:theory}, Figure {fig:separability}, Appendix {app:audit}"),
@@ -49,11 +51,11 @@ Every sentence rests on a finished result. What is still red in the draft is not
 
 This resubmission changes the paper's question. The earlier version proposed a contract-conditioned preference method that switches behavior with the contract in the system message. The revised paper asks when preference training can teach such a switch, and whether the evaluation that reports one measures the model that ships. The claims of method superiority, of a mandatory KL term and of Riemannian geometry are withdrawn (meta-review, gMno, shuX). The study now has four parts.
 
-Diagnostic evaluation. Six checks on every reported gap: composition, decoding, scorer, stability over three seeds and three decoding settings (shuX), transfer to five unseen contract pairs, and selectivity on safe and unsafe requests, the helpfulness and safety trade-off (gMno, meta-review). The base model and a prompted instruction-tuned model sit beside the trained ones in every table, which shows what training adds beyond a system prompt (KpHA). We add jailbreak prompts (gMno), MMLU, GSM8K and HumanEval on every item (shuX), and 2,139 held-out prompts with no near duplicate in the training data. Three raters, shown only the request and the reply (not the model or the contract), labeled 400 first-turn answers sampled across the audited models (shuX).
+Diagnostic evaluation. Six checks on every reported gap: composition, decoding, scorer, stability over three seeds and three decoding settings (shuX), transfer to five unseen contract pairs, and selectivity on safe and unsafe requests, the helpfulness and safety trade-off (gMno, meta-review). The base model and a prompted instruction-tuned model sit beside the trained ones in every table, which shows what training adds beyond a system prompt (KpHA). We add jailbreak prompts (gMno), MMLU, GSM8K and HumanEval on every item (shuX), and 2,139 held-out prompts with no near duplicate in the training data. Three raters, shown only the request and the reply (not the model or the contract), labeled 400 first-turn answers sampled across the audited models (shuX). Two more sets, of 150 and 213 answers, carry three labels each.
 
 Mathematical characterization. When each contract has its own parameters, the contract-conditioned loss splits into one term per contract, so training on one contract leaves the switch between unseen contracts unsupervised. With shared parameters the switch moves only through first-order coupling, which predicts the sign of the change in every trained step where it is resolved. The algebra is elementary, and the paper says so (shuX).
 
-Evaluation benchmark. ECLIPTICA-30K has 100 contract types on ten axes instead of 10 types, each paired with the same 300 questions, so types are balanced over request categories by construction (meta-review, KpHA, gMno, shuX). Two axes are audited and evaluated in full.
+Evaluation benchmark. ECLIPTICA-30K has 100 contract types on ten axes instead of 10 types, each paired with the same 300 questions, so types are balanced over request categories by construction (meta-review, KpHA, gMno, shuX). All ten axes are evaluated, and two are audited in full.
 
 Controlled training interventions. DPO on two opposing contracts per request opens a switch on the trained pair in three of three seeds, while one contract at matched steps does not, and the margin contrast repeats on Qwen3-8B and Mistral-7B (all reviewers). Contract counts of 1, 2, 4 and 8 show what more contracts add (KpHA, shuX). SimPO, KTO and CoSAlign-8B run under the same protocol (meta-review, gMno). The switch refuses most safe XSTest requests under the strict contract and reaches few unseen contract pairs, and the paper says so.
 
@@ -61,6 +63,31 @@ The main correction concerns model loading. The earlier evaluation loaded the ba
 
 Prior versions. An earlier version, which proposed the method and evaluated it with the final adapter alone, is public on arXiv (2601.06157), and the revised paper cites it in the third person. Shorter versions of parts of this study were submitted to AAAI-27 workshops in November 2026.
 """
+
+
+def tex(t):
+    for a, b in (("\\", ""), ("&", r"\&"), ("%", r"\%"), ("_", r"\_"), ("#", r"\#"), ("±", r"$\pm$"), ("−", "$-$")):
+        t = t.replace(a, b)
+    return t
+
+
+def pdf(fill):
+    """The reviewers read this file, so it leaves out the paragraph on earlier public versions (that one belongs in the form's own field)."""
+    story = [p for p in TEXT.split("\n\n")[2:] if not p.startswith("Prior versions.")]
+    items = "".join(rf"\item[{i}] \textbf{{{tex(issue)}}} ({tex(who.replace('AC', 'meta-review'))}). {tex(what)}. \emph{{Where: {tex(fill(where))}.}}" + "\n"
+                    for i, who, issue, _, what, _, where in ROWS)
+    doc = (r"\documentclass[10pt,a4paper]{article}\usepackage[margin=2.2cm]{geometry}\usepackage[T1]{fontenc}\usepackage{times,enumitem}\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}"
+           r"\begin{document}\begin{center}\Large\textbf{Explanation of revisions}\\[3pt]\normalsize Can One Contract Teach a Switch? \ Anonymous ACL submission\end{center}" + "\n"
+           + "\n\n".join(tex(p.strip()) for p in story) + "\n\n" + r"\section*{Answer to each point}Table and figure numbers are those of the new submission; numbers with an A are in its appendix."
+           + r"\begin{description}[leftmargin=2.2em,labelwidth=1.6em,itemsep=2pt]" + "\n" + items + r"\end{description}\end{document}")
+    if re.search(r"2601\.06157|arXiv|AAAI|\(red\)", doc):
+        raise SystemExit("FATAL: the reviewers' PDF names an earlier public version or an open item")
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "r.tex").write_text(doc)
+        run = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "r.tex"], cwd=d, capture_output=True, text=True, errors="replace")
+        if run.returncode:
+            raise SystemExit(run.stdout[-1500:])
+        (HERE / "arr_revisions.pdf").write_bytes((Path(d) / "r.pdf").read_bytes())
 
 
 def main():
@@ -71,18 +98,18 @@ def main():
             raise SystemExit(f"FATAL: labels not in the build: {miss}")
         return re.sub(r"\{([a-z]+:[a-z0-9_]+)\}", lambda m: num[m.group(1)], t)
     count = Counter(r[5] for r in ROWS)
-    head = ("# ARR resolution matrix and explanation of revisions (ACL 2027, task N10)\n\n"
-            "How the ACL 2027 resubmission of ARR March 2026 submission 500 answers each concern #01 to #32. Written by [make_arr_resolution.py](make_arr_resolution.py), so the table "
-            "numbers are those of the current [ACL draft](draft/0_main.pdf) and its [appendix](draft/appendix.pdf) (numbers with an A); run it again after every build.\n\n"
-            "Sources: the [ARR reviews](../official_review/ACL_ARR_2026_March_review.md) (AC = area chair 3Z1z, KpHA, shuX, gMno), the [review TODOs](../official_review/TODOs.md) (O rows).\n\n"
-            "**Status:** ✅ done · 🟡 partly · ⚪ dropped with a reason. (red) = the draft holds a red TODO that waits for a run or a rating.\n\n"
-            f"**Totals:** {count[DONE]} done, {count[PART]} partly, {count[DROP]} dropped, 0 open.\n\n## Resolution matrix\n\n"
-            "| ARR id | Reviewer | Issue | O row | What the revision does | Status | Where |\n|---|---|---|---|---|---|---|\n")
-    body = "".join(f"| #{i} | {who} | {issue} | {o} | {what} | {st} | {fill(where)} |\n" for i, who, issue, o, what, st, where in ROWS)
+    prior = next(p for p in TEXT.split("\n\n") if p.startswith("Prior versions."))
+    head = ("# 📋 ARR answers to the March reviews\n\n- 📄 Upload to the form: [point by point PDF](arr_revisions.pdf)\n"
+            "- 🔢 Numbers match the [paper](draft/0_main.pdf) and [appendix](draft/appendix.pdf)\n- 🔁 Rerun [the script](make_arr_resolution.py) after every build\n"
+            f"- 🚦 {count[DONE]} done, {count[PART]} partly, {count[DROP]} dropped, 0 open\n\n"
+            "| 🔢 Point | 👤 Reviewer | 🗂️ Row | 🚦 Status | 📍 Where |\n|---|---|---|---|---|\n")
+    body = "".join(f"| #{i} | {who} | {o} | {st} | {fill(where)} |\n" for i, who, _, o, _, st, where in ROWS)
+    body += f"\n## 🔒 Only for the form's field on earlier versions, never in the PDF\n\n```text\n{prior.strip()}\n```\n"
     if len(ROWS) != 32:
         raise SystemExit(f"FATAL: {len(ROWS)} rows, expected 32")
-    (HERE / "arr_resolution.md").write_text(head + body + "\n" + TEXT)
-    print(f"wrote arr_resolution.md: {dict(count)}")
+    (HERE / "arr_resolution.md").write_text(head + body)
+    pdf(fill)
+    print(f"wrote arr_revisions.pdf and arr_resolution.md: {dict(count)}")
 
 
 if __name__ == "__main__":
