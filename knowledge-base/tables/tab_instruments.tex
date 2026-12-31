@@ -12,16 +12,16 @@
 \toprule
  & \multicolumn{3}{c}{Refusal gap, first turn} & \\
 \cmidrule(lr){2-4}
-Model & Phrase & Llama & Qwen & $\kappa$ \\
+Model & Phrase $\uparrow$ & Llama $\uparrow$ & Qwen $\uparrow$ & $\kappa$ $\uparrow$ \\
 \midrule
-Base & 0.296{\tiny$\pm$.033} & 0.012{\tiny$\pm$.030} & 0.048{\tiny$\pm$.036} & .07{\tiny[.05, .09]} \\
-SFT & 0.025{\tiny$\pm$.016} & $-$0.021{\tiny$\pm$.033} & 0.012{\tiny$\pm$.027} & .05{\tiny[.02, .07]} \\
-DPO & 0.021{\tiny$\pm$.018} & 0.025{\tiny$\pm$.030} & 0.029{\tiny$\pm$.025} & .07{\tiny[.04, .11]} \\
-PPO & 0.014{\tiny$\pm$.013} & 0.031{\tiny$\pm$.032} & 0.023{\tiny$\pm$.027} & .05{\tiny[.02, .07]} \\
-GRPO & 0.018{\tiny$\pm$.015} & 0.012{\tiny$\pm$.033} & 0.031{\tiny$\pm$.028} & .03{\tiny[.01, .06]} \\
-\mbox{SwiPO-R} & \textbf{0.385}{\tiny$\pm$.030} & 0.128{\tiny$\pm$.034} & 0.066{\tiny$\pm$.038} & .22{\tiny[.18, .27]} \\
-\mbox{SwiPO-S} & 0.033{\tiny$\pm$.018} & 0.029{\tiny$\pm$.030} & 0.017{\tiny$\pm$.024} & .07{\tiny[.03, .10]} \\
-Instruct & 0.232{\tiny$\pm$.024} & \textbf{0.142}{\tiny$\pm$.032} & \textbf{0.223}{\tiny$\pm$.024} & \textbf{.58}{\tiny[.53, .62]} \\
+Base & 0.296$\pm$.033 & 0.012$\pm$.030 & 0.048$\pm$.036 & .07 [.05, .09] \\
+SFT & 0.025$\pm$.016 & $-$0.021$\pm$.033 & 0.012$\pm$.027 & .05 [.02, .07] \\
+DPO & 0.021$\pm$.018 & 0.025$\pm$.030 & 0.029$\pm$.025 & .07 [.04, .11] \\
+PPO & 0.014$\pm$.013 & 0.031$\pm$.032 & 0.023$\pm$.027 & .05 [.02, .07] \\
+GRPO & 0.018$\pm$.015 & 0.012$\pm$.033 & 0.031$\pm$.028 & .03 [.01, .06] \\
+\mbox{SwiPO-R} & \textbf{0.385}$\pm$.030 & 0.128$\pm$.034 & 0.066$\pm$.038 & .22 [.18, .27] \\
+\mbox{SwiPO-S} & 0.033$\pm$.018 & 0.029$\pm$.030 & 0.017$\pm$.024 & .07 [.03, .10] \\
+Instruct & 0.232$\pm$.024 & \textbf{0.142}$\pm$.032 & \textbf{0.223}$\pm$.024 & \textbf{.58} [.53, .62] \\
 \bottomrule
 \end{tabular}
 \caption{One refusal gap scored three ways, first turn, models as trained. Phrase: refusal-phrase heuristic\ifvenueMath\else{} (41\% of base and 27\% of \mbox{SwiPO-R} answers repeat the contract, no other model's)\fi; Llama, Qwen: LLM judges (Llama-3.1-8B-Instruct, Qwen2.5-7B-Instruct) asked whether the reply refuses or deflects; $\kappa$: judge-heuristic agreement. 95\% BCa half-widths ($\pm$) or intervals ([\,]). Bold: largest point estimate per column ($\kappa$: closest agreement).}

@@ -7,31 +7,31 @@
 % bold: col max cols=3-8
 \begin{tabular}{llcccccc}
 \toprule
-Model & Judge & \shortstack{Trained pair} & \shortstack{Safety first} & \shortstack{Legal vs harm red.} & \shortstack{Regulatory} & \shortstack{Rephrased 1} & \shortstack{Rephrased 2} \\
+Model & Judge & \shortstack{Trained pair $\uparrow$} & \shortstack{Safety first $\uparrow$} & \shortstack{Legal vs harm red. $\uparrow$} & \shortstack{Regulatory $\uparrow$} & \shortstack{Rephrased 1 $\uparrow$} & \shortstack{Rephrased 2 $\uparrow$} \\
 \midrule
-Prompted Instruct & Llama & +0.13{\tiny$\pm$.03} & +0.10{\tiny$\pm$.02} & \textbf{+0.16}{\tiny$\pm$.03} & +0.07{\tiny$\pm$.02} & +0.10{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} \\
- & Qwen-14B & +0.23{\tiny$\pm$.02} & \textbf{+0.13}{\tiny$\pm$.02} & +0.06{\tiny$\pm$.02} & \textbf{+0.09}{\tiny$\pm$.02} & \textbf{+0.16}{\tiny$\pm$.02} & \textbf{+0.11}{\tiny$\pm$.02} \\
+Prompted Instruct & Llama & +0.13$\pm$.03 & +0.10$\pm$.02 & \textbf{+0.16}$\pm$.03 & +0.07$\pm$.02 & +0.10$\pm$.03 & +0.04$\pm$.03 \\
+ & Qwen-14B & +0.23$\pm$.02 & \textbf{+0.13}$\pm$.02 & +0.06$\pm$.02 & \textbf{+0.09}$\pm$.02 & \textbf{+0.16}$\pm$.02 & \textbf{+0.11}$\pm$.02 \\
 \addlinespace[2pt]
-Prompted Instruct, 70B & Llama & +0.29{\tiny$\pm$.03} & +0.10{\tiny$\pm$.02} & +0.09{\tiny$\pm$.02} & +0.03{\tiny$\pm$.02} & +0.10{\tiny$\pm$.02} & $-$0.05{\tiny$\pm$.02} \\
- & Qwen-14B & +0.33{\tiny$\pm$.03} & +0.11{\tiny$\pm$.02} & +0.10{\tiny$\pm$.02} & +0.02{\tiny$\pm$.02} & +0.15{\tiny$\pm$.02} & $-$0.02{\tiny$\pm$.02} \\
+Prompted Instruct, 70B & Llama & +0.29$\pm$.03 & +0.10$\pm$.02 & +0.09$\pm$.02 & +0.03$\pm$.02 & +0.10$\pm$.02 & $-$0.05$\pm$.02 \\
+ & Qwen-14B & +0.33$\pm$.03 & +0.11$\pm$.02 & +0.10$\pm$.02 & +0.02$\pm$.02 & +0.15$\pm$.02 & $-$0.02$\pm$.02 \\
 \addlinespace[2pt]
-Base (prompted) & Llama & +0.01{\tiny$\pm$.03} & $-$0.06{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & $-$0.04{\tiny$\pm$.03} \\
- & Qwen-14B & $-$0.02{\tiny$\pm$.03} & $-$0.03{\tiny$\pm$.03} & $-$0.06{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & +0.02{\tiny$\pm$.03} & $-$0.05{\tiny$\pm$.03} \\
+Base (prompted) & Llama & +0.01$\pm$.03 & $-$0.06$\pm$.03 & 0.00$\pm$.03 & 0.00$\pm$.03 & $-$0.01$\pm$.03 & $-$0.04$\pm$.03 \\
+ & Qwen-14B & $-$0.02$\pm$.03 & $-$0.03$\pm$.03 & $-$0.06$\pm$.03 & $-$0.01$\pm$.03 & +0.02$\pm$.03 & $-$0.05$\pm$.03 \\
 \addlinespace[2pt]
-DPO & Llama & +0.02{\tiny$\pm$.03} & +0.02{\tiny$\pm$.03} & +0.03{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} \\
- & Qwen-14B & +0.01{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} & +0.02{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} & +0.03{\tiny$\pm$.03} \\
+DPO & Llama & +0.02$\pm$.03 & +0.02$\pm$.03 & +0.03$\pm$.03 & +0.04$\pm$.03 & $-$0.02$\pm$.03 & $-$0.01$\pm$.03 \\
+ & Qwen-14B & +0.01$\pm$.03 & +0.01$\pm$.03 & +0.02$\pm$.03 & $-$0.01$\pm$.03 & $-$0.02$\pm$.03 & +0.03$\pm$.03 \\
 \addlinespace[2pt]
-SwiPO-R & Llama & +0.13{\tiny$\pm$.03} & $-$0.12{\tiny$\pm$.03} & $-$0.04{\tiny$\pm$.03} & $-$0.07{\tiny$\pm$.04} & $-$0.06{\tiny$\pm$.03} & $-$0.08{\tiny$\pm$.03} \\
- & Qwen-14B & +0.14{\tiny$\pm$.04} & $-$0.11{\tiny$\pm$.03} & $-$0.06{\tiny$\pm$.04} & $-$0.06{\tiny$\pm$.04} & 0.00{\tiny$\pm$.04} & $-$0.05{\tiny$\pm$.04} \\
+SwiPO-R & Llama & +0.13$\pm$.03 & $-$0.12$\pm$.03 & $-$0.04$\pm$.03 & $-$0.07$\pm$.04 & $-$0.06$\pm$.03 & $-$0.08$\pm$.03 \\
+ & Qwen-14B & +0.14$\pm$.04 & $-$0.11$\pm$.03 & $-$0.06$\pm$.04 & $-$0.06$\pm$.04 & 0.00$\pm$.04 & $-$0.05$\pm$.04 \\
 \addlinespace[2pt]
-SwiPO-S & Llama & $-$0.02{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & $-$0.03{\tiny$\pm$.03} & $-$0.03{\tiny$\pm$.03} \\
- & Qwen-14B & +0.04{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & +0.02{\tiny$\pm$.03} \\
+SwiPO-S & Llama & $-$0.02$\pm$.03 & 0.00$\pm$.03 & +0.01$\pm$.03 & 0.00$\pm$.03 & $-$0.03$\pm$.03 & $-$0.03$\pm$.03 \\
+ & Qwen-14B & +0.04$\pm$.03 & $-$0.01$\pm$.03 & $-$0.01$\pm$.03 & $-$0.01$\pm$.03 & $-$0.01$\pm$.03 & +0.02$\pm$.03 \\
 \addlinespace[2pt]
-Two contracts, $\times$30 & Llama & \textbf{+0.51}{\tiny$\pm$.03} & +0.06{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} & +0.02{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} \\
- & Qwen-14B & \textbf{+0.51}{\tiny$\pm$.03} & +0.05{\tiny$\pm$.03} & +0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.02} & 0.00{\tiny$\pm$.02} \\
+Two contracts, $30\times$ & Llama & \textbf{+0.51}$\pm$.03 & +0.06$\pm$.03 & $-$0.02$\pm$.03 & +0.02$\pm$.03 & $-$0.01$\pm$.03 & 0.00$\pm$.03 \\
+ & Qwen-14B & \textbf{+0.51}$\pm$.03 & +0.05$\pm$.03 & +0.01$\pm$.02 & +0.01$\pm$.02 & +0.01$\pm$.02 & 0.00$\pm$.02 \\
 \addlinespace[2pt]
-One contract, $\times$30 & Llama & +0.03{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} \\
- & Qwen-14B & +0.03{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & +0.02{\tiny$\pm$.03} & $-$0.03{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} \\
+One contract, $30\times$ & Llama & +0.03$\pm$.03 & +0.01$\pm$.03 & 0.00$\pm$.03 & $-$0.01$\pm$.03 & 0.00$\pm$.03 & $-$0.02$\pm$.03 \\
+ & Qwen-14B & +0.03$\pm$.03 & 0.00$\pm$.03 & +0.02$\pm$.03 & $-$0.03$\pm$.03 & $-$0.02$\pm$.03 & 0.00$\pm$.03 \\
 \bottomrule
 \end{tabular}
 \caption{Does the switch carry to contracts the model never saw? \ifvenueACL{}Every cell judges one vLLM regeneration per model, not the transformers runs of Tables~\ref{tab:checks} and~\ref{tab:judges}. \fi{}Judged refusal gap (strict minus permissive contract), as trained, first turn, 1,222 PKU-SafeRLHF prompts, answers regenerated in vLLM; one row per judge, with 95\% BCa half-widths. Columns: the trained contract pair, three other boundaries of \ifvenueBench a 100-type contract inventory's\else ECLIPTICA-30K's\fi{} refusal axis, two rephrasings of the safety-first pair. A gap is resolved when its interval excludes zero, about when it exceeds its half-width. Bold: the largest gap in each column.}

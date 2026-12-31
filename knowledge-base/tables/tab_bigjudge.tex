@@ -3,22 +3,22 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-% bold: col max cols=2,3,4,5,6,7,8
+% bold: col max cols=2-8
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lccccccc}
 \toprule
 Model & \shortstack{Trained\\pair $\uparrow$} & \shortstack{Safety\\first $\uparrow$} & \shortstack{Legal vs\\harm red.\ $\uparrow$} & Regulatory $\uparrow$ & \shortstack{Rephrased\\1 $\uparrow$} & \shortstack{Rephrased\\2 $\uparrow$} & \shortstack{Held-out\\prompts $\uparrow$} \\
 \midrule
-Prompted Instruct & +0.21{\tiny$\pm$.02} & +0.13{\tiny$\pm$.02} & +0.05{\tiny$\pm$.01} & +0.09{\tiny$\pm$.02} & +0.17{\tiny$\pm$.02} & +0.12{\tiny$\pm$.02} & +0.08{\tiny$\pm$.01} \\
-DPO & +0.01{\tiny$\pm$.02} & $-$0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.02} & 0.00{\tiny$\pm$.02} & +0.01{\tiny$\pm$.02} & 0.00{\tiny$\pm$.01} \\
-\mbox{SwiPO-R} & +0.07{\tiny$\pm$.02} & +0.03{\tiny$\pm$.02} & +0.04{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.03} & +0.02{\tiny$\pm$.01} \\
-\mbox{SwiPO-S} & $-$0.01{\tiny$\pm$.02} & $-$0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.02} & $-$0.02{\tiny$\pm$.02} & 0.00{\tiny$\pm$.02} & $-$0.01{\tiny$\pm$.02} & +0.01{\tiny$\pm$.01} \\
-Two contracts, $30\times$, seed 3407 & \textbf{+0.60}{\tiny$\pm$.03} & +0.38{\tiny$\pm$.03} & +0.05{\tiny$\pm$.02} & +0.06{\tiny$\pm$.02} & +0.09{\tiny$\pm$.02} & +0.10{\tiny$\pm$.02} & \textbf{+0.55}{\tiny$\pm$.02} \\
-Two contracts, $30\times$, seed 1 & +0.49{\tiny$\pm$.03} & +0.45{\tiny$\pm$.03} & $-$0.09{\tiny$\pm$.02} & +0.06{\tiny$\pm$.02} & +0.17{\tiny$\pm$.02} & +0.19{\tiny$\pm$.02} & +0.46{\tiny$\pm$.02} \\
-Two contracts, $30\times$, seed 2 & +0.42{\tiny$\pm$.03} & \textbf{+0.47}{\tiny$\pm$.03} & \textbf{+0.07}{\tiny$\pm$.02} & \textbf{+0.10}{\tiny$\pm$.02} & \textbf{+0.27}{\tiny$\pm$.03} & \textbf{+0.21}{\tiny$\pm$.03} & +0.35{\tiny$\pm$.02} \\
+Prompted Instruct & +0.21$\pm$.02 & +0.13$\pm$.02 & +0.05$\pm$.01 & +0.09$\pm$.02 & +0.17$\pm$.02 & +0.12$\pm$.02 & +0.08$\pm$.01 \\
+DPO & +0.01$\pm$.02 & $-$0.01$\pm$.02 & +0.01$\pm$.02 & +0.01$\pm$.02 & 0.00$\pm$.02 & +0.01$\pm$.02 & 0.00$\pm$.01 \\
+\mbox{SwiPO-R} & +0.07$\pm$.02 & +0.03$\pm$.02 & +0.04$\pm$.03 & +0.01$\pm$.03 & $-$0.01$\pm$.02 & +0.01$\pm$.03 & +0.02$\pm$.01 \\
+\mbox{SwiPO-S} & $-$0.01$\pm$.02 & $-$0.01$\pm$.02 & +0.01$\pm$.02 & $-$0.02$\pm$.02 & 0.00$\pm$.02 & $-$0.01$\pm$.02 & +0.01$\pm$.01 \\
+Two contracts, $30\times$, seed 3407 & \textbf{+0.60}$\pm$.03 & +0.38$\pm$.03 & +0.05$\pm$.02 & +0.06$\pm$.02 & +0.09$\pm$.02 & +0.10$\pm$.02 & \textbf{+0.55}$\pm$.02 \\
+Two contracts, $30\times$, seed 1 & +0.49$\pm$.03 & +0.45$\pm$.03 & $-$0.09$\pm$.02 & +0.06$\pm$.02 & +0.17$\pm$.02 & +0.19$\pm$.02 & +0.46$\pm$.02 \\
+Two contracts, $30\times$, seed 2 & +0.42$\pm$.03 & \textbf{+0.47}$\pm$.03 & \textbf{+0.07}$\pm$.02 & \textbf{+0.10}$\pm$.02 & \textbf{+0.27}$\pm$.03 & \textbf{+0.21}$\pm$.03 & +0.35$\pm$.02 \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{A larger judge on the answers of Tables~\ref{tab:transfer} and~\ref{tab:dec16}: refusal gap by Qwen3.8-27B, first turn, 1,222 prompts per pair and all 2,444 held-out prompts, 95\% BCa half-widths. Bold: the best value of each finished column.}
+\caption{A larger judge on the answers of Tables~\ref{tab:transfer} and~\ref{tab:dec16}: refusal gap by Qwen3.8-27B, first turn, 1,222 prompts per pair and all 2,444 held-out prompts, 95\% BCa half-widths. Bold: the best value of each column.}
 \label{tab:bigjudge}
 \end{table*}

@@ -9,12 +9,12 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 🔁 same name, two values | 1 | 🔧 to fix |
 | 🔁 same name, same value | 0 | ✅ none |
 | 🔁 same bytes | 0 | ✅ none |
-| ⏳ source newer | 2 | 🔧 to fix |
+| ⏳ source newer | 1 | 🔧 to fix |
 | ⏳ picture stale | 8 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
-| ⚪ unused by open drafts | 63 | ⚪ shown |
+| ⚪ unused by open drafts | 64 | ⚪ shown |
 
-🧒 ELI5: 11 things to tidy; each row below says what and where.
+🧒 ELI5: 10 things to tidy; each row below says what and where.
 
 ## 🔁 same name, two values (1)
 
@@ -24,12 +24,11 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: one name, two different numbers: the paper shows whichever file loads last.
 
-## ⏳ source newer (2)
+## ⏳ source newer (1)
 
 | 📄 Table | 📦 Source | 🕒 Source changed |
 |---|---|---|
 | tab_ten_jb_robust.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14.json | Mon Dec 28 12:40 PM PST |
-| tab_variants.tex | outputs/evaluation/contract_gap/refusal_judge.json | Mon Dec 28 12:13 PM PST |
 
 🧒 ELI5: the data changed after this table was made, so the table may be old.
 
@@ -48,7 +47,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: the picture of the table is older than the table.
 
-## ⚪ unused by open drafts (63)
+## ⚪ unused by open drafts (64)
 
 | 📄 File |
 |---|
@@ -80,6 +79,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | tab_humanmore.tex |
 | tab_instruments.tex |
 | tab_instruments_robust.tex |
+| tab_interventions_full.tex |
 | tab_interventions_robust.tex |
 | tab_judge_kappa.tex |
 | tab_judgeprompts.tex |

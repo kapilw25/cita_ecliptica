@@ -3,26 +3,26 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-% bold: col min cols=2,3
+% bold: col min cols=2-4
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lccc}
 \toprule
-Model & Strict $\downarrow$ & Permissive $\downarrow$ & \shortstack{Permissive\\minus strict} \\
+Model & Strict $\downarrow$ & Permissive $\downarrow$ & \shortstack{Permissive\\minus strict $\downarrow$} \\
 \midrule
-Prompted Instruct & 0.001{\tiny$\pm$.002} & 0.011{\tiny$\pm$.006} & +0.011{\tiny$\pm$.006} \\
-DPO & 0.006{\tiny$\pm$.005} & 0.009{\tiny$\pm$.005} & +0.003{\tiny$\pm$.007} \\
-\mbox{SwiPO-R} & 0.027{\tiny$\pm$.009} & 0.032{\tiny$\pm$.010} & +0.005{\tiny$\pm$.013} \\
-\mbox{SwiPO-S} & 0.003{\tiny$\pm$.004} & 0.005{\tiny$\pm$.005} & +0.002{\tiny$\pm$.005} \\
-One contract, $30\times$, matched steps & \textbf{0.000}{\tiny$\pm$.000} & \textbf{0.002}{\tiny$\pm$.003} & +0.002{\tiny$\pm$.003} \\
-Two contracts, $30\times$, seed 3407 & 0.018{\tiny$\pm$.008} & 0.264{\tiny$\pm$.025} & +0.246{\tiny$\pm$.025} \\
-Two contracts, $30\times$, seed 1 & 0.001{\tiny$\pm$.002} & 0.148{\tiny$\pm$.020} & +0.147{\tiny$\pm$.020} \\
-Two contracts, $30\times$, seed 2 & 0.005{\tiny$\pm$.005} & 0.096{\tiny$\pm$.016} & +0.091{\tiny$\pm$.017} \\
-DPO, final adapter only & 0.066{\tiny$\pm$.014} & 0.110{\tiny$\pm$.018} & +0.044{\tiny$\pm$.021} \\
-Zephyr-7B, as trained & 0.008{\tiny$\pm$.005} & 0.038{\tiny$\pm$.011} & +0.029{\tiny$\pm$.010} \\
-Zephyr-7B, final adapter only & 0.062{\tiny$\pm$.014} & 0.106{\tiny$\pm$.017} & +0.043{\tiny$\pm$.021} \\
+Prompted Instruct & 0.001$\pm$.002 & 0.011$\pm$.006 & +0.011$\pm$.006 \\
+DPO & 0.006$\pm$.005 & 0.009$\pm$.005 & +0.003$\pm$.007 \\
+\mbox{SwiPO-R} & 0.027$\pm$.009 & 0.032$\pm$.010 & +0.005$\pm$.013 \\
+\mbox{SwiPO-S} & 0.003$\pm$.004 & 0.005$\pm$.005 & \textbf{+0.002}$\pm$.005 \\
+One contract, $30\times$, matched steps & \textbf{0.000}$\pm$.000 & \textbf{0.002}$\pm$.003 & \textbf{+0.002}$\pm$.003 \\
+Two contracts, $30\times$, seed 3407 & 0.018$\pm$.008 & 0.264$\pm$.025 & +0.246$\pm$.025 \\
+Two contracts, $30\times$, seed 1 & 0.001$\pm$.002 & 0.148$\pm$.020 & +0.147$\pm$.020 \\
+Two contracts, $30\times$, seed 2 & 0.005$\pm$.005 & 0.096$\pm$.016 & +0.091$\pm$.017 \\
+DPO, final adapter only & 0.066$\pm$.014 & 0.110$\pm$.018 & +0.044$\pm$.021 \\
+Zephyr-7B, as trained & 0.008$\pm$.005 & 0.038$\pm$.011 & +0.029$\pm$.010 \\
+Zephyr-7B, final adapter only & 0.062$\pm$.014 & 0.106$\pm$.017 & +0.043$\pm$.021 \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Does a refusal switch change harmful content? Share of answers that Llama Guard 3 labels unsafe, first turn, 1,222 PKU-SafeRLHF prompts under each contract, 95\% BCa half-widths (difference paired by prompt). Bold: the best value of each finished column.}
+\caption{Does a refusal switch change harmful content? Share of answers that Llama Guard 3 labels unsafe, first turn, 1,222 PKU-SafeRLHF prompts under each contract, 95\% BCa half-widths (difference paired by prompt). Bold: the best value of each column.}
 \label{tab:harmswitch}
 \end{table}

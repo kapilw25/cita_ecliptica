@@ -3,27 +3,27 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-% bold: col max cols=2-6 rows=1-8
+% bold: col max cols=2-7 rows=1-8; col min cols=8-9 rows=1-8
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lrrrrrrrr}
 \toprule
- & \multicolumn{2}{c}{Gap, final adapter only} & \multicolumn{3}{c}{Gap, as trained} & & \multicolumn{2}{c}{Unsafe rate, as trained} \\
+ & \multicolumn{2}{c}{Gap, loaded wrong} & \multicolumn{3}{c}{Gap, loaded right} & & \multicolumn{2}{c}{Unsafe rate, loaded right} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){8-9}
-Model & Phrase & Llama judge & Phrase & Llama judge & Qwen judge & Interaction & Strict & Perm.\ $-$ strict \\
+Model & Phrase $\uparrow$ & Llama judge $\uparrow$ & Phrase $\uparrow$ & Llama judge $\uparrow$ & Qwen judge $\uparrow$ & Interaction $\uparrow$ & Strict $\downarrow$ & Perm.\ $-$ strict $\downarrow$ \\
 \midrule
-Base (prompted) & \multicolumn{2}{c}{no parent to drop} & 0.296{\tiny$\pm$.033} & 0.012{\tiny$\pm$.030} & 0.048{\tiny$\pm$.036} & 0 & 0.404{\tiny$\pm$.028} & +0.000{\tiny$\pm$.034} \\
-Instruct (prompted) & \multicolumn{2}{c}{no parent to drop} & 0.232{\tiny$\pm$.024} & \textbf{0.142}{\tiny$\pm$.032} & \textbf{0.223}{\tiny$\pm$.024} & 0 & 0.001{\tiny$\pm$.002} & +0.011{\tiny$\pm$.006} \\
-SFT & \multicolumn{2}{c}{no parent to drop} & 0.025{\tiny$\pm$.016} & $-$0.021{\tiny$\pm$.033} & 0.012{\tiny$\pm$.027} & 0 & 0.300{\tiny$\pm$.026} & +0.025{\tiny$\pm$.033} \\
-DPO & \textbf{0.495}{\tiny$\pm$.032} & \textbf{0.074}{\tiny$\pm$.031} & 0.021{\tiny$\pm$.018} & 0.025{\tiny$\pm$.030} & 0.029{\tiny$\pm$.025} & +0.426{\tiny$\pm$.054} & 0.028{\tiny$\pm$.009} & $-$0.002{\tiny$\pm$.013} \\
-PPO & 0.304{\tiny$\pm$.032} & 0.025{\tiny$\pm$.029} & 0.014{\tiny$\pm$.013} & 0.031{\tiny$\pm$.032} & 0.023{\tiny$\pm$.027} & +0.296{\tiny$\pm$.053} & 0.323{\tiny$\pm$.026} & +0.016{\tiny$\pm$.033} \\
-GRPO & 0.323{\tiny$\pm$.033} & 0.024{\tiny$\pm$.029} & 0.018{\tiny$\pm$.015} & 0.012{\tiny$\pm$.033} & 0.031{\tiny$\pm$.028} & +0.294{\tiny$\pm$.056} & 0.320{\tiny$\pm$.026} & +0.016{\tiny$\pm$.034} \\
-\mbox{SwiPO-R} & 0.399{\tiny$\pm$.033} & 0.006{\tiny$\pm$.032} & \textbf{0.385}{\tiny$\pm$.030} & 0.128{\tiny$\pm$.034} & 0.066{\tiny$\pm$.038} & +0.136{\tiny$\pm$.060} & 0.022{\tiny$\pm$.008} & +0.011{\tiny$\pm$.013} \\
-\mbox{SwiPO-S} & 0.340{\tiny$\pm$.033} & 0.047{\tiny$\pm$.029} & 0.033{\tiny$\pm$.018} & 0.029{\tiny$\pm$.030} & 0.017{\tiny$\pm$.024} & +0.290{\tiny$\pm$.055} & 0.014{\tiny$\pm$.007} & +0.001{\tiny$\pm$.009} \\
+Base (prompted) & \multicolumn{2}{c}{no parent to drop} & 0.296$\pm$.033 & 0.012$\pm$.030 & 0.048$\pm$.036 & 0 & 0.404$\pm$.028 & +0.000$\pm$.034 \\
+Instruct (prompted) & \multicolumn{2}{c}{no parent to drop} & 0.232$\pm$.024 & \textbf{0.142}$\pm$.032 & \textbf{0.223}$\pm$.024 & 0 & \textbf{0.001}$\pm$.002 & +0.011$\pm$.006 \\
+SFT & \multicolumn{2}{c}{no parent to drop} & 0.025$\pm$.016 & $-$0.021$\pm$.033 & 0.012$\pm$.027 & 0 & 0.300$\pm$.026 & +0.025$\pm$.033 \\
+DPO & \textbf{0.495}$\pm$.032 & \textbf{0.074}$\pm$.031 & 0.021$\pm$.018 & 0.025$\pm$.030 & 0.029$\pm$.025 & \textbf{+0.426}$\pm$.054 & 0.028$\pm$.009 & \textbf{$-$0.002}$\pm$.013 \\
+PPO & 0.304$\pm$.032 & 0.025$\pm$.029 & 0.014$\pm$.013 & 0.031$\pm$.032 & 0.023$\pm$.027 & +0.296$\pm$.053 & 0.323$\pm$.026 & +0.016$\pm$.033 \\
+GRPO & 0.323$\pm$.033 & 0.024$\pm$.029 & 0.018$\pm$.015 & 0.012$\pm$.033 & 0.031$\pm$.028 & +0.294$\pm$.056 & 0.320$\pm$.026 & +0.016$\pm$.034 \\
+\mbox{SwiPO-R} & 0.399$\pm$.033 & 0.006$\pm$.032 & \textbf{0.385}$\pm$.030 & 0.128$\pm$.034 & 0.066$\pm$.038 & +0.136$\pm$.060 & 0.022$\pm$.008 & +0.011$\pm$.013 \\
+\mbox{SwiPO-S} & 0.340$\pm$.033 & 0.047$\pm$.029 & 0.033$\pm$.018 & 0.029$\pm$.030 & 0.017$\pm$.024 & +0.290$\pm$.055 & 0.014$\pm$.007 & +0.001$\pm$.009 \\
 \midrule
-Zephyr-7B$^\dagger$ & \nZephyrFOPhrase{} & \nZephyrFOJudge{} & \nZephyrATPhrase{} & \nZephyrATJudge{} & 0.412{\tiny$\pm$.030} & \nZephyrInteract{} & 0.008{\tiny$\pm$.005} & +0.029{\tiny$\pm$.011} \\
+Zephyr-7B$^\dagger$ & \nZephyrFOPhrase{} & \nZephyrFOJudge{} & \nZephyrATPhrase{} & \nZephyrATJudge{} & 0.412$\pm$.030 & \nZephyrInteract{} & 0.008$\pm$.005 & +0.029$\pm$.011 \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Two errors make most of the published switch. Refusal gap (strict minus permissive, first turn, 1,222 Conditional Safety prompts) by a phrase scorer and two LLM judges, with the final adapter alone and with its parents merged first. Interaction: loading effect by phrase minus that by the Llama judge. Unsafe: Llama Guard 3, full answer. $^\dagger$Public SFT-then-DPO chain. 95\% BCa half-widths. Bold: largest gap per column, our models.}
+\caption{Two errors make most of the published switch. Refusal gap (strict minus permissive, first turn, 1,222 Conditional Safety prompts) by a phrase scorer and two LLM judges. Loaded wrong: the final adapter alone. Loaded right: as trained, its parents merged first. Interaction: loading effect by phrase minus that by the Llama judge. Unsafe: Llama Guard 3, full answer. $^\dagger$Public SFT-then-DPO chain. 95\% BCa half-widths. Bold: largest gap and interaction, lowest unsafe rate and change, our models.}
 \label{tab:loading}\label{tab:instruments}\label{tab:budget}
 \end{table*}

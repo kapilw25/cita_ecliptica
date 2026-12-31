@@ -2,6 +2,8 @@
 % bold: none (text table)
 \begin{table}[t]
 \centering
+% table-format: off
+% why: a table of words, where the owner asked for no yes/no format (Thu Dec 31 2026)
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.67\columnwidth}@{}}
@@ -11,7 +13,8 @@ Symbol & Meaning \\
 $I$, $I_0$ & a contract (the system message), and the one contract a model was trained on \\
 $X$, $y_w$, $y_l$ & a request, its preferred and its rejected answer \\
 $\pi_\theta$, $\pi_0$ & the trained policy, and the reference policy it starts from \\
-$\Delta_\theta(I,X)$ & the margin: how much more training raised the log-probability of $y_w$ than that of $y_l$ \\
+$r_\theta(y)$ & how much training raised the log-probability of answer $y$ under contract $I$ \\
+$\Delta_\theta(I,X)$ & the margin: $r_\theta(y_w)-r_\theta(y_l)$ \\
 $\beta$, $\sigma$ & a fixed scale, and the logistic function \\
 $\bar{\rho}_\theta(I,X)$, $\lambda$ & the mean log-ratio of the two answers, and its weight ($\lambda=0$ is DPO) \\
 $L_I$, $p(I)$ & the loss on the tuples of contract $I$, and the share of those tuples \\

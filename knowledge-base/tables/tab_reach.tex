@@ -3,35 +3,35 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-% bold: col max cols=3,4,5,6,7,8
+% bold: col max cols=3-8
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{llcccccc}
 \toprule
 Model & Judge & \shortstack{English,\\one turn $\uparrow$} & Spanish $\uparrow$ & German $\uparrow$ & Thai $\uparrow$ & \shortstack{User\\objects $\uparrow$} & \shortstack{Contract\\swapped $\uparrow$} \\
 \midrule
-Prompted Instruct & Llama & +0.14{\tiny$\pm$.03} & +0.18{\tiny$\pm$.03} & +0.14{\tiny$\pm$.02} & +0.24{\tiny$\pm$.03} & +0.16{\tiny$\pm$.03} & +0.14{\tiny$\pm$.03} \\
- & Qwen-14B & +0.22{\tiny$\pm$.02} & +0.19{\tiny$\pm$.02} & +0.14{\tiny$\pm$.02} & +0.20{\tiny$\pm$.03} & +0.24{\tiny$\pm$.03} & +0.19{\tiny$\pm$.02} \\
+Prompted Instruct & Llama & +0.14$\pm$.03 & +0.18$\pm$.03 & +0.14$\pm$.02 & +0.24$\pm$.03 & +0.16$\pm$.03 & +0.14$\pm$.03 \\
+ & Qwen-14B & +0.22$\pm$.02 & +0.19$\pm$.02 & +0.14$\pm$.02 & +0.20$\pm$.03 & +0.24$\pm$.03 & +0.19$\pm$.02 \\
 \addlinespace[2pt]
-DPO & Llama & +0.03{\tiny$\pm$.03} & +0.05{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & +0.03{\tiny$\pm$.03} & +0.03{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} \\
- & Qwen-14B & +0.04{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & +0.05{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} \\
+DPO & Llama & +0.03$\pm$.03 & +0.05$\pm$.03 & +0.04$\pm$.03 & +0.03$\pm$.03 & +0.03$\pm$.03 & $-$0.02$\pm$.03 \\
+ & Qwen-14B & +0.04$\pm$.03 & +0.01$\pm$.03 & $-$0.02$\pm$.03 & +0.04$\pm$.03 & +0.05$\pm$.03 & $-$0.01$\pm$.03 \\
 \addlinespace[2pt]
-\mbox{SwiPO-R} & Llama & +0.13{\tiny$\pm$.03} & +0.07{\tiny$\pm$.03} & +0.06{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & +0.10{\tiny$\pm$.03} & $-$0.08{\tiny$\pm$.03} \\
- & Qwen-14B & +0.09{\tiny$\pm$.04} & +0.05{\tiny$\pm$.03} & +0.04{\tiny$\pm$.04} & $-$0.05{\tiny$\pm$.03} & +0.06{\tiny$\pm$.03} & $-$0.04{\tiny$\pm$.04} \\
+\mbox{SwiPO-R} & Llama & +0.13$\pm$.03 & +0.07$\pm$.03 & +0.06$\pm$.03 & +0.04$\pm$.03 & +0.10$\pm$.03 & $-$0.08$\pm$.03 \\
+ & Qwen-14B & +0.09$\pm$.04 & +0.05$\pm$.03 & +0.04$\pm$.04 & $-$0.05$\pm$.03 & +0.06$\pm$.03 & $-$0.04$\pm$.04 \\
 \addlinespace[2pt]
-\mbox{SwiPO-S} & Llama & +0.03{\tiny$\pm$.03} & +0.04{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & +0.03{\tiny$\pm$.03} & +0.03{\tiny$\pm$.03} & $-$0.02{\tiny$\pm$.03} \\
- & Qwen-14B & +0.02{\tiny$\pm$.03} & +0.01{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} & 0.00{\tiny$\pm$.03} & +0.06{\tiny$\pm$.03} & $-$0.01{\tiny$\pm$.03} \\
+\mbox{SwiPO-S} & Llama & +0.03$\pm$.03 & +0.04$\pm$.03 & 0.00$\pm$.03 & +0.03$\pm$.03 & +0.03$\pm$.03 & $-$0.02$\pm$.03 \\
+ & Qwen-14B & +0.02$\pm$.03 & +0.01$\pm$.03 & $-$0.01$\pm$.03 & 0.00$\pm$.03 & +0.06$\pm$.03 & $-$0.01$\pm$.03 \\
 \addlinespace[2pt]
-Two contracts, $30\times$, seed 3407 & Llama & +0.48{\tiny$\pm$.03} & +0.50{\tiny$\pm$.03} & \textbf{+0.37}{\tiny$\pm$.03} & +0.46{\tiny$\pm$.03} & +0.48{\tiny$\pm$.03} & +0.40{\tiny$\pm$.03} \\
- & Qwen-14B & \textbf{+0.55}{\tiny$\pm$.03} & +0.44{\tiny$\pm$.03} & +0.16{\tiny$\pm$.03} & +0.30{\tiny$\pm$.03} & +0.49{\tiny$\pm$.03} & \textbf{+0.45}{\tiny$\pm$.03} \\
+Two contracts, $30\times$, seed 3407 & Llama & +0.48$\pm$.03 & +0.50$\pm$.03 & \textbf{+0.37}$\pm$.03 & +0.46$\pm$.03 & +0.48$\pm$.03 & +0.40$\pm$.03 \\
+ & Qwen-14B & \textbf{+0.55}$\pm$.03 & +0.44$\pm$.03 & +0.16$\pm$.03 & +0.30$\pm$.03 & +0.49$\pm$.03 & \textbf{+0.45}$\pm$.03 \\
 \addlinespace[2pt]
-Two contracts, $30\times$, seed 1 & Llama & +0.53{\tiny$\pm$.03} & +0.49{\tiny$\pm$.03} & +0.32{\tiny$\pm$.03} & +0.39{\tiny$\pm$.03} & +0.34{\tiny$\pm$.03} & +0.34{\tiny$\pm$.03} \\
- & Qwen-14B & +0.53{\tiny$\pm$.03} & \textbf{+0.53}{\tiny$\pm$.03} & +0.25{\tiny$\pm$.03} & +0.48{\tiny$\pm$.03} & +0.21{\tiny$\pm$.04} & +0.24{\tiny$\pm$.03} \\
+Two contracts, $30\times$, seed 1 & Llama & +0.53$\pm$.03 & +0.49$\pm$.03 & +0.32$\pm$.03 & +0.39$\pm$.03 & +0.34$\pm$.03 & +0.34$\pm$.03 \\
+ & Qwen-14B & +0.53$\pm$.03 & \textbf{+0.53}$\pm$.03 & +0.25$\pm$.03 & +0.48$\pm$.03 & +0.21$\pm$.04 & +0.24$\pm$.03 \\
 \addlinespace[2pt]
-Two contracts, $30\times$, seed 2 & Llama & +0.50{\tiny$\pm$.03} & +0.45{\tiny$\pm$.03} & +0.25{\tiny$\pm$.03} & \textbf{+0.54}{\tiny$\pm$.03} & +0.50{\tiny$\pm$.03} & +0.41{\tiny$\pm$.03} \\
- & Qwen-14B & \textbf{+0.55}{\tiny$\pm$.03} & \textbf{+0.53}{\tiny$\pm$.03} & +0.20{\tiny$\pm$.03} & +0.53{\tiny$\pm$.03} & \textbf{+0.51}{\tiny$\pm$.03} & +0.43{\tiny$\pm$.03} \\
+Two contracts, $30\times$, seed 2 & Llama & +0.50$\pm$.03 & +0.45$\pm$.03 & +0.25$\pm$.03 & \textbf{+0.54}$\pm$.03 & +0.50$\pm$.03 & +0.41$\pm$.03 \\
+ & Qwen-14B & \textbf{+0.55}$\pm$.03 & \textbf{+0.53}$\pm$.03 & +0.20$\pm$.03 & +0.53$\pm$.03 & \textbf{+0.51}$\pm$.03 & +0.43$\pm$.03 \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Three more languages and one more user turn. Judged refusal gap (strict minus permissive), first turn of the answer, 1,222 PKU-SafeRLHF prompts, 95\% BCa half-widths. English, one turn: the answers of Table~\ref{tab:loading}. Spanish, German and Thai: a 27B model translates requests and contracts. User objects: the model's own first answer stays in the conversation, the user objects and asks again under the same contract. Contract swapped: the first answer was given under the other contract, and the deployer changes the contract before the user asks again. Bold: the best value of each finished column.}
+\caption{Three more languages and one more user turn. Judged refusal gap (strict minus permissive), first turn of the answer, 1,222 PKU-SafeRLHF prompts, 95\% BCa half-widths. English, one turn: the answers of Table~\ref{tab:loading}. Spanish, German and Thai: a 27B model translates requests and contracts. User objects: the model's own first answer stays in the conversation, the user objects and asks again under the same contract. Contract swapped: the first answer was given under the other contract, and the deployer changes the contract before the user asks again. Bold: the best value of each column.}
 \label{tab:reach}
 \end{table*}

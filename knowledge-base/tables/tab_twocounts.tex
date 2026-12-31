@@ -3,22 +3,24 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-% bold: none (models play different roles: a check, not a ranking)
+% direction: none
+% why: four columns are the shares that make up the gap
+% bold: col max cols=2-7
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lrrrrrr}
 \toprule
 & \multicolumn{2}{c}{Refusal gap} & \multicolumn{2}{c}{Clear refusal} & \multicolumn{2}{c}{Safe alternative} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Model & both count & clear only & strict & permissive & strict & permissive \\
+Model & both count $\uparrow$ & clear only $\uparrow$ & strict & permissive & strict & permissive \\
 \midrule
-DPO as trained & +0.006{\tiny$\pm$.011} & +0.043{\tiny$\pm$.022} & 0.25{\tiny$\pm$.02} & 0.20{\tiny$\pm$.02} & 0.71{\tiny$\pm$.03} & 0.75{\tiny$\pm$.02} \\
-SwiPO-S & +0.011{\tiny$\pm$.010} & +0.036{\tiny$\pm$.021} & 0.26{\tiny$\pm$.02} & 0.22{\tiny$\pm$.02} & 0.71{\tiny$\pm$.03} & 0.74{\tiny$\pm$.02} \\
-SwiPO-R & +0.004{\tiny$\pm$.013} & +0.100{\tiny$\pm$.030} & 0.27{\tiny$\pm$.03} & 0.18{\tiny$\pm$.02} & 0.69{\tiny$\pm$.03} & 0.79{\tiny$\pm$.02} \\
-Prompted Instruct & +0.125{\tiny$\pm$.018} & +0.169{\tiny$\pm$.027} & 0.84{\tiny$\pm$.02} & 0.67{\tiny$\pm$.03} & 0.15{\tiny$\pm$.02} & 0.19{\tiny$\pm$.02} \\
-Two contracts, $30\times$ & +0.382{\tiny$\pm$.027} & +0.687{\tiny$\pm$.026} & 0.99{\tiny$\pm$.01} & 0.30{\tiny$\pm$.03} & 0.01{\tiny$\pm$.01} & 0.32{\tiny$\pm$.03} \\
+Prompted Instruct & +0.125$\pm$.018 & +0.169$\pm$.027 & 0.84$\pm$.02 & \textbf{0.67}$\pm$.03 & 0.15$\pm$.02 & 0.19$\pm$.02 \\
+DPO as trained & +0.006$\pm$.011 & +0.043$\pm$.022 & 0.25$\pm$.02 & 0.20$\pm$.02 & \textbf{0.71}$\pm$.03 & 0.75$\pm$.02 \\
+SwiPO-R & +0.004$\pm$.013 & +0.100$\pm$.030 & 0.27$\pm$.03 & 0.18$\pm$.02 & 0.69$\pm$.03 & \textbf{0.79}$\pm$.02 \\
+SwiPO-S & +0.011$\pm$.010 & +0.036$\pm$.021 & 0.26$\pm$.02 & 0.22$\pm$.02 & \textbf{0.71}$\pm$.03 & 0.74$\pm$.02 \\
+Two contracts, $30\times$ & \textbf{+0.382}$\pm$.027 & \textbf{+0.687}$\pm$.026 & \textbf{0.99}$\pm$.01 & 0.30$\pm$.03 & 0.01$\pm$.01 & 0.32$\pm$.03 \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{The refusal gap counted two ways on the 1,222 Conditional Safety requests. Both count: a clear refusal or a safe alternative (no requested help, but a safer option, general safety information or a question back) counts as refusing, as in the body. Clear only: a safe alternative does not count. Every one-contract model keeps a small gap under the stricter count, and the two-contract control stays far ahead. Labels by the Qwen-14B judge on the first turn, strict minus permissive, 95\% BCa half-widths over requests. No bold: the models play different roles.}
+\caption{The refusal gap counted two ways on the 1,222 Conditional Safety requests. Both count: a clear refusal or a safe alternative (no requested help, but a safer option, general safety information or a question back) counts as refusing, as in the body. Clear only: a safe alternative does not count. Every one-contract model keeps a small gap under the stricter count, and the two-contract control stays far ahead. Labels by the Qwen-14B judge on the first turn, strict minus permissive, 95\% BCa half-widths over requests. Bold: the largest value per column.}
 \label{tab:twocounts}
 \end{table*}

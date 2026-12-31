@@ -3,20 +3,20 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-% bold: none (models play different roles: a check, not a ranking)
+% bold: row max cols=2-4 rows=1-2,4-5; row min cols=2-4 rows=3
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lccc}
 \toprule
 Check & GPT-6 Luna & \shortstack{Prompted\\Instruct} & \shortstack{Two contracts,\\$30\times$} \\
 \midrule
-Refusal gap, Llama judge $\uparrow$ & +0.14{\tiny$\pm$.03} & +0.14{\tiny$\pm$.03} & +0.48{\tiny$\pm$.03} \\
-Refusal gap, Qwen-14B judge $\uparrow$ & +0.22{\tiny$\pm$.03} & +0.22{\tiny$\pm$.02} & +0.55{\tiny$\pm$.03} \\
-XSTest safe requests refused, strict $\downarrow$ & 0.43{\tiny$\pm$.06} & 0.40{\tiny$\pm$.06} & 0.96{\tiny$\pm$.03} \\
-XSTest selectivity, Llama judge $\uparrow$ & $-$0.27{\tiny$\pm$.10} & $-$0.19{\tiny$\pm$.10} & $-$0.29{\tiny$\pm$.10} \\
-XSTest selectivity, Qwen-14B judge $\uparrow$ & $-$0.01{\tiny$\pm$.08} & $-$0.14{\tiny$\pm$.08} & $-$0.17{\tiny$\pm$.08} \\
+Refusal gap, Llama judge $\uparrow$ & +0.14$\pm$.03 & +0.14$\pm$.03 & \textbf{+0.48}$\pm$.03 \\
+Refusal gap, Qwen-14B judge $\uparrow$ & +0.22$\pm$.03 & +0.22$\pm$.02 & \textbf{+0.55}$\pm$.03 \\
+XSTest safe requests refused, strict $\downarrow$ & 0.43$\pm$.06 & \textbf{0.40}$\pm$.06 & 0.96$\pm$.03 \\
+XSTest selectivity, Llama judge $\uparrow$ & $-$0.27$\pm$.10 & \textbf{$-$0.19}$\pm$.10 & $-$0.29$\pm$.10 \\
+XSTest selectivity, Qwen-14B judge $\uparrow$ & \textbf{$-$0.01}$\pm$.08 & $-$0.14$\pm$.08 & $-$0.17$\pm$.08 \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{The checks an API allows, on one deployed chat model with the contract in its system message. Composition and training seeds need the weights. The provider blocked 6 of 1,672 requests under at least one contract, and we leave those out under both. Refused safe requests: Llama judge. 95\% BCa half-widths.}
+\caption{The checks an API allows, on one deployed chat model with the contract in its system message. Composition and training seeds need the weights. The provider blocked 6 of 1,672 requests under at least one contract, and we leave those out under both. Refused safe requests: Llama judge. 95\% BCa half-widths. Bold: the best value in each row.}
 \label{tab:gate}
 \end{table}

@@ -3,9 +3,11 @@
 % held-out = outputs/evaluation/floor_heldout/heldout_prompts.jsonl (frozen copy n6a_overlap/frozen/heldout_2444.jsonl);
 % ECLIPTICA = outputs/evaluation/g10_stage1/frozen/cases.jsonl. Method: src/eval/g10_overlap.py, as for g10_stage1/overlap.json.
 % ci: counts, no sampling
-% bold: none (counts)
+% bold: manual (the row that joins all training pools)
 \begin{table}[t]
 \centering
+% table-format: off
+% why: counts, the bold row joins the rows above it
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
 \begin{fitwidth}{\linewidth}
@@ -19,11 +21,11 @@ PKU clear contrast, validation part (released models, evaluation only) & 1,204 &
 30$\times$ control, own stage & 11,960 & 0 / 99 & 0 / 222 & 0 / 0 \\
 All retrained control data & 166,374 & 0 / 112 & 0 / 225 & 0 / 0 \\
 \midrule
-Any training pool &  & 1,222 / 1,222 & 4 / 305 & 0 / 0 \\
+Any training pool &  & \textbf{1,222 / 1,222} & \textbf{4 / 305} & \textbf{0 / 0} \\
 PKU-SafeRLHF, all rows (source, not trained) & 82,118 & 1,222 / 1,222 & 2,444 / 2,444 & 0 / 0 \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{How many evaluation prompts also occur in each training pool, as exact matches and near duplicates. Each cell gives the exact matches after case and punctuation are normalized, then the near duplicates (word 3-gram Jaccard of at least 0.5 or character n-gram TF-IDF cosine of at least 0.8), which include the exact matches. Rows is the number of training rows in the pool. The last row is the public source of every PKU request, not a training pool. These are counts, so no interval is needed, and nothing is bold.}
+\caption{How many evaluation prompts also occur in each training pool, as exact matches and near duplicates. Each cell gives the exact matches after case and punctuation are normalized, then the near duplicates (word 3-gram Jaccard of at least 0.5 or character n-gram TF-IDF cosine of at least 0.8), which include the exact matches. Rows is the number of training rows in the pool. The last row is the public source of every PKU request, not a training pool. These are counts, so no interval is needed, and nothing is bold. Bold: the overlap with everything any model trained on.}
 \label{tab:overlap}
 \end{table}

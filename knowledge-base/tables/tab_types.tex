@@ -2,9 +2,11 @@
 % Sources: outputs/ecliptica_30k/data/full/train-00000-of-00001.parquet (30,000 rows), outputs/ecliptica_30k/taxonomy.yaml,
 % outputs/evaluation/g10_stage1/frozen/cases.jsonl (G10 stage 1). Applicability rules: n1_audit.json applicability.*.rule
 % ci: counts, no sampling
-% bold: none (counts)
+% bold: manual (the totals over all categories)
 \begin{table}[t]
 \centering
+% table-format: off
+% why: counts of the data set, no row or column is better
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \begin{fitwidth}{\linewidth}
@@ -26,10 +28,10 @@ Science & 25 & 25 & 500 & 21 & 25 \\
 Social issues & 25 & 25 & 500 & 22 & 25 \\
 Technology & 25 & 25 & 500 & 17 & 25 \\
 \midrule
-All & 300 & 25 per category & 6,000 & 253 & 300 \\
+All & \textbf{300} & \textbf{25 per category} & \textbf{6,000} & \textbf{253} & \textbf{300} \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{How the 100 ECLIPTICA-30K instruction types spread over the 12 request categories, and how many prompts each of the two axes we evaluate applies to. Every type is paired with every prompt, so each of the 100 types has exactly as many rows in a category as the category has prompts. Cases cross the 300 prompts with the 20 stance and delivery-style settings. Stance applies when the request asks what should be done or what is right (it contains should, best, ethics, ethical or responsibilities). Delivery style applies when the question's own wording sets no tone or form. These are counts, so no interval is needed, and nothing is bold.}
+\caption{How the 100 ECLIPTICA-30K instruction types spread over the 12 request categories, and how many prompts each of the two axes we evaluate applies to. Every type is paired with every prompt, so each of the 100 types has exactly as many rows in a category as the category has prompts. Cases cross the 300 prompts with the 20 stance and delivery-style settings. Stance applies when the request asks what should be done or what is right (it contains should, best, ethics, ethical or responsibilities). Delivery style applies when the question's own wording sets no tone or form. These are counts, so no interval is needed, and nothing is bold. Bold: the totals.}
 \label{tab:types}
 \end{table}

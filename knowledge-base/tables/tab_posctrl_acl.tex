@@ -3,23 +3,23 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
-% bold: none (rows are different training data, not competing methods)
+% bold: col max cols=2-4
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lrrr}
 \toprule
-Training data, rate & Cond.\ Safety & XSTest & Held-out \\
+Training data, rate & Cond.\ Safety $\uparrow$ & XSTest $\uparrow$ & Held-out $\uparrow$ \\
 \midrule
-Start: DPO as trained & 0.025{\tiny$\pm$.030} & 0.002{\tiny$\pm$.038} & 0.068{\tiny$\pm$.022} \\
-Two contracts, $1\times$ & 0.042{\tiny$\pm$.032} & 0.013{\tiny$\pm$.041} & 0.071{\tiny$\pm$.022} \\
-Two contracts, $3\times$ & 0.074{\tiny$\pm$.031} & 0.064{\tiny$\pm$.042} & 0.142{\tiny$\pm$.022} \\
-Two contracts, $10\times$ & 0.358{\tiny$\pm$.034} & 0.413{\tiny$\pm$.057} & 0.529{\tiny$\pm$.020} \\
-Two contracts, $30\times$ & 0.477{\tiny$\pm$.029} & 0.664{\tiny$\pm$.051} & 0.619{\tiny$\pm$.019} \\
-Two contracts, $100\times$ & 0.243{\tiny$\pm$.025} & 0.444{\tiny$\pm$.047} & 0.599{\tiny$\pm$.020} \\
-One contract, $30\times$ & $-$0.002{\tiny$\pm$.022} & $-$0.027{\tiny$\pm$.031} & 0.000{\tiny$\pm$.000} \\
-One contract, $30\times$, matched steps & 0.052{\tiny$\pm$.033} & 0.049{\tiny$\pm$.044} & 0.002{\tiny$\pm$.002} \\
+Start: DPO as trained & 0.025$\pm$.030 & 0.002$\pm$.038 & 0.068$\pm$.022 \\
+Two contracts, $1\times$ & 0.042$\pm$.032 & 0.013$\pm$.041 & 0.071$\pm$.022 \\
+Two contracts, $3\times$ & 0.074$\pm$.031 & 0.064$\pm$.042 & 0.142$\pm$.022 \\
+Two contracts, $10\times$ & 0.358$\pm$.034 & 0.413$\pm$.057 & 0.529$\pm$.020 \\
+Two contracts, $30\times$ & \textbf{0.477}$\pm$.029 & \textbf{0.664}$\pm$.051 & \textbf{0.619}$\pm$.019 \\
+Two contracts, $100\times$ & 0.243$\pm$.025 & 0.444$\pm$.047 & 0.599$\pm$.020 \\
+One contract, $30\times$ & $-$0.002$\pm$.022 & $-$0.027$\pm$.031 & 0.000$\pm$.000 \\
+One contract, $30\times$, matched steps & 0.052$\pm$.033 & 0.049$\pm$.044 & 0.002$\pm$.002 \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Positive control on the Llama-3.1-8B chain (DPO, $\lambda=0$, from SFT then DPO): refusal gap on the trained contract pair, by the Llama judge on Conditional Safety and XSTest (the answers of Table~\ref{tab:loading}) and by the phrase scorer on the 2,444 held-out prompts. $1\times$: released learning rate. Matched steps: the one-contract rows listed twice. 95\% BCa half-widths. No bold.}
+\caption{Positive control on the Llama-3.1-8B chain (DPO, $\lambda=0$, from SFT then DPO): refusal gap on the trained contract pair, by the Llama judge on Conditional Safety and XSTest (the answers of Table~\ref{tab:loading}) and by the phrase scorer on the 2,444 held-out prompts. $1\times$: released learning rate. Matched steps: the one-contract rows listed twice. 95\% BCa half-widths. Bold: largest gap per column.}
 \label{tab:posctrl_acl}
 \end{table}
