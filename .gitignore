@@ -125,6 +125,7 @@ secrets.json
 # Large datasets and models
 *.tar.gz
 *.zip
+!overleaf/v7_ACL_2027/submission/*.zip
 *.7z
 *.rar
 
