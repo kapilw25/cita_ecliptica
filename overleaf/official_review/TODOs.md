@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | N12 | +3 to +6 | Late writing pass, 8 pages | 1 h | 🟡 ✍️ one last read |
 | N10 | +2 to +4 | Answers to the March reviews: [32 concerns](../v7_ACL_2027/arr_resolution.md) | CPU | ✅ [answers PDF](../v7_ACL_2027/submission/arr_revisions.pdf) ready |
-| N6b | +1 to +3 | Anonymous code as an [uploaded zip](../v7_ACL_2027/submission/code_anonymous.zip) | done | ✅ no link needed |
+| N6b | +1 to +3 | Anonymous code as a zip, sent in chat | done | ✅ no link needed |
 | H3 | +1 to +2 | Raters label 213 answers on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 50 min to 3 h each | ✅ 213 of 213, all three raters |
 | N25 | 0 | arXiv version 3 upload | 10 min | 🟡 👤 Vinija uploads |
 | N26 | 0 | MultiRobust final version, names added, due Sun Jan 24, 3:59 AM PST | 1 h | 🔴 👤 after ACL; one author registers |
