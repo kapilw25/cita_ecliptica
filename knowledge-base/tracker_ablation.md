@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 31 2026 11:23 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 31 2026 11:53 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -98,6 +98,6 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G40 Eight other axes | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G41 Notes with no meaning, Qwen3-8B | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 
-🧒 ELI5: 79 ablations are finished; 36 of them appear in the Bench2Evidence draft and 79 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Mon Dec 28 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
+🧒 ELI5: 79 ablations are finished; 36 of them appear in the Bench2Evidence draft and 79 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Thu Dec 31 2026; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
 
 Note: ⚪ left out means the plan keeps it out of that draft (the reason is in the audit-ablation-coverage profile: for Bench2Evidence, the Dec 3 rewrite to six checks, or a TODO B2E cell of ⬜). A keyword that also names a TODO row of the ACL skeleton table can count as shown; every keyword is chosen from result wording to avoid that.

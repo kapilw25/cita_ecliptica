@@ -87,7 +87,7 @@
 | **O3** Only 10 instruction types, contracts on one axis | 🟡 A broader set of types and axes | 🟢 100 types (G10), audit (N1), all ten axes (G40), style switch (G39) | ✅ done |
 | **O4** Prompts from one source | 🟡 Coding, writing and tutoring | 🟢 Source corrected (N2), type table (N1), new domains (G29) | ✅ done |
 | **O25** Types may carry query bias | 🟢 Show balance across categories | 🟢 Type by category table (N1), frozen splits (N6a) | ✅ done |
-| **O26** Hard to reproduce | 🟡 Release code, settings, prompts, cost | 🟡 Settings printed, code link left (N6b) | 👤 owner |
+| **O26** Hard to reproduce | 🟢 Release code, settings, prompts, cost | 🟢 Settings printed, code link left (N6b) | ✅ done |
 
 </details>
 
