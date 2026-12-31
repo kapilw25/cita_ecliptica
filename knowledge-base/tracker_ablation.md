@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 31 2026 12:53 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 31 2026 1:38 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -13,10 +13,10 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Qwen3.8-27B judge | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table) |
 | 70B AWQ judge | ⛔ blocked | ⏳ not yet | ⏳ not yet | ⚪ none |
 | One-contract control, SwiPO arms | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (text) |
-| One-contract control, DPO | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (table) |
+| One-contract control, DPO | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (table), MultiRobust (table) |
 | Positive control, XSTest over-refusal | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (text) |
-| Positive control, learning-rate doses | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table) |
-| Positive control, released rate | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table) |
+| Positive control, learning-rate doses | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (table) |
+| Positive control, released rate | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (table) |
 | Qwen2.5-14B judge (third judge, two-contract runs) | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (table) |
 | Seed stability, loading reversal | ✅ done | ✅ text | ✅ text | ✅ MATH4AI (table) |
 | End-of-turn stopping check | ✅ done | ✅ text | ✅ text | ⚪ none |
@@ -48,7 +48,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Objective-driven harm differences | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
 | Matched-budget one-contract control | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (table) |
 | Public zephyr LoRA chain, both loadings | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table) |
-| Two contracts at 3x | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (text) |
+| Two contracts at 3x | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (table), MultiRobust (text) |
 | Positive control on held-out prompts | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
 | G1a Transfer to unseen contract pairs | ✅ done | ✅ table | ✅ figure | ✅ MATH4AI (text), MultiRobust (table), SC4AI (text) |
 | G1b Rephrased contracts | ✅ done | ✅ table | ✅ text | ✅ MultiRobust (text) |
