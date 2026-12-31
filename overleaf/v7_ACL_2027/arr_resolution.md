@@ -3,7 +3,7 @@
 - 📄 Upload to the form: [point by point PDF](arr_revisions.pdf)
 - 🔢 Numbers match the [paper](draft/0_main.pdf) and [appendix](draft/appendix.pdf)
 - 🔁 Rerun [the script](make_arr_resolution.py) after every build
-- 🚦 28 done, 2 partly, 2 dropped, 0 open
+- 🚦 29 done, 1 partly, 2 dropped, 0 open
 
 | 🔢 Point | 👤 Reviewer | 🗂️ Row | 🚦 Status | 📍 Where |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@
 | #19 | KpHA | O4 | ✅ done | Section 5, Table A37 |
 | #20 | gMno | O2 | ✅ done | Table A17, Figure 3 |
 | #21 | KpHA, shuX | O5 | ✅ done | Tables 2 and A12 |
-| #22 | gMno, shuX | O26 | 🟡 partly | Tables A19, A13 and A14 |
+| #22 | gMno, shuX | O26 | ✅ done | Tables A19, A13 and A14 |
 | #23 | shuX | O27 | ✅ done | Section 1 |
 | #24 | KpHA | O29 | ✅ done | all captions, Table A27 |
 | #25 | KpHA | O29 | ✅ done | Section 2, Figure 2, Appendix B |

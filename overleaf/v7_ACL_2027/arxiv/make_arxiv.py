@@ -31,7 +31,7 @@ EDITS = {
         ("Most of the published switch comes from loading and scoring", "Most of the switch we published earlier comes from loading and scoring", 1),
         (r"\section{Separability and the One-Contract Corollary}", LINKS, 1)],
     "sec_setup.tex": [
-        (r" Code, contracts, judge prompts and split hashes: \TODO{} (anonymous link).", "", 1),
+        (r" Code, contracts, judge prompts and split hashes are in the supplementary material.", "", 1),
         (r"\footnote{Related versions: arXiv:2601.06157 and an AAAI-27 SC4AI paper load the final adapter alone (this paper supersedes them with as-trained sizes); "
          "4-page versions are submitted to AAAI-27 LoyalAgents, MultiRobust, MATH4AI, and Bench2Evidence.}",
          r"\footnote{Our earlier evaluation of these released adapters (arXiv:2601.06157v2) loaded the final adapter alone, which we infer from its code; "

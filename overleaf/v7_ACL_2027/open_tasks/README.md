@@ -1,7 +1,7 @@
 # 🔴 Where every open task stands in the ACL paper
 
 - ✅ Every GPU task, H3 and H4 are in the [current paper](../draft/0_main.pdf)
-- 🔴 Open: N6b
+- ✅ N6b: the code goes up as a zip, no link
 - 🖼️ Pictures show [this draft](https://github.com/kapilw25/cita_ecliptica/blob/d1cd7372/overleaf/v7_ACL_2027/draft/0_main.pdf) of Sun Dec 27
 - 🟥 Red boxes mark each red **TODO** and **n/a**
 - 🔢 Line numbers are the grey ones in the margin
