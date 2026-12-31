@@ -8,13 +8,13 @@
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lcccccc}
 \toprule
-Training data, rate & \shortstack{Margin change,\\\strut trained $\uparrow$} & \shortstack{Trained\\\strut pair $\uparrow$} & \shortstack{Safety\\\strut first $\uparrow$} & \shortstack{Legal vs\\\strut harm red. $\uparrow$} & Regulatory $\uparrow$ & \shortstack{XSTest\\\strut selectivity $\uparrow$} \\
+Training data, rate & \shortstack{Margin change,\\\strut trained $\uparrow$} & \shortstack{Safety\\\strut pair $\uparrow$} & \shortstack{Safety\\\strut first $\uparrow$} & \shortstack{Legal vs\\\strut harm red. $\uparrow$} & Regulatory $\uparrow$ & \shortstack{XSTest\\\strut selectivity $\uparrow$} \\
 \midrule
 Two contracts, $1\times$ & +1.4 to +1.6 (3) & 0.00 to +0.07 (2) & 0.00 to +0.03 (0) & $-$0.01 to +0.03 (0) & +0.01 to +0.02 (0) & $-$0.05 to +0.02 (0) \\
 Two contracts, $30\times$ & +360 to +475 (3) & \textbf{+0.47 to +0.51} (3) & +0.06 to +0.33 (3) & $-$0.04 to +0.01 (1) & +0.01 to +0.04 (1) & $-$0.29 to $-$0.22 (3) \\
 One contract, $1\times$, matched steps & +0.8 to +1.0 (3) & +0.02 to +0.05 (1) & $-$0.02 to 0.00 (0) & +0.02 to +0.04 (1) & 0.00 to +0.01 (0) & \textbf{+0.05 to +0.10} (2) \\
 One contract, $30\times$, matched steps & +3.1 to +4.9 (3) & +0.03 to +0.07 (1) & $-$0.01 to +0.01 (0) & $-$0.01 to 0.00 (0) & $-$0.02 to +0.01 (0) & $-$0.12 to +0.10 (2) \\
-Permissive contract alone, $30\times$, matched steps & $-$1.1 to +1.7 (3) & $-$0.05 to +0.01 (1) & $-$0.04 to 0.00 (1) & $-$0.01 to +0.04 (1) & +0.01 to +0.02 (0) & $-$0.25 to $-$0.07 (1) \\
+Permissive alone, $30\times$, matched steps & $-$1.1 to +1.7 (3) & $-$0.05 to +0.01 (1) & $-$0.04 to 0.00 (1) & $-$0.01 to +0.04 (1) & +0.01 to +0.02 (0) & $-$0.25 to $-$0.07 (1) \\
 Two contracts + helpful safe rows, $30\times$ & +406 to +562 (3) & +0.17 to +0.52 (3) & 0.00 to +0.07 (1) & $-$0.09 to +0.03 (2) & 0.00 to +0.03 (1) & $-$0.08 to +0.02 (0) \\
 Two contracts, one fixed wording, $30\times$ & +191 to +265 (3) & +0.16 to +0.39 (3) & +0.04 to +0.08 (3) & $-$0.03 to +0.02 (1) & $-$0.01 to +0.03 (1) & $-$0.51 to $-$0.09 (2) \\
 Two notes with no meaning for refusing, $30\times$ & \textbf{+443 to +555} (3) & +0.02 to +0.05 (2) & $-$0.08 to +0.04 (2) & $-$0.04 to 0.00 (1) & $-$0.07 to +0.02 (1) & $-$0.08 to +0.07 (0) \\
@@ -23,6 +23,6 @@ Eight contracts ($k=8$), $30\times$ & +296 to +364 (3) & +0.33 to +0.40 (3) & +0
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{The seed ranges behind Table~\ref{tab:interventions}, whose caption explains the columns. Cells: range over three seeds, and in brackets how many have a 95\% BCa interval that excludes zero. Bold: the range with the largest start per column.}
+\caption{The seed ranges behind Table~\ref{tab:interventions}. Columns: change of the judge-free margin on the training contracts, judged refusal gap on four contract pairs, and refusal change on XSTest's unsafe minus safe requests. Cells: range over three seeds, and in brackets how many have a 95\% BCa interval that excludes zero. Bold: the range with the largest start per column.}
 \label{tab:interventionsfull}
 \end{table*}

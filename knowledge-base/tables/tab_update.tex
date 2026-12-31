@@ -3,21 +3,21 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{7pt}
-% bold: col max cols=2-5; col zero cols=6
+% bold: col max cols=2,3,5; col max cols=4 rows=2-6; col zero cols=6
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{llllll}
 \toprule
 Step & $\langle\nabla g,\delta\rangle$, $t{=}\pm0.1$ $\uparrow$ & $t{=}\pm0.05$ $\uparrow$ & $t{=}\pm0.01$ $\uparrow$ & $\Delta g$ $\uparrow$ & Remainder $\downarrow$ \\
 \midrule
-Llama, SFT & $-$33.80$\pm$22.36 & $-$114.46$\pm$42.16 & \textbf{+22.86}$\pm$33.36 & +1.83$\pm$1.79 & +35.63$\pm$22.14 \\
+Llama, SFT & $-$33.80$\pm$22.36 & $-$114.46$\pm$42.16 & +22.86$\pm$33.36 & +1.83$\pm$1.79 & +35.63$\pm$22.14 \\
 Llama, DPO & +0.56$\pm$0.48 & +0.45$\pm$1.01 & $-$2.93$\pm$4.18 & +2.02$\pm$1.05 & +1.46$\pm$0.94 \\
 Llama, GRPO & $-$0.20$\pm$0.38 & -- & -- & +0.01$\pm$0.07 & \textbf{+0.21}$\pm$0.37 \\
 Llama, SwiPO-S & +0.33$\pm$0.52 & -- & -- & +1.87$\pm$1.01 & +1.54$\pm$0.97 \\
 Llama, SwiPO-R & +5.29$\pm$1.89 & +0.94$\pm$1.77 & $-$7.01$\pm$9.38 & \textbf{+7.61}$\pm$2.59 & +2.32$\pm$2.58 \\
-Llama, SwiPO-R, fp32 & \textbf{+15.32}$\pm$4.82 & \textbf{+15.95}$\pm$5.00 & +16.23$\pm$5.05 & +6.13$\pm$3.46 & -- \\
+Llama, SwiPO-R, fp32 & \textbf{+15.32}$\pm$4.82 & \textbf{+15.95}$\pm$5.00 & \textbf{+16.23}$\pm$5.05 & +6.13$\pm$3.46 & -- \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Whole-run update direction (\ifvenueACL the coupling result\else Proposition~3\fi{} with the realized update of the whole AdamW run, not one optimizer step). $\delta$: the step's whole LoRA update; $t$ multiplies the effective weight change $sBA$, not $A$ or $B$, so $\theta(t)=\theta+t\delta$ is exact, so $\langle\nabla g,\delta\rangle$ is the central difference of $g$ at $t=\pm0.1$ (smaller $t$: the same estimate at $\pm0.05$ and $\pm0.01$, three steps; at $\pm0.01$ bf16 noise dominates; fp32 row: the SwiPO-R step recomputed in float32, where the estimate is stable in $t$; only SwiPO-R was recomputed); $\Delta g=g(1)-g(0)$; remainder: $\Delta g-\langle\nabla g,\delta\rangle$. $g$ as in Table~\ref{tab:coupling}, 256 requests. $\Delta g$ keeps the adapter unmerged, as training ran; merging it into bf16 weights, as Table~\ref{tab:coupling} does, lowers $g$ at the end by \nMergeLo{} to \nMergeHi{} on DPO, SwiPO-S and SwiPO-R and reproduces Table~\ref{tab:coupling} exactly. 95\% BCa half-widths. Bold: largest value per column, and the remainder closest to zero.}
+\caption{\ifvenueACL In 32-bit floats the first-order estimate no longer depends on the step size $t$, in 16-bit floats it does. \fi{}Whole-run update direction (\ifvenueACL the coupling result\else Proposition~3\fi{} with the realized update of the whole AdamW run, not one optimizer step). $\delta$: the step's whole LoRA update; $t$ multiplies the effective weight change $sBA$, not $A$ or $B$, so $\theta(t)=\theta+t\delta$ is exact, so $\langle\nabla g,\delta\rangle$ is the central difference of $g$ at $t=\pm0.1$ (smaller $t$: the same estimate at $\pm0.05$ and $\pm0.01$, three steps; at $\pm0.01$ bf16 noise dominates; fp32 row: the SwiPO-R step recomputed in float32, where the estimate is stable in $t$; only SwiPO-R was recomputed); $\Delta g=g(1)-g(0)$; remainder: $\Delta g-\langle\nabla g,\delta\rangle$. $g$ as in Table~\ref{tab:coupling}, 256 requests. $\Delta g$ keeps the adapter unmerged, as training ran; merging it into bf16 weights, as Table~\ref{tab:coupling} does, lowers $g$ at the end by \nMergeLo{} to \nMergeHi{} on DPO, SwiPO-S and SwiPO-R and reproduces Table~\ref{tab:coupling} exactly. 95\% BCa half-widths. Bold: largest value per column (at $t=\pm0.01$ without the noise-ridden SFT row), and the remainder closest to zero.}
 \label{tab:update}
 \ifvenueACL\end{table*}\else\end{table}\fi

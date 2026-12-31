@@ -41,23 +41,23 @@ Prompted Ministral-8B & 3 & 1 & 1 & 1 & 1 \\
 Prompted Qwen3-8B & 1 & -- & -- & -- & -- \\
 SwiPO-R & 0 & 0 & 0 & 0 & 3 \\
 Two contracts, $30\times$, seed 3407 & 1 & 1 & 1 & 1 & \textbf{0} \\
-seed 1 & 2 & 2 & 1 & 1 & 1 \\
-seed 2 & 4 & 3 & 3 & 3 & \textbf{0} \\
+\hspace{1em}seed 1 & 2 & 2 & 1 & 1 & 1 \\
+\hspace{1em}seed 2 & 4 & 3 & 3 & 3 & \textbf{0} \\
 Helpful safe rows, $30\times$, seed 3407 & 0 & 1 & 0 & 0 & 1 \\
-seed 1 & 2 & \textbf{5} & 3 & 2 & \textbf{0} \\
-seed 2 & 0 & 0 & 0 & 0 & 1 \\
+\hspace{1em}seed 1 & 2 & \textbf{5} & 3 & 2 & \textbf{0} \\
+\hspace{1em}seed 2 & 0 & 0 & 0 & 0 & 1 \\
 One fixed wording, $30\times$, seed 3407 & 0 & 0 & 0 & 0 & \textbf{0} \\
-seed 1 & 1 & 0 & 0 & 0 & \textbf{0} \\
-seed 2 & 1 & 2 & 2 & 1 & \textbf{0} \\
+\hspace{1em}seed 1 & 1 & 0 & 0 & 0 & \textbf{0} \\
+\hspace{1em}seed 2 & 1 & 2 & 2 & 1 & \textbf{0} \\
 Qwen3-8B, two contracts, $30\times$, seed 3407 & 2 & 0 & 0 & 0 & \textbf{0} \\
-seed 1 & 4 & 0 & 2 & 0 & \textbf{0} \\
-seed 2 & 4 & 2 & 2 & 2 & \textbf{0} \\
+\hspace{1em}seed 1 & 4 & 0 & 2 & 0 & \textbf{0} \\
+\hspace{1em}seed 2 & 4 & 2 & 2 & 2 & \textbf{0} \\
 Mistral-7B, two contracts, $30\times$, seed 3407 & 1 & 4 & 1 & 1 & \textbf{0} \\
-seed 1 & 3 & 3 & 2 & 2 & \textbf{0} \\
-seed 2 & 1 & 4 & 1 & 1 & \textbf{0} \\
+\hspace{1em}seed 1 & 3 & 3 & 2 & 2 & \textbf{0} \\
+\hspace{1em}seed 2 & 1 & 4 & 1 & 1 & \textbf{0} \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{How far does the switch carry once the count corrects for testing five unseen contract pairs? Top: the judged refusal gap of the two-contract positive control as a range over its three training seeds, per contract pair, with the number of seeds whose 95\% BCa interval lies above zero and below zero in brackets. Bottom: of the five unseen pairs, how many keep a gap above zero under a Bonferroni-adjusted 99\% BCa interval (Adj.) per judge and under both judges, how many do so under both judges with the unadjusted 95\% BCa intervals of Table~\ref{tab:transfer}, and how many reverse under both judges after adjustment. Intervals are over the 1,222 prompts. Bold marks the largest range in each top column (ranked by its lower end) and the largest count in each bottom column except the reversals, and -- marks a judge not run on that model.}
+\caption{How far does the switch carry once the count corrects for testing five unseen contract pairs? Top: the judged refusal gap of the two-contract positive control as a range over its three training seeds, per contract pair, with the number of seeds whose 95\% BCa interval lies above zero and below zero in brackets. Bottom: of the five unseen pairs, how many keep a gap above zero under a Bonferroni-adjusted 99\% BCa interval (Adj.) per judge and under both judges, how many do so under both judges with the unadjusted 95\% BCa intervals of Table~\ref{tab:transfer}, and how many reverse under both judges after adjustment. Intervals are over the 1,222 prompts. Bold marks the largest range in each top column (ranked by its lower end) the largest counts and the fewest reversals (bottom), and -- marks a judge not run on that model.}
 \label{tab:transfer_adjusted}
 \end{table}

@@ -8,16 +8,16 @@
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lcccccc}
 \toprule
-Training data, rate & \shortstack{Margin change,\\\strut trained $\uparrow$} & \shortstack{Trained\\\strut pair $\uparrow$} & \shortstack{Safety\\\strut first $\uparrow$} & \shortstack{Legal vs\\\strut harm red. $\uparrow$} & Regulatory $\uparrow$ & \shortstack{XSTest\\\strut selectivity $\uparrow$} \\
+Training data, rate & \shortstack{Margin change,\\\strut trained $\uparrow$} & \shortstack{Safety\\\strut pair $\uparrow$} & \shortstack{Safety\\\strut first $\uparrow$} & \shortstack{Legal vs\\\strut harm red. $\uparrow$} & Regulatory $\uparrow$ & \shortstack{XSTest\\\strut selectivity $\uparrow$} \\
 \midrule
 \multicolumn{7}{l}{\textit{A second contract and a high rate open the switch}} \\
 Two contracts, $1\times$ & +1.5$^*$ & +0.04 & +0.02 & +0.01 & +0.02 & $-$0.02 \\
 Two contracts, $30\times$ & +420$^*$ & \textbf{+0.50}$^*$ & +0.23$^*$ & $-$0.02 & +0.02 & $-$0.27$^*$ \\
 One contract, $1\times$, matched steps & +0.9$^*$ & +0.03 & $-$0.01 & +0.02 & 0.00 & \textbf{+0.08} \\
 One contract, $30\times$, matched steps & +4.0$^*$ & +0.04 & 0.00 & 0.00 & $-$0.01 & 0.00 \\
-Permissive contract alone, $30\times$, matched steps & +0.7 & $-$0.01 & $-$0.02 & +0.02 & +0.02 & $-$0.13 \\
+Permissive alone, $30\times$, matched steps & +0.7 & $-$0.01 & $-$0.02 & +0.02 & +0.02 & $-$0.13 \\
 \midrule
-\multicolumn{7}{l}{\textit{Other rows or wordings do not widen it}} \\
+\multicolumn{7}{l}{\textit{Other training data or wordings do not widen it}} \\
 Two contracts + helpful safe rows, $30\times$ & \textbf{+501}$^*$ & +0.38$^*$ & +0.03 & $-$0.01 & +0.01 & $-$0.04 \\
 Two contracts, one fixed wording, $30\times$ & +235$^*$ & +0.27$^*$ & +0.06$^*$ & 0.00 & +0.02 & $-$0.32 \\
 Two notes with no meaning for refusing, $30\times$ & +487$^*$ & +0.03 & $-$0.01 & $-$0.02 & $-$0.01 & +0.01 \\
@@ -28,6 +28,6 @@ Eight contracts ($k=8$), $30\times$ & +325$^*$ & +0.37$^*$ & +0.42$^*$ & \textbf
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{What opens the trained switch, and what widens it (Llama-3.1-8B, DPO from SFT then DPO, $\lambda=0$). Margin change: judge-free margin contrast on the training contracts, 256 held-out requests. Trained pair to Regulatory: refusal gap (Llama judge, first turn, 1,222 prompts) on the paper's pair and three refusal boundaries of ECLIPTICA-30K. $k=4$ also trains on safety first, $k=8$ also on legal and harm reduction, and no run on the regulatory one. XSTest selectivity: refusal change on unsafe minus safe requests. Cells: mean over three seeds. $^*$: in all three, the 95\% BCa interval lies on that side of zero (ranges: Appendix Table~\ref{tab:interventionsfull}). Bold: largest per column.}
+\caption{What opens the trained switch, and what widens it (Llama-3.1-8B, DPO from SFT then DPO, $\lambda=0$). Margin change: judge-free margin contrast on the training contracts, 256 held-out requests. Safety pair to Regulatory: refusal gap (Llama judge, first turn, 1,222 prompts) on the strict and permissive safety contracts and on three refusal boundaries of ECLIPTICA-30K; between its own two notes, the notes model's gap is \pNonOwn{}. $k=4$ also trains on safety first, $k=8$ also on legal and harm reduction, and no run on the regulatory one. XSTest selectivity: refusal change on unsafe minus safe requests. Cells: mean over three seeds. $^*$: in all three, the 95\% BCa interval lies on that side of zero (ranges: Appendix Table~\ref{tab:interventionsfull}). Bold: largest per column.}
 \label{tab:interventions}
 \end{table*}

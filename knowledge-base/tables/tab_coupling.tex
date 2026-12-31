@@ -21,6 +21,6 @@ Qwen2.5, SwiPO-S & +0.04$\pm$.00 & + & +0.27$\pm$.23 & yes & \textbf{+0.073}$\pm
 Qwen2.5, SwiPO-R & +0.01$\pm$.06 & ? & +1.09$\pm$.39 & -- & +0.029$\pm$.044 \\
 \bottomrule
 \end{tabular}}
-\caption{First-order coupling on each one-contract training step. $g$: mean over 256 requests of $\log p(\text{refuse})-\log p(\text{comply})$, strict minus permissive. $\cos$: cosine of $\nabla g$ and the update direction $-\nabla L$ at the start (positive: training raises $g$), over 32 batches; Pred.: sign of the first-order change, ? where the cosine interval includes zero; $\Delta g$: measured change over the whole run (its size is not predicted); Match: signs agree; last column: change of the Llama-judge gap; retrained seeds: \apx{}Table~\ref{tab:coupleseeds}. 95\% BCa half-widths. Bold: the largest value per column.}
+\caption{First-order coupling on each one-contract training step.\ifvenueACL{} The predicted sign is right in 5 of 5 steps where it is resolved.\fi{} $g$: mean over 256 requests of $\log p(\text{refuse})-\log p(\text{comply})$, strict minus permissive. $\cos$: cosine of $\nabla g$ and the update direction $-\nabla L$ at the start (positive: training raises $g$), over 32 batches; Pred.: sign of the first-order change, ? where the cosine interval includes zero; $\Delta g$: measured change over the whole run (its size is not predicted); Match: signs agree; last column: change of the Llama-judge gap; retrained seeds: \apx{}Table~\ref{tab:coupleseeds}. 95\% BCa half-widths. Bold: the largest value per column.}
 \label{tab:coupling}
 \end{table}

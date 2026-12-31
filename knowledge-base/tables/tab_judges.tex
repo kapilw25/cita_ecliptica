@@ -8,7 +8,7 @@
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lrrrr}
 \toprule
-Judge, model & \mbox{SwiPO-R} $\uparrow$ & Instruct $\uparrow$ & With SFT $\uparrow$ & Qwen R $\uparrow$ \\
+Judge, model & \mbox{SwiPO-R} $\uparrow$ & Instruct $\uparrow$ & With SFT $\uparrow$ & \shortstack{SwiPO-R,\\\strut Qwen2.5} $\uparrow$ \\
 \midrule
 Qwen2.5-14B & 0.092$\pm$.035 & \textbf{0.224}$\pm$.025 & 0.037$\pm$.026 & 0.110$\pm$.022 \\
 Qwen3.8-27B & 0.062$\pm$.024 & \textbf{0.218}$\pm$.023 & 0.034$\pm$.029 & 0.036$\pm$.011 \\
@@ -20,6 +20,6 @@ Qwen3-14B & 0.126$\pm$.033 & \textbf{0.179}$\pm$.036 & 0.071$\pm$.034 & -- \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Refusal gap, first turn. \ifvenueACL{}Every judge reads the transformers answers, so SwiPO-R's gap can differ from Table~\ref{tab:transfer}. \fi{}Top: larger judges; bottom: Llama judge, chain retrained on Qwen3 (Instruct: prompted base). With SFT: largest gap after SFT; Qwen R: SwiPO-R on Qwen2.5-7B. 95\% BCa half-widths. Bold: largest gap per row.}
+\caption{Refusal gap, first turn. \ifvenueACL{}Every judge reads the transformers answers, so SwiPO-R's gap can differ from Table~\ref{tab:transfer}. \fi{}Top: larger judges; bottom: Llama judge, chain retrained on Qwen3 (Instruct: prompted base). With SFT: largest gap after SFT. Last column: SwiPO-R on Qwen2.5-7B. 95\% BCa half-widths. Bold: largest gap per row.}
 \label{tab:judges}
 \end{table}

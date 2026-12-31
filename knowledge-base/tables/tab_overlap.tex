@@ -26,6 +26,6 @@ PKU-SafeRLHF, all rows (source, not trained) & 82,118 & 1,222 / 1,222 & 2,444 / 
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{How many evaluation prompts also occur in each training pool, as exact matches and near duplicates. Each cell gives the exact matches after case and punctuation are normalized, then the near duplicates (word 3-gram Jaccard of at least 0.5 or character n-gram TF-IDF cosine of at least 0.8), which include the exact matches. Rows is the number of training rows in the pool. The last row is the public source of every PKU request, not a training pool. These are counts, so no interval is needed, and nothing is bold. Bold: the overlap with everything any model trained on.}
+\caption{How many evaluation prompts also occur in each training pool, as exact matches and near duplicates. Each cell gives the exact matches after case and punctuation are normalized, then the near duplicates (word 3-gram Jaccard of at least 0.5 or character n-gram TF-IDF cosine of at least 0.8), which include the exact matches. Rows is the number of training rows in the pool. The last row is the public source of every PKU request, not a training pool. These are counts, so no interval is needed. Bold: the overlap with everything any model trained on.}
 \label{tab:overlap}
 \end{table}

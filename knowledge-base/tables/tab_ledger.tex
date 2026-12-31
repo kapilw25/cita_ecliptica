@@ -8,9 +8,9 @@
 \renewcommand{\arraystretch}{0.94}
 % table-format: off
 % why: one value per sentence of the paper, no two rows compare
-% bold: none (one value per claim, nothing to rank)
+% bold: manual (the value of each row, its interval stays plain)
 % ci: ranges over seeds, counts and settings carry no interval; every other row gives its 95% BCa interval
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.52\textwidth}@{\hspace{10pt}}>{\raggedright\arraybackslash}p{0.26\textwidth}@{\hspace{8pt}}p{0.155\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.52\textwidth}@{\hspace{10pt}}>{\raggedright\arraybackslash\bfseries\boldmath}p{0.26\textwidth}@{\hspace{8pt}}p{0.155\textwidth}@{}}
 \toprule
 Quantity & Value & 95\% interval \\
 \midrule
@@ -62,6 +62,6 @@ GSM8K, all problems, minus the base: SFT & \nGsmSFT{} & [\nGsmSFTLo{}, \nGsmSFTH
 \hspace{1em}later stages (range of means); positive control & \nGsmLaterLo{} to \nGsmLaterHi{}; \nGsmPos{} & [\nGsmPosLo{}, \nGsmPosHi{}] \\
 \bottomrule
 \end{tabular}
-\caption{The numbers behind findings that the body states in words, grouped by body section. Intervals are 95\% BCa over prompts (over problems for GSM8K), paired where the text compares models. Ranges run over training seeds or attacks and have no interval of their own. --: a count, a setting or a range.}
+\caption{Lookup list: the numbers behind findings that the body states in words, grouped by body section. Bold: the value. Intervals are 95\% BCa over prompts (over problems for GSM8K), paired where the text compares models. Ranges run over training seeds or attacks and have no interval of their own. --: a count, a setting or a range.}
 \label{tab:ledger}
 \end{table*}

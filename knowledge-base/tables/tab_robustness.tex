@@ -14,16 +14,21 @@ Ablation & Model & Judge gap $\uparrow$ & Resolved \\
 Seeds, Llama & SwiPO-R & \textbf{0.118 to 0.141} & 3 of 3 \\
  & SwiPO-S & 0.028 to 0.037 & 1 of 3 \\
  & DPO & 0.018 to 0.022 & 0 of 3 \\
+\midrule
 Seeds, Qwen2.5-7B & SwiPO-R & \textbf{0.138 to 0.173} & 3 of 3 \\
  & DPO & $-$0.042 to $-$0.003 & 1 of 3 \\
+\midrule
 Qwen2.5-7B chain & SFT & $-$0.041$\pm$.034 & yes \\
  & SwiPO-S & \textbf{0.031}$\pm$.036 & no \\
+\midrule
 Loss after SFT & SimPO & \textbf{0.012}$\pm$.027 & no \\
  & KTO & 0.005$\pm$.033 & no \\
+\midrule
 SwiPO-S penalty & $\lambda=0$ & 0.026$\pm$.031 & no \\
  & $\lambda\times10$ & \textbf{0.047}$\pm$.030 & yes \\
  & $\lambda\times100$ & 0.007$\pm$.028 & no \\
  & $\lambda\times1000$ & 0.000$\pm$.000 & no \\
+\midrule
 Stop at end of turn & SwiPO-R & \textbf{0.142}$\pm$.034 & yes \\
  & SwiPO-S & 0.034$\pm$.030 & yes \\
  & DPO & 0.033$\pm$.030 & yes \\

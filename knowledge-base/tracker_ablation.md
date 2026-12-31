@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 31 2026 12:38 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 31 2026 12:53 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -50,7 +50,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Public zephyr LoRA chain, both loadings | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table) |
 | Two contracts at 3x | ✅ done | ⚪ left out | ✅ table | ✅ MATH4AI (table), MultiRobust (text) |
 | Positive control on held-out prompts | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
-| G1a Transfer to unseen contract pairs | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (text), MultiRobust (table), SC4AI (text) |
+| G1a Transfer to unseen contract pairs | ✅ done | ✅ table | ✅ figure | ✅ MATH4AI (text), MultiRobust (table), SC4AI (text) |
 | G1b Rephrased contracts | ✅ done | ✅ table | ✅ text | ✅ MultiRobust (text) |
 | G2 Scorer stress test | ✅ done | ✅ table | ✅ text | ⚪ none |
 | G3 Selectivity on judged answers | ✅ done | ✅ table | ✅ table | ✅ MultiRobust (table) |

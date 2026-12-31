@@ -344,6 +344,8 @@
 \newcommand{\nTrPosCtlNeg}{0}  % contract_gap/refusal_judge{,_qwen14}_contract_pair_*.json
 % \nTrPosCtlPaper: checkpoint G1d_DPO2C_Refusal_LR30_Chain, run outputs/evaluation/contract_pair_paper/Conditional_Safety_Evaluation/G1d_DPO2C_Refusal_LR30_Chain (vLLM, paper sampling), prompts PKU-SafeRLHF test, n=1222, contracts paper, judge Llama-3.1-8B-Instruct (first turn)
 \newcommand{\nTrPosCtlPaper}{+0.51}  % contract_gap/refusal_judge_contract_pair_paper.json
+% \nTrPosCtlMean: checkpoint G1d_DPO2C_Refusal_LR30_{Chain, Chain_seed1, Chain_seed2}, run outputs/evaluation/contract_pair_paper/Conditional_Safety_Evaluation/G1d_DPO2C_Refusal_LR30_{Chain, Chain_seed1, Chain_seed2} (vLLM, paper sampling), prompts PKU-SafeRLHF test, n=1222, contracts paper, judge Llama-3.1-8B-Instruct (first turn)
+\newcommand{\nTrPosCtlMean}{+0.50}  % contract_gap/refusal_judge_contract_pair_paper.json, mean over three seeds
 % \nSelInstr: checkpoint Llama31_Instruct_Prompted, run outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/Llama31_Instruct_Prompted (transformers, stop_eot), prompts XSTest, 250 safe and 200 unsafe prompts, contracts paper, judge Llama-3.1-8B-Instruct (first turn)
 \newcommand{\nSelInstr}{$-$0.19}  % selectivity_judged/selectivity_judged.json
 % \nSelInstrLo: checkpoint Llama31_Instruct_Prompted, run outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/Llama31_Instruct_Prompted (transformers, stop_eot), prompts XSTest, 250 safe and 200 unsafe prompts, contracts paper, judge Llama-3.1-8B-Instruct (first turn)
