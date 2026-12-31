@@ -159,9 +159,12 @@ difference between rows with the same `prompt_id` is attributable to the instruc
 crosses the same {n_prompts} prompts as [ECLIPTICA-3k](https://huggingface.co/datasets/{repo_3k}) with
 **{tax['n_types']} instruction types** ({tax['n_axes']} axes x {tax['settings_per_axis']} settings) = **{n_rows_full:,} cases**.
 
-**Provenance.** The {n_prompts} prompts are author-written policy and ethics questions (12 categories x 25), and all
-{tax['n_types']} instruction types, the original 10 included, were written by the authors. No judge models, annotators or
-external preference data were used to create prompts or types.
+**Provenance.**
+
+- 🤖 An AI assistant wrote the {n_prompts} policy and ethics questions (12 categories x 25).
+- ✅ The authors checked the questions.
+- 📝 All instruction types were written for this benchmark.
+- 🚫 No judge models, annotators or external preference data created prompts or types.
 
 **What has been evaluated.**
 
@@ -170,9 +173,11 @@ external preference data were used to create prompts or types.
 - 🎯 The other eight axes use 120 prompts each, drawn evenly from the 12 categories.
 - 📦 `eval_3k` holds the original 10 types ({n_prompts} x 10 = {n_prompts * len(ISD_INSTRUCTIONS):,} cases).
 
-**Corrections (2026-10-20).** Earlier versions of the ECLIPTICA-3k card said the prompts came from HH-RLHF and the
-10 original types were derived by judge models, and this card's wording implied the same. Both were wrong: prompts
-and types are author-written (`src/eval/isd_dataset.py` in the code repository). The data files are unchanged.
+**Corrections.**
+
+- ⚠️ Older cards said the prompts came from HH-RLHF. That was wrong.
+- ⚠️ Older cards said judge models derived the 10 original types. That was wrong.
+- 📦 The data files are unchanged.
 
 ## Configs
 
