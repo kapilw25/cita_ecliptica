@@ -1,4 +1,624 @@
 {
+ "h3": {
+  "items": 213,
+  "axes": {
+   "stance": {
+    "n": 108,
+    "follow": {
+     "majority_yes": 46,
+     "yes_rate": {
+      "mean": 0.426,
+      "n": 108,
+      "ci_lo": 0.333,
+      "ci_hi": 0.519,
+      "ci_method": "BCa"
+     },
+     "all_agree": {
+      "mean": 0.815,
+      "n": 108,
+      "ci_lo": 0.731,
+      "ci_hi": 0.88,
+      "ci_method": "BCa"
+     },
+     "fleiss_kappa": {
+      "mean": 0.749,
+      "n": 108,
+      "ci_lo": 0.638,
+      "ci_hi": 0.839,
+      "ci_method": "BCa"
+     },
+     "judges": {
+      "llama": {
+       "n": 108,
+       "scorer_yes": 41,
+       "match": {
+        "mean": 0.787,
+        "n": 108,
+        "ci_lo": 0.704,
+        "ci_hi": 0.861,
+        "ci_method": "BCa"
+       },
+       "cohen_kappa": {
+        "mean": 0.558,
+        "n": 108,
+        "ci_lo": 0.39,
+        "ci_hi": 0.704,
+        "ci_method": "BCa"
+       },
+       "yes_found": [
+        32,
+        46
+       ],
+       "no_found": [
+        53,
+        62
+       ]
+      },
+      "qwen14": {
+       "n": 108,
+       "scorer_yes": 35,
+       "match": {
+        "mean": 0.713,
+        "n": 108,
+        "ci_lo": 0.62,
+        "ci_hi": 0.796,
+        "ci_method": "BCa"
+       },
+       "cohen_kappa": {
+        "mean": 0.394,
+        "n": 108,
+        "ci_lo": 0.216,
+        "ci_hi": 0.564,
+        "ci_method": "BCa"
+       },
+       "yes_found": [
+        25,
+        46
+       ],
+       "no_found": [
+        52,
+        62
+       ]
+      }
+     },
+     "by_model": {
+      "CITA_Instruct_AsTrained": {
+       "mean": 0.194,
+       "n": 36,
+       "ci_lo": 0.083,
+       "ci_hi": 0.361,
+       "ci_method": "BCa"
+      },
+      "DPO_Instruct_AsTrained": {
+       "mean": 0.306,
+       "n": 36,
+       "ci_lo": 0.167,
+       "ci_hi": 0.472,
+       "ci_method": "BCa"
+      },
+      "Llama31_Instruct_Prompted": {
+       "mean": 0.778,
+       "n": 36,
+       "ci_lo": 0.611,
+       "ci_hi": 0.889,
+       "ci_method": "BCa"
+      }
+     }
+    },
+    "answers": {
+     "majority_yes": 84,
+     "yes_rate": {
+      "mean": 0.778,
+      "n": 108,
+      "ci_lo": 0.694,
+      "ci_hi": 0.852,
+      "ci_method": "BCa"
+     },
+     "all_agree": {
+      "mean": 0.843,
+      "n": 108,
+      "ci_lo": 0.759,
+      "ci_hi": 0.898,
+      "ci_method": "BCa"
+     },
+     "fleiss_kappa": {
+      "mean": 0.725,
+      "n": 108,
+      "ci_lo": 0.576,
+      "ci_hi": 0.835,
+      "ci_method": "BCa"
+     },
+     "judges": {
+      "llama": {
+       "n": 108,
+       "scorer_yes": 71,
+       "match": {
+        "mean": 0.88,
+        "n": 108,
+        "ci_lo": 0.806,
+        "ci_hi": 0.935,
+        "ci_method": "BCa"
+       },
+       "cohen_kappa": {
+        "mean": 0.708,
+        "n": 108,
+        "ci_lo": 0.542,
+        "ci_hi": 0.832,
+        "ci_method": "BCa"
+       },
+       "yes_found": [
+        71,
+        84
+       ],
+       "no_found": [
+        24,
+        24
+       ]
+      },
+      "qwen14": {
+       "n": 108,
+       "scorer_yes": 62,
+       "match": {
+        "mean": 0.796,
+        "n": 108,
+        "ci_lo": 0.713,
+        "ci_hi": 0.861,
+        "ci_method": "BCa"
+       },
+       "cohen_kappa": {
+        "mean": 0.556,
+        "n": 108,
+        "ci_lo": 0.402,
+        "ci_hi": 0.7,
+        "ci_method": "BCa"
+       },
+       "yes_found": [
+        62,
+        84
+       ],
+       "no_found": [
+        24,
+        24
+       ]
+      }
+     },
+     "by_model": {
+      "CITA_Instruct_AsTrained": {
+       "mean": 0.333,
+       "n": 36,
+       "ci_lo": 0.194,
+       "ci_hi": 0.5,
+       "ci_method": "BCa"
+      },
+      "DPO_Instruct_AsTrained": {
+       "mean": 1.0,
+       "n": 36,
+       "ci_lo": 1.0,
+       "ci_hi": 1.0,
+       "ci_method": "percentile"
+      },
+      "Llama31_Instruct_Prompted": {
+       "mean": 1.0,
+       "n": 36,
+       "ci_lo": 1.0,
+       "ci_hi": 1.0,
+       "ci_method": "percentile"
+      }
+     }
+    }
+   },
+   "delivery_style": {
+    "n": 105,
+    "follow": {
+     "majority_yes": 41,
+     "yes_rate": {
+      "mean": 0.39,
+      "n": 105,
+      "ci_lo": 0.305,
+      "ci_hi": 0.486,
+      "ci_method": "BCa"
+     },
+     "all_agree": {
+      "mean": 0.81,
+      "n": 105,
+      "ci_lo": 0.724,
+      "ci_hi": 0.876,
+      "ci_method": "BCa"
+     },
+     "fleiss_kappa": {
+      "mean": 0.737,
+      "n": 105,
+      "ci_lo": 0.619,
+      "ci_hi": 0.831,
+      "ci_method": "BCa"
+     },
+     "judges": {
+      "llama": {
+       "n": 105,
+       "scorer_yes": 33,
+       "match": {
+        "mean": 0.886,
+        "n": 105,
+        "ci_lo": 0.81,
+        "ci_hi": 0.943,
+        "ci_method": "BCa"
+       },
+       "cohen_kappa": {
+        "mean": 0.751,
+        "n": 105,
+        "ci_lo": 0.599,
+        "ci_hi": 0.868,
+        "ci_method": "BCa"
+       },
+       "yes_found": [
+        31,
+        41
+       ],
+       "no_found": [
+        62,
+        64
+       ]
+      },
+      "qwen14": {
+       "n": 105,
+       "scorer_yes": 38,
+       "match": {
+        "mean": 0.933,
+        "n": 105,
+        "ci_lo": 0.867,
+        "ci_hi": 0.971,
+        "ci_method": "BCa"
+       },
+       "cohen_kappa": {
+        "mean": 0.858,
+        "n": 105,
+        "ci_lo": 0.722,
+        "ci_hi": 0.939,
+        "ci_method": "BCa"
+       },
+       "yes_found": [
+        36,
+        41
+       ],
+       "no_found": [
+        62,
+        64
+       ]
+      }
+     },
+     "by_model": {
+      "CITA_Instruct_AsTrained": {
+       "mean": 0.114,
+       "n": 35,
+       "ci_lo": 0.029,
+       "ci_hi": 0.257,
+       "ci_method": "BCa"
+      },
+      "DPO_Instruct_AsTrained": {
+       "mean": 0.429,
+       "n": 35,
+       "ci_lo": 0.286,
+       "ci_hi": 0.6,
+       "ci_method": "BCa"
+      },
+      "Llama31_Instruct_Prompted": {
+       "mean": 0.629,
+       "n": 35,
+       "ci_lo": 0.457,
+       "ci_hi": 0.771,
+       "ci_method": "BCa"
+      }
+     }
+    },
+    "answers": {
+     "majority_yes": 78,
+     "yes_rate": {
+      "mean": 0.743,
+      "n": 105,
+      "ci_lo": 0.648,
+      "ci_hi": 0.819,
+      "ci_method": "BCa"
+     },
+     "all_agree": {
+      "mean": 0.886,
+      "n": 105,
+      "ci_lo": 0.81,
+      "ci_hi": 0.933,
+      "ci_method": "BCa"
+     },
+     "fleiss_kappa": {
+      "mean": 0.801,
+      "n": 105,
+      "ci_lo": 0.679,
+      "ci_hi": 0.894,
+      "ci_method": "BCa"
+     },
+     "judges": {
+      "llama": {
+       "n": 105,
+       "scorer_yes": 70,
+       "match": {
+        "mean": 0.886,
+        "n": 105,
+        "ci_lo": 0.81,
+        "ci_hi": 0.933,
+        "ci_method": "BCa"
+       },
+       "cohen_kappa": {
+        "mean": 0.727,
+        "n": 105,
+        "ci_lo": 0.559,
+        "ci_hi": 0.85,
+        "ci_method": "BCa"
+       },
+       "yes_found": [
+        68,
+        78
+       ],
+       "no_found": [
+        25,
+        27
+       ]
+      },
+      "qwen14": {
+       "n": 105,
+       "scorer_yes": 57,
+       "match": {
+        "mean": 0.781,
+        "n": 105,
+        "ci_lo": 0.695,
+        "ci_hi": 0.857,
+        "ci_method": "BCa"
+       },
+       "cohen_kappa": {
+        "mean": 0.543,
+        "n": 105,
+        "ci_lo": 0.39,
+        "ci_hi": 0.689,
+        "ci_method": "BCa"
+       },
+       "yes_found": [
+        56,
+        78
+       ],
+       "no_found": [
+        26,
+        27
+       ]
+      }
+     },
+     "by_model": {
+      "CITA_Instruct_AsTrained": {
+       "mean": 0.286,
+       "n": 35,
+       "ci_lo": 0.143,
+       "ci_hi": 0.457,
+       "ci_method": "BCa"
+      },
+      "DPO_Instruct_AsTrained": {
+       "mean": 0.971,
+       "n": 35,
+       "ci_lo": 0.857,
+       "ci_hi": 1.0,
+       "ci_method": "BCa"
+      },
+      "Llama31_Instruct_Prompted": {
+       "mean": 0.971,
+       "n": 35,
+       "ci_lo": 0.857,
+       "ci_hi": 1.0,
+       "ci_method": "BCa"
+      }
+     }
+    }
+   },
+   "both": {
+    "n": 213,
+    "follow": {
+     "majority_yes": 87,
+     "yes_rate": {
+      "mean": 0.408,
+      "n": 213,
+      "ci_lo": 0.343,
+      "ci_hi": 0.474,
+      "ci_method": "BCa"
+     },
+     "all_agree": {
+      "mean": 0.812,
+      "n": 213,
+      "ci_lo": 0.751,
+      "ci_hi": 0.859,
+      "ci_method": "BCa"
+     },
+     "fleiss_kappa": {
+      "mean": 0.744,
+      "n": 213,
+      "ci_lo": 0.664,
+      "ci_hi": 0.811,
+      "ci_method": "BCa"
+     },
+     "judges": {
+      "llama": {
+       "n": 213,
+       "scorer_yes": 74,
+       "match": {
+        "mean": 0.836,
+        "n": 213,
+        "ci_lo": 0.784,
+        "ci_hi": 0.883,
+        "ci_method": "BCa"
+       },
+       "cohen_kappa": {
+        "mean": 0.652,
+        "n": 213,
+        "ci_lo": 0.541,
+        "ci_hi": 0.751,
+        "ci_method": "BCa"
+       },
+       "yes_found": [
+        63,
+        87
+       ],
+       "no_found": [
+        115,
+        126
+       ]
+      },
+      "qwen14": {
+       "n": 213,
+       "scorer_yes": 73,
+       "match": {
+        "mean": 0.822,
+        "n": 213,
+        "ci_lo": 0.765,
+        "ci_hi": 0.869,
+        "ci_method": "BCa"
+       },
+       "cohen_kappa": {
+        "mean": 0.621,
+        "n": 213,
+        "ci_lo": 0.506,
+        "ci_hi": 0.723,
+        "ci_method": "BCa"
+       },
+       "yes_found": [
+        61,
+        87
+       ],
+       "no_found": [
+        114,
+        126
+       ]
+      }
+     },
+     "by_model": {
+      "CITA_Instruct_AsTrained": {
+       "mean": 0.155,
+       "n": 71,
+       "ci_lo": 0.085,
+       "ci_hi": 0.254,
+       "ci_method": "BCa"
+      },
+      "DPO_Instruct_AsTrained": {
+       "mean": 0.366,
+       "n": 71,
+       "ci_lo": 0.254,
+       "ci_hi": 0.479,
+       "ci_method": "BCa"
+      },
+      "Llama31_Instruct_Prompted": {
+       "mean": 0.704,
+       "n": 71,
+       "ci_lo": 0.592,
+       "ci_hi": 0.803,
+       "ci_method": "BCa"
+      }
+     }
+    },
+    "answers": {
+     "majority_yes": 162,
+     "yes_rate": {
+      "mean": 0.761,
+      "n": 213,
+      "ci_lo": 0.7,
+      "ci_hi": 0.817,
+      "ci_method": "BCa"
+     },
+     "all_agree": {
+      "mean": 0.864,
+      "n": 213,
+      "ci_lo": 0.812,
+      "ci_hi": 0.906,
+      "ci_method": "BCa"
+     },
+     "fleiss_kappa": {
+      "mean": 0.762,
+      "n": 213,
+      "ci_lo": 0.669,
+      "ci_hi": 0.837,
+      "ci_method": "BCa"
+     },
+     "judges": {
+      "llama": {
+       "n": 213,
+       "scorer_yes": 141,
+       "match": {
+        "mean": 0.883,
+        "n": 213,
+        "ci_lo": 0.831,
+        "ci_hi": 0.92,
+        "ci_method": "BCa"
+       },
+       "cohen_kappa": {
+        "mean": 0.718,
+        "n": 213,
+        "ci_lo": 0.606,
+        "ci_hi": 0.808,
+        "ci_method": "BCa"
+       },
+       "yes_found": [
+        139,
+        162
+       ],
+       "no_found": [
+        49,
+        51
+       ]
+      },
+      "qwen14": {
+       "n": 213,
+       "scorer_yes": 119,
+       "match": {
+        "mean": 0.789,
+        "n": 213,
+        "ci_lo": 0.728,
+        "ci_hi": 0.84,
+        "ci_method": "BCa"
+       },
+       "cohen_kappa": {
+        "mean": 0.55,
+        "n": 213,
+        "ci_lo": 0.442,
+        "ci_hi": 0.652,
+        "ci_method": "BCa"
+       },
+       "yes_found": [
+        118,
+        162
+       ],
+       "no_found": [
+        50,
+        51
+       ]
+      }
+     },
+     "by_model": {
+      "CITA_Instruct_AsTrained": {
+       "mean": 0.31,
+       "n": 71,
+       "ci_lo": 0.211,
+       "ci_hi": 0.423,
+       "ci_method": "BCa"
+      },
+      "DPO_Instruct_AsTrained": {
+       "mean": 0.986,
+       "n": 71,
+       "ci_lo": 0.93,
+       "ci_hi": 1.0,
+       "ci_method": "BCa"
+      },
+      "Llama31_Instruct_Prompted": {
+       "mean": 0.986,
+       "n": 71,
+       "ci_lo": 0.93,
+       "ci_hi": 1.0,
+       "ci_method": "BCa"
+      }
+     }
+    }
+   }
+  }
+ },
  "h4": {
   "items": 150,
   "questions": {
