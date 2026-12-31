@@ -13,7 +13,7 @@
 | PDF Source Files | `paper_source.zip` |
 | Explanation Of Revisions PDF | `arr_revisions.pdf` |
 | Software | `code_anonymous.zip` |
-| Data | leave empty |
+| Data | `data_ecliptica30k.zip` |
 
 ## ✍️ Text to paste
 
