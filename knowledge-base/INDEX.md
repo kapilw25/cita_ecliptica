@@ -1,13 +1,13 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (187 files: 26 figure files, 161 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Jan 1 2027, 8:08 AM PST.
+Folder: `knowledge-base/` (189 files: 26 figure files, 163 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Jan 1 2027, 9:08 AM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
 | 🧩 Kind | 🔢 Files |
 |---|---|
 | 🖼️ figures | 26 |
-| 📊 tables, numbers | 161 |
+| 📊 tables, numbers | 163 |
 
 🧒 ELI5: this is the drawer's label: one line per thing inside, with a link to look at it.
 
@@ -155,6 +155,8 @@ Folder: `knowledge-base/` (187 files: 26 figure files, 161 tables, number files 
 - ⚪ [tables/tab_prevalence.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_prevalence.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_public_chain.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_public_chain.pdf) · 79 KB · read by no open draft
 - 📝 [tables/tab_public_chain.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_public_chain.tex) · 1 KB · ACL 2027
+- ⚪ [tables/tab_publicchains.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_publicchains.pdf) · 102 KB · read by no open draft
+- ⚪ [tables/tab_publicchains.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_publicchains.tex) · 5 KB · read by no open draft
 - ⚪ [tables/tab_r18.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_r18.pdf) · 82 KB · read by no open draft
 - ⚪ [tables/tab_r18.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_r18.tex) · 1 KB · read by no open draft
 - ⚪ [tables/tab_reach.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_reach.pdf) · 84 KB · read by no open draft
