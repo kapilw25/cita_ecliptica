@@ -4,7 +4,7 @@
 \newif\ifgFew \gFewtrue
 \newif\ifgSafe \gSafetrue
 \newif\ifgLive \ifgpudraft\gLivetrue\fi
-\newif\ifgBig \ifgpudraft\gBigtrue\fi
+\newif\ifgBig \gBigtrue
 \newif\ifgAxes \ifgpudraft\gAxestrue\fi
 \newif\ifgPub \gPubtrue
 \newcommand{\rAny}{88\%}  % N33, public system prompts that set at least one of the ten axes
@@ -20,8 +20,8 @@
 \newcommand{\gJudgeSafety}{+0.32 to +0.35}  % G42, Gemma-4-31B judge, safety-first pair, three seeds
 \newcommand{\gFewThirtieth}{+0.04}  % G43, 30x with a thirtieth of the steps (rate times steps of the released run), mean of three seeds
 \newcommand{\gFewThird}{+0.40}  % G43, 30x with a third of the steps, mean of three seeds
-\newcommand{\gBigTwo}{\textcolor{red}{TODO}}  % G44, Qwen3-14B, two contracts
-\newcommand{\gBigOne}{\textcolor{red}{TODO}}  % G44, Qwen3-14B, one contract at matched steps
+\newcommand{\gBigTwo}{+0.51}  % G44, Qwen3-14B, two contracts
+\newcommand{\gBigOne}{+0.04}  % G44, Qwen3-14B, one contract at matched steps
 \newcommand{\gAxInstr}{\textcolor{red}{TODO}}  % G45, prompted Instruct, ten axes, both judges
 \newcommand{\gAxOneMax}{\textcolor{red}{TODO}}  % G45, largest one-contract effect
 \newcommand{\gLiveFirst}{\textcolor{red}{TODO}}  % G46, control at turn one

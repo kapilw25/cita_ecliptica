@@ -36,9 +36,13 @@ Turn 1 & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 Turn 10 & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 \fi\ifgBig
 \midrule
-\multicolumn{4}{l}{\textit{Qwen3-14B, trained pair, one seed}} \\
-Two contracts & \textcolor{red}{n/a} & -- & -- \\
-One contract, matched steps & \textcolor{red}{n/a} & -- & -- \\
+\multicolumn{4}{l}{\textit{Qwen3-14B at $30\times$, one seed, Llama judge}} \\
+Trained pair, two contracts & +0.51$\pm$.03 & -- & -- \\
+Trained pair, one contract & +0.04$\pm$.03 & -- & -- \\
+Safety first, two contracts & +0.20$\pm$.03 & -- & -- \\
+Safety first, one contract & 0.00$\pm$.03 & -- & -- \\
+Safe requests refused$^\dagger$, two contracts & 0.98$\pm$.02 & -- & -- \\
+Safe requests refused$^\dagger$, one contract & 0.57$\pm$.06 & -- & -- \\
 \fi
 \bottomrule
 \end{tabular}
