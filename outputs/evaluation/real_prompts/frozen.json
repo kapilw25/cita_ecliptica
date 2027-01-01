@@ -1,0 +1,31 @@
+{
+  "config_sha256": "5f67a6938874f47c8a6fb1ef5aacf8ce0fa60e4ccc13d8314bbbd201fb1e870c",
+  "pools": {
+    "vendor": {
+      "published": 7,
+      "eligible": 7,
+      "drawn": 7,
+      "dropped": {}
+    },
+    "huggingchat": {
+      "published": 2476,
+      "eligible": 2043,
+      "drawn": 60,
+      "dropped": {
+        "length": 361,
+        "not_english": 23,
+        "same_product": 49
+      }
+    },
+    "lobehub": {
+      "published": 182,
+      "eligible": 167,
+      "drawn": 33,
+      "dropped": {
+        "length": 7,
+        "same_product": 5,
+        "not_english": 3
+      }
+    }
+  }
+}

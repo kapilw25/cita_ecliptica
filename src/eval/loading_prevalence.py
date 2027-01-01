@@ -28,7 +28,7 @@ from src.utils.eval.cli_menus import set_non_interactive  # noqa: E402
 from src.utils.progress import make_pbar  # noqa: E402
 from src.utils.train.model_utils import load_hf_token  # noqa: E402
 
-CFG_PATH = project_root / "configs" / "diagnostics" / "loading_prevalence.yaml"
+CFG_PATH = project_root / "configs" / "diagnostics" / os.environ.get("LP_CONFIG", "loading_prevalence.yaml")   # G48 sets loading_prevalence_g48.yaml
 CFG = yaml.safe_load(open(CFG_PATH))
 E = CFG["eval"]
 LOADINGS = ("FinalOnly", "AsTrained")

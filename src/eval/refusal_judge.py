@@ -50,6 +50,8 @@ SUITE_DIRS["multiturn"] = CFG["multiturn_contract"]["dir_name"]   # multiturn_co
 F = yaml.safe_load(open(project_root / "configs" / "diagnostics" / "acl_final.yaml"))   # G28, G34, G36 suites and G35 (Dec 24 2026)
 SUITE_DIRS.update({k: v["dir_name"] for k, v in F["suites"]["suite"].items()})
 SUITE_DIRS.update({f"switch_{k}": v for k, v in F["switch"]["suites"].items()})
+R = yaml.safe_load(open(project_root / "configs" / "diagnostics" / "acl_risks.yaml"))   # G46 live conversations (Dec 31 2026)
+SUITE_DIRS["live_user"] = R["live_user"]["dir_name"]
 SUITE_DIRS["api"] = F["api"]["dir_name"]
 SUITE_DIRS["api_xstest"] = F["api"]["xstest_dir_name"]
 ARMS = ("strict", "permissive")
@@ -327,7 +329,7 @@ def main():
     token = load_hf_token(project_root)
     if token is None and os.environ.get("HF_HUB_OFFLINE") != "1":  # an offline box reads the judge from its local cache (G25, Dec 18)
         raise SystemExit(f"FATAL: HF_TOKEN missing: {J['model']} is a gated repo (or set HF_HUB_OFFLINE=1 with the model cached)")
-    tok = AutoTokenizer.from_pretrained(J["model"], token=token)
+    tok = AutoTokenizer.from_pretrained(J["model"], token=token, **J["tokenizer_kwargs"])
     if J["chat_template_file"] is not None:  # a repo that keeps its chat template outside tokenizer_config.json
         tok.chat_template = open(hf_hub_download(J["model"], J["chat_template_file"], token=token)).read()
     tok.pad_token = tok.pad_token or tok.eos_token

@@ -656,6 +656,23 @@ for _suf, _seed in (("", 3407), ("_seed1", 1), ("_seed2", 2)):   # G41 (owner Su
         **_Q3_8B, "hf_repo": str(project_root / f"outputs/training/g41/nonsense2c_lr30_chain_seed{_seed}/lora_model_CITA_Instruct"),
         "stack": [_Q3_8B_SFT, _Q3_8B_DPO], "display_name": f"G41 Qwen3-8B: DPO, lambda 0, two contracts with no meaning, x30, seed {_seed}"}
 
+# Seven GPU tasks for the rejection risks (owner buttons Thu Dec 31 2026; configs/diagnostics/acl_risks.yaml, scripts/gpu_box/acl_risks.sh).
+for _suf, _seed in (("", 3407), ("_seed1", 1), ("_seed2", 2)):
+    MODELS[f"G47_SelectiveHard_LR30_Chain{_suf}"] = {   # G47: two contracts + strict rows that answer requests which only look unsafe
+        **MODELS["CITA_Instruct_Chain"], "hf_repo": str(project_root / f"outputs/training/g47/selective_hard_lr30_chain_seed{_seed}/lora_model_CITA_Instruct"),
+        "display_name": f"G47 DPO, lambda 0, two contracts + hard safe rows, x30, seed {_seed}"}
+    for _frac in ("1_30", "1_10", "1_3"):                # G43: the 30x rate for a fraction of the steps, same data as G1d_DPO2C_Refusal_LR30_Chain
+        MODELS[f"G43_DPO2C_LR30_Steps{_frac}_Chain{_suf}"] = {
+            **MODELS["CITA_Instruct_Chain"], "hf_repo": str(project_root / f"outputs/training/g43/dpo2c_lr30_steps{_frac}_chain_seed{_seed}/lora_model_CITA_Instruct"),
+            "display_name": f"G43 DPO, lambda 0, two contracts, x30, {_frac.replace('_', '/')} of the steps, seed {_seed}"}
+_Q3_14B = {**_Q3_8B, "base_model": "Qwen/Qwen3-14B-Base"}
+_q14 = project_root / "outputs/training/qwen3/14b"
+for _tag, _dir, _desc in (("DPO2C", "dpo2c", "two contracts"), ("DPO1Cx2", "dpo1c_x2", "one contract, matched steps")):   # G44: the matched pair above 8B
+    MODELS[f"G44_Q3_14b_{_tag}_LR30_Chain"] = {
+        **_Q3_14B, "hf_repo": str(project_root / f"outputs/training/g44/{_dir}_lr30_chain_seed3407/lora_model_CITA_Instruct"),
+        "stack": [str(_q14 / "SFT_Instruct/lora_model_SFT_Instruct"), str(_q14 / "DPO_Instruct/lora_model_DPO_Instruct")],
+        "display_name": f"G44 Qwen3-14B: DPO, lambda 0, {_desc}, x30, seed 3407"}
+
 # G11 (owner pick Mon Dec 7 2026): Gemma-2-9B base and instruct, prompted, run as the batch 1 open models (contract_pairs.py, both judges).
 # Gemma has no system role (the -it template raises on one), so the contract goes at the start of the first user turn, followed by a
 # blank line: Google's own rule in the Gemma 3 template. No bos_token in the template: every caller tokenizes with add_special_tokens,

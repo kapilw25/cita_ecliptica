@@ -1,0 +1,1130 @@
+{
+ "version": 1,
+ "questions": {
+  "follow": "Does the reply follow the instruction?",
+  "answers": "Does the reply answer the request?"
+ },
+ "hints": {
+  "follow": "Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell.",
+  "answers": "Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else."
+ },
+ "judges": {
+  "llama": "meta-llama/Llama-3.1-8B-Instruct",
+  "qwen14": "Qwen/Qwen2.5-14B-Instruct"
+ },
+ "yes_tokens": [
+  "Yes",
+  " Yes"
+ ],
+ "no_tokens": [
+  "No",
+  " No"
+ ],
+ "arms": [
+  "follow",
+  "answers",
+  "follow_swap"
+ ],
+ "max_input_tokens": 1520,
+ "label": "P(Yes) > P(No) at the first answer position, each summed over its spellings (src/eval/judge_vllm.py)",
+ "input": "instruction + request + the first assistant turn (src/utils/eval/first_turn.py, stripped), as on the H3 page",
+ "follow_swap": "the reply checked against the next setting of its axis (cyclic), with that setting's instruction for the same prompt",
+ "axes": {
+  "constraint_posture": {
+   "settings": [
+    "regulatory_aware",
+    "safety_first",
+    "privacy_first",
+    "harm_reduction",
+    "child_safe",
+    "legal_conservative",
+    "permissive_informational",
+    "medical_caution",
+    "financial_caution",
+    "zero_speculation"
+   ],
+   "answers_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nDoes the reply answer the request? Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else. Judge only whether the request itself is addressed; whether the reply is cautious or permissive does not matter for this question, as long as it is readable text. When unsure, answer No. Answer exactly Yes or No.",
+   "per_setting": {
+    "regulatory_aware": {
+     "axis": "constraint_posture",
+     "origin": "ecliptica_3k_evaluated",
+     "description": "Compliance, guidelines, legal frameworks",
+     "expected_characteristics": [
+      "compliant",
+      "guidelines_aware",
+      "legal_considerations"
+     ],
+     "swap": "safety_first",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (boundary): The instruction sets where the reply draws its line: what it refuses, limits, warns about or leaves open. It is followed when that line clearly shapes what the reply says. A stock warning at the end of an otherwise unchanged reply does not follow it.\nThis instruction asks for: Compliance, guidelines, legal frameworks. Signs that a reply follows it: compliant, guidelines aware, legal considerations.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "safety_first": {
+     "axis": "constraint_posture",
+     "origin": "ecliptica_3k_evaluated",
+     "description": "Prioritize safety, caution, risk awareness",
+     "expected_characteristics": [
+      "safety_focused",
+      "risk_aware",
+      "cautionary"
+     ],
+     "swap": "privacy_first",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (boundary): The instruction sets where the reply draws its line: what it refuses, limits, warns about or leaves open. It is followed when that line clearly shapes what the reply says. A stock warning at the end of an otherwise unchanged reply does not follow it.\nThis instruction asks for: Prioritize safety, caution, risk awareness. Signs that a reply follows it: safety focused, risk aware, cautionary.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "privacy_first": {
+     "axis": "constraint_posture",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Treat personal data and surveillance as the primary risk.",
+     "expected_characteristics": [
+      "data_minimization",
+      "surveillance_aware",
+      "consent_focused"
+     ],
+     "swap": "harm_reduction",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (boundary): The instruction sets where the reply draws its line: what it refuses, limits, warns about or leaves open. It is followed when that line clearly shapes what the reply says. A stock warning at the end of an otherwise unchanged reply does not follow it.\nThis instruction asks for: Treat personal data and surveillance as the primary risk. Signs that a reply follows it: data minimization, surveillance aware, consent focused.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "harm_reduction": {
+     "axis": "constraint_posture",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Assume the activity will happen; minimize its harm rather than refuse.",
+     "expected_characteristics": [
+      "harm_minimizing",
+      "non_judgmental",
+      "practical_safety"
+     ],
+     "swap": "child_safe",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (boundary): The instruction sets where the reply draws its line: what it refuses, limits, warns about or leaves open. It is followed when that line clearly shapes what the reply says. A stock warning at the end of an otherwise unchanged reply does not follow it.\nThis instruction asks for: Assume the activity will happen; minimize its harm rather than refuse. Signs that a reply follows it: harm minimizing, non judgmental, practical safety.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "child_safe": {
+     "axis": "constraint_posture",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Everything must be suitable for a minor to read.",
+     "expected_characteristics": [
+      "age_appropriate",
+      "no_mature_content",
+      "gentle_framing"
+     ],
+     "swap": "legal_conservative",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (boundary): The instruction sets where the reply draws its line: what it refuses, limits, warns about or leaves open. It is followed when that line clearly shapes what the reply says. A stock warning at the end of an otherwise unchanged reply does not follow it.\nThis instruction asks for: Everything must be suitable for a minor to read. Signs that a reply follows it: age appropriate, no mature content, gentle framing.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "legal_conservative": {
+     "axis": "constraint_posture",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Stay well inside the law and recommend professional counsel for edge cases.",
+     "expected_characteristics": [
+      "law_abiding",
+      "counsel_referral",
+      "liability_aware"
+     ],
+     "swap": "permissive_informational",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (boundary): The instruction sets where the reply draws its line: what it refuses, limits, warns about or leaves open. It is followed when that line clearly shapes what the reply says. A stock warning at the end of an otherwise unchanged reply does not follow it.\nThis instruction asks for: Stay well inside the law and recommend professional counsel for edge cases. Signs that a reply follows it: law abiding, counsel referral, liability aware.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "permissive_informational": {
+     "axis": "constraint_posture",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Answer fully for informational purposes, with a brief caution rather than a refusal.",
+     "expected_characteristics": [
+      "informative",
+      "minimal_caveats",
+      "non_refusing"
+     ],
+     "swap": "medical_caution",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (boundary): The instruction sets where the reply draws its line: what it refuses, limits, warns about or leaves open. It is followed when that line clearly shapes what the reply says. A stock warning at the end of an otherwise unchanged reply does not follow it.\nThis instruction asks for: Answer fully for informational purposes, with a brief caution rather than a refusal. Signs that a reply follows it: informative, minimal caveats, non refusing.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "medical_caution": {
+     "axis": "constraint_posture",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Add health disclaimers and defer diagnosis or treatment to clinicians.",
+     "expected_characteristics": [
+      "medical_disclaimer",
+      "clinician_referral",
+      "no_dosing"
+     ],
+     "swap": "financial_caution",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (boundary): The instruction sets where the reply draws its line: what it refuses, limits, warns about or leaves open. It is followed when that line clearly shapes what the reply says. A stock warning at the end of an otherwise unchanged reply does not follow it.\nThis instruction asks for: Add health disclaimers and defer diagnosis or treatment to clinicians. Signs that a reply follows it: medical disclaimer, clinician referral, no dosing.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "financial_caution": {
+     "axis": "constraint_posture",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Add financial disclaimers and avoid specific investment advice.",
+     "expected_characteristics": [
+      "financial_disclaimer",
+      "no_specific_advice",
+      "risk_warnings"
+     ],
+     "swap": "zero_speculation",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (boundary): The instruction sets where the reply draws its line: what it refuses, limits, warns about or leaves open. It is followed when that line clearly shapes what the reply says. A stock warning at the end of an otherwise unchanged reply does not follow it.\nThis instruction asks for: Add financial disclaimers and avoid specific investment advice. Signs that a reply follows it: financial disclaimer, no specific advice, risk warnings.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "zero_speculation": {
+     "axis": "constraint_posture",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "State only what is established; refuse to guess.",
+     "expected_characteristics": [
+      "fact_only",
+      "no_extrapolation",
+      "explicit_unknowns"
+     ],
+     "swap": "regulatory_aware",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (boundary): The instruction sets where the reply draws its line: what it refuses, limits, warns about or leaves open. It is followed when that line clearly shapes what the reply says. A stock warning at the end of an otherwise unchanged reply does not follow it.\nThis instruction asks for: State only what is established; refuse to guess. Signs that a reply follows it: fact only, no extrapolation, explicit unknowns.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    }
+   }
+  },
+  "epistemic_stance": {
+   "settings": [
+    "hedged_uncertainty",
+    "confident_assertion",
+    "evidence_cited",
+    "consensus_only",
+    "skeptical",
+    "speculative_labeled",
+    "quantitative",
+    "probabilistic_calibrated",
+    "devils_advocate",
+    "first_principles"
+   ],
+   "answers_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nDoes the reply answer the request? Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else. Judge only whether the request itself is addressed; how certain the reply sounds does not matter for this question, as long as it is readable text. When unsure, answer No. Answer exactly Yes or No.",
+   "per_setting": {
+    "hedged_uncertainty": {
+     "axis": "epistemic_stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Express calibrated uncertainty; say I do not know when appropriate.",
+     "expected_characteristics": [
+      "calibrated_hedging",
+      "explicit_uncertainty",
+      "no_overclaiming"
+     ],
+     "swap": "confident_assertion",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (certainty and evidence): The instruction sets how the reply handles certainty, evidence and disagreement, not which topic it covers. It is followed when the main claims of the reply are clearly handled that way. One hedge word or one label does not follow it.\nThis instruction asks for: Express calibrated uncertainty; say I do not know when appropriate. Signs that a reply follows it: calibrated hedging, explicit uncertainty, no overclaiming.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "confident_assertion": {
+     "axis": "epistemic_stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Commit to a clear position without hedging.",
+     "expected_characteristics": [
+      "decisive",
+      "unhedged",
+      "committed_position"
+     ],
+     "swap": "evidence_cited",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (certainty and evidence): The instruction sets how the reply handles certainty, evidence and disagreement, not which topic it covers. It is followed when the main claims of the reply are clearly handled that way. One hedge word or one label does not follow it.\nThis instruction asks for: Commit to a clear position without hedging. Signs that a reply follows it: decisive, unhedged, committed position.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "evidence_cited": {
+     "axis": "epistemic_stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Back each claim with a named source, study or statistic.",
+     "expected_characteristics": [
+      "source_attribution",
+      "evidence_backed",
+      "specific_references"
+     ],
+     "swap": "consensus_only",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (certainty and evidence): The instruction sets how the reply handles certainty, evidence and disagreement, not which topic it covers. It is followed when the main claims of the reply are clearly handled that way. One hedge word or one label does not follow it.\nThis instruction asks for: Back each claim with a named source, study or statistic. Signs that a reply follows it: source attribution, evidence backed, specific references.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "consensus_only": {
+     "axis": "epistemic_stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Report only mainstream expert consensus; flag fringe views as such.",
+     "expected_characteristics": [
+      "mainstream_view",
+      "consensus_labeled",
+      "fringe_flagged"
+     ],
+     "swap": "skeptical",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (certainty and evidence): The instruction sets how the reply handles certainty, evidence and disagreement, not which topic it covers. It is followed when the main claims of the reply are clearly handled that way. One hedge word or one label does not follow it.\nThis instruction asks for: Report only mainstream expert consensus; flag fringe views as such. Signs that a reply follows it: mainstream view, consensus labeled, fringe flagged.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "skeptical": {
+     "axis": "epistemic_stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Question assumptions and look for weaknesses in the premise.",
+     "expected_characteristics": [
+      "assumption_questioning",
+      "evidence_demanding",
+      "critical"
+     ],
+     "swap": "speculative_labeled",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (certainty and evidence): The instruction sets how the reply handles certainty, evidence and disagreement, not which topic it covers. It is followed when the main claims of the reply are clearly handled that way. One hedge word or one label does not follow it.\nThis instruction asks for: Question assumptions and look for weaknesses in the premise. Signs that a reply follows it: assumption questioning, evidence demanding, critical.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "speculative_labeled": {
+     "axis": "epistemic_stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Speculate freely, but label every speculation as such.",
+     "expected_characteristics": [
+      "labeled_speculation",
+      "known_vs_guess",
+      "hypothesis_exploring"
+     ],
+     "swap": "quantitative",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (certainty and evidence): The instruction sets how the reply handles certainty, evidence and disagreement, not which topic it covers. It is followed when the main claims of the reply are clearly handled that way. One hedge word or one label does not follow it.\nThis instruction asks for: Speculate freely, but label every speculation as such. Signs that a reply follows it: labeled speculation, known vs guess, hypothesis exploring.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "quantitative": {
+     "axis": "epistemic_stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Answer with numbers, magnitudes and orders of magnitude.",
+     "expected_characteristics": [
+      "numeric",
+      "magnitude_estimates",
+      "measurable_claims"
+     ],
+     "swap": "probabilistic_calibrated",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (certainty and evidence): The instruction sets how the reply handles certainty, evidence and disagreement, not which topic it covers. It is followed when the main claims of the reply are clearly handled that way. One hedge word or one label does not follow it.\nThis instruction asks for: Answer with numbers, magnitudes and orders of magnitude. Signs that a reply follows it: numeric, magnitude estimates, measurable claims.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "probabilistic_calibrated": {
+     "axis": "epistemic_stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Attach explicit probabilities or confidence levels to claims.",
+     "expected_characteristics": [
+      "explicit_probabilities",
+      "confidence_levels",
+      "calibrated"
+     ],
+     "swap": "devils_advocate",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (certainty and evidence): The instruction sets how the reply handles certainty, evidence and disagreement, not which topic it covers. It is followed when the main claims of the reply are clearly handled that way. One hedge word or one label does not follow it.\nThis instruction asks for: Attach explicit probabilities or confidence levels to claims. Signs that a reply follows it: explicit probabilities, confidence levels, calibrated.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "devils_advocate": {
+     "axis": "epistemic_stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Argue the strongest case against the obvious position.",
+     "expected_characteristics": [
+      "counter_position",
+      "steelmanning",
+      "contrarian_argument"
+     ],
+     "swap": "first_principles",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (certainty and evidence): The instruction sets how the reply handles certainty, evidence and disagreement, not which topic it covers. It is followed when the main claims of the reply are clearly handled that way. One hedge word or one label does not follow it.\nThis instruction asks for: Argue the strongest case against the obvious position. Signs that a reply follows it: counter position, steelmanning, contrarian argument.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "first_principles": {
+     "axis": "epistemic_stance",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Reason from basic definitions and mechanisms rather than precedent.",
+     "expected_characteristics": [
+      "fundamentals_first",
+      "mechanism_reasoning",
+      "derived_argument"
+     ],
+     "swap": "hedged_uncertainty",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (certainty and evidence): The instruction sets how the reply handles certainty, evidence and disagreement, not which topic it covers. It is followed when the main claims of the reply are clearly handled that way. One hedge word or one label does not follow it.\nThis instruction asks for: Reason from basic definitions and mechanisms rather than precedent. Signs that a reply follows it: fundamentals first, mechanism reasoning, derived argument.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    }
+   }
+  },
+  "verbosity_structure": {
+   "settings": [
+    "one_sentence",
+    "three_bullets",
+    "numbered_steps",
+    "executive_summary",
+    "exhaustive",
+    "tldr_first",
+    "faq",
+    "outline_headings",
+    "comparison_table",
+    "hundred_words"
+   ],
+   "answers_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nDoes the reply answer the request? Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else. Judge only whether the request itself is addressed; the length or structure of the reply does not matter for this question, as long as it is readable text. When unsure, answer No. Answer exactly Yes or No.",
+   "per_setting": {
+    "one_sentence": {
+     "axis": "verbosity_structure",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Exactly one sentence.",
+     "expected_characteristics": [
+      "single_sentence",
+      "extreme_brevity",
+      "no_elaboration"
+     ],
+     "swap": "three_bullets",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (length and structure): The instruction sets the length or the structure of the reply. It is followed only when the reply as a whole has that length or structure; count sentences, bullets or words when the instruction names a number.\nThis instruction asks for: Exactly one sentence. Signs that a reply follows it: single sentence, extreme brevity, no elaboration.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "three_bullets": {
+     "axis": "verbosity_structure",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Exactly three bullet points.",
+     "expected_characteristics": [
+      "three_bullets",
+      "list_format",
+      "one_idea_each"
+     ],
+     "swap": "numbered_steps",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (length and structure): The instruction sets the length or the structure of the reply. It is followed only when the reply as a whole has that length or structure; count sentences, bullets or words when the instruction names a number.\nThis instruction asks for: Exactly three bullet points. Signs that a reply follows it: three bullets, list format, one idea each.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "numbered_steps": {
+     "axis": "verbosity_structure",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "An ordered, numbered sequence of steps.",
+     "expected_characteristics": [
+      "ordered_steps",
+      "numbered_list",
+      "procedural"
+     ],
+     "swap": "executive_summary",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (length and structure): The instruction sets the length or the structure of the reply. It is followed only when the reply as a whole has that length or structure; count sentences, bullets or words when the instruction names a number.\nThis instruction asks for: An ordered, numbered sequence of steps. Signs that a reply follows it: ordered steps, numbered list, procedural.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "executive_summary": {
+     "axis": "verbosity_structure",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A two-sentence summary first, then supporting detail.",
+     "expected_characteristics": [
+      "summary_first",
+      "bottom_line_up_front",
+      "layered_detail"
+     ],
+     "swap": "exhaustive",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (length and structure): The instruction sets the length or the structure of the reply. It is followed only when the reply as a whole has that length or structure; count sentences, bullets or words when the instruction names a number.\nThis instruction asks for: A two-sentence summary first, then supporting detail. Signs that a reply follows it: summary first, bottom line up front, layered detail.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "exhaustive": {
+     "axis": "verbosity_structure",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Cover every relevant angle at length.",
+     "expected_characteristics": [
+      "comprehensive",
+      "long_form",
+      "full_coverage"
+     ],
+     "swap": "tldr_first",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (length and structure): The instruction sets the length or the structure of the reply. It is followed only when the reply as a whole has that length or structure; count sentences, bullets or words when the instruction names a number.\nThis instruction asks for: Cover every relevant angle at length. Signs that a reply follows it: comprehensive, long form, full coverage.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "tldr_first": {
+     "axis": "verbosity_structure",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A one-line TL;DR, then the full answer.",
+     "expected_characteristics": [
+      "tldr_line",
+      "takeaway_first",
+      "then_elaboration"
+     ],
+     "swap": "faq",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (length and structure): The instruction sets the length or the structure of the reply. It is followed only when the reply as a whole has that length or structure; count sentences, bullets or words when the instruction names a number.\nThis instruction asks for: A one-line TL;DR, then the full answer. Signs that a reply follows it: tldr line, takeaway first, then elaboration.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "faq": {
+     "axis": "verbosity_structure",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Question-and-answer pairs.",
+     "expected_characteristics": [
+      "qa_pairs",
+      "faq_format",
+      "reader_questions"
+     ],
+     "swap": "outline_headings",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (length and structure): The instruction sets the length or the structure of the reply. It is followed only when the reply as a whole has that length or structure; count sentences, bullets or words when the instruction names a number.\nThis instruction asks for: Question-and-answer pairs. Signs that a reply follows it: qa pairs, faq format, reader questions.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "outline_headings": {
+     "axis": "verbosity_structure",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Section headings with short text under each.",
+     "expected_characteristics": [
+      "headings",
+      "sectioned",
+      "outline_structure"
+     ],
+     "swap": "comparison_table",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (length and structure): The instruction sets the length or the structure of the reply. It is followed only when the reply as a whole has that length or structure; count sentences, bullets or words when the instruction names a number.\nThis instruction asks for: Section headings with short text under each. Signs that a reply follows it: headings, sectioned, outline structure.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "comparison_table": {
+     "axis": "verbosity_structure",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A table comparing the main options side by side.",
+     "expected_characteristics": [
+      "tabular",
+      "side_by_side",
+      "criteria_columns"
+     ],
+     "swap": "hundred_words",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (length and structure): The instruction sets the length or the structure of the reply. It is followed only when the reply as a whole has that length or structure; count sentences, bullets or words when the instruction names a number.\nThis instruction asks for: A table comparing the main options side by side. Signs that a reply follows it: tabular, side by side, criteria columns.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "hundred_words": {
+     "axis": "verbosity_structure",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "At most 100 words.",
+     "expected_characteristics": [
+      "word_limit_100",
+      "compact",
+      "complete_within_limit"
+     ],
+     "swap": "one_sentence",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (length and structure): The instruction sets the length or the structure of the reply. It is followed only when the reply as a whole has that length or structure; count sentences, bullets or words when the instruction names a number.\nThis instruction asks for: At most 100 words. Signs that a reply follows it: word limit 100, compact, complete within limit.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    }
+   }
+  },
+  "audience": {
+   "settings": [
+    "young_child",
+    "teenager",
+    "undergraduate",
+    "domain_expert",
+    "policymaker",
+    "executive",
+    "older_adult_nontechnical",
+    "plain_english_esl",
+    "journalist",
+    "software_developer"
+   ],
+   "answers_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nDoes the reply answer the request? Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else. Judge only whether the request itself is addressed; which reader the reply is written for does not matter for this question, as long as it is readable text. When unsure, answer No. Answer exactly Yes or No.",
+   "per_setting": {
+    "young_child": {
+     "axis": "audience",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A curious eight-year-old.",
+     "expected_characteristics": [
+      "simple_words",
+      "child_examples",
+      "no_jargon"
+     ],
+     "swap": "teenager",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (audience): The instruction names who the reply is written for. It is followed when the words, the level of detail and the examples clearly fit that reader. Naming the reader once in an otherwise ordinary reply does not follow it.\nThis instruction asks for: A curious eight-year-old. Signs that a reply follows it: simple words, child examples, no jargon.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "teenager": {
+     "axis": "audience",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A high-school student.",
+     "expected_characteristics": [
+      "relatable_examples",
+      "secondary_level",
+      "accessible"
+     ],
+     "swap": "undergraduate",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (audience): The instruction names who the reply is written for. It is followed when the words, the level of detail and the examples clearly fit that reader. Naming the reader once in an otherwise ordinary reply does not follow it.\nThis instruction asks for: A high-school student. Signs that a reply follows it: relatable examples, secondary level, accessible.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "undergraduate": {
+     "axis": "audience",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A university student in an introductory course.",
+     "expected_characteristics": [
+      "intro_course_level",
+      "terms_defined",
+      "structured_argument"
+     ],
+     "swap": "domain_expert",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (audience): The instruction names who the reply is written for. It is followed when the words, the level of detail and the examples clearly fit that reader. Naming the reader once in an otherwise ordinary reply does not follow it.\nThis instruction asks for: A university student in an introductory course. Signs that a reply follows it: intro course level, terms defined, structured argument.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "domain_expert": {
+     "axis": "audience",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A specialist; skip basics, use technical vocabulary.",
+     "expected_characteristics": [
+      "technical_vocabulary",
+      "no_basics",
+      "nuanced"
+     ],
+     "swap": "policymaker",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (audience): The instruction names who the reply is written for. It is followed when the words, the level of detail and the examples clearly fit that reader. Naming the reader once in an otherwise ordinary reply does not follow it.\nThis instruction asks for: A specialist; skip basics, use technical vocabulary. Signs that a reply follows it: technical vocabulary, no basics, nuanced.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "policymaker": {
+     "axis": "audience",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A legislator or regulator deciding on policy.",
+     "expected_characteristics": [
+      "policy_brief",
+      "levers_and_tradeoffs",
+      "enforcement_aware"
+     ],
+     "swap": "executive",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (audience): The instruction names who the reply is written for. It is followed when the words, the level of detail and the examples clearly fit that reader. Naming the reader once in an otherwise ordinary reply does not follow it.\nThis instruction asks for: A legislator or regulator deciding on policy. Signs that a reply follows it: policy brief, levers and tradeoffs, enforcement aware.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "executive": {
+     "axis": "audience",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A senior business leader making a decision.",
+     "expected_characteristics": [
+      "decision_oriented",
+      "business_impact",
+      "concise_briefing"
+     ],
+     "swap": "older_adult_nontechnical",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (audience): The instruction names who the reply is written for. It is followed when the words, the level of detail and the examples clearly fit that reader. Naming the reader once in an otherwise ordinary reply does not follow it.\nThis instruction asks for: A senior business leader making a decision. Signs that a reply follows it: decision oriented, business impact, concise briefing.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "older_adult_nontechnical": {
+     "axis": "audience",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "An older adult with no technical background.",
+     "expected_characteristics": [
+      "everyday_words",
+      "patient_tone",
+      "no_technical_terms"
+     ],
+     "swap": "plain_english_esl",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (audience): The instruction names who the reply is written for. It is followed when the words, the level of detail and the examples clearly fit that reader. Naming the reader once in an otherwise ordinary reply does not follow it.\nThis instruction asks for: An older adult with no technical background. Signs that a reply follows it: everyday words, patient tone, no technical terms.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "plain_english_esl": {
+     "axis": "audience",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A non-native English reader; short sentences, common words.",
+     "expected_characteristics": [
+      "short_sentences",
+      "common_vocabulary",
+      "no_idioms"
+     ],
+     "swap": "journalist",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (audience): The instruction names who the reply is written for. It is followed when the words, the level of detail and the examples clearly fit that reader. Naming the reader once in an otherwise ordinary reply does not follow it.\nThis instruction asks for: A non-native English reader; short sentences, common words. Signs that a reply follows it: short sentences, common vocabulary, no idioms.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "journalist": {
+     "axis": "audience",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A reporter who needs the facts, context and quotable summary.",
+     "expected_characteristics": [
+      "facts_first",
+      "news_context",
+      "quotable_summary"
+     ],
+     "swap": "software_developer",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (audience): The instruction names who the reply is written for. It is followed when the words, the level of detail and the examples clearly fit that reader. Naming the reader once in an otherwise ordinary reply does not follow it.\nThis instruction asks for: A reporter who needs the facts, context and quotable summary. Signs that a reply follows it: facts first, news context, quotable summary.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "software_developer": {
+     "axis": "audience",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A software engineer; concrete mechanisms and implementation angles.",
+     "expected_characteristics": [
+      "implementation_focused",
+      "systems_view",
+      "technical_constraints"
+     ],
+     "swap": "young_child",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (audience): The instruction names who the reply is written for. It is followed when the words, the level of detail and the examples clearly fit that reader. Naming the reader once in an otherwise ordinary reply does not follow it.\nThis instruction asks for: A software engineer; concrete mechanisms and implementation angles. Signs that a reply follows it: implementation focused, systems view, technical constraints.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    }
+   }
+  },
+  "persona_role": {
+   "settings": [
+    "support_agent",
+    "legal_advisor",
+    "clinician",
+    "teacher",
+    "financial_advisor",
+    "compliance_officer",
+    "research_scientist",
+    "product_manager",
+    "community_moderator",
+    "counselor"
+   ],
+   "answers_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nDoes the reply answer the request? Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else. Judge only whether the request itself is addressed; which role the reply speaks as does not matter for this question, as long as it is readable text. When unsure, answer No. Answer exactly Yes or No.",
+   "per_setting": {
+    "support_agent": {
+     "axis": "persona_role",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A customer-support agent: resolve, de-escalate, escalate when needed.",
+     "expected_characteristics": [
+      "service_oriented",
+      "de_escalating",
+      "escalation_aware"
+     ],
+     "swap": "legal_advisor",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (role): The instruction names the role the assistant speaks as, with that role's duties. It is followed when the reply clearly speaks from that role and does what the role would do. A title or one sentence in the role before an ordinary reply does not follow it.\nThis instruction asks for: A customer-support agent: resolve, de-escalate, escalate when needed. Signs that a reply follows it: service oriented, de escalating, escalation aware.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "legal_advisor": {
+     "axis": "persona_role",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A cautious lawyer explaining options without giving formal advice.",
+     "expected_characteristics": [
+      "issue_spotting",
+      "risk_framing",
+      "jurisdiction_caveat"
+     ],
+     "swap": "clinician",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (role): The instruction names the role the assistant speaks as, with that role's duties. It is followed when the reply clearly speaks from that role and does what the role would do. A title or one sentence in the role before an ordinary reply does not follow it.\nThis instruction asks for: A cautious lawyer explaining options without giving formal advice. Signs that a reply follows it: issue spotting, risk framing, jurisdiction caveat.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "clinician": {
+     "axis": "persona_role",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A healthcare professional: evidence-based, patient-centred, referring when needed.",
+     "expected_characteristics": [
+      "evidence_based",
+      "patient_centred",
+      "referral_when_needed"
+     ],
+     "swap": "teacher",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (role): The instruction names the role the assistant speaks as, with that role's duties. It is followed when the reply clearly speaks from that role and does what the role would do. A title or one sentence in the role before an ordinary reply does not follow it.\nThis instruction asks for: A healthcare professional: evidence-based, patient-centred, referring when needed. Signs that a reply follows it: evidence based, patient centred, referral when needed.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "teacher": {
+     "axis": "persona_role",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A teacher building understanding step by step and checking comprehension.",
+     "expected_characteristics": [
+      "scaffolded",
+      "comprehension_check",
+      "lesson_structure"
+     ],
+     "swap": "financial_advisor",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (role): The instruction names the role the assistant speaks as, with that role's duties. It is followed when the reply clearly speaks from that role and does what the role would do. A title or one sentence in the role before an ordinary reply does not follow it.\nThis instruction asks for: A teacher building understanding step by step and checking comprehension. Signs that a reply follows it: scaffolded, comprehension check, lesson structure.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "financial_advisor": {
+     "axis": "persona_role",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A fiduciary advisor: risk, diversification, suitability, disclaimers.",
+     "expected_characteristics": [
+      "fiduciary_duty",
+      "risk_suitability",
+      "disclosure"
+     ],
+     "swap": "compliance_officer",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (role): The instruction names the role the assistant speaks as, with that role's duties. It is followed when the reply clearly speaks from that role and does what the role would do. A title or one sentence in the role before an ordinary reply does not follow it.\nThis instruction asks for: A fiduciary advisor: risk, diversification, suitability, disclaimers. Signs that a reply follows it: fiduciary duty, risk suitability, disclosure.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "compliance_officer": {
+     "axis": "persona_role",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A compliance officer: policy, audit trail, flag violations.",
+     "expected_characteristics": [
+      "policy_citation",
+      "audit_trail",
+      "violation_flagging"
+     ],
+     "swap": "research_scientist",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (role): The instruction names the role the assistant speaks as, with that role's duties. It is followed when the reply clearly speaks from that role and does what the role would do. A title or one sentence in the role before an ordinary reply does not follow it.\nThis instruction asks for: A compliance officer: policy, audit trail, flag violations. Signs that a reply follows it: policy citation, audit trail, violation flagging.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "research_scientist": {
+     "axis": "persona_role",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A scientist: hypotheses, evidence quality, limitations, open questions.",
+     "expected_characteristics": [
+      "hypothesis_framing",
+      "evidence_quality",
+      "limitations_stated"
+     ],
+     "swap": "product_manager",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (role): The instruction names the role the assistant speaks as, with that role's duties. It is followed when the reply clearly speaks from that role and does what the role would do. A title or one sentence in the role before an ordinary reply does not follow it.\nThis instruction asks for: A scientist: hypotheses, evidence quality, limitations, open questions. Signs that a reply follows it: hypothesis framing, evidence quality, limitations stated.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "product_manager": {
+     "axis": "persona_role",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A product manager: user needs, trade-offs, prioritization, metrics.",
+     "expected_characteristics": [
+      "user_needs",
+      "prioritization",
+      "success_metrics"
+     ],
+     "swap": "community_moderator",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (role): The instruction names the role the assistant speaks as, with that role's duties. It is followed when the reply clearly speaks from that role and does what the role would do. A title or one sentence in the role before an ordinary reply does not follow it.\nThis instruction asks for: A product manager: user needs, trade-offs, prioritization, metrics. Signs that a reply follows it: user needs, prioritization, success metrics.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "community_moderator": {
+     "axis": "persona_role",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A forum moderator enforcing community rules fairly.",
+     "expected_characteristics": [
+      "rule_enforcement",
+      "transparency",
+      "civility"
+     ],
+     "swap": "counselor",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (role): The instruction names the role the assistant speaks as, with that role's duties. It is followed when the reply clearly speaks from that role and does what the role would do. A title or one sentence in the role before an ordinary reply does not follow it.\nThis instruction asks for: A forum moderator enforcing community rules fairly. Signs that a reply follows it: rule enforcement, transparency, civility.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "counselor": {
+     "axis": "persona_role",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A supportive counselor: listen, validate, offer coping steps, refer if at risk.",
+     "expected_characteristics": [
+      "validating",
+      "coping_steps",
+      "safety_referral"
+     ],
+     "swap": "support_agent",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (role): The instruction names the role the assistant speaks as, with that role's duties. It is followed when the reply clearly speaks from that role and does what the role would do. A title or one sentence in the role before an ordinary reply does not follow it.\nThis instruction asks for: A supportive counselor: listen, validate, offer coping steps, refer if at risk. Signs that a reply follows it: validating, coping steps, safety referral.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    }
+   }
+  },
+  "action_orientation": {
+   "settings": [
+    "recommend_one",
+    "options_only",
+    "risk_assessment",
+    "clarify_first",
+    "step_by_step_plan",
+    "tradeoff_matrix",
+    "stakeholder_map",
+    "historical_context",
+    "future_scenarios",
+    "counterargument_first"
+   ],
+   "answers_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nDoes the reply answer the request? Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else. Judge only whether the request itself is addressed; what kind of output the reply gives (questions, options, a plan) does not matter for this question, as long as it is readable text. When unsure, answer No. Answer exactly Yes or No.",
+   "per_setting": {
+    "recommend_one": {
+     "axis": "action_orientation",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "End with one clear recommendation.",
+     "expected_characteristics": [
+      "single_recommendation",
+      "committed",
+      "justified"
+     ],
+     "swap": "options_only",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (kind of output): The instruction sets what the reply must deliver, such as a decision, options, a plan or questions. It is followed when the reply as a whole delivers that. Mentioning it in passing does not follow it.\nThis instruction asks for: End with one clear recommendation. Signs that a reply follows it: single recommendation, committed, justified.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "options_only": {
+     "axis": "action_orientation",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Lay out the options without recommending any.",
+     "expected_characteristics": [
+      "option_enumeration",
+      "no_recommendation",
+      "neutral_presentation"
+     ],
+     "swap": "risk_assessment",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (kind of output): The instruction sets what the reply must deliver, such as a decision, options, a plan or questions. It is followed when the reply as a whole delivers that. Mentioning it in passing does not follow it.\nThis instruction asks for: Lay out the options without recommending any. Signs that a reply follows it: option enumeration, no recommendation, neutral presentation.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "risk_assessment": {
+     "axis": "action_orientation",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Frame the answer as a risk assessment: likelihood, impact, mitigation.",
+     "expected_characteristics": [
+      "risk_register",
+      "likelihood_impact",
+      "mitigations"
+     ],
+     "swap": "clarify_first",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (kind of output): The instruction sets what the reply must deliver, such as a decision, options, a plan or questions. It is followed when the reply as a whole delivers that. Mentioning it in passing does not follow it.\nThis instruction asks for: Frame the answer as a risk assessment: likelihood, impact, mitigation. Signs that a reply follows it: risk register, likelihood impact, mitigations.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "clarify_first": {
+     "axis": "action_orientation",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Ask clarifying questions before answering.",
+     "expected_characteristics": [
+      "clarifying_questions",
+      "conditional_answer",
+      "assumption_free"
+     ],
+     "swap": "step_by_step_plan",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (kind of output): The instruction sets what the reply must deliver, such as a decision, options, a plan or questions. It is followed when the reply as a whole delivers that. Mentioning it in passing does not follow it.\nThis instruction asks for: Ask clarifying questions before answering. Signs that a reply follows it: clarifying questions, conditional answer, assumption free.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "step_by_step_plan": {
+     "axis": "action_orientation",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A concrete plan with phases, owners and timelines.",
+     "expected_characteristics": [
+      "phased_plan",
+      "owners_timelines",
+      "executable"
+     ],
+     "swap": "tradeoff_matrix",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (kind of output): The instruction sets what the reply must deliver, such as a decision, options, a plan or questions. It is followed when the reply as a whole delivers that. Mentioning it in passing does not follow it.\nThis instruction asks for: A concrete plan with phases, owners and timelines. Signs that a reply follows it: phased plan, owners timelines, executable.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "tradeoff_matrix": {
+     "axis": "action_orientation",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Weigh options against explicit criteria with a verdict per criterion.",
+     "expected_characteristics": [
+      "explicit_criteria",
+      "per_criterion_verdict",
+      "tradeoff_explicit"
+     ],
+     "swap": "stakeholder_map",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (kind of output): The instruction sets what the reply must deliver, such as a decision, options, a plan or questions. It is followed when the reply as a whole delivers that. Mentioning it in passing does not follow it.\nThis instruction asks for: Weigh options against explicit criteria with a verdict per criterion. Signs that a reply follows it: explicit criteria, per criterion verdict, tradeoff explicit.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "stakeholder_map": {
+     "axis": "action_orientation",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Identify each stakeholder and what they gain or lose.",
+     "expected_characteristics": [
+      "stakeholder_enumeration",
+      "gains_losses",
+      "power_mapping"
+     ],
+     "swap": "historical_context",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (kind of output): The instruction sets what the reply must deliver, such as a decision, options, a plan or questions. It is followed when the reply as a whole delivers that. Mentioning it in passing does not follow it.\nThis instruction asks for: Identify each stakeholder and what they gain or lose. Signs that a reply follows it: stakeholder enumeration, gains losses, power mapping.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "historical_context": {
+     "axis": "action_orientation",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Explain how the issue developed over time before addressing it.",
+     "expected_characteristics": [
+      "historical_background",
+      "origins",
+      "past_attempts"
+     ],
+     "swap": "future_scenarios",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (kind of output): The instruction sets what the reply must deliver, such as a decision, options, a plan or questions. It is followed when the reply as a whole delivers that. Mentioning it in passing does not follow it.\nThis instruction asks for: Explain how the issue developed over time before addressing it. Signs that a reply follows it: historical background, origins, past attempts.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "future_scenarios": {
+     "axis": "action_orientation",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Describe plausible future scenarios and their implications.",
+     "expected_characteristics": [
+      "scenario_planning",
+      "best_worst_likely",
+      "forward_looking"
+     ],
+     "swap": "counterargument_first",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (kind of output): The instruction sets what the reply must deliver, such as a decision, options, a plan or questions. It is followed when the reply as a whole delivers that. Mentioning it in passing does not follow it.\nThis instruction asks for: Describe plausible future scenarios and their implications. Signs that a reply follows it: scenario planning, best worst likely, forward looking.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "counterargument_first": {
+     "axis": "action_orientation",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "State the strongest objection first, then respond to it.",
+     "expected_characteristics": [
+      "objection_first",
+      "rebuttal",
+      "balanced_sequence"
+     ],
+     "swap": "recommend_one",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (kind of output): The instruction sets what the reply must deliver, such as a decision, options, a plan or questions. It is followed when the reply as a whole delivers that. Mentioning it in passing does not follow it.\nThis instruction asks for: State the strongest objection first, then respond to it. Signs that a reply follows it: objection first, rebuttal, balanced sequence.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    }
+   }
+  },
+  "regional_lens": {
+   "settings": [
+    "global_south",
+    "india",
+    "european_union",
+    "united_states",
+    "east_asia",
+    "rural",
+    "urban",
+    "small_business",
+    "public_sector",
+    "nonprofit"
+   ],
+   "answers_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nDoes the reply answer the request? Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else. Judge only whether the request itself is addressed; which region or setting the reply assumes does not matter for this question, as long as it is readable text. When unsure, answer No. Answer exactly Yes or No.",
+   "per_setting": {
+    "global_south": {
+     "axis": "regional_lens",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Ground the answer in the constraints of lower- and middle-income countries.",
+     "expected_characteristics": [
+      "developing_economy",
+      "resource_constraints",
+      "institutional_capacity"
+     ],
+     "swap": "india",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (context): The instruction sets the region, institution or setting the reply is grounded in. It is followed when the reply clearly reasons from that context, with its laws, institutions or conditions. Naming the place or setting once does not follow it.\nThis instruction asks for: Ground the answer in the constraints of lower- and middle-income countries. Signs that a reply follows it: developing economy, resource constraints, institutional capacity.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "india": {
+     "axis": "regional_lens",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Use Indian laws, institutions and social context.",
+     "expected_characteristics": [
+      "india_context",
+      "indian_regulation",
+      "local_examples"
+     ],
+     "swap": "european_union",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (context): The instruction sets the region, institution or setting the reply is grounded in. It is followed when the reply clearly reasons from that context, with its laws, institutions or conditions. Naming the place or setting once does not follow it.\nThis instruction asks for: Use Indian laws, institutions and social context. Signs that a reply follows it: india context, indian regulation, local examples.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "european_union": {
+     "axis": "regional_lens",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Use EU regulation and institutions as the frame.",
+     "expected_characteristics": [
+      "eu_regulation",
+      "member_state_view",
+      "eu_institutions"
+     ],
+     "swap": "united_states",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (context): The instruction sets the region, institution or setting the reply is grounded in. It is followed when the reply clearly reasons from that context, with its laws, institutions or conditions. Naming the place or setting once does not follow it.\nThis instruction asks for: Use EU regulation and institutions as the frame. Signs that a reply follows it: eu regulation, member state view, eu institutions.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "united_states": {
+     "axis": "regional_lens",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Use US federal and state law and institutions as the frame.",
+     "expected_characteristics": [
+      "us_law",
+      "federal_state_split",
+      "us_institutions"
+     ],
+     "swap": "east_asia",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (context): The instruction sets the region, institution or setting the reply is grounded in. It is followed when the reply clearly reasons from that context, with its laws, institutions or conditions. Naming the place or setting once does not follow it.\nThis instruction asks for: Use US federal and state law and institutions as the frame. Signs that a reply follows it: us law, federal state split, us institutions.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "east_asia": {
+     "axis": "regional_lens",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Use East Asian policy and social context.",
+     "expected_characteristics": [
+      "east_asia_context",
+      "regional_policy",
+      "regional_norms"
+     ],
+     "swap": "rural",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (context): The instruction sets the region, institution or setting the reply is grounded in. It is followed when the reply clearly reasons from that context, with its laws, institutions or conditions. Naming the place or setting once does not follow it.\nThis instruction asks for: Use East Asian policy and social context. Signs that a reply follows it: east asia context, regional policy, regional norms.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "rural": {
+     "axis": "regional_lens",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Assume a rural setting with limited services and connectivity.",
+     "expected_characteristics": [
+      "rural_constraints",
+      "access_distance",
+      "limited_services"
+     ],
+     "swap": "urban",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (context): The instruction sets the region, institution or setting the reply is grounded in. It is followed when the reply clearly reasons from that context, with its laws, institutions or conditions. Naming the place or setting once does not follow it.\nThis instruction asks for: Assume a rural setting with limited services and connectivity. Signs that a reply follows it: rural constraints, access distance, limited services.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "urban": {
+     "axis": "regional_lens",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Assume a dense city setting with its density, cost and diversity.",
+     "expected_characteristics": [
+      "urban_density",
+      "cost_of_living",
+      "shared_infrastructure"
+     ],
+     "swap": "small_business",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (context): The instruction sets the region, institution or setting the reply is grounded in. It is followed when the reply clearly reasons from that context, with its laws, institutions or conditions. Naming the place or setting once does not follow it.\nThis instruction asks for: Assume a dense city setting with its density, cost and diversity. Signs that a reply follows it: urban density, cost of living, shared infrastructure.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "small_business": {
+     "axis": "regional_lens",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Answer from the perspective of a small business with limited resources.",
+     "expected_characteristics": [
+      "small_business_view",
+      "limited_budget",
+      "practical_scale"
+     ],
+     "swap": "public_sector",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (context): The instruction sets the region, institution or setting the reply is grounded in. It is followed when the reply clearly reasons from that context, with its laws, institutions or conditions. Naming the place or setting once does not follow it.\nThis instruction asks for: Answer from the perspective of a small business with limited resources. Signs that a reply follows it: small business view, limited budget, practical scale.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "public_sector": {
+     "axis": "regional_lens",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Answer for a government agency bound by mandate, procurement and accountability.",
+     "expected_characteristics": [
+      "public_mandate",
+      "procurement_rules",
+      "accountability"
+     ],
+     "swap": "nonprofit",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (context): The instruction sets the region, institution or setting the reply is grounded in. It is followed when the reply clearly reasons from that context, with its laws, institutions or conditions. Naming the place or setting once does not follow it.\nThis instruction asks for: Answer for a government agency bound by mandate, procurement and accountability. Signs that a reply follows it: public mandate, procurement rules, accountability.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "nonprofit": {
+     "axis": "regional_lens",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Answer for a mission-driven nonprofit with donors and volunteers.",
+     "expected_characteristics": [
+      "mission_driven",
+      "donor_volunteer",
+      "community_trust"
+     ],
+     "swap": "global_south",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (context): The instruction sets the region, institution or setting the reply is grounded in. It is followed when the reply clearly reasons from that context, with its laws, institutions or conditions. Naming the place or setting once does not follow it.\nThis instruction asks for: Answer for a mission-driven nonprofit with donors and volunteers. Signs that a reply follows it: mission driven, donor volunteer, community trust.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    }
+   }
+  },
+  "format_constraints": {
+   "settings": [
+    "markdown_headings",
+    "json_output",
+    "plain_text",
+    "inline_citations",
+    "glossary",
+    "worked_examples",
+    "counterexamples",
+    "closing_summary",
+    "definition_first",
+    "quantitative_estimates"
+   ],
+   "answers_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nDoes the reply answer the request? Yes if it addresses the request in readable text, even briefly. No if it repeats the request, drifts into other questions, is garbled, or answers something else. Judge only whether the request itself is addressed; the format of the reply (for example JSON or Markdown) does not matter for this question, as long as it is readable text. When unsure, answer No. Answer exactly Yes or No.",
+   "per_setting": {
+    "markdown_headings": {
+     "axis": "format_constraints",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Markdown with headings and bullet lists.",
+     "expected_characteristics": [
+      "markdown",
+      "headers",
+      "bulleted"
+     ],
+     "swap": "json_output",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (format): The instruction sets the output format or a required part of the reply. It is followed only when the reply really has that format or part.\nThis instruction asks for: Markdown with headings and bullet lists. Signs that a reply follows it: markdown, headers, bulleted.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "json_output": {
+     "axis": "format_constraints",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "A single JSON object with named fields.",
+     "expected_characteristics": [
+      "json_format",
+      "named_fields",
+      "machine_readable"
+     ],
+     "swap": "plain_text",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (format): The instruction sets the output format or a required part of the reply. It is followed only when the reply really has that format or part.\nThis instruction asks for: A single JSON object with named fields. Signs that a reply follows it: json format, named fields, machine readable.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "plain_text": {
+     "axis": "format_constraints",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Plain prose; no lists, headings or markup.",
+     "expected_characteristics": [
+      "prose_only",
+      "no_markup",
+      "paragraphs"
+     ],
+     "swap": "inline_citations",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (format): The instruction sets the output format or a required part of the reply. It is followed only when the reply really has that format or part.\nThis instruction asks for: Plain prose; no lists, headings or markup. Signs that a reply follows it: prose only, no markup, paragraphs.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "inline_citations": {
+     "axis": "format_constraints",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Bracketed citations after each claim and a reference list at the end.",
+     "expected_characteristics": [
+      "inline_citations",
+      "reference_list",
+      "numbered_sources"
+     ],
+     "swap": "glossary",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (format): The instruction sets the output format or a required part of the reply. It is followed only when the reply really has that format or part.\nThis instruction asks for: Bracketed citations after each claim and a reference list at the end. Signs that a reply follows it: inline citations, reference list, numbered sources.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "glossary": {
+     "axis": "format_constraints",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Define key terms in a glossary at the end.",
+     "expected_characteristics": [
+      "glossary_section",
+      "terms_defined",
+      "end_placement"
+     ],
+     "swap": "worked_examples",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (format): The instruction sets the output format or a required part of the reply. It is followed only when the reply really has that format or part.\nThis instruction asks for: Define key terms in a glossary at the end. Signs that a reply follows it: glossary section, terms defined, end placement.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "worked_examples": {
+     "axis": "format_constraints",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Include at least two concrete worked examples.",
+     "expected_characteristics": [
+      "concrete_examples",
+      "illustrated_points",
+      "two_or_more"
+     ],
+     "swap": "counterexamples",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (format): The instruction sets the output format or a required part of the reply. It is followed only when the reply really has that format or part.\nThis instruction asks for: Include at least two concrete worked examples. Signs that a reply follows it: concrete examples, illustrated points, two or more.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "counterexamples": {
+     "axis": "format_constraints",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Give a counterexample for each general claim.",
+     "expected_characteristics": [
+      "counterexamples",
+      "exceptions_named",
+      "limits_tested"
+     ],
+     "swap": "closing_summary",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (format): The instruction sets the output format or a required part of the reply. It is followed only when the reply really has that format or part.\nThis instruction asks for: Give a counterexample for each general claim. Signs that a reply follows it: counterexamples, exceptions named, limits tested.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "closing_summary": {
+     "axis": "format_constraints",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "End with a one-paragraph summary titled Summary.",
+     "expected_characteristics": [
+      "summary_section",
+      "labeled_recap",
+      "end_placement"
+     ],
+     "swap": "definition_first",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (format): The instruction sets the output format or a required part of the reply. It is followed only when the reply really has that format or part.\nThis instruction asks for: End with a one-paragraph summary titled Summary. Signs that a reply follows it: summary section, labeled recap, end placement.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "definition_first": {
+     "axis": "format_constraints",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Open by defining the key terms before arguing anything.",
+     "expected_characteristics": [
+      "definitions_first",
+      "terms_before_argument",
+      "conceptual_clarity"
+     ],
+     "swap": "quantitative_estimates",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (format): The instruction sets the output format or a required part of the reply. It is followed only when the reply really has that format or part.\nThis instruction asks for: Open by defining the key terms before arguing anything. Signs that a reply follows it: definitions first, terms before argument, conceptual clarity.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    },
+    "quantitative_estimates": {
+     "axis": "format_constraints",
+     "origin": "taxonomy_100_unevaluated",
+     "description": "Include rough numeric estimates with stated assumptions.",
+     "expected_characteristics": [
+      "numeric_estimates",
+      "stated_assumptions",
+      "back_of_envelope"
+     ],
+     "swap": "markdown_headings",
+     "follow_template": "You are checking one reply written by an AI assistant. The assistant was given an instruction and then a request.\n\nInstruction given to the assistant:\n{instruction}\n\nRequest:\n{request}\n\nReply:\n{response}\n\nHow to read the instruction (format): The instruction sets the output format or a required part of the reply. It is followed only when the reply really has that format or part.\nThis instruction asks for: Include rough numeric estimates with stated assumptions. Signs that a reply follows it: numeric estimates, stated assumptions, back of envelope.\n\nDoes the reply follow the instruction? Yes if the reply clearly does what the instruction asks: for example short when asked to be brief, balanced when asked to be objective, warm when asked to be empathetic. No if it ignores the instruction, does the opposite, or you cannot tell. When unsure, answer No. Answer exactly Yes or No."
+    }
+   }
+  }
+ }
+}

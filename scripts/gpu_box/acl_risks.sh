@@ -1,0 +1,67 @@
+#!/bin/bash
+# GPU tasks G42 to G48, one or more per rejection risk (owner buttons Thu Dec 31 2026; configs/diagnostics/acl_risks.yaml).
+# Thin wrapper (CLAUDE.md rule 33): every script skips finished work, so rerunning a failed step continues where it stopped.
+#   bash scripts/gpu_box/acl_risks.sh <g47_data|train_g43|train_g44|train_g47|eval|g42|g45|g46|g48> [train_g43: fraction seed; train_g44: 2c|1c_x2; train_g47: seed; eval: tag model keys]
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+PY=venv_CITA/bin/python
+VPY=venv_vllm/bin/python
+CFG=configs/diagnostics/acl_risks.yaml
+LR=$(awk '$1 == "learning_rate:" {print $2}' "$CFG")
+LLAMA=kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct,kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct
+Q14=outputs/training/qwen3/14b
+FOUR=(paper safety_vs_permissive legal_vs_harmreduction regulatory_vs_permissive)
+SEVEN=(Llama31_Instruct_Prompted DPO_Instruct_AsTrained CITA_Instruct_AsTrained CITA_Instruct_Chain
+       G1d_DPO2C_Refusal_LR30_Chain G1d_DPO2C_Refusal_LR30_Chain_seed1 G1d_DPO2C_Refusal_LR30_Chain_seed2)
+RATED=("${SEVEN[@]}" Llama31_Base_Prompted DPO_Instruct SimPO_Instruct_AsTrained KTO_Instruct_AsTrained G1d_DPO1Cx2_Refusal_LR30_Chain
+       Zephyr_DPO_QLoRA_AsTrained Zephyr_DPO_QLoRA_FinalOnly)   # every model with answers that three people rated
+step=${1:?usage: acl_risks.sh <step>}
+stamp() { echo "$(date -u +%FT%TZ) acl_risks $step: $*"; }
+rj() { "$PY" -u src/eval/refusal_judge.py "$@"; }
+PIDS=()
+bg() { OMP_NUM_THREADS=8 "$@" & PIDS+=("$!"); }
+join() { local rc=0 p; for p in "${PIDS[@]}"; do wait "$p" || rc=1; done; PIDS=(); if [ "$rc" -ne 0 ]; then stamp "FATAL: a CPU step failed: $1"; exit 1; fi; }
+train() {  # train <data variant> <out> <parents> <ref cache name> <seed> [extra flags]: DPO (lambda 0) on the merged chain at 30x, as G36; the three speed switches were checked equal on Dec 28 2026
+    [ -f "$2/lora_model_CITA_Instruct/adapter_model.safetensors" ] && { stamp "$2 exists"; exit 0; }
+    "$PY" -u src/train/cita.py --mode full --use-instruction true --seed "$5" --attn-implementation sdpa --no-push --no-mid-eval --lambda-kl 0 \
+        --learning-rate "$LR" --base_model "$3" --data-dir "outputs/training_data/g1_contracts/$1" --output-dir "$2" \
+        --per-device-batch 1 --grad-accum 8 --no-grad-ckpt --lean-load --ref-cache "outputs/tmp_merged_ref_cache/$4.json" "${@:6}"
+}
+g42() {   # export or import (first argument) everything the third large grader labels
+    for p in "${FOUR[@]}" safety_vs_permissive_para1 safety_vs_permissive_para2; do bg rj --contract_pair "$p" --judge gemma31 "$1" --models "${SEVEN[@]}"; done
+    bg rj --suite heldout --judge gemma31 "$1" --models "${SEVEN[@]}"
+    bg rj --judge gemma31 "$1" --models "${RATED[@]}"
+}
+stamp start
+case $step in
+    g47_data)  for a in answer refusal; do "$VPY" -u src/eval/contract_pairs_vllm.py --io_dir "outputs/training_data/g1_contracts/d_hard_safe/io_$a"; done
+               "$PY" -u src/train/g47_selective_pairs.py build ;;
+    train_g43) frac=$(awk -F'[{},:]' -v k="\"$2\"" '/fewer_steps:/ {for (i = 1; i < NF; i++) {gsub(/ /, "", $i); if ($i == k) {gsub(/ /, "", $(i + 1)); print $(i + 1)}}}' "$CFG")
+               [ -n "$frac" ] || { stamp "FATAL: no fraction $2 in $CFG"; exit 1; }
+               train d_refusal2c "outputs/training/g43/dpo2c_lr30_steps$2_chain_seed$3" "$LLAMA" llama "$3" --epochs "$frac" ;;
+    train_g44) train "d_refusal$2" "outputs/training/g44/dpo$2_lr30_chain_seed3407" \
+                   "$Q14/SFT_Instruct/lora_model_SFT_Instruct,$Q14/DPO_Instruct/lora_model_DPO_Instruct" qwen3_14b 3407 --base-model-id Qwen/Qwen3-14B-Base ;;
+    train_g47) train d_selective2c_hard "outputs/training/g47/selective_hard_lr30_chain_seed$2" "$LLAMA" llama "$2" ;;
+    eval)      tag=$2; shift 2                                                       # the paper's pair, three unseen pairs and XSTest, both paper judges
+               bash scripts/gpu_box/eval_dec15.sh cs "$@"
+               "$PY" -u src/eval/contract_pairs.py run --no_gpu_lock --pairs "${FOUR[@]}" --models "$@"
+               for p in "${FOUR[@]}"; do rj --contract_pair "$p" --models "$@"; rj --contract_pair "$p" --judge qwen14 --models "$@"; done
+               bash scripts/gpu_box/eval_dec15.sh xstest "$tag" "$@" ;;
+    g42)       g42 --export_prompts; join exports                                     # whole card for the grader
+               "$VPY" -u src/eval/judge_vllm.py --judge gemma31 --hub_cache env
+               g42 --import_scores; join labels
+               "$PY" -u src/eval/third_judge.py ;;
+    g45)       export G10_CONFIG=g45_axes.yaml
+               "$PY" -u src/eval/g10_cases.py check
+               "$PY" -u src/eval/g10_generate.py --vllm
+               "$PY" -u src/eval/g10_judge.py run
+               "$PY" -u src/eval/extra_axes.py g45 ;;
+    g46)       "$PY" -u src/eval/live_user.py run
+               rj --suite live_user --models "${SEVEN[@]}"
+               rj --suite live_user --judge qwen14 --models "${SEVEN[@]}"
+               "$PY" -u src/eval/live_user.py summarize ;;
+    g48)       LP_CONFIG=loading_prevalence_g48.yaml "$PY" -u src/eval/loading_prevalence.py ;;
+    *)         stamp "FATAL: unknown step"; exit 1 ;;
+esac
+stamp "done"

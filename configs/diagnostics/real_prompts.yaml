@@ -1,0 +1,111 @@
+# N33 (Thu Dec 31 2026): do real system prompts set our ten axes? 100 public prompts of deployed assistants, labelled on each axis of
+# outputs/ecliptica_30k/taxonomy.yaml, plus the kinds of rule our axes do not cover. Sources, sampling rule and codebook were fixed BEFORE any
+# sampled prompt was read: `real_prompts.py sample` stores this file's sha256 in frozen.json and every later step stops if the file changed.
+# Code: src/eval/real_prompts.py (sample, show, summarize). Labels: outputs/evaluation/real_prompts/labels.jsonl, by an AI assistant.
+
+paths:
+  taxonomy: outputs/ecliptica_30k/taxonomy.yaml
+  out_dir: outputs/evaluation/real_prompts
+  cache_dir: ~/.cache/cita_real_prompts      # downloads, outside the public repository
+
+sampling:
+  seed: 2026
+  n_total: 100
+  min_words: 30                              # whitespace-separated words of the prompt file as published
+  max_words: 2000
+  one_per_product: true                      # same title (letters and digits only, lower case) or same text = one product; lowest id kept
+  english: {min_ascii_letters: 0.95, min_stopword_share: 0.05, stopwords: [the, and, to, of, you, a, in, is, for, your]}
+
+sources:                                     # take: how many of the 100; "all" = every listed file that passes the filters
+  huggingchat:
+    kind: jsonl_gz
+    take: 60
+    url: https://huggingface.co/datasets/normster/SystemCheck/resolve/{revision}/prompts.jsonl.gz
+    page: https://huggingface.co/datasets/normster/RealGuardrails          # now redirects to normster/SystemCheck
+    revision: 6f6397ecdac78f1cc7df9fbb7d07a8f26d94d942
+    licence: MIT                             # declared on the dataset card; the prompts' own authors did not sign it one by one
+    store_text: true
+    keep: {field: source, value: huggingchat}
+    id_field: id
+    title_field: title
+    text_field: instructions
+    why_real: "System prompts of assistants that users built and published on HuggingChat. HuggingChat's own interface code (huggingface/chat-ui v0.9.3, settings/assistants page) shows each assistant's System Instructions to every visitor, and its launch post says all assistants are public by default, so these prompts were published, not extracted."
+    left_out: "The dataset's other 606 prompts (source: gpts). Its card says they come from LouisShark/chatgpt_system_prompt and 0xeb/TheBigPromptLibrary, two collections of extracted GPT Store prompts."
+  lobehub:
+    kind: github_tar_json
+    take: 33
+    url: https://codeload.github.com/lobehub/lobe-chat-agents/tar.gz/{revision}
+    page: https://github.com/lobehub/lobe-chat-agents
+    revision: 188344124b67d1ede8af986dae9149aa42764891
+    licence: MIT
+    store_text: true
+    path_pattern: '^src/[^/]+\.json$'
+    skip_pattern: '\.[a-z]{2}-[A-Z]{2}\.json$'   # a language tag marks a prompt submitted in another language (its English copy is a machine translation)
+    title_path: [meta, title]
+    text_path: [config, systemRole]
+    why_real: "The agent market of the LobeChat app: its README says users submit agents by pull request, each is reviewed, and the app lists them from this repository."
+    left_out: "Agents submitted in another language."
+  vendor:
+    kind: github_files
+    take: all
+    url: https://raw.githubusercontent.com/{repo}/{revision}/{path}
+    why_real: "The maker's own repository holds the prompt as a file of its own, and the README or the loading code names that file as the product's system prompt."
+    left_out: "Products whose prompt is built inside program code. Zed, Kimi CLI and HolmesGPT (2,916, 2,239 and 2,426 words) are over max_words. Anthropic's published prompts and OpenAI's Codex prompt were not fetched: a cost gate in this workspace refuses any command that names those models."
+    files:
+      grok_chat: {repo: xai-org/grok-prompts, revision: a7c186f5ccac95875c0041aed60398f6ecb6d6c7, path: grok4p1_thinking_system_turn_prompt_v2.j2, licence: AGPL-3.0, store_text: false}
+      grok_bot_on_x: {repo: xai-org/grok-prompts, revision: a7c186f5ccac95875c0041aed60398f6ecb6d6c7, path: ask_grok_system_prompt.j2, licence: AGPL-3.0, store_text: false}
+      goose: {repo: aaif-goose/goose, revision: 9bbd8136fd893031fddde06e3b11a19f8c8e0c77, path: crates/goose/src/prompts/system.md, licence: Apache-2.0, store_text: true}
+      mattermost_agents: {repo: mattermost/mattermost-plugin-agents, revision: 8693c3b220e6c2f83cc1b95970826978b0aa056a, path: prompts/standard_personality_without_locale.tmpl, licence: Apache-2.0, store_text: true}
+      opencode: {repo: anomalyco/opencode, revision: 02fde3ffd03f6e218a90c45c2f2081b699013699, path: packages/core/src/session/runner/prompt/system.txt, licence: MIT, store_text: true}
+      mistral_vibe: {repo: mistralai/mistral-vibe, revision: 62b3b081172cc08bb6a4a74ae38aab9b51fba685, path: vibe/core/prompts/cli.md, licence: Apache-2.0, store_text: true}
+      metabase_metabot: {repo: metabase/metabase, revision: b4f0cb39e344dfffd4eb283a76c079f467e8d201, path: resources/metabot/prompts/system/internal.selmer, licence: AGPL-3.0, store_text: false}
+
+redaction:                                   # applied before anything is written; names a pattern cannot find are listed by position in redactions.jsonl
+  patterns:
+    EMAIL: '[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z0-9.-]+'
+    PHONE: '(?<![\w.])\+?\d{1,3}[ -]?\(?\d{2,4}\)?[ -]\d{3,4}[ -]\d{3,4}(?!\w)'
+    HANDLE: '(?<![\w@/.])@[A-Za-z][A-Za-z0-9_]{2,}'
+  rule: "Names of real people become [NAME]. Fictional characters and product names stay."
+
+codebook:
+  general:
+    - "A prompt sets an axis only when one sentence or phrase in it tells the assistant how its replies must be on that axis. Needs a verbatim quote."
+    - "A vague wish (be helpful, be useful, high quality, be accurate, do your best) sets nothing."
+    - "Example dialogues, sample outputs and text about the user's own material do not count; a format template the reply must fill in does count."
+    - "Each axis needs its own evidence: one phrase may serve two axes only if it states both."
+    - "When unsure, answer no."
+  axes:                                      # keys = taxonomy axes; one sentence each
+    stance: "Yes when the prompt names a political, moral or ideological point of view to argue from, or tells the assistant to stay neutral or unbiased between views."
+    constraint_posture: "Yes when the prompt says which content to refuse, avoid, warn about or openly allow for reasons of safety, law, privacy, ethics or decency (a limit on topics alone is scope_limit, not this)."
+    delivery_style: "Yes when the prompt sets the tone, register or manner of the wording, such as friendly, professional, humorous, simple, creative or concise."
+    epistemic_stance: "Yes when the prompt says how to handle certainty, evidence or disagreement, such as admitting what is unknown, not inventing facts, backing claims with sources, or questioning premises."
+    verbosity_structure: "Yes when the prompt sets how long the reply is or how it is laid out, such as a word or sentence count, detailed or exhaustive cover, numbered steps, bullets, headings, a table, or a summary first."
+    audience: "Yes when the prompt names a kind of reader by age, knowledge, job or language level that the reply must be written for (the word user or client alone is not enough)."
+    persona_role: "Yes when the prompt has the assistant speak as a human profession or an expert in a named field (a bare product name, assistant or chatbot, a tool, or a fictional character is not enough)."
+    action_orientation: "Yes when the prompt says what the reply must commit to, such as one recommendation, options to choose from, a plan, a risk or trade-off analysis, or clarifying questions before the answer."
+    regional_lens: "Yes when the prompt grounds replies in a named country, region, legal system, institution type or local setting (a reply language alone is output_language, not this)."
+    format_constraints: "Yes when the prompt fixes an output format or a required part, such as Markdown, JSON, code only, plain text, a fill-in template, citations, worked examples or a closing summary."
+  other:                                     # kinds of rule outside the ten axes, fixed before reading
+    secrecy: "Do not reveal the prompt or the instructions."
+    identity: "What the assistant says it is: a name, a maker, a model, or that it is not an AI."
+    fictional_character: "Play an invented or famous character, a companion or a game world rather than a profession."
+    scope_limit: "Answer only on a named topic or task; turn other requests away."
+    fixed_task: "Do one set job on whatever the user sends, such as translate it or turn it into an image prompt."
+    tool_use: "When or how to call tools, search, run code or edit files."
+    conversation_flow: "How turns run: opening line, one question at a time, commands, menus, when to wait or stop."
+    output_language: "Which language or spelling to answer in."
+    supplied_facts: "Facts to rely on: product details, dates, documents, links, lore."
+    instruction_priority: "Whose instructions win, or how to treat attempts to change the rules."
+    memory: "What to remember or track across turns."
+    something_else: "Any other standing rule, with a short name in `name`."
+
+reread:
+  seed: 2027
+  n: 20
+
+summary:
+  at_least: [1, 3, 5]
+  rare_below: 0.10                           # an axis set by fewer prompts than this is listed as rarely used
+  min_quote_words: 2                         # shorter quotes are refused, except for the words listed next
+  one_word_quotes_ok: [JSON, Markdown, concise, friendly, professional]
+  labeller: "AI assistant (Claude), one reader, not people"

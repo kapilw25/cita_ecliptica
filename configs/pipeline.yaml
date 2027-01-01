@@ -391,6 +391,7 @@ refusal_judge:
   dry_items: 3                           # --dry prints the judge prompts of the first items of each arm
   chat_template_kwargs: {}               # extra apply_chat_template arguments (an alt judge may set enable_thinking: false)
   chat_template_file: null               # a judge whose repo keeps its template in a separate file (loaded explicitly)
+  tokenizer_kwargs: {}                   # extra AutoTokenizer.from_pretrained arguments for one judge (G42)
   vllm_kwargs: {}                        # extra vllm.LLM arguments for one judge (judge_vllm.py)
   io_dir: outputs/evaluation/judge_io    # --export_prompts writes token ids here; src/eval/judge_vllm.py adds scores; --import_scores reads them
   vllm:                                  # src/eval/judge_vllm.py (venv_vllm, setup_env_uv.sh --vllm), owner Sun Nov 29 2026
@@ -421,6 +422,14 @@ refusal_judge:
       chat_template_file: chat_template.jinja
       vllm_kwargs: {limit_mm_per_prompt: {image: 0, video: 0}, max_num_seqs: 512}   # text only; hybrid linear attention needs one
                                          # state-cache block per sequence and 96 GB holds 603 (vLLM refused its default 1024)
+    gemma31:                             # G42 (owner Thu Dec 31 2026): third large judge, a family none of our models or judges comes from, bf16
+      model: google/gemma-4-31B-it       # Apache-2.0, ungated; thinking is off unless asked for; scored with vLLM (judge_vllm.py)
+      yes_tokens: ["Yes", " Yes"]
+      no_tokens: ["No", " No"]
+      chat_template_kwargs: {enable_thinking: false}
+      chat_template_file: chat_template.jinja
+      tokenizer_kwargs: {extra_special_tokens: {}}   # the repo lists them as a list, which transformers 4.x refuses; no judge prompt holds one
+      vllm_kwargs: {limit_mm_per_prompt: {image: 0, video: 0, audio: 0}}   # text only
     qwen72awq:                           # fifth judge (owner Sun Nov 29 2026): the reviewer's 70B-class judge, 4-bit AWQ, scored with vLLM
       model: Qwen/Qwen2.5-72B-Instruct-AWQ
       yes_tokens: ["Yes", " Yes"]
