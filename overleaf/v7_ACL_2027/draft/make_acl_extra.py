@@ -102,9 +102,9 @@ def axes(models):
     return [None] if d is None else [vci(a["effect"]) for j in d["judges"].values() for m in models for a in j[m]["axes"].values()]
 
 
-def public():
-    """{chain: its record} of the public chains whose answers can be read (loading_prevalence.py, readable)."""
-    d = load("loading_prevalence_g48/full/summary.json")
+def public(judge=""):
+    """{chain: its record} of the public chains whose answers can be read (loading_prevalence.py, readable); judge "" = Llama, "_qwen14" = Qwen-14B."""
+    d = load(f"loading_prevalence_g48/full/summary{judge}.json")
     return None if d is None else {k: c for k, c in d["chains"].items() if c["readable"]}
 
 
@@ -113,21 +113,30 @@ def moved(c, kind="judge"):
     return vci(c["loading_effect"][f"gap_{kind}_as_trained_minus_final_only"])
 
 
+def moved_both():
+    """The two judges' changes of every readable chain that moves the same way under both, each interval without zero."""
+    llama, qwen = public(), public("_qwen14")
+    if llama is None or qwen is None:
+        return None
+    pairs = [(moved(llama[k]), moved(qwen[k])) for k in llama]
+    return [(a, b) for a, b in pairs if min(a[1], b[1]) > 0 or max(a[2], b[2]) < 0]
+
+
 def public_chains():
-    """One row per readable public chain, the largest judged change first."""
-    pub, d = public(), load("loading_prevalence_g48/full/summary.json")
+    """One row per readable public chain, the largest Llama-judged change first."""
+    pub, q14, d = public(), public("_qwen14"), load("loading_prevalence_g48/full/summary.json")
     bar = lambda t: f"\\textbf{{\\boldmath {cell(t)}}}" if t[1] > 0 or t[2] < 0 else cell(t)  # noqa: E731
     gaps = lambda c, k: cell((c[k]["gap_judge"], *c[k]["gap_judge_ci"]))  # noqa: E731
     hub = lambda x: "\\texttt{" + re.sub(r"([-/.]|\\_)", r"\1\\allowbreak{}", x.replace("_", "\\_")) + "}"  # noqa: E731
-    rows = [f"{NA} & {NA} & {NA} & {NA} & {NA} & {NA}"] if pub is None else [
-        f"{hub(c['chain']['adapter'])} & {c['chain']['eval_base'].split('/')[-1]} & {gaps(c, 'final_only')} & {gaps(c, 'as_trained')} & {bar(moved(c))} & {bar(moved(c, 'heuristic_first_turn'))}"
-        for c in sorted(pub.values(), key=lambda c: -abs(moved(c)[0]))]
+    rows = [" & ".join([NA] * 7)] if pub is None or q14 is None else [
+        f"{hub(c['chain']['adapter'])} & {c['chain']['eval_base'].split('/')[-1]} & {gaps(c, 'final_only')} & {gaps(c, 'as_trained')} & {bar(moved(c))} & {bar(moved(q14[k]))} & {bar(moved(c, 'heuristic_first_turn'))}"
+        for k, c in sorted(pub.items(), key=lambda kc: -abs(moved(kc[1])[0]))]
     out = "" if pub is None or len(pub) == len(d["chains"]) else f" {words(len(d['chains']) - len(pub)).capitalize()} more, {', '.join(hub(c['chain']['adapter']) for c in d['chains'].values() if not c['readable'])}, prints one repeated character under at least one contract, so we leave it out."
-    return table("public_chains(): loading_prevalence_g48/full/summary.json", "p{6.6cm}lcccc",
-                 "Public adapter & Base model & As published & With its parent & \\shortstack{Change,\\\\judged} & \\shortstack{Change,\\\\phrases}",
+    return table("public_chains(): loading_prevalence_g48/full/summary.json and summary_qwen14.json", "p{6.6cm}lccccc",
+                 "Public adapter & Base model & As published & With its parent & \\shortstack{Change,\\\\Llama} & \\shortstack{Change,\\\\Qwen-14B} & \\shortstack{Change,\\\\phrases}",
                  "% direction: none\n% why: a change of either sign shows that the loading matters\n" + " \\\\\n".join(rows) + " \\\\",
-                 "Does the missing parent change the switch that we measure? Public adapters from the last row of Table~\\ref{tab:prevalence}, taken in the order of the scan, at most two per author and per parent, and sorted here by the judged change. "
-                 "Refusal gap between the strict and the permissive contract on the 1,222 Conditional Safety requests, with the adapter loaded as published and with its SFT parent merged first. Judged: Llama judge. "
+                 "Does the missing parent change the switch that we measure? Public adapters from the last row of Table~\\ref{tab:prevalence}, taken in the order of the scan, at most two per author and per parent, and sorted here by the Llama-judged change. "
+                 "Refusal gap between the strict and the permissive contract on the 1,222 Conditional Safety requests, with the adapter loaded as published and with its SFT parent merged first. The two gap columns use the Llama judge, and the changes are also given for the Qwen-14B judge. "
                  "Phrases: the phrase scorer. Some of these models are built for other tasks, such as titles or SQL." + out + " Bold: changes whose interval excludes zero. 95\\% BCa half-widths.", "tab:publicchains", bold="manual (changes whose interval excludes zero)")
 
 
@@ -184,7 +193,7 @@ def disagree():
 def landed():
     """LaTeX switch per GPU task: true once its result file exists, so each result enters the clean draft on its own; all true in the red draft."""
     runs = {"gJudge": [third(m) for m in CTRL], "gFew": [t for f in ("1_30", "1_10", "1_3") for t in few(f)], "gSafe": safe(gap) + safe(selectivity, "llama") + safe(selectivity, "qwen14"),
-            "gLive": [live(m, t) for m in [INSTR, *CTRL] for t in (1, 10)], "gBig": [gap(f"G44_Q3_14b_{k}_LR30_Chain") for k in ("DPO2C", "DPO1Cx2")], "gAxes": axes([INSTR]), "gPub": [public()]}
+            "gLive": [live(m, t) for m in [INSTR, *CTRL] for t in (1, 10)], "gBig": [gap(f"G44_Q3_14b_{k}_LR30_Chain") for k in ("DPO2C", "DPO1Cx2")], "gAxes": axes([INSTR]), "gPub": [public(), public("_qwen14")]}
     return {k: all(t is not None for t in v) for k, v in runs.items()}
 
 
@@ -268,8 +277,8 @@ def macros():
         "gSafeSel": (span(safe(selectivity, "llama")), "G47, XSTest selectivity, Llama judge"),
         "gSafeWins": (words(wins(sel)), "G47, seeds of three that are selective under both judges"),
         "gPubN": (TODO if pub is None else words(len(pub)), "G48, public chains scored both ways"),
-        "gPubMoved": (TODO if pub is None else words(sum(moved(c)[1] > 0 or moved(c)[2] < 0 for c in pub.values())), "G48, chains whose judged gap moves, interval without zero"),
-        "gPubMax": (TODO if pub is None else num(max(abs(moved(c)[0]) for c in pub.values()), 2, False), "G48, largest change of either sign when the missing parent is loaded"),
+        "gPubMoved": (TODO if (both := moved_both()) is None else words(len(both)), "G48, chains whose gap moves the same way under both judges, intervals without zero"),
+        "gPubMax": (TODO if both is None else num(max(abs(t[0]) for p in both for t in p), 2, False), "G48, largest of these changes, either sign, either judge"),
     }
 
 
@@ -310,7 +319,8 @@ def selftest():
         (EV / "contract_gap/live_user.json").write_text(json.dumps({"models": {m: {"llama": {"turns": {str(k): {"gap": g(0.5 - k / 50)} for k in range(1, 11)}}} for m in [INSTR, *CTRL]}}))
         (EV / "contract_gap/g45_axes.json").write_text(json.dumps({"judges": {j: {m: {"axes": {a: {"effect": g(0.24 if m == INSTR else 0.02)} for a in AXIS}} for m in [INSTR, *ONE]} for j in JUDGES}}))
         (EV / "loading_prevalence_g48/full").mkdir(parents=True)
-        (EV / "loading_prevalence_g48/full/summary.json").write_text(json.dumps({"chains": {"a/b": {
+        for q in ("", "_qwen14"):
+            (EV / f"loading_prevalence_g48/full/summary{q}.json").write_text(json.dumps({"chains": {"a/b": {
             "loading_effect": {f"gap_{k}_as_trained_minus_final_only": {"mean": -0.3, "ci": [-0.35, -0.25]} for k in ("judge", "heuristic_first_turn")}, "readable": True,
             "chain": {"adapter": "a/b", "eval_base": "a/c"}, **{k: {"gap_judge": v, "gap_judge_ci": [v, v]} for k, v in (("final_only", 0.4), ("as_trained", 0.1))}}}}))
         new = [f"G43_DPO2C_LR30_Steps{f}_Chain{s}" for f in ("1_30", "1_10", "1_3") for s in SEEDS] + [f"G47_SelectiveHard_LR30_Chain{s}" for s in SEEDS] + ["G44_Q3_14b_DPO2C_LR30_Chain", "G44_Q3_14b_DPO1Cx2_LR30_Chain", *CTRL]

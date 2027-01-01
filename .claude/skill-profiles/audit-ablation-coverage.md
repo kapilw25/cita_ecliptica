@@ -1572,7 +1572,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G48 Public chains scored both ways",
    "todo": "^G48$",
    "keywords": [
-    "Loading it moves the Llama-"
+    "Loading it moves the gap"
    ],
    "skip": {
     "SC4AI": "submitted before this run",

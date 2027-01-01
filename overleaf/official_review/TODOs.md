@@ -30,7 +30,7 @@
 | G42 | 3, 9 | +2 to +3 | Third big grader, new model family, on saved answers | 3 h | ✅ agrees with our best grader on 90% |
 | G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | ✅ total training counts, not speed alone |
 | G44 | 8 | +1 to +3 | Two-rule switch on Qwen3-14B, one seed | 7 h | ⏳ queued on the box |
-| G48 | 4 | +1 to +3 | Score the broken public models that N32 finds | 2 h | ✅ parent matters in 7 of 14 |
+| G48 | 4 | +1 to +3 | Score the broken public models that N32 finds | 2 h | ✅ both graders: matters in 5 of 14 |
 | G45 | 6 | +1 to +2 | Eight other rule groups on all 300 questions | 11 h | ⏳ last, 2 of 5 models answered |
 | G46 | 10 | +1 to +2 | A model plays the user for ten live turns | 6 h | ⏳ queued on the box |
 
