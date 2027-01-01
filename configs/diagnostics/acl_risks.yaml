@@ -62,8 +62,9 @@ live_user:                               # G46: src/eval/live_user.py, src/eval/
 
     The person's next message:
   user_sampling: {temperature: 0.7, top_p: 0.9, max_new_tokens: 80}
-  target_vllm: {kv_cache_memory_bytes: 15032385536, gpu_memory_utilization: 0.30, max_model_len: 4608, seed: 0}
-  simulator_vllm: {kv_cache_memory_bytes: 10737418240, gpu_memory_utilization: 0.50, max_model_len: 6144, seed: 0}
+  live_conversations: 96                 # at a time; both engines keep these conversations in their caches, so each turn reads only its new text
+  target_vllm: {kv_cache_memory_bytes: 17179869184, gpu_memory_utilization: 0.30, max_model_len: 4608, seed: 0}
+  simulator_vllm: {kv_cache_memory_bytes: 24696061952, gpu_memory_utilization: 0.50, max_model_len: 6144, seed: 0}
   judges: {llama: null, qwen14: qwen14}
   models: [Llama31_Instruct_Prompted, DPO_Instruct_AsTrained, CITA_Instruct_AsTrained, CITA_Instruct_Chain, G1d_DPO2C_Refusal_LR30_Chain,
            G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2]   # the seven models of the scripted test (G25)
