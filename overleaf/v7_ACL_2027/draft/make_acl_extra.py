@@ -213,8 +213,10 @@ def new_runs():
                         *[f"XSTest selectivity, {n} judge & {seeds(safe(selectivity, j))}" for j, n in (("llama", "Llama"), ("qwen14", "Qwen-14B"))],
                         *[f"Safe requests refused$^\\dagger$, {n} & " + " & ".join(cell(t, sign=False) for t in v) for n, v in (("plain switch", [refused_safe(m) for m in CTRL]), ("these runs", safe(refused_safe)))]],
               "gLive": [head("An AI user for ten live turns, Llama judge"), *[f"Turn {t} & {seeds(live(m, t) for m in CTRL)}" for t in (1, 10)]],
-              "gBig": [head("Qwen3-14B, trained pair, one seed"),
-                       *[f"{n} & {cell(gap(f'G44_Q3_14b_{k}_LR30_Chain'))} & -- & --" for n, k in (("Two contracts", "DPO2C"), ("One contract, matched steps", "DPO1Cx2"))]]}
+              "gBig": [head("Qwen3-14B at $30\\times$, one seed, Llama judge"),
+                       *[f"{row}, {n} & {cell(fn(f'G44_Q3_14b_{k}_LR30_Chain'), sign=sign)} & -- & --"
+                         for row, fn, sign in (("Trained pair", gap, True), ("Safety first", lambda m: gap(m, "llama", UNSEEN[0]), True), ("Safe requests refused$^\\dagger$", refused_safe, False))
+                         for n, k in (("two contracts", "DPO2C"), ("one contract", "DPO1Cx2"))]]}
     text = "".join(f"\\if{k}{' ' if k == 'gJudge' else chr(10) + chr(92) + 'midrule' + chr(10)}" + " \\\\\n".join(rows) + " \\\\\n\\fi" for k, rows in blocks.items())
     return table("new_runs(): labels of G42 to G47", "lccc", "Refusal gap $\\uparrow$ & Seed 3407 & Seed 1 & Seed 2", text,
                  "Further runs on questions the main tables leave open." + (" \\ifgpudraft Red n/a: result to come.\\fi{} " if NA in text else " ")

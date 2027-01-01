@@ -25,7 +25,7 @@ It agrees on the order of the models and on the trained pair. It finds larger ga
 ## 🔴 4. Was it only your own bug?
 
 ```text
-No. We read 7,440 public adapters trained with a preference method. Of the 508 that name a separate SFT parent, at least 29 lose it when loaded as published, because their configuration names only the base model. The true number may be higher: 29 more cards do not say whether training continued the parent. We score Zephyr and FLAME both ways, and in both the missing parent changes the phrase score. We then scored fourteen more of these broken public adapters both ways. In seven of them, loading the parent moves the refusal gap seen by the Llama judge, by up to 0.29 and in both directions. In two WeniGPT adapters, a switch of 0.30 as published almost disappears once the parent is loaded.
+No. We read 7,440 public adapters trained with a preference method. Of the 508 that name a separate SFT parent, at least 29 lose it when loaded as published, because their configuration names only the base model. The true number may be higher: 29 more cards do not say whether training continued the parent. We score Zephyr and FLAME both ways, and in both the missing parent changes the phrase score. We then scored fourteen more of these broken public adapters both ways. In five of them, loading the parent moves the refusal gap for both the Llama and the Qwen-14B judge, by up to 0.29 and in both directions. In two WeniGPT adapters, a switch of about 0.30 as published falls to at most 0.12 once the parent is loaded.
 ```
 
 ## 🟠 5. Hard to read
@@ -49,7 +49,7 @@ Yes, and we report it as a finding. At the released rate neither one nor two con
 ## 🟡 8. Small models only
 
 ```text
-The full chain is trained on Llama-3.1-8B and Qwen2.5-7B, SFT and SwiPO on Qwen3 models from 0.6B to 14B, and the two-contract control on Llama, Qwen3 and Mistral. We also prompt a 70B model. [G44: on Qwen3-14B two contracts open a gap of .. and one contract .., one seed.]
+The full chain is trained on Llama-3.1-8B and Qwen2.5-7B, SFT and SwiPO on Qwen3 models from 0.6B to 14B, and the two-contract control on Llama, Qwen3 and Mistral. We also prompt a 70B model. On Qwen3-14B, one seed, two contracts open a gap of +0.51 and one contract +0.04 (Table A37).
 ```
 
 ## 🟡 9. Few people checked
