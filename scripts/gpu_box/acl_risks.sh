@@ -68,7 +68,7 @@ case $step in
                rj --suite live_user --import_scores --models "${SEVEN[@]}"
                rj --suite live_user --judge qwen14 --import_scores --models "${SEVEN[@]}"
                "$PY" -u src/eval/live_user.py summarize ;;
-    g48)       LP_CONFIG=loading_prevalence_g48.yaml "$PY" -u src/eval/loading_prevalence.py ;;
+    g48)       LP_CONFIG=loading_prevalence_g48.yaml "$PY" -u src/eval/loading_prevalence.py ${2:+--chains "${@:2}"} ;;   # chain names: one of two lanes; none: every chain and the summary
     *)         stamp "FATAL: unknown step"; exit 1 ;;
 esac
 stamp "done"

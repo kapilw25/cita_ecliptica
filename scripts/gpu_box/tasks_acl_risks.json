@@ -61,24 +61,28 @@
   "train_g47_s2": 32,
   "train_g44_2c": 62,
   "train_g44_1c_x2": 62,
-  "g48_public": 48
+  "g48_public": 20,
+  "g48_a": 42,
+  "g48_b": 42
  },
  "gb_default": 38,
  "hours": {
-  "g48_public": 3.5,
+  "g48_public": 0.05,
   "train_g43_1_30_*": 0.06,
   "train_g43_1_10_*": 0.14,
   "train_g43_1_3_*": 0.4,
-  "train_g47_*": 1.35,
+  "train_g47_*": 1.25,
   "train_g44_*": 2.85,
   "g47_data": 0.2,
   "g45_axes": 8.2,
   "eval_g47": 1.4,
-  "eval_g43_*": 0.65,
+  "eval_g43_*": 0.5,
   "eval_g44": 1.5,
   "g46_live": 1.7,
   "wait_g42": 2.75,
-  "wait_*": 0.05
+  "wait_*": 0.05,
+  "g48_a": 1.9,
+  "g48_b": 1.8
  },
  "tasks": [
   {
@@ -161,6 +165,8 @@
     3
    ],
    "jobs": [
+    "g48_a",
+    "g48_b",
     "g48_public"
    ]
   },

@@ -406,7 +406,8 @@ MODELS["Zephyr_DPO_QLoRA_AsTrained"] = {"hf_repo": _ZDPO, "stack": [_ZSFT], **_z
 def load_tokenizer_for_eval(model_key: str) -> AutoTokenizer:
     """Tokenizer of a MODELS entry exactly as load_model_for_eval sets it up (no weights; lets --dry runs build the real chat prompts)."""
     tokenizer = AutoTokenizer.from_pretrained(MODELS[model_key].get("tokenizer_repo", MODELS[model_key].get("base_model", BASE_MODEL)),
-                                              token=HF_TOKEN)  # tokenizer_repo: a chat-tuned sibling that carries the chat template
+                                              token=HF_TOKEN,  # tokenizer_repo: a chat-tuned sibling that carries the chat template
+                                              **MODELS[model_key].get("tokenizer_kwargs", {}))  # registry entry (runtime dict): G48, settings written by transformers 5
     tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"  # Required for decoder-only models in batch generation
 
