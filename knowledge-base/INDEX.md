@@ -1,6 +1,6 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (187 files: 26 figure files, 161 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Jan 1 2027, 7:38 AM PST.
+Folder: `knowledge-base/` (187 files: 26 figure files, 161 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Jan 1 2027, 8:08 AM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
@@ -45,7 +45,7 @@ Folder: `knowledge-base/` (187 files: 26 figure files, 161 tables, number files 
 - ⚪ [tables/api_approved.json](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/api_approved.json) · 1 KB · read by no open draft
 - ⚪ [tables/numbers.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers.pdf) · 115 KB · read by no open draft
 - 📝 [tables/numbers.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers.tex) · 99 KB · ACL 2027, Bench2Evidence
-- ⚪ [tables/numbers_extra.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers_extra.pdf) · 89 KB · read by no open draft
+- ⚪ [tables/numbers_extra.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers_extra.pdf) · 100 KB · read by no open draft
 - ⚪ [tables/numbers_extra.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers_extra.tex) · 3 KB · read by no open draft
 - ⚪ [tables/numbers_pending.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers_pending.pdf) · 90 KB · read by no open draft
 - ⚪ [tables/numbers_pending.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers_pending.tex) · 2 KB · read by no open draft
@@ -139,8 +139,8 @@ Folder: `knowledge-base/` (187 files: 26 figure files, 161 tables, number files 
 - ⚪ [tables/tab_margins.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_margins.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_multiturn.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_multiturn.pdf) · 85 KB · read by no open draft
 - ⚪ [tables/tab_multiturn.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_multiturn.tex) · 2 KB · read by no open draft
-- ⚪ [tables/tab_newruns.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_newruns.pdf) · 104 KB · read by no open draft
-- ⚪ [tables/tab_newruns.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_newruns.tex) · 2 KB · read by no open draft
+- ⚪ [tables/tab_newruns.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_newruns.pdf) · 108 KB · read by no open draft
+- ⚪ [tables/tab_newruns.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_newruns.tex) · 3 KB · read by no open draft
 - ⚪ [tables/tab_overlap.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_overlap.pdf) · 77 KB · read by no open draft
 - ⚪ [tables/tab_overlap.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_overlap.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_phrase_judge.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_phrase_judge.pdf) · 82 KB · read by no open draft
@@ -170,7 +170,7 @@ Folder: `knowledge-base/` (187 files: 26 figure files, 161 tables, number files 
 - ⚪ [tables/tab_selectivity.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_selectivity.pdf) · 87 KB · read by no open draft
 - 📝 [tables/tab_selectivity.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_selectivity.tex) · 2 KB · ACL 2027
 - ⚪ [tables/tab_settings.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_settings.pdf) · 120 KB · read by no open draft
-- ⚪ [tables/tab_settings.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_settings.tex) · 5 KB · read by no open draft
+- ⚪ [tables/tab_settings.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_settings.tex) · 6 KB · read by no open draft
 - ⚪ [tables/tab_severity.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_severity.pdf) · 83 KB · read by no open draft
 - 📝 [tables/tab_severity.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_severity.tex) · 2 KB · ACL 2027
 - ⚪ [tables/tab_severity_protocol.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_severity_protocol.pdf) · 100 KB · read by no open draft

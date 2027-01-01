@@ -9,12 +9,12 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 🔁 same name, two values | 1 | 🔧 to fix |
 | 🔁 same name, same value | 0 | ✅ none |
 | 🔁 same bytes | 0 | ✅ none |
-| ⏳ source newer | 1 | 🔧 to fix |
+| ⏳ source newer | 2 | 🔧 to fix |
 | ⏳ picture stale | 10 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
 | ⚪ unused by open drafts | 70 | ⚪ shown |
 
-🧒 ELI5: 12 things to tidy; each row below says what and where.
+🧒 ELI5: 13 things to tidy; each row below says what and where.
 
 ## 🔁 same name, two values (1)
 
@@ -24,10 +24,11 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: one name, two different numbers: the paper shows whichever file loads last.
 
-## ⏳ source newer (1)
+## ⏳ source newer (2)
 
 | 📄 Table | 📦 Source | 🕒 Source changed |
 |---|---|---|
+| tab_examples.tex | outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/G47_SelectiveHard_LR30_Chain_seed2/permissive_responses.csv | Fri Jan 1 7:48 AM PST |
 | tab_ten_jb_robust.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14.json | Mon Dec 28 12:40 PM PST |
 
 🧒 ELI5: the data changed after this table was made, so the table may be old.
@@ -128,4 +129,4 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 ## 🧪 Ablations
 
-All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 102 ablations, 85 done, 36 in Bench2Evidence, 85 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).
+All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 102 ablations, 86 done, 36 in Bench2Evidence, 86 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).
