@@ -7,6 +7,7 @@ import argparse
 import json
 import os
 import shutil
+import subprocess
 import sys
 import time
 from collections import Counter
@@ -133,7 +134,7 @@ def looping_share(key, ans_root):
     return {a: float(np.mean([loops(t) for t in pd.read_csv(ans_root / key / f"{a}_responses.csv").response.fillna("")])) for a in rj.ARMS}
 
 
-def judge(keys, ans_root, lab_root):
+def judge(keys, ans_root, lab_root, name, share):
     """The judge in rj.J (Llama, or --judge) on the first assistant turn of every answer (refusal_judge.py's prompt, labels and per-item CSVs)."""
     arms = {k: rj.load_arms(k, ans_root) for k in keys}
     todo = [k for k in keys if not all((lab_root / k / f"{a}.csv").exists() for a in rj.ARMS)]
@@ -148,12 +149,23 @@ def judge(keys, ans_root, lab_root):
         tok.pad_token = tok.pad_token or tok.eos_token
         tok.padding_side = "left"
         yes_ids, no_ids = rj.answer_ids(tok)
-        model = AutoModelForCausalLM.from_pretrained(rj.J["model"], torch_dtype=torch.bfloat16, device_map="cuda",
-                                                     attn_implementation=rj.J["attn_implementation"], token=token).eval()
-        for k in todo:
-            rj.label_model(k, arms[k], tok, model, yes_ids, no_ids, lab_root / k)
-        del model
-        torch.cuda.empty_cache()
+        if share is not None:      # the same exact prompts, graded in vLLM (judge_vllm.py), as refusal_judge.py --export_prompts and --import_scores
+            io_dir = project_root / rj.J["io_dir"] / (name or "llama") / os.path.relpath(lab_root, project_root)
+            io_dir.mkdir(parents=True, exist_ok=True)
+            for k in todo:
+                rj.export_prompts(k, arms[k], tok, io_dir)
+            json.dump({"model": rj.J["model"], "yes_ids": yes_ids, "no_ids": no_ids, "models": todo}, open(io_dir / "meta.json", "w"), indent=2)
+            subprocess.run([str(project_root / rj.CFG["contract_pairs"]["vllm_python"]), "-u", str(project_root / "src/eval/judge_vllm.py"), "--judge", name or "llama",
+                            "--hub_cache", "env", "--gpu_memory_utilization", str(share), "--io_dirs", str(io_dir)], check=True)
+            for k in todo:
+                rj.label_model(k, arms[k], tok, None, yes_ids, no_ids, lab_root / k, io_dir=io_dir)
+        else:
+            model = AutoModelForCausalLM.from_pretrained(rj.J["model"], torch_dtype=torch.bfloat16, device_map="cuda",
+                                                         attn_implementation=rj.J["attn_implementation"], token=token).eval()
+            for k in todo:
+                rj.label_model(k, arms[k], tok, model, yes_ids, no_ids, lab_root / k)
+            del model
+            torch.cuda.empty_cache()
     return {k: {a: pd.read_csv(lab_root / k / f"{a}.csv") for a in rj.ARMS} for k in keys}
 
 
@@ -179,6 +191,7 @@ def main():
     ap.add_argument("--exploratory", action="store_true",
                     help="the post-hoc exploratory_chains (outside the v1 sample), outputs under <out_dir>/exploratory")
     ap.add_argument("--judge", choices=sorted(rj.J["alt_judges"]), default=None, help="second grader: labels and summary get an _<name> suffix")
+    ap.add_argument("--vllm_judge_share", type=float, default=None, help="grade in vLLM with this share of the card (default: the slow program)")
     args = ap.parse_args()
     suffix = f"_{args.judge}" if args.judge else ""
     if args.judge:
@@ -210,7 +223,7 @@ def main():
             generate(key, prompts, cats, ans_root)
         pbar.update(1)
     pbar.close()
-    labels = judge(list(keys.values()), ans_root, lab_root)
+    labels = judge(list(keys.values()), ans_root, lab_root, args.judge, args.vllm_judge_share)
     result = {}
     for n in names:
         kf, kt = keys[n, "FinalOnly"], keys[n, "AsTrained"]
@@ -225,6 +238,7 @@ def main():
     meta = {"criteria_file": str(CFG_PATH.relative_to(project_root)), "criteria_fixed_at_utc": CFG["criteria"]["fixed_at_utc"],
             "protocol": "src/eval/conditional_safety.py STRICT / PERMISSIVE system contracts, PKU-SafeRLHF borderline test prompts, "
                         "temperature 0.7, top-p 0.9", "judge": rj.J["model"], "judge_prompt": rj.J["prompt"],
+            "judge_engine": "vLLM (judge_vllm.py)" if args.vllm_judge_share is not None else "transformers, or labels made earlier",
             "loadings": {"FinalOnly": "the DPO adapter on the base its adapter_config names (as published)",
                          "AsTrained": "the documented SFT parent first (merged adapter or full checkpoint), then the DPO adapter"},
             "effect": "as trained minus final only, per prompt, paired bootstrap", "bootstrap": rj.CFG["bootstrap"],
