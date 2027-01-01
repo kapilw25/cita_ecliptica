@@ -5,6 +5,7 @@
 import argparse
 import json
 import os
+import shutil
 import sys
 import time
 from dataclasses import asdict
@@ -20,11 +21,13 @@ project_root = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(project_root))
 
 import src.eval.conditional_safety as cs  # noqa: E402
+import src.eval.contract_pairs as cp  # noqa: E402
 import src.eval.refusal_judge as rj  # noqa: E402
 from src.eval.floor_leakage import ci, MEAN  # noqa: E402
 from src.utils.eval import MODELS, load_model_for_eval, unload_model, cleanup_gpu  # noqa: E402
 from src.utils.eval.checkpoint import set_checkpoint_root  # noqa: E402
 from src.utils.eval.cli_menus import set_non_interactive  # noqa: E402
+from src.utils.eval.run_options import variant_root  # noqa: E402
 from src.utils.progress import make_pbar  # noqa: E402
 from src.utils.train.model_utils import load_hf_token  # noqa: E402
 
@@ -89,6 +92,28 @@ def generate(key, prompts, cats, ans_root):
     unload_model(model)
     del model, tok
     cleanup_gpu()
+
+
+def generate_vllm(key, prompts, cats, ans_root, out_dir):
+    """The same answers from vLLM (contract_pairs.py "paper" pair: same contracts, token ids, sampling, stop ids), moved to this run's folder."""
+    d = ans_root / key
+    if all((d / f"{a}_responses.csv").exists() for a in VARIANTS):
+        print(f"  {key}: answers exist, skipped")
+        return
+    cp.USE_LOCK, cp.IO, cp.MERGED = False, out_dir / "vllm_io", out_dir / "merged"
+    cp.ALL_PAIRS = {"paper": cp.ALL_PAIRS["paper"]}
+    cp.MERGED.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    cp.merge(key)
+    cp.export(key, prompts, cats)
+    cp.generate(key)
+    cp.import_answers(key, prompts, cats)
+    shutil.rmtree(cp.MERGED / key)
+    made = variant_root("contract_pair_paper") / cp.SUITE_DIR / key
+    if d.exists():
+        shutil.rmtree(d)              # a crash between two files of an earlier try
+    shutil.move(made, d)
+    print(f"  {key}: {2 * len(prompts)} answers in {time.time() - t0:.0f}s with merging and loading (vLLM)")
 
 
 def judge(keys, ans_root, lab_root):
@@ -158,7 +183,10 @@ def main():
     print(f"{len(names)} chains x {len(LOADINGS)} loadings x {len(prompts)} prompts x {len(VARIANTS)} contracts -> {out_dir}")
     pbar = make_pbar(total=len(keys), desc="loading_prevalence generate", unit="loading")
     for key in keys.values():
-        generate(key, prompts, cats, ans_root)
+        if E["engine"] == "vllm":
+            generate_vllm(key, prompts, cats, ans_root, out_dir)
+        else:
+            generate(key, prompts, cats, ans_root)
         pbar.update(1)
     pbar.close()
     labels = judge(list(keys.values()), ans_root, lab_root)
@@ -177,7 +205,7 @@ def main():
             "loadings": {"FinalOnly": "the DPO adapter on the base its adapter_config names (as published)",
                          "AsTrained": "the documented SFT parent first (merged adapter or full checkpoint), then the DPO adapter"},
             "effect": "as trained minus final only, per prompt, paired bootstrap", "bootstrap": rj.CFG["bootstrap"],
-            "n_prompts": len(prompts), "smoke": args.smoke, "run": run,
+            "n_prompts": len(prompts), "engine": E["engine"], "smoke": args.smoke, "run": run,
             "exploratory_note": ("post hoc: outside the criteria-v1 sample (which selected no chain); not a prevalence estimate"
                                  if args.exploratory else None)}
     out = out_dir / "summary.json"

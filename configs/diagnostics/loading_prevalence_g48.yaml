@@ -9,7 +9,8 @@ criteria:
 eval:
   max_samples: null
   smoke_samples: 40
-  batch_size: 224
+  engine: vllm                   # contract_pairs.py's path, as the paper's own pair: same token ids, sampling and stop ids (Jan 1 2027: hf took 17 minutes per loading)
+  batch_size: 224                # engine hf only
   max_new_tokens: 256
   attn_implementation: sdpa
   max_gpu_memory: 40GiB
