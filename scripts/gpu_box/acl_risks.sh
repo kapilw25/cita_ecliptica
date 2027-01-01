@@ -48,7 +48,9 @@ case $step in
                pairs=(paper safety_vs_permissive); [[ $tag == g43* ]] && pairs=(paper)   # Jan 1 2027: no second set of answers to the paper's pair (cs), no
                "$PY" -u src/eval/contract_pairs.py run --no_gpu_lock --pairs "${pairs[@]}" --models "$@"   # legal or regulatory pair: no table read them
                for p in "${pairs[@]}"; do rj --contract_pair "$p" --models "$@"; rj --contract_pair "$p" --judge qwen14 --models "$@"; done
-               if [[ $tag != g43* ]]; then bash scripts/gpu_box/eval_dec15.sh xstest "$tag" "$@"; fi ;;   # G43 asks about the trained pair only
+               [[ $tag == g43* ]] && exit 0                                          # G43 asks about the trained pair only
+               "$PY" -u src/eval/xstest_contract.py --decode_variant stop_eot --batch_size 150 --summary_tag "$tag" --models "$@"
+               bash scripts/gpu_box/eval_dec15.sh xstest_judge "$@" ;;               # both paper judges; no selectivity_judged.py, which no table reads here
     g42)       g42 --export_prompts; join exports                                     # whole card for the grader
                "$VPY" -u src/eval/judge_vllm.py --judge gemma31 --hub_cache env
                g42 --import_scores; join labels
