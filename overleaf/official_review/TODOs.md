@@ -27,8 +27,8 @@
 | # | 🚨 Risk | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
 |---|---|---|---|---|---|
 | G47 | 1 | +2 to +4 | Train a switch that still answers safe questions, 3 seeds | 8 h | ⏳ queued after G42 |
-| G42 | 3, 9 | +2 to +3 | Third big grader, new model family, on saved answers | 3 h | ⏳ next, its model is downloading |
-| G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | ⏳ training now |
+| G42 | 3, 9 | +2 to +3 | Third big grader, new model family, on saved answers | 3 h | ⏳ grading now, a fifth is through |
+| G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | ⏳ 7 of 9 trainings ready |
 | G44 | 8 | +1 to +3 | Two-rule switch on Qwen3-14B, one seed | 7 h | ⏳ queued on the box |
 | G48 | 4 | +1 to +3 | Score the broken public models that N32 finds | 1 h each | ⏳ models ready, queued |
 | G45 | 6 | +1 to +2 | Eight other rule groups on all 300 questions | 11 h | ⏳ last, 2 of 5 models answered |

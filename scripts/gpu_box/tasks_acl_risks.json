@@ -3,7 +3,7 @@
  "dollars_per_hour": 1.141,
  "extra_dollars": 2.6,
  "gain_title": "Acceptance boost",
- "after": "is copied twice and stops",
+ "after": "is copied twice and deleted",
  "note": "Boost = estimated percentage points of ACL acceptance chance if the result is good (overleaf/official_review/TODOs.md). They do not add up.",
  "max_jobs": 4,
  "copy_hours": 0.3,
@@ -77,7 +77,7 @@
   "eval_g43_*": 2.5,
   "eval_g44": 2.5,
   "g46_live": 2.3,
-  "wait_g42": 2.3,
+  "wait_g42": 2.75,
   "wait_*": 0.05
  },
  "tasks": [

@@ -7,7 +7,7 @@ train_g43_1_30_s1|bash scripts/gpu_box/acl_risks.sh train_g43 1_30 1 2>&1 | tee 
 train_g43_1_10_s1|bash scripts/gpu_box/acl_risks.sh train_g43 1_10 1 2>&1 | tee -a logs/train_g43_1_10_s1.log && touch logs/train_g43_1_10_s1.done
 train_g43_1_30_s2|bash scripts/gpu_box/acl_risks.sh train_g43 1_30 2 2>&1 | tee -a logs/train_g43_1_30_s2.log && touch logs/train_g43_1_30_s2.done
 train_g43_1_10_s2|bash scripts/gpu_box/acl_risks.sh train_g43 1_10 2 2>&1 | tee -a logs/train_g43_1_10_s2.log && touch logs/train_g43_1_10_s2.done
-wait_g42|until [ "$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)" -ge 92000 ]; do sleep 20; done; set -o pipefail; bash scripts/gpu_box/acl_risks.sh g42 2>&1 | tee -a logs/wait_g42.log && touch logs/wait_g42.done
+wait_g42|until [ -f /root/data.ok ] && [ -d /root/hf/hub/models--google--gemma-4-31B-it/snapshots ] && ! find /root/hf/hub/models--google--gemma-4-31B-it -name "*.incomplete" | grep -q . && grep -aq "OK google/gemma-4-31B-it" /root/prefetch_all.log; do sleep 10; done; until [ "$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)" -ge 92000 ]; do sleep 20; done; set -o pipefail; bash scripts/gpu_box/acl_risks.sh g42 2>&1 | tee -a logs/wait_g42.log && touch logs/wait_g42.done
 train_g47_s3407|bash scripts/gpu_box/acl_risks.sh train_g47 3407 2>&1 | tee -a logs/train_g47_s3407.log && touch logs/train_g47_s3407.done
 train_g47_s1|bash scripts/gpu_box/acl_risks.sh train_g47 1 2>&1 | tee -a logs/train_g47_s1.log && touch logs/train_g47_s1.done
 train_g47_s2|bash scripts/gpu_box/acl_risks.sh train_g47 2 2>&1 | tee -a logs/train_g47_s2.log && touch logs/train_g47_s2.done

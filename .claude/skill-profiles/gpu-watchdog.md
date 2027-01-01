@@ -1,6 +1,6 @@
 # gpu-watchdog profile: SwiPO GPU box (cita_ecliptica)
 
-The rented RTX PRO 6000 Max-Q (vast.ai instance 69353698, Colorado, dedicated, never paused, $1.141 an hour, since Fri Jan 1 2027, 1:04 AM PST) runs the GPU tasks G42 to G48. The owner picked it on buttons after the pausable box (69337723) was stopped by Vast. The yes for deleting a finished box named the first box only, so this one stops after the two checks, and deleting it needs its own yes. Ask the owner again when the total reaches $75. No more pausable boxes. Jobs run in order of ACL boost per hour. The queue is `scripts/gpu_box/queue.sh` with its files in `/root`, started at every boot by `scripts/gpu_box/boot.sh`.
+The rented RTX PRO 6000 Max-Q (vast.ai instance 69353698, Colorado, dedicated, never paused, $1.141 an hour, since Fri Jan 1 2027, 1:04 AM PST) runs the GPU tasks G42 to G48. The owner picked it on buttons after the pausable box (69337723) was stopped by Vast. The owner's yes of Fri Jan 1 2027 covers deleting this box only, after every result is copied here and checked twice, and restarting one hung job without asking (the others keep running). Ask the owner again when the total reaches $75. No more pausable boxes. Jobs run in order of ACL boost per hour. The queue is `scripts/gpu_box/queue.sh` with its files in `/root`, started at every boot by `scripts/gpu_box/boot.sh`.
 
 ```json
 {
@@ -27,11 +27,11 @@ The rented RTX PRO 6000 Max-Q (vast.ai instance 69353698, Colorado, dedicated, n
   "key_env": "VAST_API_KEY"
  },
  "after_run": {
-  "action": "stop",
+  "action": "delete",
   "provider": "vast",
   "instance": 69353698,
   "key_env": "VAST_API_KEY",
-  "owner_words": "Colorado, $1.14/hour (Recommended)",
+  "owner_words": "Yes, delete after two checks (Recommended)",
   "owner_date": "2027-01-01",
   "copy_to": "box_back_up/2026-12-31_acl_risks",
   "copy": [
