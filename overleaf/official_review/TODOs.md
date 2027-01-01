@@ -19,18 +19,19 @@
 ## 🖥️ GPU tasks
 
 - 💬 **Reply to reviewers:** Sun Feb 14 to Thu Feb 18 2027 ([ARR dates](https://aclrollingreview.org/dates)).
-- ⏰ **Results needed by** Sat Feb 13.
-- 🖥️ **Box rented** Thu Dec 31: $0.75 an hour, about 40 hours.
+- ⏰ **Goal:** into the paper by Tue Jan 5, 3:59 AM PST, else the reply.
+- 🖥️ **Dedicated box** since Fri Jan 1: $1.14 an hour, about $41 in total.
+- 🥇 **Order:** most acceptance boost per GPU hour first.
 - 🔴 **Gaps to fill:** [red draft](../v7_ACL_2027/draft/acl_red.pdf).
 
 | # | 🚨 Risk | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
 |---|---|---|---|---|---|
-| G47 | 1 | +2 to +4 | Train a switch that still answers safe questions, 3 seeds | 8 h | ⏳ training, seed 1 of 3 |
-| G42 | 3, 9 | +2 to +3 | Third big grader, new model family, on saved answers | 3 h | ⏳ queued on the box |
-| G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | ⏳ 3 of 9 models trained |
+| G47 | 1 | +2 to +4 | Train a switch that still answers safe questions, 3 seeds | 8 h | ⏳ queued after G42 |
+| G42 | 3, 9 | +2 to +3 | Third big grader, new model family, on saved answers | 3 h | ⏳ next, its model is downloading |
+| G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | ⏳ training now |
 | G44 | 8 | +1 to +3 | Two-rule switch on Qwen3-14B, one seed | 7 h | ⏳ queued on the box |
 | G48 | 4 | +1 to +3 | Score the broken public models that N32 finds | 1 h each | ⏳ models ready, queued |
-| G45 | 6 | +1 to +2 | Eight other rule groups on all 300 questions | 11 h | ⏳ running now |
+| G45 | 6 | +1 to +2 | Eight other rule groups on all 300 questions | 11 h | ⏳ last, 2 of 5 models answered |
 | G46 | 10 | +1 to +2 | A model plays the user for ten live turns | 6 h | ⏳ queued on the box |
 
 ## ✍️ CPU tasks

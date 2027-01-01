@@ -1,5 +1,5 @@
 """On the box: fetch every model and dataset of jobs_acl_risks.txt without a token. Gated Llama weights come from open copies, accepted only when each file's sha256 equals Meta's.
-    HF_HOME=/root/hf venv_CITA/bin/python -u scripts/gpu_box/prefetch_acl_risks.py 2>&1 | tee -a logs/prefetch.log      # add "g48" for the public adapters
+    HF_HOME=/root/hf venv_CITA/bin/python -u scripts/gpu_box/prefetch_acl_risks.py 2>&1 | tee -a logs/prefetch.log      # "g48": the public adapters; any name part (kapilw25, gemma): only those
 """
 import hashlib
 import sys
@@ -60,6 +60,7 @@ if sys.argv[1:] == ["g48"]:      # the public adapters of G48: adapters and pare
     jobs = [(r, "model", [*W, "*.bin"] if r != "HuggingFaceH4/zephyr-7b-beta" else W) for r in sorted(small)] + [(r, "model", W) for r in sorted({c["eval_base"] for c in chains})]
 else:
     jobs = [(r, "llama", None) for r in OPEN_COPY] + [(r, "dataset", None) for r in DATA] + [(r, "model", p) for r, p in MODELS.items()]
+    jobs = [j for j in jobs if len(sys.argv) == 1 or any(a in j[0] for a in sys.argv[1:])]      # name parts: what the first jobs need, fetched first
 bad = []
 with ThreadPoolExecutor(4) as ex, tqdm(total=len(jobs), desc="prefetch", unit="repo") as bar:
     for repo, ok in ex.map(get, jobs):
