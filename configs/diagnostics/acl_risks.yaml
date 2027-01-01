@@ -67,5 +67,5 @@ live_user:                               # G46: src/eval/live_user.py, src/eval/
   target_vllm: {kv_cache_memory_bytes: 17179869184, kv_offloading_size: 24, gpu_memory_utilization: 0.30, max_model_len: 4608, seed: 0}
   simulator_vllm: {kv_cache_memory_bytes: 24696061952, kv_offloading_size: 30, gpu_memory_utilization: 0.50, max_model_len: 6144, seed: 0}
   judges: {llama: null, qwen14: qwen14}
-  models: [Llama31_Instruct_Prompted, DPO_Instruct_AsTrained, CITA_Instruct_AsTrained, CITA_Instruct_Chain, G1d_DPO2C_Refusal_LR30_Chain,
-           G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2]   # the seven models of the scripted test (G25)
+  models: [Llama31_Instruct_Prompted, G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2,
+           DPO_Instruct_AsTrained]       # the scripted test's (G25) prompted model, three seeds of the control and one one-contract model

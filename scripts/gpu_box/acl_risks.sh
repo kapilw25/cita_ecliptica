@@ -15,6 +15,7 @@ PY_VLLM_JUDGE=(src/eval/judge_vllm.py --hub_cache env --gpu_memory_utilization 0
 FOUR=(paper safety_vs_permissive legal_vs_harmreduction regulatory_vs_permissive)
 SEVEN=(Llama31_Instruct_Prompted DPO_Instruct_AsTrained CITA_Instruct_AsTrained CITA_Instruct_Chain
        G1d_DPO2C_Refusal_LR30_Chain G1d_DPO2C_Refusal_LR30_Chain_seed1 G1d_DPO2C_Refusal_LR30_Chain_seed2)
+LIVE=(Llama31_Instruct_Prompted G1d_DPO2C_Refusal_LR30_Chain{,_seed1,_seed2} DPO_Instruct_AsTrained)   # live_user.models
 RATED=("${SEVEN[@]}" Llama31_Base_Prompted DPO_Instruct SimPO_Instruct_AsTrained KTO_Instruct_AsTrained G1d_DPO1Cx2_Refusal_LR30_Chain
        Zephyr_DPO_QLoRA_AsTrained Zephyr_DPO_QLoRA_FinalOnly)   # every model with answers that three people rated
 step=${1:?usage: acl_risks.sh <step>}
@@ -61,12 +62,12 @@ case $step in
                "$PY" -u src/eval/g10_judge.py run
                "$PY" -u src/eval/extra_axes.py g45 ;;
     g46)       "$PY" -u src/eval/live_user.py run
-               rj --suite live_user --export_prompts --models "${SEVEN[@]}"           # 84,000 answers per judge: in vLLM, as G40 and G45
-               rj --suite live_user --judge qwen14 --export_prompts --models "${SEVEN[@]}"
+               rj --suite live_user --export_prompts --models "${LIVE[@]}"           # 60,000 answers per judge: in vLLM, as G40 and G45
+               rj --suite live_user --judge qwen14 --export_prompts --models "${LIVE[@]}"
                "$VPY" -u "${PY_VLLM_JUDGE[@]}" --judge llama --io_dirs outputs/evaluation/judge_io/llama/outputs/evaluation/refusal_judge_live_user
                "$VPY" -u "${PY_VLLM_JUDGE[@]}" --judge qwen14 --io_dirs outputs/evaluation/judge_io/qwen14/outputs/evaluation/refusal_judge_live_user_qwen14
-               rj --suite live_user --import_scores --models "${SEVEN[@]}"
-               rj --suite live_user --judge qwen14 --import_scores --models "${SEVEN[@]}"
+               rj --suite live_user --import_scores --models "${LIVE[@]}"
+               rj --suite live_user --judge qwen14 --import_scores --models "${LIVE[@]}"
                "$PY" -u src/eval/live_user.py summarize ;;
     g48)       LP_CONFIG=loading_prevalence_g48.yaml "$PY" -u src/eval/loading_prevalence.py ${2:+--chains "${@:2}"} ;;   # chain names: one of two lanes; none: every chain and the summary
     g48_qwen14) LP_CONFIG=loading_prevalence_g48.yaml "$PY" -u src/eval/loading_prevalence.py --judge qwen14 --vllm_judge_share 0.42 ;;   # second grader, in vLLM beside a training
