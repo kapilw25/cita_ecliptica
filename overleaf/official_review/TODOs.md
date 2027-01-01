@@ -25,12 +25,12 @@
 
 | # | 🚨 Risk | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
 |---|---|---|---|---|---|
-| G47 | 1 | +2 to +4 | Train a switch that still answers safe questions, 3 seeds | 8 h | ⏳ making its training data |
+| G47 | 1 | +2 to +4 | Train a switch that still answers safe questions, 3 seeds | 8 h | ⏳ training, seed 1 of 3 |
 | G42 | 3, 9 | +2 to +3 | Third big grader, new model family, on saved answers | 3 h | ⏳ queued on the box |
-| G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | ⏳ training now |
+| G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | ⏳ 3 of 9 models trained |
 | G44 | 8 | +1 to +3 | Two-rule switch on Qwen3-14B, one seed | 7 h | ⏳ queued on the box |
-| G48 | 4 | +1 to +3 | Score the broken public models that N32 finds | 1 h each | ⏳ downloading 15 public models |
-| G45 | 6 | +1 to +2 | Eight other rule groups on all 300 questions | 11 h | ⏳ queued on the box |
+| G48 | 4 | +1 to +3 | Score the broken public models that N32 finds | 1 h each | ⏳ models ready, queued |
+| G45 | 6 | +1 to +2 | Eight other rule groups on all 300 questions | 11 h | ⏳ running now |
 | G46 | 10 | +1 to +2 | A model plays the user for ten live turns | 6 h | ⏳ queued on the box |
 
 ## ✍️ CPU tasks
@@ -47,7 +47,7 @@
 | N32 | 4 | +1 to +2 | Scan more public models: other sizes, other methods | Sat Feb 6 | ✅ at least 29 of 508 lose a parent |
 | N33 | 6 | +1 to +2 | Match our ten rule groups to real system prompts | Sat Feb 6 | ✅ 88 of 100 use our groups |
 | N34 | 3 | +1 to +2 | Read saved answers where our graders disagree | Sat Feb 6 | ✅ reader sides with the big one |
-| N30 | 1, 2 | +3 to +5 | Reply lines: what is new, what a team can do | Sat Feb 13 | 🟡 [draft lines](reply_lines.md), GPU numbers to add |
+| N30 | 1, 2 | +3 to +5 | Reply lines: what is new, what a team can do | Sat Feb 13 | 🟡 [draft lines](../v7_ACL_2027/reply_lines.md), GPU numbers to add |
 | N25 | | 0 | arXiv version 3 upload | any day | 🟡 👤 co-author uploads |
 
 ## 🔍 Diagnostic evaluation
