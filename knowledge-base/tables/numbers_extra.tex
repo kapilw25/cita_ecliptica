@@ -6,7 +6,7 @@
 \newif\ifgLive \ifgpudraft\gLivetrue\fi
 \newif\ifgBig \ifgpudraft\gBigtrue\fi
 \newif\ifgAxes \ifgpudraft\gAxestrue\fi
-\newif\ifgPub \ifgpudraft\gPubtrue\fi
+\newif\ifgPub \gPubtrue
 \newcommand{\rAny}{88\%}  % N33, public system prompts that set at least one of the ten axes
 \newcommand{\rThree}{52\%}  % N33, at least three axes
 \newcommand{\rStyle}{58\%}  % N33, delivery style, the most common axis
@@ -32,5 +32,6 @@
 \newcommand{\gSafeNewRef}{0.69}  % G47, the same share, highest seed
 \newcommand{\gSafeSel}{$-$0.26 to $-$0.01}  % G47, XSTest selectivity, Llama judge
 \newcommand{\gSafeWins}{none}  % G47, seeds of three that are selective under both judges
-\newcommand{\gPubN}{\textcolor{red}{TODO}}  % G48, public chains scored both ways
-\newcommand{\gPubMax}{\textcolor{red}{TODO}}  % G48, largest change when the missing parent is loaded
+\newcommand{\gPubN}{fourteen}  % G48, public chains scored both ways
+\newcommand{\gPubMoved}{seven}  % G48, chains whose judged gap moves, interval without zero
+\newcommand{\gPubMax}{0.29}  % G48, largest change of either sign when the missing parent is loaded

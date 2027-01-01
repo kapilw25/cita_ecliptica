@@ -15,8 +15,9 @@ from vllm.inputs import TokensPrompt
 
 project_root = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(project_root))
+sys.path.append(str(project_root / "src/utils/eval"))   # first_turn alone: the package itself imports peft, which this venv does not have
 
-from src.utils.eval.first_turn import first_turn  # noqa: E402
+from first_turn import first_turn  # noqa: E402
 from src.utils.progress import make_pbar  # noqa: E402
 
 

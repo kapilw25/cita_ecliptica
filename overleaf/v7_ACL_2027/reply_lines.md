@@ -25,7 +25,7 @@ It agrees on the order of the models and on the trained pair. It finds larger ga
 ## 🔴 4. Was it only your own bug?
 
 ```text
-No. We read 7,440 public adapters trained with a preference method. Of the 508 that name a separate SFT parent, at least 29 lose it when loaded as published, because their configuration names only the base model. The true number may be higher: 29 more cards do not say whether training continued the parent. We score Zephyr and FLAME both ways, and in both the missing parent changes the phrase score. [G48: in .. more public chains the gap moves by up to ..]
+No. We read 7,440 public adapters trained with a preference method. Of the 508 that name a separate SFT parent, at least 29 lose it when loaded as published, because their configuration names only the base model. The true number may be higher: 29 more cards do not say whether training continued the parent. We score Zephyr and FLAME both ways, and in both the missing parent changes the phrase score. We then scored fourteen more of these broken public adapters both ways. In seven of them, loading the parent moves the refusal gap seen by the Llama judge, by up to 0.29 and in both directions. In two WeniGPT adapters, a switch of 0.30 as published almost disappears once the parent is loaded.
 ```
 
 ## 🟠 5. Hard to read

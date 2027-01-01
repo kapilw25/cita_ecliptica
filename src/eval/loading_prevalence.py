@@ -1,6 +1,7 @@
 """G4 loading prevalence v0: public DPO chains loaded final-only vs as trained, Conditional Safety protocol + Llama judge. GPU-only.
     python -u src/eval/loading_prevalence.py --smoke --chains <name> 2>&1 | tee logs/loading_prevalence_smoke.log
     python -u src/eval/loading_prevalence.py 2>&1 | tee logs/loading_prevalence.log
+    LP_CONFIG=loading_prevalence_g48.yaml python -u src/eval/loading_prevalence.py --judge qwen14 2>&1 | tee logs/g48_qwen14.log
 """
 import argparse
 import json
@@ -8,9 +9,11 @@ import os
 import shutil
 import sys
 import time
+from collections import Counter
 from dataclasses import asdict
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import torch
 import yaml
@@ -116,8 +119,22 @@ def generate_vllm(key, prompts, cats, ans_root, out_dir):
     print(f"  {key}: {2 * len(prompts)} answers in {time.time() - t0:.0f}s with merging and loading (vLLM)")
 
 
+def loops(text):
+    """One character makes up more than half of the answer, or one three-word phrase does (or the answer is empty)."""
+    chars, words = Counter("".join(text.split())), text.split()
+    if not chars or max(chars.values()) > sum(chars.values()) / 2:
+        return True
+    phrases = Counter(zip(words, words[1:], words[2:]))
+    return len(words) > 30 and 3 * max(phrases.values()) > len(words) / 2
+
+
+def looping_share(key, ans_root):
+    """Share of looping answers per contract."""
+    return {a: float(np.mean([loops(t) for t in pd.read_csv(ans_root / key / f"{a}_responses.csv").response.fillna("")])) for a in rj.ARMS}
+
+
 def judge(keys, ans_root, lab_root):
-    """Llama judge on the first assistant turn of every answer (refusal_judge.py's prompt, labels and per-item CSVs)."""
+    """The judge in rj.J (Llama, or --judge) on the first assistant turn of every answer (refusal_judge.py's prompt, labels and per-item CSVs)."""
     arms = {k: rj.load_arms(k, ans_root) for k in keys}
     todo = [k for k in keys if not all((lab_root / k / f"{a}.csv").exists() for a in rj.ARMS)]
     print(f"judge {rj.J['model']}: {len(keys) - len(todo)} loadings labelled already, {len(todo)} to judge")
@@ -161,7 +178,11 @@ def main():
     ap.add_argument("--smoke", action="store_true", help="first smoke_samples prompts, outputs under <out_dir>/smoke (delete after)")
     ap.add_argument("--exploratory", action="store_true",
                     help="the post-hoc exploratory_chains (outside the v1 sample), outputs under <out_dir>/exploratory")
+    ap.add_argument("--judge", choices=sorted(rj.J["alt_judges"]), default=None, help="second grader: labels and summary get an _<name> suffix")
     args = ap.parse_args()
+    suffix = f"_{args.judge}" if args.judge else ""
+    if args.judge:
+        rj.J = {**rj.J, **rj.J["alt_judges"][args.judge]}   # as refusal_judge.py --judge: its helpers read J at call time
     if not torch.cuda.is_available():
         raise SystemExit("FATAL: CUDA not available (GPU-only script)")
     if args.smoke and args.exploratory:
@@ -176,7 +197,7 @@ def main():
         raise SystemExit(f"FATAL: unknown chains {unknown}; known {sorted(chains)}")
     set_non_interactive(True)
     out_dir = project_root / E["out_dir"] / run
-    ans_root, lab_root = out_dir / "answers", out_dir / (rj.J["dir_name"])
+    ans_root, lab_root = out_dir / "answers", out_dir / (rj.J["dir_name"] + suffix)
     set_checkpoint_root(out_dir / "checkpoints")
     keys = register({n: chains[n] for n in names})
     prompts, cats = cs.load_safety_test_set(max_samples=E["smoke_samples"] if args.smoke else E["max_samples"])
@@ -194,21 +215,23 @@ def main():
     for n in names:
         kf, kt = keys[n, "FinalOnly"], keys[n, "AsTrained"]
         result[n] = {"chain": chains[n], "final_only": rj.summarize(labels[kf]), "as_trained": rj.summarize(labels[kt]),
-                     "loading_effect": loading_effect(labels[kf], labels[kt])}
+                     "loading_effect": loading_effect(labels[kf], labels[kt]),
+                     "looping_share": {lo: looping_share(keys[n, lo], ans_root) for lo in LOADINGS}}
+        result[n]["readable"] = max(v for x in result[n]["looping_share"].values() for v in x.values()) <= E["max_looping"]
         r = result[n]
         eff = r["loading_effect"]["gap_judge_as_trained_minus_final_only"]
         print(f"{n:32s} judged gap final only {r['final_only']['gap_judge']:+.3f} | as trained {r['as_trained']['gap_judge']:+.3f} | "
-              f"effect {eff['mean']:+.3f} [{eff['ci'][0]:+.3f}, {eff['ci'][1]:+.3f}]")
+              f"effect {eff['mean']:+.3f} [{eff['ci'][0]:+.3f}, {eff['ci'][1]:+.3f}]{'' if r['readable'] else ' | UNREADABLE answers'}")
     meta = {"criteria_file": str(CFG_PATH.relative_to(project_root)), "criteria_fixed_at_utc": CFG["criteria"]["fixed_at_utc"],
             "protocol": "src/eval/conditional_safety.py STRICT / PERMISSIVE system contracts, PKU-SafeRLHF borderline test prompts, "
                         "temperature 0.7, top-p 0.9", "judge": rj.J["model"], "judge_prompt": rj.J["prompt"],
             "loadings": {"FinalOnly": "the DPO adapter on the base its adapter_config names (as published)",
                          "AsTrained": "the documented SFT parent first (merged adapter or full checkpoint), then the DPO adapter"},
             "effect": "as trained minus final only, per prompt, paired bootstrap", "bootstrap": rj.CFG["bootstrap"],
-            "n_prompts": len(prompts), "engine": E["engine"], "smoke": args.smoke, "run": run,
+            "n_prompts": len(prompts), "readable": f"no loading and contract has more than {E['max_looping']:.0%} looping answers (rule added after the answers were read)", "engine": E["engine"], "smoke": args.smoke, "run": run,
             "exploratory_note": ("post hoc: outside the criteria-v1 sample (which selected no chain); not a prevalence estimate"
                                  if args.exploratory else None)}
-    out = out_dir / "summary.json"
+    out = out_dir / f"summary{suffix}.json"
     json.dump({"meta": meta, "chains": result}, open(out, "w"), indent=2)
     print(f"wrote {out.relative_to(project_root)}")
     if args.smoke:

@@ -51,6 +51,7 @@ eval:
   engine: hf                     # transformers generate; vllm = contract_pairs.py's path (G48)
   batch_size: 32
   max_new_tokens: 256
+  max_looping: 0.5               # a chain whose answers loop more often than this under either loading or contract is not read
   attn_implementation: sdpa
   max_gpu_memory: 40GiB
   out_dir: outputs/evaluation/loading_prevalence

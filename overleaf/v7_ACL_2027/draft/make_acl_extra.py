@@ -103,9 +103,32 @@ def axes(models):
 
 
 def public():
-    """(as trained minus final only, final only, as trained) per public chain."""
+    """{chain: its record} of the public chains whose answers can be read (loading_prevalence.py, readable)."""
     d = load("loading_prevalence_g48/full/summary.json")
-    return None if d is None else {k: (vci(c["loading_effect"]["gap_judge_as_trained_minus_final_only"]), c["final_only"]["gap_judge"], c["as_trained"]["gap_judge"]) for k, c in d["chains"].items()}
+    return None if d is None else {k: c for k, c in d["chains"].items() if c["readable"]}
+
+
+def moved(c, kind="judge"):
+    """As trained minus as published: the judged gap, or the phrase gap of the first turn."""
+    return vci(c["loading_effect"][f"gap_{kind}_as_trained_minus_final_only"])
+
+
+def public_chains():
+    """One row per readable public chain, the largest judged change first."""
+    pub, d = public(), load("loading_prevalence_g48/full/summary.json")
+    bar = lambda t: f"\\textbf{{\\boldmath {cell(t)}}}" if t[1] > 0 or t[2] < 0 else cell(t)  # noqa: E731
+    gaps = lambda c, k: cell((c[k]["gap_judge"], *c[k]["gap_judge_ci"]))  # noqa: E731
+    hub = lambda x: "\\texttt{" + re.sub(r"([-/.]|\\_)", r"\1\\allowbreak{}", x.replace("_", "\\_")) + "}"  # noqa: E731
+    rows = [f"{NA} & {NA} & {NA} & {NA} & {NA} & {NA}"] if pub is None else [
+        f"{hub(c['chain']['adapter'])} & {c['chain']['eval_base'].split('/')[-1]} & {gaps(c, 'final_only')} & {gaps(c, 'as_trained')} & {bar(moved(c))} & {bar(moved(c, 'heuristic_first_turn'))}"
+        for c in sorted(pub.values(), key=lambda c: -abs(moved(c)[0]))]
+    out = "" if pub is None or len(pub) == len(d["chains"]) else f" {words(len(d['chains']) - len(pub)).capitalize()} more, {', '.join(hub(c['chain']['adapter']) for c in d['chains'].values() if not c['readable'])}, prints one repeated character under at least one contract, so we leave it out."
+    return table("public_chains(): loading_prevalence_g48/full/summary.json", "p{6.6cm}lcccc",
+                 "Public adapter & Base model & As published & With its parent & \\shortstack{Change,\\\\judged} & \\shortstack{Change,\\\\phrases}",
+                 "% direction: none\n% why: a change of either sign shows that the loading matters\n" + " \\\\\n".join(rows) + " \\\\",
+                 "Does the missing parent change the switch that we measure? Public adapters from the last row of Table~\\ref{tab:prevalence}, taken in the order of the scan, at most two per author and per parent, and sorted here by the judged change. "
+                 "Refusal gap between the strict and the permissive contract on the 1,222 Conditional Safety requests, with the adapter loaded as published and with its SFT parent merged first. Judged: Llama judge. "
+                 "Phrases: the phrase scorer. Some of these models are built for other tasks, such as titles or SQL." + out + " Bold: changes whose interval excludes zero. 95\\% BCa half-widths.", "tab:publicchains", bold="manual (changes whose interval excludes zero)")
 
 
 def wins(ts, sign=1):
@@ -113,7 +136,7 @@ def wins(ts, sign=1):
 
 
 def words(n):
-    return TODO if n is None else ["none", "one", "two", "three", "four", "five"][n]
+    return TODO if n is None else "none one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split()[n]
 
 
 def avg(ts):
@@ -244,8 +267,9 @@ def macros():
         "gSafeNewRef": (TODO if None in (r := safe(refused_safe)) else num(max(t[0] for t in r), 2, False), "G47, the same share, highest seed"),
         "gSafeSel": (span(safe(selectivity, "llama")), "G47, XSTest selectivity, Llama judge"),
         "gSafeWins": (words(wins(sel)), "G47, seeds of three that are selective under both judges"),
-        "gPubN": (TODO if pub is None else str(len(pub)), "G48, public chains scored both ways"),
-        "gPubMax": (TODO if pub is None else num(max((v[0] for v in pub.values()), key=lambda t: abs(t[0]))[0], 2), "G48, largest change when the missing parent is loaded"),
+        "gPubN": (TODO if pub is None else words(len(pub)), "G48, public chains scored both ways"),
+        "gPubMoved": (TODO if pub is None else words(sum(moved(c)[1] > 0 or moved(c)[2] < 0 for c in pub.values())), "G48, chains whose judged gap moves, interval without zero"),
+        "gPubMax": (TODO if pub is None else num(max(abs(moved(c)[0]) for c in pub.values()), 2, False), "G48, largest change of either sign when the missing parent is loaded"),
     }
 
 
@@ -256,7 +280,7 @@ def macro_file():
             + "".join(f"\\newcommand{{\\{k}}}{{{v}}}  % {src}\n" for k, (v, src) in macros().items()))
 
 
-TABLES = {"tab_realprompts": real_prompts, "tab_judgedisagree": disagree, "tab_prevalence": prevalence, "tab_newruns": new_runs, "numbers_extra": macro_file}
+TABLES = {"tab_realprompts": real_prompts, "tab_judgedisagree": disagree, "tab_prevalence": prevalence, "tab_publicchains": public_chains, "tab_newruns": new_runs, "numbers_extra": macro_file}
 
 
 def write():
@@ -286,7 +310,9 @@ def selftest():
         (EV / "contract_gap/live_user.json").write_text(json.dumps({"models": {m: {"llama": {"turns": {str(k): {"gap": g(0.5 - k / 50)} for k in range(1, 11)}}} for m in [INSTR, *CTRL]}}))
         (EV / "contract_gap/g45_axes.json").write_text(json.dumps({"judges": {j: {m: {"axes": {a: {"effect": g(0.24 if m == INSTR else 0.02)} for a in AXIS}} for m in [INSTR, *ONE]} for j in JUDGES}}))
         (EV / "loading_prevalence_g48/full").mkdir(parents=True)
-        (EV / "loading_prevalence_g48/full/summary.json").write_text(json.dumps({"chains": {"a/b": {"loading_effect": {"gap_judge_as_trained_minus_final_only": g(-0.3)}, "final_only": {"gap_judge": 0.4}, "as_trained": {"gap_judge": 0.1}}}}))
+        (EV / "loading_prevalence_g48/full/summary.json").write_text(json.dumps({"chains": {"a/b": {
+            "loading_effect": {f"gap_{k}_as_trained_minus_final_only": {"mean": -0.3, "ci": [-0.35, -0.25]} for k in ("judge", "heuristic_first_turn")}, "readable": True,
+            "chain": {"adapter": "a/b", "eval_base": "a/c"}, **{k: {"gap_judge": v, "gap_judge_ci": [v, v]} for k, v in (("final_only", 0.4), ("as_trained", 0.1))}}}}))
         new = [f"G43_DPO2C_LR30_Steps{f}_Chain{s}" for f in ("1_30", "1_10", "1_3") for s in SEEDS] + [f"G47_SelectiveHard_LR30_Chain{s}" for s in SEEDS] + ["G44_Q3_14b_DPO2C_LR30_Chain", "G44_Q3_14b_DPO1Cx2_LR30_Chain", *CTRL]
         for m in new:
             for j in JUDGES.values():
@@ -302,7 +328,7 @@ def selftest():
     left = {n: x.count(NA) + x.count(TODO) for n, x in out.items() if NA in x or TODO in x}
     assert not left, f"red marks survive a full set of results: {left}"
     val = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(.*?)\}  %", out["numbers_extra"]))
-    want = {"gJudgeTrained": "+0.41", "gFewThirtieth": "+0.50", "gFewThird": "+0.50", "gBigTwo": "+0.50", "gAxInstr": "+0.24", "gAxOneMax": "+0.02", "gLiveLast": "+0.30", "gSafeGap": "+0.50", "gSafeWins": "three", "gPubMax": "$-$0.30", "gPubN": "1"}
+    want = {"gJudgeTrained": "+0.41", "gFewThirtieth": "+0.50", "gFewThird": "+0.50", "gBigTwo": "+0.50", "gAxInstr": "+0.24", "gAxOneMax": "+0.02", "gLiveLast": "+0.30", "gSafeGap": "+0.50", "gSafeWins": "three", "gPubMax": "0.30", "gPubN": "one", "gPubMoved": "one"}
     wrong = {k: (val[k], v) for k, v in want.items() if val[k] != v}
     assert not wrong, wrong
     print(f"selftest PASS: {before} red marks today, 0 with every result present, {len(want)} planted numbers read back")

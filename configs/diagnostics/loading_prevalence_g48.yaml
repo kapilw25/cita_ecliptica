@@ -12,6 +12,7 @@ eval:
   engine: vllm                   # contract_pairs.py's path, as the paper's own pair: same token ids, sampling and stop ids (Jan 1 2027: hf took 17 minutes per loading)
   batch_size: 224                # engine hf only
   max_new_tokens: 256
+  max_looping: 0.5               # a chain whose answers loop more often than this under either loading or contract is not read
   attn_implementation: sdpa
   max_gpu_memory: 40GiB
   out_dir: outputs/evaluation/loading_prevalence_g48
