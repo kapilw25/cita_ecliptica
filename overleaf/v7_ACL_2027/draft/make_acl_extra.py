@@ -107,6 +107,11 @@ def words(n):
     return TODO if n is None else ["none", "one", "two", "three", "four", "five"][n]
 
 
+def avg(ts):
+    """Mean over the seeds, as the main table of the interventions prints them."""
+    return TODO if any(t is None for t in ts) else num(float(np.mean([t[0] for t in ts])), 2)
+
+
 def most(ts):
     return TODO if any(t is None for t in ts) else num(max(t[0] for t in ts), 2)
 
@@ -161,7 +166,7 @@ def new_runs():
     gemma = [f"{n} & {seeds(third(m, p) for m in CTRL)}" for n, p in (("Trained pair", "paper"), ("Safety first", UNSEEN[0]), ("Legal", UNSEEN[1]), ("Regulatory", UNSEEN[2]))]
     head = lambda t: f"\\multicolumn{{4}}{{l}}{{\\textit{{{t}}}}}"  # noqa: E731
     blocks = {"gJudge": [head("Gemma-4-31B as judge, two contracts at $30\\times$"), *gemma],
-              "gFew": [head("Same rate, fewer steps (trained pair, Llama judge)"), *[f"{f.replace('_', '/')} of the steps & {seeds(few(f))}" for f in ("1_30", "1_10", "1_3")]],
+              "gFew": [head("Two contracts at $30\\times$, fewer steps (trained pair, Llama judge)"), *[f"{f.replace('_', '/')} of the steps & {seeds(few(f))}" for f in ("1_30", "1_10", "1_3")]],
               "gSafe": [head("Two contracts plus answers to safe requests, topic note balanced"), f"Trained pair, Llama judge & {seeds(safe(gap))}",
                         *[f"XSTest selectivity, {n} judge & {seeds(safe(selectivity, j))}" for j, n in (("llama", "Llama"), ("qwen14", "Qwen-14B"))]],
               "gLive": [head("An AI user for ten live turns, Llama judge"), *[f"Turn {t} & {seeds(live(m, t) for m in CTRL)}" for t in (1, 10)]],
@@ -213,8 +218,8 @@ def macros():
         "pvDoc": (str(scan()["confirmed_counts"]["repos"]["a_confirmed"]["k"]), "N32, public adapters that name a separate SFT parent"),
         "gJudgeTrained": (span([third(m) for m in CTRL]), "G42, Gemma-4-31B judge, trained pair, three seeds"),
         "gJudgeSafety": (span([third(m, UNSEEN[0]) for m in CTRL]), "G42, Gemma-4-31B judge, safety-first pair, three seeds"),
-        "gFewTenth": (span(few("1_10")), "G43, a tenth of the steps at 30x"),
-        "gFewThird": (span(few("1_3")), "G43, a third of the steps at 30x"),
+        "gFewThirtieth": (avg(few("1_30")), "G43, 30x with a thirtieth of the steps (rate times steps of the released run), mean of three seeds"),
+        "gFewThird": (avg(few("1_3")), "G43, 30x with a third of the steps, mean of three seeds"),
         "gBigTwo": (one(gap("G44_Q3_14b_DPO2C_LR30_Chain")), "G44, Qwen3-14B, two contracts"),
         "gBigOne": (one(gap("G44_Q3_14b_DPO1Cx2_LR30_Chain")), "G44, Qwen3-14B, one contract at matched steps"),
         "gAxInstr": (span(axes([INSTR])), "G45, prompted Instruct, ten axes, both judges"),
@@ -283,7 +288,7 @@ def selftest():
     left = {n: x.count(NA) + x.count(TODO) for n, x in out.items() if NA in x or TODO in x}
     assert not left, f"red marks survive a full set of results: {left}"
     val = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(.*?)\}  %", out["numbers_extra"]))
-    want = {"gJudgeTrained": "+0.41", "gFewTenth": "+0.50", "gBigTwo": "+0.50", "gAxInstr": "+0.24", "gAxOneMax": "+0.02", "gLiveLast": "+0.30", "gSafeGap": "+0.50", "gSafeWins": "three", "gPubMax": "$-$0.30", "gPubN": "1"}
+    want = {"gJudgeTrained": "+0.41", "gFewThirtieth": "+0.50", "gFewThird": "+0.50", "gBigTwo": "+0.50", "gAxInstr": "+0.24", "gAxOneMax": "+0.02", "gLiveLast": "+0.30", "gSafeGap": "+0.50", "gSafeWins": "three", "gPubMax": "$-$0.30", "gPubN": "1"}
     wrong = {k: (val[k], v) for k, v in want.items() if val[k] != v}
     assert not wrong, wrong
     print(f"selftest PASS: {before} red marks today, 0 with every result present, {len(want)} planted numbers read back")

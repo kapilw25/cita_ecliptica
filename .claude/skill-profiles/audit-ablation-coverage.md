@@ -895,6 +895,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "todo": "^G13$",
    "keywords": [
     "[Aa]dding helpful answers to safe requests",
+    "helpful safe rows",
     "helpful labels",
     "selectivity objective"
    ],
@@ -1481,7 +1482,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G42 Gemma-4-31B as a fourth judge",
    "todo": "^G42$",
    "keywords": [
-    "Gemma-4-31B puts the trained switch"
+    "fourth judge, Gemma-4-31B,"
    ],
    "skip": {
     "SC4AI": "submitted before this run",
@@ -1496,7 +1497,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G43 30x rate with fewer steps",
    "todo": "^G43$",
    "keywords": [
-    "of its steps already opens"
+    "Rate times steps is what counts"
    ],
    "skip": {
     "SC4AI": "submitted before this run",

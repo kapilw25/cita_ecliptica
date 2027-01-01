@@ -43,7 +43,7 @@ We did, and we then compared them with practice. Of 100 public system prompts, 8
 ## 🟠 7. It needs 10 to 30 times the learning rate
 
 ```text
-Yes, and we report it as a finding. At the released rate neither one nor two contracts open a large switch, so the released rate could not have shown one. At the same high rate one contract still opens almost none, so the rate alone does not make the switch. [G43: at that rate a tenth of the steps opens a gap of .., so the total amount of training is not what matters.]
+Yes, and we report it as a finding. At the released rate neither one nor two contracts open a large switch, so the released rate could not have shown one. At the same high rate one contract still opens almost none, so more training alone does not make the switch. We also cut the steps at the high rate, three seeds each. With a thirtieth of the steps, which equals the released rate times its steps, the gap is +0.04, the same as at the released rate. A third opens +0.40, near the +0.33 of a 10 times rate over all steps, which is again the same product. So the switch needs two contracts and enough training, and the high rate is a fast way to get enough.
 ```
 
 ## 🟡 8. Small models only
