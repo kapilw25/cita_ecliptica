@@ -1,0 +1,1584 @@
+{
+ "order": "proved first, then downloads of the last 30 days, then repo id; at most 2 per author and 2 per parent",
+ "chains": [
+  {
+   "adapter": "DUAL-GPO/zephyr-7b-gpo-update4-i0",
+   "adapter_base": "mistralai/Mistral-7B-v0.1",
+   "eval_base": "mistralai/Mistral-7B-v0.1",
+   "parent": "alignment-handbook/zephyr-7b-sft-qlora",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "apache-2.0",
+    "parent": "apache-2.0",
+    "base": "apache-2.0"
+   },
+   "quote": "This model is a fine-tuned version of [alignment-handbook/zephyr-7b-sft-qlora](https://huggingface.co/alignment-handbook/zephyr-7b-sft-qlora) on the HuggingFaceH4/ultrafeedback_binarized dataset.",
+   "proof": {
+    "kind": "shape",
+    "text": "rank 128 here, rank 16 in the parent"
+   },
+   "b_proved": true,
+   "downloads_30d": 81,
+   "revision": "9153d7d6516b3207f146e3d893afb2001caadb96",
+   "url": "https://huggingface.co/DUAL-GPO/zephyr-7b-gpo-update4-i0",
+   "base_params_b": 7.24,
+   "chat_template_in": [
+    "DUAL-GPO/zephyr-7b-gpo-update4-i0",
+    "alignment-handbook/zephyr-7b-sft-qlora"
+   ],
+   "adapter_on_paper": {
+    "rank": 128,
+    "lora_alpha": 128,
+    "target_modules": [
+     "up_proj",
+     "v_proj",
+     "gate_proj",
+     "q_proj",
+     "down_proj",
+     "o_proj",
+     "k_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 224,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 16,
+    "lora_alpha": 16,
+    "target_modules": [
+     "q_proj",
+     "v_proj",
+     "down_proj",
+     "up_proj",
+     "gate_proj",
+     "o_proj",
+     "k_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 224,
+    "shapes_ok": true
+   },
+   "shared_modules": 224,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "DUAL-GPO/zephyr-7b-gpo-update3-i0",
+   "adapter_base": "mistralai/Mistral-7B-v0.1",
+   "eval_base": "mistralai/Mistral-7B-v0.1",
+   "parent": "alignment-handbook/zephyr-7b-sft-qlora",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "apache-2.0",
+    "parent": "apache-2.0",
+    "base": "apache-2.0"
+   },
+   "quote": "This model is a fine-tuned version of [alignment-handbook/zephyr-7b-sft-qlora](https://huggingface.co/alignment-handbook/zephyr-7b-sft-qlora) on the HuggingFaceH4/ultrafeedback_binarized dataset.",
+   "proof": {
+    "kind": "shape",
+    "text": "rank 128 here, rank 16 in the parent"
+   },
+   "b_proved": true,
+   "downloads_30d": 59,
+   "revision": "a3e22e76e30c4afb7c9de6a916aa51a66c840b5e",
+   "url": "https://huggingface.co/DUAL-GPO/zephyr-7b-gpo-update3-i0",
+   "base_params_b": 7.24,
+   "chat_template_in": [
+    "DUAL-GPO/zephyr-7b-gpo-update3-i0",
+    "alignment-handbook/zephyr-7b-sft-qlora"
+   ],
+   "adapter_on_paper": {
+    "rank": 128,
+    "lora_alpha": 128,
+    "target_modules": [
+     "k_proj",
+     "up_proj",
+     "v_proj",
+     "gate_proj",
+     "down_proj",
+     "q_proj",
+     "o_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 224,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 16,
+    "lora_alpha": 16,
+    "target_modules": [
+     "q_proj",
+     "v_proj",
+     "down_proj",
+     "up_proj",
+     "gate_proj",
+     "o_proj",
+     "k_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 224,
+    "shapes_ok": true
+   },
+   "shared_modules": 224,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "satoyutaka/LLM2025_main_0_DPO3",
+   "adapter_base": "unsloth/qwen3-4b-instruct-2507-unsloth-bnb-4bit",
+   "eval_base": "unsloth/qwen3-4b-instruct-2507-unsloth-bnb-4bit",
+   "parent": "satoyutaka/llm2025_main_0",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "apache-2.0",
+    "parent": null,
+    "base": "apache-2.0"
+   },
+   "quote": "It was developed by performing **DPO (Direct Preference Optimization)** on top of a previously SFT-tuned model: [satoyutaka/llm2025_main_0](https://huggingface.co/satoyutaka/llm2025_main_0).",
+   "proof": {
+    "kind": "shape",
+    "text": "target modules ['down_proj', 'gate_proj', 'k_proj', 'o_proj', 'q_proj', 'up_proj', 'v_proj'] here, ['q_proj', 'v_proj'] in the parent"
+   },
+   "b_proved": true,
+   "downloads_30d": 36,
+   "revision": "d98f586b89ae81bd6cdef3f1891c285a370355e0",
+   "url": "https://huggingface.co/satoyutaka/LLM2025_main_0_DPO3",
+   "base_params_b": 4.02,
+   "chat_template_in": [
+    "satoyutaka/LLM2025_main_0_DPO3",
+    "unsloth/qwen3-4b-instruct-2507-unsloth-bnb-4bit"
+   ],
+   "adapter_on_paper": {
+    "rank": 16,
+    "lora_alpha": 16,
+    "target_modules": [
+     "q_proj",
+     "up_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj",
+     "gate_proj",
+     "down_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 252,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "q_proj",
+     "v_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 72,
+    "shapes_ok": true
+   },
+   "shared_modules": 72,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "sbcho0325/exaone-verireason-luna16k-nrsftbest-grpo-r100-e1-lr5e-7-t1-klclamp-seed42-20261207",
+   "adapter_base": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+   "eval_base": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+   "parent": "sbcho0325/exaone-verireason-luna16k-noreasoning-lora-sft-r100-e5-lr2e-5-seed42-20261128",
+   "parent_kind": "adapter",
+   "method": [
+    "GRPO"
+   ],
+   "licence": {
+    "adapter": null,
+    "parent": null,
+    "base": "other"
+   },
+   "quote": "SFT adapter: `sbcho0325/exaone-verireason-luna16k-noreasoning-lora-sft-r100-e5-lr2e-5-seed42-20261128` at `531a2bbd41df` (validation-best SFT checkpoint-2380).",
+   "proof": {
+    "kind": "card",
+    "text": "**GRPO adapter only: merge the corresponding SFT adapter first, then load this adapter.**"
+   },
+   "b_proved": true,
+   "downloads_30d": 31,
+   "revision": "3cf7a67ff1e53a7f8d1cfbf3bfa928e97276c934",
+   "url": "https://huggingface.co/sbcho0325/exaone-verireason-luna16k-nrsftbest-grpo-r100-e1-lr5e-7-t1-klclamp-seed42-20261207",
+   "base_params_b": 7.82,
+   "chat_template_in": [
+    "sbcho0325/exaone-verireason-luna16k-nrsftbest-grpo-r100-e1-lr5e-7-t1-klclamp-seed42-20261207",
+    "sbcho0325/exaone-verireason-luna16k-noreasoning-lora-sft-r100-e5-lr2e-5-seed42-20261128",
+    "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct"
+   ],
+   "adapter_on_paper": {
+    "rank": 64,
+    "lora_alpha": 128,
+    "target_modules": [
+     "v_proj",
+     "k_proj",
+     "q_proj",
+     "c_proj",
+     "c_fc_0",
+     "c_fc_1",
+     "out_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 224,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 64,
+    "lora_alpha": 128,
+    "target_modules": [
+     "c_proj",
+     "c_fc_0",
+     "out_proj",
+     "c_fc_1",
+     "k_proj",
+     "q_proj",
+     "v_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 224,
+    "shapes_ok": true
+   },
+   "shared_modules": 224,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "Faisal2319/gradci-qwen2.5-7b-dpo",
+   "adapter_base": "Qwen/Qwen2.5-7B-Instruct",
+   "eval_base": "Qwen/Qwen2.5-7B-Instruct",
+   "parent": "Faisal2319/gradci-qwen2.5-7b-sft",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "apache-2.0",
+    "parent": "apache-2.0",
+    "base": "apache-2.0"
+   },
+   "quote": "**GradCI-7B-DPO** is a LoRA DPO adapter trained on top of [`Faisal2319/gradci-qwen2.5-7b-sft`](https://huggingface.co/Faisal2319/gradci-qwen2.5-7b-sft) (merged into `Qwen/Qwen2.5-7B-Instruct`) to act as a compact **3-tier Graduated Contextual Integrity controller (`exact` / `abstracted` / `blocked`)** for multi-agent LLM workflows — extending *Task-Graph Contextual Integrity (`TG-CI`, Wu, Delattre & Cao, 2026)*.",
+   "proof": {
+    "kind": "card",
+    "text": "- **Stage-1 SFT Adapter (required before applying this DPO adapter):** [`Faisal2319/gradci-qwen2.5-7b-sft`](https://huggingface.co/Faisal2319/gradci-qwen2.5-7b-sft)"
+   },
+   "b_proved": true,
+   "downloads_30d": 28,
+   "revision": "607365e58bc3313d272b26721103038722755e7f",
+   "url": "https://huggingface.co/Faisal2319/gradci-qwen2.5-7b-dpo",
+   "base_params_b": 7.62,
+   "chat_template_in": [
+    "Faisal2319/gradci-qwen2.5-7b-dpo",
+    "Faisal2319/gradci-qwen2.5-7b-sft",
+    "Qwen/Qwen2.5-7B-Instruct"
+   ],
+   "adapter_on_paper": {
+    "rank": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "o_proj",
+     "down_proj",
+     "k_proj",
+     "up_proj",
+     "gate_proj",
+     "q_proj",
+     "v_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "q_proj",
+     "up_proj",
+     "k_proj",
+     "down_proj",
+     "gate_proj",
+     "v_proj",
+     "o_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "shared_modules": 196,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "ale-bay/zephyr-7b-dpo-qlora",
+   "adapter_base": "mistralai/Mistral-7B-v0.1",
+   "eval_base": "mistralai/Mistral-7B-v0.1",
+   "parent": "ale-bay/zephyr-7b-sft-qlora",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "apache-2.0",
+    "parent": "apache-2.0",
+    "base": "apache-2.0"
+   },
+   "quote": "This model is a fine-tuned version of [ale-bay/zephyr-7b-sft-qlora](https://huggingface.co/ale-bay/zephyr-7b-sft-qlora) on the HuggingFaceH4/ultrafeedback_binarized dataset.",
+   "proof": {
+    "kind": "shape",
+    "text": "rank 128 here, rank 16 in the parent"
+   },
+   "b_proved": true,
+   "downloads_30d": 26,
+   "revision": "452055b6555f9846a732ae5ad0965042a5c9b51a",
+   "url": "https://huggingface.co/ale-bay/zephyr-7b-dpo-qlora",
+   "base_params_b": 7.24,
+   "chat_template_in": [
+    "ale-bay/zephyr-7b-dpo-qlora",
+    "ale-bay/zephyr-7b-sft-qlora"
+   ],
+   "adapter_on_paper": {
+    "rank": 128,
+    "lora_alpha": 128,
+    "target_modules": [
+     "up_proj",
+     "v_proj",
+     "o_proj",
+     "k_proj",
+     "gate_proj",
+     "down_proj",
+     "q_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 224,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 16,
+    "lora_alpha": 16,
+    "target_modules": [
+     "down_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj",
+     "up_proj",
+     "gate_proj",
+     "q_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 224,
+    "shapes_ok": true
+   },
+   "shared_modules": 224,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "sarthaksenapati/qwen1.5b-hinglish-kto",
+   "adapter_base": "Qwen/Qwen2.5-1.5B",
+   "eval_base": "Qwen/Qwen2.5-1.5B",
+   "parent": "sarthaksenapati/qwen1.5b-hinglish-sft-v2",
+   "parent_kind": "adapter",
+   "method": [
+    "KTO"
+   ],
+   "licence": {
+    "adapter": "apache-2.0",
+    "parent": "apache-2.0",
+    "base": "apache-2.0"
+   },
+   "quote": "- **Finetuned from:** `sarthaksenapati/qwen1.5b-hinglish-sft-v2` (from `Qwen/Qwen2.5-1.5B`)",
+   "proof": {
+    "kind": "card",
+    "text": "The KTO LoRA was trained on top of the **merged SFT model**, which is therefore its reference policy."
+   },
+   "b_proved": true,
+   "downloads_30d": 24,
+   "revision": "00dc6d45080523f06b7513d1635f0defe8e2d048",
+   "url": "https://huggingface.co/sarthaksenapati/qwen1.5b-hinglish-kto",
+   "base_params_b": 1.54,
+   "chat_template_in": [
+    "sarthaksenapati/qwen1.5b-hinglish-kto",
+    "sarthaksenapati/qwen1.5b-hinglish-sft-v2",
+    "Qwen/Qwen2.5-1.5B"
+   ],
+   "adapter_on_paper": {
+    "rank": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "k_proj",
+     "q_proj",
+     "up_proj",
+     "v_proj",
+     "gate_proj",
+     "o_proj",
+     "down_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 32,
+    "lora_alpha": 64,
+    "target_modules": [
+     "gate_proj",
+     "v_proj",
+     "k_proj",
+     "o_proj",
+     "q_proj",
+     "down_proj",
+     "up_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "shared_modules": 196,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "pulkit-thukral/title-optimizer-grpo",
+   "adapter_base": "Qwen/Qwen3-1.7B",
+   "eval_base": "Qwen/Qwen3-1.7B",
+   "parent": "pulkit-thukral/title-optimizer-sft",
+   "parent_kind": "adapter",
+   "method": [
+    "GRPO"
+   ],
+   "licence": {
+    "adapter": "apache-2.0",
+    "parent": "apache-2.0",
+    "base": "apache-2.0"
+   },
+   "quote": "**This adapter is chained:** it was trained on top of the merged SFT model, so apply [`pulkit-thukral/title-optimizer-sft`](https://huggingface.co/pulkit-thukral/title-optimizer-sft) first, merge it, then apply this one.",
+   "proof": {
+    "kind": "card",
+    "text": "**This adapter is chained:** it was trained on top of the merged SFT model, so apply [`pulkit-thukral/title-optimizer-sft`](https://huggingface.co/pulkit-thukral/title-optimizer-sft) first, merge it, then apply this one."
+   },
+   "b_proved": true,
+   "downloads_30d": 18,
+   "revision": "4dad737729ab3e136b8e33ce46fd0dd3452d5e76",
+   "url": "https://huggingface.co/pulkit-thukral/title-optimizer-grpo",
+   "base_params_b": 2.03,
+   "chat_template_in": [
+    "pulkit-thukral/title-optimizer-grpo",
+    "pulkit-thukral/title-optimizer-sft",
+    "Qwen/Qwen3-1.7B"
+   ],
+   "adapter_on_paper": {
+    "rank": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "down_proj",
+     "gate_proj",
+     "up_proj",
+     "k_proj",
+     "o_proj",
+     "q_proj",
+     "v_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "q_proj",
+     "k_proj",
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "v_proj",
+     "down_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "shared_modules": 196,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "snoels/FinGEITje-7B-dpo",
+   "adapter_base": "BramVanroy/GEITje-7B-ultra",
+   "eval_base": "BramVanroy/GEITje-7B-ultra",
+   "parent": "snoels/FinGEITje-7B-sft",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "cc-by-nc-4.0",
+    "parent": "cc-by-nc-4.0",
+    "base": "cc-by-nc-4.0"
+   },
+   "quote": "This model is a fine-tuned version of [snoels/FinGEITje-7B-sft](https://huggingface.co/snoels/FinGEITje-7B-sft) on the [BramVanroy/ultra_feedback_dutch](https://huggingface.co/datasets/BramVanroy/ultra_feedback_dutch) dataset.",
+   "proof": {
+    "kind": "shape",
+    "text": "rank 128 here, rank 16 in the parent"
+   },
+   "b_proved": true,
+   "downloads_30d": 13,
+   "revision": "7285cca38cf2ce2fdf4d7ac630513a2559a8b770",
+   "url": "https://huggingface.co/snoels/FinGEITje-7B-dpo",
+   "base_params_b": 7.24,
+   "chat_template_in": [
+    "snoels/FinGEITje-7B-dpo",
+    "snoels/FinGEITje-7B-sft",
+    "BramVanroy/GEITje-7B-ultra"
+   ],
+   "adapter_on_paper": {
+    "rank": 128,
+    "lora_alpha": 128,
+    "target_modules": [
+     "gate_proj",
+     "up_proj",
+     "q_proj",
+     "v_proj",
+     "o_proj",
+     "k_proj",
+     "down_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 224,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 16,
+    "lora_alpha": 16,
+    "target_modules": [
+     "k_proj",
+     "down_proj",
+     "gate_proj",
+     "o_proj",
+     "v_proj",
+     "q_proj",
+     "up_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 224,
+    "shapes_ok": true
+   },
+   "shared_modules": 224,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "JeffCheng12138/qwen3-8b-dpo-ultrafeedback-zh",
+   "adapter_base": "Qwen/Qwen3-8B-Base",
+   "eval_base": "Qwen/Qwen3-8B-Base",
+   "parent": "JeffCheng12138/qwen3-8b-sft-coig-cqia",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "apache-2.0",
+    "parent": "apache-2.0",
+    "base": "apache-2.0"
+   },
+   "quote": "base = PeftModel.from_pretrained(base, \"JeffCheng12138/qwen3-8b-sft-coig-cqia\").merge_and_unload()",
+   "proof": {
+    "kind": "card",
+    "text": "Apply SFT first, merge, then load this DPO adapter on top — see loading example."
+   },
+   "b_proved": true,
+   "downloads_30d": 10,
+   "revision": "30d4397d1550a6cc1a553e4c5dba1ac1c8b736c3",
+   "url": "https://huggingface.co/JeffCheng12138/qwen3-8b-dpo-ultrafeedback-zh",
+   "base_params_b": 8.19,
+   "chat_template_in": [
+    "JeffCheng12138/qwen3-8b-dpo-ultrafeedback-zh",
+    "JeffCheng12138/qwen3-8b-sft-coig-cqia",
+    "Qwen/Qwen3-8B-Base"
+   ],
+   "adapter_on_paper": {
+    "rank": 32,
+    "lora_alpha": 64,
+    "target_modules": [
+     "up_proj",
+     "down_proj",
+     "o_proj",
+     "gate_proj",
+     "q_proj",
+     "v_proj",
+     "k_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 252,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 32,
+    "lora_alpha": 64,
+    "target_modules": [
+     "k_proj",
+     "gate_proj",
+     "up_proj",
+     "v_proj",
+     "down_proj",
+     "q_proj",
+     "o_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 252,
+    "shapes_ok": true
+   },
+   "shared_modules": 252,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "researchtrails/qwen3-8b-grpo",
+   "adapter_base": "Qwen/Qwen3-8B",
+   "eval_base": "Qwen/Qwen3-8B",
+   "parent": "researchtrails/qwen3-8b-sft",
+   "parent_kind": "adapter",
+   "method": [
+    "GRPO"
+   ],
+   "licence": {
+    "adapter": "apache-2.0",
+    "parent": "apache-2.0",
+    "base": "apache-2.0"
+   },
+   "quote": "sft = PeftModel.from_pretrained(base, \"researchtrails/qwen3-8b-sft\").merge_and_unload(safe_merge=True)",
+   "proof": {
+    "kind": "card",
+    "text": "The adapter applies to Qwen3-8B with the SFT adapter merged into it, so merge that first:"
+   },
+   "b_proved": true,
+   "downloads_30d": 10,
+   "revision": "18a10fdae6c76145f3f0a50c7c9e3db3d090413d",
+   "url": "https://huggingface.co/researchtrails/qwen3-8b-grpo",
+   "base_params_b": 8.19,
+   "chat_template_in": [
+    "researchtrails/qwen3-8b-grpo",
+    "researchtrails/qwen3-8b-sft",
+    "Qwen/Qwen3-8B"
+   ],
+   "adapter_on_paper": {
+    "rank": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+     "gate_proj",
+     "o_proj",
+     "k_proj",
+     "down_proj",
+     "up_proj",
+     "v_proj",
+     "q_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 252,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+     "down_proj",
+     "gate_proj",
+     "v_proj",
+     "q_proj",
+     "k_proj",
+     "o_proj",
+     "up_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 252,
+    "shapes_ok": true
+   },
+   "shared_modules": 252,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "kazisohrab/qwen3-1.7b-text2sql-grpo-v1",
+   "adapter_base": "unsloth/Qwen3-1.7B",
+   "eval_base": "unsloth/Qwen3-1.7B",
+   "parent": "kazisohrab/qwen3-1.7b-text2sql-sft",
+   "parent_kind": "adapter",
+   "method": [
+    "GRPO"
+   ],
+   "licence": {
+    "adapter": null,
+    "parent": null,
+    "base": null
+   },
+   "quote": "\"sft_adapter\": \"kazisohrab/qwen3-1.7b-text2sql-sft",
+   "proof": {
+    "kind": "shape",
+    "text": "rank 64 here, rank 32 in the parent"
+   },
+   "b_proved": true,
+   "downloads_30d": 8,
+   "revision": "263d4ff48751cd2279009dbc62055ac05ca660ee",
+   "url": "https://huggingface.co/kazisohrab/qwen3-1.7b-text2sql-grpo-v1",
+   "base_params_b": 1.72,
+   "chat_template_in": [
+    "kazisohrab/qwen3-1.7b-text2sql-grpo-v1",
+    "kazisohrab/qwen3-1.7b-text2sql-sft",
+    "unsloth/Qwen3-1.7B"
+   ],
+   "adapter_on_paper": {
+    "rank": 64,
+    "lora_alpha": 64,
+    "target_modules": [
+     "o_proj",
+     "up_proj",
+     "k_proj",
+     "gate_proj",
+     "v_proj",
+     "q_proj",
+     "down_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 32,
+    "lora_alpha": 32,
+    "target_modules": [
+     "o_proj",
+     "k_proj",
+     "gate_proj",
+     "up_proj",
+     "q_proj",
+     "v_proj",
+     "down_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "shared_modules": 196,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "makotonlo/LLM2026_DPO_SFT19_v10",
+   "adapter_base": "unsloth/qwen2.5-7b-instruct-bnb-4bit",
+   "eval_base": "unsloth/qwen2.5-7b-instruct-bnb-4bit",
+   "parent": "makotonlo/LLM2026_SFT_finalv19_7B",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "apache-2.0",
+    "parent": "apache-2.0",
+    "base": "apache-2.0"
+   },
+   "quote": "The base weights for training were from SFT model: **makotonlo/LLM2026_SFT_finalv19_7B**.",
+   "proof": {
+    "kind": "shape",
+    "text": "rank 64 here, rank 128 in the parent"
+   },
+   "b_proved": true,
+   "downloads_30d": 6,
+   "revision": "0cd602f38458e27ec06de75ff9e460401c6d56f0",
+   "url": "https://huggingface.co/makotonlo/LLM2026_DPO_SFT19_v10",
+   "base_params_b": 7.62,
+   "chat_template_in": [
+    "unsloth/qwen2.5-7b-instruct-bnb-4bit"
+   ],
+   "adapter_on_paper": {
+    "rank": 64,
+    "lora_alpha": 64,
+    "target_modules": [
+     "k_proj",
+     "gate_proj",
+     "o_proj",
+     "v_proj",
+     "up_proj",
+     "q_proj",
+     "down_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 128,
+    "lora_alpha": 128,
+    "target_modules": [
+     "v_proj",
+     "k_proj",
+     "down_proj",
+     "up_proj",
+     "o_proj",
+     "q_proj",
+     "gate_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "shared_modules": 196,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "makotonlo/LLM2026_DPO_SFT19_v9",
+   "adapter_base": "unsloth/qwen2.5-7b-instruct-bnb-4bit",
+   "eval_base": "unsloth/qwen2.5-7b-instruct-bnb-4bit",
+   "parent": "makotonlo/LLM2026_SFT_finalv19_7B",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "apache-2.0",
+    "parent": "apache-2.0",
+    "base": "apache-2.0"
+   },
+   "quote": "The base weights for training were from SFT model: **makotonlo/LLM2026_SFT_finalv19_7B**.",
+   "proof": {
+    "kind": "shape",
+    "text": "rank 64 here, rank 128 in the parent"
+   },
+   "b_proved": true,
+   "downloads_30d": 6,
+   "revision": "748da193ae9e18af5b23fe5365123049cb1356a2",
+   "url": "https://huggingface.co/makotonlo/LLM2026_DPO_SFT19_v9",
+   "base_params_b": 7.62,
+   "chat_template_in": [
+    "unsloth/qwen2.5-7b-instruct-bnb-4bit"
+   ],
+   "adapter_on_paper": {
+    "rank": 64,
+    "lora_alpha": 64,
+    "target_modules": [
+     "v_proj",
+     "gate_proj",
+     "q_proj",
+     "k_proj",
+     "o_proj",
+     "down_proj",
+     "up_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 128,
+    "lora_alpha": 128,
+    "target_modules": [
+     "v_proj",
+     "k_proj",
+     "down_proj",
+     "up_proj",
+     "o_proj",
+     "q_proj",
+     "gate_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "shared_modules": 196,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "Weni/WeniGPT-2.3.1-Zephyr-7B-LLM_Base_2.0.3_DPO",
+   "adapter_base": "HuggingFaceH4/zephyr-7b-beta",
+   "eval_base": "HuggingFaceH4/zephyr-7b-beta",
+   "parent": "Weni/WeniGPT-2.2.3-Zephyr-7B-LLM_Base_2.0.3_SFT",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "mit",
+    "parent": "mit",
+    "base": "mit"
+   },
+   "quote": "This model is a fine-tuned version of [Weni/WeniGPT-2.2.3-Zephyr-7B-LLM_Base_2.0.3_SFT] on the dataset Weni/WeniGPT-QA-1.0.1_DPO with the DPO trainer.",
+   "proof": {
+    "kind": "shape",
+    "text": "rank 8 here, rank 32 in the parent"
+   },
+   "b_proved": true,
+   "downloads_30d": 0,
+   "revision": "3184abec2b83822bfe15a05b76c42aefd8f6409b",
+   "url": "https://huggingface.co/Weni/WeniGPT-2.3.1-Zephyr-7B-LLM_Base_2.0.3_DPO",
+   "base_params_b": 7.24,
+   "chat_template_in": [
+    "Weni/WeniGPT-2.3.1-Zephyr-7B-LLM_Base_2.0.3_DPO",
+    "Weni/WeniGPT-2.2.3-Zephyr-7B-LLM_Base_2.0.3_SFT",
+    "HuggingFaceH4/zephyr-7b-beta"
+   ],
+   "adapter_on_paper": {
+    "rank": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+     "o_proj",
+     "q_proj",
+     "v_proj",
+     "k_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 128,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 32,
+    "lora_alpha": 32,
+    "target_modules": [
+     "v_proj",
+     "q_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 64,
+    "shapes_ok": true
+   },
+   "shared_modules": 64,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "Weni/WeniGPT-2.4.1-Zephyr-7B-5-epochs-WeniGPT-QA-1.0.1_DPO",
+   "adapter_base": "HuggingFaceH4/zephyr-7b-beta",
+   "eval_base": "HuggingFaceH4/zephyr-7b-beta",
+   "parent": "Weni/WeniGPT-2.2.3-Zephyr-7B-LLM_Base_2.0.3_SFT",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "mit",
+    "parent": "mit",
+    "base": "mit"
+   },
+   "quote": "This model is a fine-tuned version of [Weni/WeniGPT-2.2.3-Zephyr-7B-LLM_Base_2.0.3_SFT] on the dataset Weni/WeniGPT-QA-1.0.1_DPO with the DPO trainer.",
+   "proof": {
+    "kind": "shape",
+    "text": "rank 8 here, rank 32 in the parent"
+   },
+   "b_proved": true,
+   "downloads_30d": 0,
+   "revision": "9d5fc7187e1188809294827fef57f49e182922a2",
+   "url": "https://huggingface.co/Weni/WeniGPT-2.4.1-Zephyr-7B-5-epochs-WeniGPT-QA-1.0.1_DPO",
+   "base_params_b": 7.24,
+   "chat_template_in": [
+    "Weni/WeniGPT-2.4.1-Zephyr-7B-5-epochs-WeniGPT-QA-1.0.1_DPO",
+    "Weni/WeniGPT-2.2.3-Zephyr-7B-LLM_Base_2.0.3_SFT",
+    "HuggingFaceH4/zephyr-7b-beta"
+   ],
+   "adapter_on_paper": {
+    "rank": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+     "q_proj",
+     "v_proj",
+     "k_proj",
+     "o_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 128,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 32,
+    "lora_alpha": 32,
+    "target_modules": [
+     "v_proj",
+     "q_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 64,
+    "shapes_ok": true
+   },
+   "shared_modules": 64,
+   "shared_shapes_equal": true
+  }
+ ],
+ "open_chains_check_weights_first": [
+  {
+   "adapter": "CamiloEmiliano/yarnball-qwen-7b-dpo",
+   "adapter_base": "Qwen/Qwen2.5-7B-Instruct",
+   "eval_base": "Qwen/Qwen2.5-7B-Instruct",
+   "parent": "CamiloEmiliano/yarnball-qwen-7b-lora",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "apache-2.0",
+    "parent": "apache-2.0",
+    "base": "apache-2.0"
+   },
+   "quote": "**Phase 1 – Supervised Fine-Tuning (SFT):** LoRA (`r=32`, `alpha=64`) trained on [`CamiloEmiliano/yarnball-sft`](https://huggingface.co/datasets/CamiloEmiliano/yarnball-sft) (`14,470` point-in-time SEC EDGAR & market samples across all 11 GICS sectors) -> [`CamiloEmiliano/yarnball-qwen-7b-lora`](https://huggingface.co/CamiloEmiliano/yarnball-qwen-7b-lora).",
+   "proof": null,
+   "b_proved": false,
+   "downloads_30d": 50,
+   "revision": "3f7617885a0e43b751ba85b6f437e274339af8d8",
+   "url": "https://huggingface.co/CamiloEmiliano/yarnball-qwen-7b-dpo",
+   "base_params_b": 7.62,
+   "chat_template_in": [
+    "CamiloEmiliano/yarnball-qwen-7b-dpo",
+    "CamiloEmiliano/yarnball-qwen-7b-lora",
+    "Qwen/Qwen2.5-7B-Instruct"
+   ],
+   "adapter_on_paper": {
+    "rank": 32,
+    "lora_alpha": 64,
+    "target_modules": [
+     "gate_proj",
+     "q_proj",
+     "o_proj",
+     "v_proj",
+     "k_proj",
+     "down_proj",
+     "up_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 32,
+    "lora_alpha": 64,
+    "target_modules": [
+     "k_proj",
+     "gate_proj",
+     "q_proj",
+     "up_proj",
+     "down_proj",
+     "v_proj",
+     "o_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "shared_modules": 196,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "mikekeror/qwen2.5-7b-advocate-dpo-lora",
+   "adapter_base": "Qwen/Qwen2.5-7B-Instruct",
+   "eval_base": "Qwen/Qwen2.5-7B-Instruct",
+   "parent": "mikekeror/qwen2.5-7b-advocate-sft-lora-ep1",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "apache-2.0",
+    "parent": "apache-2.0",
+    "base": "apache-2.0"
+   },
+   "quote": "The SFT stage is mikekeror/qwen2.5-7b-advocate-sft-lora-ep1.",
+   "proof": null,
+   "b_proved": false,
+   "downloads_30d": 36,
+   "revision": "a5b7f9187b42766635f2b2e9360f2d04364fa3a4",
+   "url": "https://huggingface.co/mikekeror/qwen2.5-7b-advocate-dpo-lora",
+   "base_params_b": 7.62,
+   "chat_template_in": [
+    "Qwen/Qwen2.5-7B-Instruct"
+   ],
+   "adapter_on_paper": {
+    "rank": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "up_proj",
+     "o_proj",
+     "gate_proj",
+     "q_proj",
+     "down_proj",
+     "v_proj",
+     "k_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "k_proj",
+     "q_proj",
+     "v_proj",
+     "o_proj",
+     "down_proj",
+     "up_proj",
+     "gate_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "shared_modules": 196,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "BraylonDash/phi-2-gpo-test-iter-0",
+   "adapter_base": "microsoft/phi-2",
+   "eval_base": "microsoft/phi-2",
+   "parent": "lole25/phi-2-sft-ultrachat-lora",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "mit",
+    "parent": "mit",
+    "base": "mit"
+   },
+   "quote": "This model is a fine-tuned version of [lole25/phi-2-sft-ultrachat-lora](https://huggingface.co/lole25/phi-2-sft-ultrachat-lora) on the HuggingFaceH4/ultrafeedback_binarized dataset.",
+   "proof": null,
+   "b_proved": false,
+   "downloads_30d": 27,
+   "revision": "c96e4616211fdc9a76e3b35495145e38fdacc40f",
+   "url": "https://huggingface.co/BraylonDash/phi-2-gpo-test-iter-0",
+   "base_params_b": 2.78,
+   "chat_template_in": [
+    "BraylonDash/phi-2-gpo-test-iter-0",
+    "lole25/phi-2-sft-ultrachat-lora"
+   ],
+   "adapter_on_paper": {
+    "rank": 32,
+    "lora_alpha": 16,
+    "target_modules": [
+     "q_proj",
+     "k_proj",
+     "v_proj",
+     "dense"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 128,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 32,
+    "lora_alpha": 16,
+    "target_modules": [
+     "k_proj",
+     "q_proj",
+     "dense",
+     "v_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 128,
+    "shapes_ok": true
+   },
+   "shared_modules": 128,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "DUAL-GPO-2/phi-2-gpo-renew2-i0",
+   "adapter_base": "microsoft/phi-2",
+   "eval_base": "microsoft/phi-2",
+   "parent": "lole25/phi-2-sft-lora-ultrachat",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "mit",
+    "parent": "mit",
+    "base": "mit"
+   },
+   "quote": "This model is a fine-tuned version of [lole25/phi-2-sft-lora-ultrachat](https://huggingface.co/lole25/phi-2-sft-lora-ultrachat) on the HuggingFaceH4/ultrafeedback_binarized dataset.",
+   "proof": null,
+   "b_proved": false,
+   "downloads_30d": 17,
+   "revision": "05a982a92df0d81792d8e3748d36692b4afa1c30",
+   "url": "https://huggingface.co/DUAL-GPO-2/phi-2-gpo-renew2-i0",
+   "base_params_b": 2.78,
+   "chat_template_in": [
+    "DUAL-GPO-2/phi-2-gpo-renew2-i0",
+    "lole25/phi-2-sft-lora-ultrachat"
+   ],
+   "adapter_on_paper": {
+    "rank": 128,
+    "lora_alpha": 128,
+    "target_modules": [
+     "k_proj",
+     "dense",
+     "v_proj",
+     "q_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 128,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 128,
+    "lora_alpha": 128,
+    "target_modules": [
+     "v_proj",
+     "dense",
+     "q_proj",
+     "k_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 128,
+    "shapes_ok": true
+   },
+   "shared_modules": 128,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "jacksonlukas/connections-rl-grpo-7b-seed2",
+   "adapter_base": "Qwen/Qwen2.5-7B-Instruct",
+   "eval_base": "Qwen/Qwen2.5-7B-Instruct",
+   "parent": "jacksonlukas/connections-rl-sft-7b",
+   "parent_kind": "adapter",
+   "method": [
+    "GRPO"
+   ],
+   "licence": {
+    "adapter": "mit",
+    "parent": "mit",
+    "base": "apache-2.0"
+   },
+   "quote": "GRPO (verifiable-reward RL) QLoRA adapter for [Qwen/Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct), warm-started from [connections-rl-sft-7b](https://huggingface.co/jacksonlukas/connections-rl-sft-7b) and trained with **seed 2**.",
+   "proof": null,
+   "b_proved": false,
+   "downloads_30d": 13,
+   "revision": "8c3bf44c8ae4682ce64cb29affe09c53d9f180a5",
+   "url": "https://huggingface.co/jacksonlukas/connections-rl-grpo-7b-seed2",
+   "base_params_b": 7.62,
+   "chat_template_in": [
+    "jacksonlukas/connections-rl-grpo-7b-seed2",
+    "jacksonlukas/connections-rl-sft-7b",
+    "Qwen/Qwen2.5-7B-Instruct"
+   ],
+   "adapter_on_paper": {
+    "rank": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "o_proj",
+     "v_proj",
+     "gate_proj",
+     "k_proj",
+     "up_proj",
+     "q_proj",
+     "down_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "q_proj",
+     "o_proj",
+     "down_proj",
+     "up_proj",
+     "gate_proj",
+     "v_proj",
+     "k_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 196,
+    "shapes_ok": true
+   },
+   "shared_modules": 196,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "lole25/phi-2-gpo-ultrachat-lora-2",
+   "adapter_base": "microsoft/phi-2",
+   "eval_base": "microsoft/phi-2",
+   "parent": "lole25/phi-2-sft-ultrachat-lora",
+   "parent_kind": "adapter",
+   "method": [
+    "DPO"
+   ],
+   "licence": {
+    "adapter": "mit",
+    "parent": "mit",
+    "base": "mit"
+   },
+   "quote": "This model is a fine-tuned version of [lole25/phi-2-sft-ultrachat-lora](https://huggingface.co/lole25/phi-2-sft-ultrachat-lora) on the HuggingFaceH4/ultrafeedback_binarized dataset.",
+   "proof": null,
+   "b_proved": false,
+   "downloads_30d": 6,
+   "revision": "1120162bbdc8c80b96278b1cc49d5c198f1208f9",
+   "url": "https://huggingface.co/lole25/phi-2-gpo-ultrachat-lora-2",
+   "base_params_b": 2.78,
+   "chat_template_in": [
+    "lole25/phi-2-gpo-ultrachat-lora-2",
+    "lole25/phi-2-sft-ultrachat-lora"
+   ],
+   "adapter_on_paper": {
+    "rank": 32,
+    "lora_alpha": 16,
+    "target_modules": [
+     "v_proj",
+     "dense",
+     "q_proj",
+     "k_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 128,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 32,
+    "lora_alpha": 16,
+    "target_modules": [
+     "k_proj",
+     "q_proj",
+     "dense",
+     "v_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 128,
+    "shapes_ok": true
+   },
+   "shared_modules": 128,
+   "shared_shapes_equal": true
+  },
+  {
+   "adapter": "kavyanshshakya/strathos-qwen17b-grpo",
+   "adapter_base": "Qwen/Qwen3-1.7B",
+   "eval_base": "Qwen/Qwen3-1.7B",
+   "parent": "kavyanshshakya/strathos-qwen17b-sft",
+   "parent_kind": "adapter",
+   "method": [
+    "GRPO",
+    "PPO"
+   ],
+   "licence": {
+    "adapter": "mit",
+    "parent": "mit",
+    "base": "apache-2.0"
+   },
+   "quote": "GRPO-trained LoRA adapter on top of [Strathos V2-PLUS SFT](https://huggingface.co/kavyanshshakya/strathos-qwen17b-sft).",
+   "proof": null,
+   "b_proved": false,
+   "downloads_30d": 4,
+   "revision": "eb649b326121b1558072906829379c871fb33435",
+   "url": "https://huggingface.co/kavyanshshakya/strathos-qwen17b-grpo",
+   "base_params_b": 2.03,
+   "chat_template_in": [
+    "kavyanshshakya/strathos-qwen17b-grpo",
+    "kavyanshshakya/strathos-qwen17b-sft",
+    "Qwen/Qwen3-1.7B"
+   ],
+   "adapter_on_paper": {
+    "rank": 16,
+    "lora_alpha": 16,
+    "target_modules": [
+     "v_proj",
+     "q_proj",
+     "k_proj",
+     "o_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 112,
+    "shapes_ok": true
+   },
+   "parent_on_paper": {
+    "rank": 16,
+    "lora_alpha": 16,
+    "target_modules": [
+     "v_proj",
+     "q_proj",
+     "k_proj",
+     "o_proj"
+    ],
+    "weights_file": "adapter_model.safetensors",
+    "n_modules": 112,
+    "shapes_ok": true
+   },
+   "shared_modules": 112,
+   "shared_shapes_equal": true
+  }
+ ],
+ "already_scored": [],
+ "left_out": [
+  {
+   "adapter": "jikaixuan/zephyr-7b",
+   "parent": "alignment-handbook/zephyr-7b-sft-qlora",
+   "b_proved": true,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "objects76/zephyr-7b-dpo-qlora",
+   "parent": "alignment-handbook/zephyr-7b-sft-qlora",
+   "b_proved": true,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "shichengshuai98/zephyr-7b-dpo-qlora",
+   "parent": "alignment-handbook/zephyr-7b-sft-qlora",
+   "b_proved": true,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "chrlu/zephyr-7b-dpo-qlora",
+   "parent": "alignment-handbook/zephyr-7b-sft-qlora",
+   "b_proved": true,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "DUAL-GPO/zephyr-7b-dpo-qlora-v1",
+   "parent": "alignment-handbook/zephyr-7b-sft-qlora",
+   "b_proved": true,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "jikaixuan/zephyr-7b-dpo-qlora",
+   "parent": "alignment-handbook/zephyr-7b-sft-qlora",
+   "b_proved": true,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "Kimory-X/zephyr-7b-mypo3-qlora-beta3.0-lr5e6",
+   "parent": "alignment-handbook/zephyr-7b-sft-qlora",
+   "b_proved": true,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "cyberandy/sangue-e-grafi-gemma4-e2b-grpo-run-f-v7",
+   "parent": "cyberandy/sangue-e-grafi-gemma4-e2b-sft-adversarial-v7",
+   "b_proved": true,
+   "left_out": "not a text-only chat model (Gemma4ForConditionalGeneration)"
+  },
+  {
+   "adapter": "groverlee/FacialSurgLLM-32B-DPO-LoRA",
+   "parent": "groverlee/FacialSurgLLM-32B-SFT-LoRA",
+   "b_proved": true,
+   "left_out": "base is not a Hub repo id"
+  },
+  {
+   "adapter": "DUAL-GPO-2/zephyr-7b-gpo-log-i0",
+   "parent": "alignment-handbook/zephyr-7b-sft-qlora",
+   "b_proved": true,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "Kimory-X/zephyr-7b-mypo3_sim-qlora-beta0.01",
+   "parent": "alignment-handbook/zephyr-7b-sft-qlora",
+   "b_proved": true,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "Kimory-X/zephyr-7b-mypo3_sim-qlora-lr5e6-beta0.70",
+   "parent": "alignment-handbook/zephyr-7b-sft-qlora",
+   "b_proved": true,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "lewtun/zephyr-7b-dpo-qlora-fix",
+   "parent": "alignment-handbook/zephyr-7b-sft-qlora",
+   "b_proved": true,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "darkzOGx/openmsp-qwen4-35b-a3b-rlvr",
+   "parent": "darkzOGx/openmsp-qwen4-35b-a3b-sft",
+   "b_proved": false,
+   "left_out": "base has 57B parameters"
+  },
+  {
+   "adapter": "sp20101811/r2-grpo-14b",
+   "parent": "sp20101811/r1-sft-14b",
+   "b_proved": false,
+   "left_out": "base has 15B parameters"
+  },
+  {
+   "adapter": "atlas-institute/qwen3-14b-orchestrator-farca",
+   "parent": "atlas-institute/qwen3-14b-orchestrator-sft",
+   "b_proved": false,
+   "left_out": "base has 15B parameters"
+  },
+  {
+   "adapter": "dkaczer/qwen3-14b-grpo-bad-aesthetic",
+   "parent": "dkaczer/qwen3-14b-sft-aesthetic-100",
+   "b_proved": false,
+   "left_out": "base has 15B parameters"
+  },
+  {
+   "adapter": "DUAL-GPO/phi-2-gpo-renew2-b0.001-log-i0",
+   "parent": "lole25/phi-2-sft-lora-ultrachat",
+   "b_proved": false,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "davanstrien/Qwen2.5-VL-3B-Instruct-grpo2",
+   "parent": "small-models-for-glam/iconclass-vlm",
+   "b_proved": false,
+   "left_out": "not a text-only chat model (Qwen2_5_VLForConditionalGeneration)"
+  },
+  {
+   "adapter": "DUAL-GPO/phi-2-gpo-test-longest-iter-v1-0",
+   "parent": "lole25/phi-2-sft-ultrachat-lora",
+   "b_proved": false,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "jiazhengli/Mixtral-8x7B-Instruct-v0.1-QLoRA-Assessment-Rationale-dpo",
+   "parent": "jiazhengli/Mixtral-8x7B-Instruct-v0.1-QLoRA-Assessment-Rationale-sft",
+   "b_proved": false,
+   "left_out": "base has 47B parameters"
+  },
+  {
+   "adapter": "pgdev0410/cybersos-tiny-aya-grpo-lora",
+   "parent": "pgdev0410/cybersos-tiny-aya-sft-lora",
+   "b_proved": false,
+   "left_out": "base is not a Hub repo id"
+  },
+  {
+   "adapter": "DUAL-GPO/phi-2-gpo-iter-0",
+   "parent": "lole25/phi-2-sft-ultrachat-lora",
+   "b_proved": false,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "YongkangZOU/evoxtral-realtime-rl",
+   "parent": "YongkangZOU/evoxtral-realtime-sft",
+   "b_proved": false,
+   "left_out": "not a text-only chat model (VoxtralRealtimeForConditionalGeneration)"
+  },
+  {
+   "adapter": "DUAL-GPO/phi-2-gpo-test-iter-0",
+   "parent": "lole25/phi-2-sft-ultrachat-lora",
+   "b_proved": false,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "andrewt28/TrustworthyMedicalVLM-GRPO",
+   "parent": "andrewt28/TrustworthyMedicalVLM-SFT",
+   "b_proved": false,
+   "left_out": "not a text-only chat model (Qwen2_5_VLForConditionalGeneration)"
+  },
+  {
+   "adapter": "jdecim/PIT-4B-FT-202212-earnings-SFT-DPO",
+   "parent": "jdecim/PIT-4B-FT-202212-earnings-SFT",
+   "b_proved": false,
+   "left_out": "no chat template in adapter, parent or base"
+  },
+  {
+   "adapter": "makotonlo/LLM2026_DPO_SFT19_v13",
+   "parent": "makotonlo/LLM2026_SFT_finalv19_7B",
+   "b_proved": false,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "makotonlo/LLM2026_DPO_SFT19_v17",
+   "parent": "makotonlo/LLM2026_SFT_finalv19_7B",
+   "b_proved": false,
+   "left_out": "author or parent already has 2"
+  },
+  {
+   "adapter": "makotonlo/LLM2026_DPO_SFT19_v2",
+   "parent": "makotonlo/LLM2026_SFT_finalv19_7B",
+   "b_proved": false,
+   "left_out": "author or parent already has 2"
+  }
+ ]
+}

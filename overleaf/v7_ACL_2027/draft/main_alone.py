@@ -76,13 +76,17 @@ def selftest():
 def main():
     if "--selftest" in sys.argv:
         return selftest()
+    red = "--red" in sys.argv     # build.sh --red runs in a copy outside the repo: the coverage and poster checks belong to the clean build
     src = re.sub(r"(?m)(?<!\\)%.*$", "", (HERE / "0_main.tex").read_text())
     body = src + re.sub(r"(?m)(?<!\\)%.*$", "", (HERE / "../common/sec_results.tex").read_text()).replace("tab_loading", "").replace("tab_instruments", "").replace("tab_floor", "")
     log = "".join((HERE / f"{d}.log").read_text(errors="replace") for d in ("0_main", "appendix"))
-    bad = check(src, pages(HERE / "0_main.pdf"), log, (HERE / "appendix.pdf").exists(), coverage())
+    bad = check(src, pages(HERE / "0_main.pdf"), log, (HERE / "appendix.pdf").exists(), [] if red else coverage())
     bad += [f"a dash in a table of the paper: {x}" for x in dashes(body)]
     for b in bad:
         print(f"FAIL: {b}")
+    if red:
+        print("PASS: the red draft keeps the page limit" if not bad else "")
+        sys.exit(bool(bad))
     fig = subprocess.run([sys.executable, str(ROOT / ".claude/skills/audit-paper-e2e-draft/page1_figure.py"), str(HERE / "0_main.pdf")], capture_output=True, text=True)
     print(fig.stdout.strip())
     if bad or fig.returncode:

@@ -56,8 +56,8 @@ while true; do
         bash -c "$cmd"
         echo "EXIT $? $name $(date -u +%H:%M)" >> /root/jobs_done.txt
     else
-        need=$INFER_GB; settle=90
-        if [[ "$name" == train_* ]]; then need=$TRAIN_GB; settle=240; fi
+        need=$INFER_GB; settle=${INFER_SETTLE:-90}
+        if [[ "$name" == train_* ]]; then need=$TRAIN_GB; settle=${TRAIN_SETTLE:-240}; fi
         if [ -n "$(own_gb "$name")" ]; then need=$(own_gb "$name"); fi
         while [ "$(gpu_jobs)" -ge "$MAX" ] || [ "$(avail_gb)" -lt "$need" ]; do sleep 30; done
         tmux new -d -s "$name" "source venv_CITA/bin/activate && export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True && set -o pipefail && $cmd; echo \"EXIT \$? $name \$(date -u +%H:%M)\" >> /root/jobs_done.txt"

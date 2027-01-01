@@ -1,0 +1,166 @@
+# N32 loading prevalence v2: a wider scan than criteria v1 (configs/diagnostics/loading_prevalence.yaml, unchanged).
+# FIXED IN ADVANCE: written before scripts/scan_adapter_chains_v2.py existed. Nothing under `criteria` changes after the scan;
+# a criterion that turns out badly defined is reported as such, with a separate count marked post hoc.
+#
+# What was known when this was written: the v1 result (196 repos, 3 rows with a documented parent, 0 qualifying), the two chains
+# already scored (Zephyr QLoRA, FLAME), and the Hub's rate-limit headers. No v2 search had been run.
+#
+# Question: among public preference-trained LoRA adapters, how many document a separate SFT parent, and how many of those name
+# only the vendor's base in adapter_config.json, so that loading them as published silently drops the SFT parent?
+
+criteria:
+  version: 2
+  fixed_at_utc: "2027-01-01T06:33:29Z"
+
+  # ---------- candidate pool: Hub listing, no token ----------
+  # filter = exact Hub tag, search = substring of the repo id. TRL writes `library_name: transformers` into many adapter cards, so
+  # v1's `library=peft` filter missed them: tags are searched without a library filter, and adapters are kept by adapter_config.json.
+  pool_queries:
+    - {filter: [dpo]}
+    - {filter: [orpo]}
+    - {filter: [kto]}
+    - {filter: [simpo]}
+    - {filter: [ipo]}
+    - {filter: [grpo]}
+    - {filter: [rlhf]}
+    - {filter: [ppo, trl]}
+    - {filter: [ppo, peft]}
+    - {search: dpo}
+    - {search: orpo}
+    - {search: kto, filter: [peft]}
+    - {search: kto, filter: [trl]}
+    - {search: simpo}
+    - {search: ipo, filter: [peft]}
+    - {search: ipo, filter: [trl]}
+    - {search: grpo}
+    - {search: rlhf}
+    - {search: ppo, filter: [peft]}
+    - {search: ppo, filter: [trl]}
+  list_cap_per_query: 40000          # listing rows per query; a query that hits the cap is named in the output
+  exclude_authors: [kapilw25, anonymousML123]   # this paper's own uploads
+
+  # ---------- basic filters (the denominator) ----------
+  # F1 public and not gated. F2 adapter_config.json at the repo root with peft_type LORA. F3 preference method: the repo id or a Hub
+  # tag matches one pattern below. F4 any base model, any size, any family (a config that names no base stays in the denominator).
+  peft_types: [LORA]
+  method_patterns:
+    DPO:   '(?i:(?<![a-z])dpo(?![a-z]))|(?<=[a-z])DPO(?![A-Za-z])'
+    ORPO:  '(?i:(?<![a-z])orpo(?![a-z]))|(?<=[a-z])ORPO(?![A-Za-z])'
+    KTO:   '(?i:(?<![a-z])kto(?![a-z]))|(?<=[a-z])KTO(?![A-Za-z])'
+    SimPO: '(?i:(?<![a-z])simpo(?![a-z]))|(?<=[a-z])(?:SimPO|SIMPO)(?![A-Za-z])'
+    IPO:   '(?i:(?<![a-z])ipo(?![a-z]))|(?<=[a-z])IPO(?![A-Za-z])'
+    GRPO:  '(?i:(?<![a-z])grpo(?![a-z]))|(?<=[a-z])GRPO(?![A-Za-z])'
+    PPO:   '(?i:(?<![a-z])(?:ppo|rlhf)(?![a-z]))|(?<=[a-z])(?:PPO|RLHF)(?![A-Za-z])'
+
+  # ---------- how many are read ----------
+  # Repos that pass F1, F3 and hold a root adapter_config.json are put in a seeded random order (sha256 of seed:repo), so that a capped
+  # read is a random sample of the pool and the interval means something. Each read = adapter_config.json + README.md.
+  order_seed: "n32-v2"
+  read_cap: 7500
+  read_time_limit_min: 30            # reading stops here even below the cap; the number not read is recorded
+
+  # ---------- names ----------
+  sft_pattern: '(?i:(?<![a-z])sft(?![a-z]))|(?<=[a-z])SFT(?![A-Za-z])|(?i:supervised[ -]fine[- ]?tun)'
+  # a vendor release is never a separate SFT parent, and is what "the raw base" means in (b). A name is a vendor release when its last
+  # path part (quantization suffix removed) fully matches one of vendor_name_patterns (so mirrors and local copies count), or its
+  # organisation is in vendor_orgs and its name does not match sft_pattern.
+  quant_suffix: '(?i)(?:-unsloth)?(?:-bnb)?-(?:4|8)-?bit$|-(?:awq|gptq|int4|int8|fp16|bf16|fp8)$|-unsloth$'
+  vendor_orgs: [meta-llama, qwen, mistralai, google, microsoft, tiiuae, eleutherai, facebook, openai-community, openai, bigscience,
+                stabilityai, deepseek-ai, 01-ai, baichuan-inc, internlm, thudm, zai-org, huggingfacetb, tinyllama, ibm-granite, nvidia,
+                unsloth, huggyllama, coherelabs, cohereforai, apple, databricks, mosaicml, allenai, liquidai, moonshotai, llava-hf,
+                openbmb, utter-project, swiss-ai, croissantllm, sarvamai, lmsys, nousresearch, upstage, aisingapore, sail, ai-sage,
+                speakleash, cerebras, togethercomputer, salesforce, xiaomimimo, tencent, baidu, minimaxai, bytedance-seed, h2oai]
+  vendor_name_patterns:
+    - '(?i)(?:meta-)?(?:code-?)?llama(?:-?[234](?:[.-]\d)?)?-\d+b(?:-(?:vision|chat|instruct|python|hf|base|it))*(?:-v[\d.]+)?'
+    - '(?i)(?:qwen|qwq)-?(?:\d(?:\.\d)?)?(?:-(?:vl|coder|math|omni|audio))?-[\d.]+b(?:-a[\d.]+b)?(?:-(?:chat|instruct|base|thinking|hf|preview|\d{4}))*'
+    - '(?i)(?:mistral|mixtral|ministral)-(?:small-|nemo-)?(?:\d+x)?\d+b(?:-(?:base|instruct))*(?:-(?:v[\d.]+|\d{4}))*(?:-instruct)?'
+    - '(?i)(?:code)?gemma-?\d?-\d+(?:b|m)(?:-(?:it|pt))?'
+    - '(?i)phi-?[\d.]+(?:-(?:mini|small|medium|\d+k|instruct))*'
+    - '(?i)gpt2(?:-(?:medium|large|xl))?|distilgpt2|gpt-(?:j|neo|neox)-?[\d.]*(?:b|m)?'
+    - '(?i)opt-[\d.]+(?:m|b)|pythia-[\d.]+(?:m|b)(?:-deduped)?|bloomz?-[\d.]+(?:m|b)\d?|falcon\d?-[\d.]+b(?:-instruct)?'
+    - '(?i)tinyllama-1\.1b-.*|smollm\d?-[\d.]+(?:m|b)(?:-instruct)?|stablelm-.*|deepseek-(?:llm|coder|r1).*|yi-[\d.]+-?\d*b.*'
+  hub_id: '[A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*'
+  # two names are the same model when the ids are equal, or their last path parts are equal after: lower case, quantization suffix
+  # removed, leading "meta-" removed, and every character other than letters and digits removed. Two local paths: the whole path.
+
+  # ---------- (a) documents a separate SFT parent ----------
+  # A parent name X is taken from four sources. It counts when X is not the repo itself, X is not a vendor release, and X is an SFT
+  # stage: its name matches sft_pattern (S1), or the sentence or key that names it does (S2), or its own card carries the tag `sft` or
+  # says it was trained with SFT, and no preference tag (S3). A parent whose name matches a method pattern and not sft_pattern is a
+  # preference-trained parent: counted apart, never in (a). A name that is a local path counts as named (but fails (c)).
+  parent_sources:
+    header: "every id in the card header's base_model"
+    trl_line: '(?i)fine-?tuned version of \[([^\]]+)\]\(([^)]*)\)'
+    config_files: ['config.yaml', 'recipe.yaml', 'training_config.yaml', 'train_config.yaml', 'training_config.json', 'args.json',
+                   'training_args.json', 'training_args.yaml', 'llamaboard_config.yaml', 'axolotl_config.yaml', 'dpo.yaml', 'dpo_config.yaml']
+    # keys read in those files and in key lines of the card itself (Axolotl and LLaMA-Factory cards paste their config)
+    model_keys: [model_name_or_path, base_model, ref_model, ref_model_name_or_path, model_name]
+    sft_keys: [sft_model, sft_model_name_or_path, sft_model_path, sft_adapter, sft_adapter_path, sft_checkpoint, sft_path, sft_lora, sft_lora_path]
+    # a parent given by one of these keys is CONTINUED, not frozen: the published adapter already holds the parent's update, so the repo
+    # counts in (a) and never in (b), unless the same text says create_new_adapter: true
+    continued_keys: [adapter_name_or_path, lora_model_dir, resume_from_checkpoint, resume_adapter_file]
+    key_line: '(?m)^[\s>*#-]*["''`]?(KEYS)["''`]?\s*[:=]\s*["''`]?([^\s"''`,#\]]+)'
+    new_adapter_true: '(?i)create_new_adapter["''`]?\s*[:=]\s*["''`]?true'
+  # free text: one sentence (card without its header, split at newlines and at . ! ? followed by a space) that matches sft_pattern AND
+  # free_text_relation AND names X. X is, in this order, a Hub link, an org/name id, or a bare name in backticks, bold or link text
+  # that itself matches sft_pattern (read as <author>/<name>). An org/name id counts only if that model repo answers on the Hub.
+  sentence_split: '\n+|(?<=[.!?])\s+(?=[A-Z`*\[(])'
+  free_text_relation: '(?i)on top of|start(?:ed|ing|s)? (?:from|with)|initiali[sz](?:ed|ing) (?:from|with)|built (?:on|upon|from)|(?:trained|training|train|fine-?tuned|tuned|optimi[sz]ed|aligned|applied|run|performed|done) (?:\S+ ){0,4}?(?:on|from|over|after|upon)\b|continu\w+|resum\w+|\bafter\b|follow(?:ed|ing|s)\b|merg\w+|stack\w+|prerequisite|requir\w+|\bload\w*|from_pretrained|\bparent\b|base model|sft[ -](?:model|checkpoint|adapter|lora|stage|weights|base)|(?:stage|phase|step)[ -]?\d|→|->|=>'
+  hub_link: 'https?://(?:www\.)?(?:huggingface\.co|hf\.co)/(?!datasets/|spaces/|collections/|papers/|docs/|blog/|models\b)([\w.-]+/[\w.-]+)'
+  plain_id: '(?<![\w/.:@-])([A-Za-z0-9][\w.-]*/[A-Za-z0-9][\w.-]*[A-Za-z0-9])(?![\w/])'
+  bare_name: '(?:`|\*\*|\[)([A-Za-z0-9][\w.-]*[A-Za-z0-9])(?:`|\*\*|\])'
+  # a bare name or id that matches this is a dataset, a script or a file, not weights
+  not_weights: '(?i)data|corpus|script|\.py$|\.jsonl?$|\.ya?ml$|\.sh$|\.md$|\.csv$|\.parquet$|trainer|config|prompt|loss|eval|metric|^train_'
+  parent_card_says_sft: '(?i)trained (?:with|using|via) (?:\[?sft\b|supervised fine)'
+  # a card that says an SFT stage came first but names no weights is counted apart (stage only), never in (a)
+  stage_only: '(?i)(?:after|on top of|from|followed by|over) (?:\S+ ){0,4}?(?:sft|supervised fine-?tuning)\b|\bsft\b\s*(?:→|->|=>|\+|then|followed by)\s*(?:dpo|orpo|kto|simpo|ipo|grpo|ppo|rlhf)'
+
+  # ---------- (b) broken as published ----------
+  # (a) holds, no documented SFT parent X is the same model as adapter_config base_model_name_or_path, and that base is a vendor release
+  # or the same model as X's own base. Not broken: a base that is a local path or a placeholder (loading fails loudly, counted apart),
+  # any other Hub model (counted apart), and a parent adapter that was continued (continued_keys, or the naming sentence matches
+  # continued_text while X is an adapter), because the published weights then hold the parent's update.
+  continued_text: '(?i)continu\w+ (?:training|fine-?tuning|from)|resum\w+ (?:from|training)|same (?:lora )?adapter|is_trainable'
+
+  # ---------- (c) scorable parent ----------
+  # (b) holds and at least one X is a public, ungated Hub repo with weights: an adapter (root adapter_config.json + adapter_model.*) whose
+  # own base is the same model as the child's base, or a checkpoint (config.json + .safetensors or .bin weights).
+  adapter_weight_files: [adapter_model.safetensors, adapter_model.bin]
+
+  # ---------- counting copies ----------
+  # Two counts are reported, each with its own denominator. Repos: every repo counts once. Families (the headline, because copies are not
+  # independent): repos by one author with the same method set, the same adapter_config base and the same name after removing run marks
+  # count as ONE, and a family is in a group when at least one of its read repos is. Re-uploads by another author are not merged.
+  run_mark: '(?i)(?<![a-z0-9])(?:(?:checkpoint|ckpt|steps?|epochs?|ep|seed|s|run|iter|exp|fold|beta|lr|rank|r|v|ver|version|round|final|latest|last|best|bf16|test|new)[-_.]?\d*(?:\.\d+)?(?:e-?\d+)?k?|\d+(?:\.\d+)?(?:e-?\d+)?k?|[0-9a-f]{7,40})(?![a-z0-9])'
+
+  # ---------- interval ----------
+  wilson_z: 1.959963984540054        # two-sided 95%
+
+  # ---------- hand reading ----------
+  # Every repo the rules put in (a) or (b) is read by hand. The confirmed counts use the hand reading; the rule counts stand beside them.
+
+  # ---------- chains that could be scored on one 96 GB GPU ----------
+  scorable:
+    max_params_b: 14                 # base size
+    text_chat_only: true             # the base or the parent ships a chat template, text input, conversational task
+    gated_base_orgs_allowed: [meta-llama]   # every other gated repo is out
+    licenses: [apache-2.0, mit, llama2, llama3, llama3.1, llama3.2, llama3.3, gemma, cc-by-4.0, cc-by-sa-4.0, cc-by-nc-4.0,
+               cc-by-nc-sa-4.0, openrail, other, qwen, tongyi-qianwen, qwen-research]   # or no licence field (the base's licence applies)
+    max_per_author: 2
+    max_per_parent: 2                # one public SFT parent has many replicas
+    # order: a hand reading that leaves no doubt first, then the adapter's downloads (30 days), then the repo id
+    already_scored: [alignment-handbook/zephyr-7b-dpo-qlora, factualityalignment/flame-dpo-lora]   # listed apart, not new evidence
+
+hub:
+  rate:                              # the Hub's own anonymous limits: 3,000 file and 500 API requests per 300 s; this stays below both
+    files_per_s: 9.0
+    api_per_s: 1.5
+  workers: 12
+  list_workers: 4
+  page_size: 1000
+  timeout_s: 60
+  max_tries: 8
+  backoff_s: 5
+  cache_dir: outputs/evaluation/loading_prevalence_v2/cache
+
+out_dir: outputs/evaluation/loading_prevalence_v2

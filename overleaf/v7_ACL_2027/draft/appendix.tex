@@ -15,6 +15,7 @@
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
 \input{../common/preamble}
+\input{numbers_extra}
 \input{numbers_pending}  % results to come: red TODO until the result file exists (make_acl_pending.py)
 \newcommand{\TODO}{\textcolor{red}{TODO}}
 \venueBenchtrue
@@ -29,7 +30,9 @@
 \begin{document}
 \maketitle
 
-\noindent This appendix gives the details behind single sentences of the paper: runs, settings, prompts and per-model tables. The paper states every finding itself.
+\noindent This appendix gives the details behind single sentences of the paper: runs, settings, prompts and per-model tables. The paper states every finding itself. Table~\ref{tab:guide} lists which table answers which question.
+
+\renewcommand{\thetable}{A\arabic{table}}\input{tab_guide}
 
 \input{app_further}
 
@@ -64,6 +67,10 @@
 
 \input{tab_human}
 \input{tab_humanmore}
+\input{tab_judgedisagree}
+\input{tab_realprompts}
+\input{tab_prevalence}
+\ifgpudraft\input{tab_newruns}\fi
 \input{tab_multiturn}
 
 \input{tab_judgeprompts}

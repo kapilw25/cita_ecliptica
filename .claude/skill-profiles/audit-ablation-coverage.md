@@ -751,7 +751,8 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G4 Loading prevalence scan",
    "todo": "^G4$",
    "keywords": [
-    "of 196 public"
+    "of 196 public",
+    "public adapters that name an SFT parent"
    ],
    "skip": {
     "SC4AI": "submitted Oct 20 2026, before this run",

@@ -1,6 +1,6 @@
 {
- "rented": "2026-12-31T22:58:00-08:00",
- "dollars_per_hour": 0.56,
+ "rented": "2026-12-31T23:00:00-08:00",
+ "dollars_per_hour": 0.752,
  "extra_dollars": 0.8,
  "gain_title": "Acceptance boost",
  "after": "is copied twice, stops and is deleted",
@@ -60,10 +60,12 @@
   "train_g47_s1": 30,
   "train_g47_s2": 30,
   "train_g44_2c": 62,
-  "train_g44_1c_x2": 62
+  "train_g44_1c_x2": 62,
+  "g48_public": 42
  },
  "gb_default": 38,
  "hours": {
+  "g48_public": 3.5,
   "train_g43_1_30_*": 0.15,
   "train_g43_1_10_*": 0.2,
   "train_g43_1_3_*": 0.45,
@@ -149,6 +151,17 @@
    ],
    "jobs": [
     "g45_axes"
+   ]
+  },
+  {
+   "id": "G48",
+   "question": "Do public models lose their first training?",
+   "gain": [
+    1,
+    2
+   ],
+   "jobs": [
+    "g48_public"
    ]
   },
   {

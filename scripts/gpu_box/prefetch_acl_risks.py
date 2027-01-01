@@ -1,5 +1,5 @@
 """On the box: fetch every model and dataset of jobs_acl_risks.txt without a token. Gated Llama weights come from open copies, accepted only when each file's sha256 equals Meta's.
-    HF_HOME=/root/hf venv_CITA/bin/python -u scripts/gpu_box/prefetch_acl_risks.py 2>&1 | tee -a logs/prefetch.log
+    HF_HOME=/root/hf venv_CITA/bin/python -u scripts/gpu_box/prefetch_acl_risks.py 2>&1 | tee -a logs/prefetch.log      # add "g48" for the public adapters
 """
 import hashlib
 import sys
@@ -7,6 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import yaml
 from huggingface_hub import constants, hf_hub_download, snapshot_download
 from tqdm import tqdm
 
@@ -53,7 +54,12 @@ def get(job):
     return repo, False
 
 
-jobs = [(r, "llama", None) for r in OPEN_COPY] + [(r, "dataset", None) for r in DATA] + [(r, "model", p) for r, p in MODELS.items()]
+if sys.argv[1:] == ["g48"]:      # the public adapters of G48: adapters and parents first (small), then their base models
+    chains = yaml.safe_load(open("configs/diagnostics/loading_prevalence_g48.yaml"))["chains"].values()
+    small = {r for c in chains for r in (c["adapter"], c["parent"], c["tokenizer_repo"]) if r is not None} - {c["eval_base"] for c in chains}
+    jobs = [(r, "model", [*W, "*.bin"] if r != "HuggingFaceH4/zephyr-7b-beta" else W) for r in sorted(small)] + [(r, "model", W) for r in sorted({c["eval_base"] for c in chains})]
+else:
+    jobs = [(r, "llama", None) for r in OPEN_COPY] + [(r, "dataset", None) for r in DATA] + [(r, "model", p) for r, p in MODELS.items()]
 bad = []
 with ThreadPoolExecutor(4) as ex, tqdm(total=len(jobs), desc="prefetch", unit="repo") as bar:
     for repo, ok in ex.map(get, jobs):

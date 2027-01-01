@@ -44,6 +44,8 @@ def register(chains):
             common["tokenizer_repo"] = c["tokenizer_repo"]
         if c["gen_eos"] is not None:
             common["gen_eos"] = list(c["gen_eos"])
+        if "chat_template_kwargs" in c:       # G48: Qwen3 chat models with thinking off
+            common["chat_template_kwargs"] = c["chat_template_kwargs"]
         # eval_base: the bf16 weights both loadings use; equals adapter_base unless that is a bitsandbytes 4-bit export of the same
         # model (no bitsandbytes on the box), in which case it is the unquantized original and the chain entry says so
         final = {**common, "base_model": c["eval_base"], "display_name": f"{name}, final adapter on {c['eval_base']} (as published)"}

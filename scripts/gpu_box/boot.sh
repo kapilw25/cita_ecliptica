@@ -8,5 +8,5 @@ tmux has-session -t queue 2>/dev/null && { echo "queue runs already"; exit 0; }
 echo 0 > /root/queue_pos
 export HF_HOME=/root/hf HF_HUB_OFFLINE=1 WANDB_MODE=offline HF_DATASETS_OFFLINE=1
 tmux new -d -s gpu_util_sampler 'while true; do echo "$(date +%s) $(nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits | head -1)" >> /root/gpu_util.log; sleep 30; done'
-tmux new -d -s queue "MAX=4 bash /root/cita_ecliptica/scripts/gpu_box/queue.sh 2>&1 | tee -a /root/queue.log"
+tmux new -d -s queue "MAX=4 TRAIN_SETTLE=45 INFER_SETTLE=45 bash /root/cita_ecliptica/scripts/gpu_box/queue.sh 2>&1 | tee -a /root/queue.log"
 echo "$(date -u +%FT%TZ) queue started"
