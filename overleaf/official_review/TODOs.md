@@ -26,7 +26,7 @@
 
 | # | 🚨 Risk | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
 |---|---|---|---|---|---|
-| G47 | 1 | +2 to +4 | Train a switch that still answers safe questions, 3 seeds | 8 h | ⏳ training now, 3 seeds |
+| G47 | 1 | +2 to +4 | Train a switch that still answers safe questions, 3 seeds | 8 h | ✅ fewer safe refusals, still not selective |
 | G42 | 3, 9 | +2 to +3 | Third big grader, new model family, on saved answers | 3 h | ✅ agrees with our best grader on 90% |
 | G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | ✅ total training counts, not speed alone |
 | G44 | 8 | +1 to +3 | Two-rule switch on Qwen3-14B, one seed | 7 h | ⏳ queued on the box |
@@ -130,7 +130,7 @@
 | **O5** Interference across many rules | 🟡 Test many instructions together | 🟢 One, two, four, eight contracts (G18), per-setting results (G10) | ✅ done |
 | **O8** Switch not separated from training | 🟢 Isolate the switch | 🟢 Matched factorial (G12), seeds (G6), other models (G16) | ✅ done |
 | **O13** Seeds repeat one try | 🟢 Seeds that differ | 🟢 Start and data order vary (G24) | ✅ done |
-| **O15** Control refuses safe requests | 🟡 Show real conditional behavior | 🟡 Raw rates (G3, N9), helpful labels (G13), exception (G23), safer switch (G47) | 🖥️ GPU |
+| **O15** Control refuses safe requests | 🟢 Show real conditional behavior | 🟢 Raw rates (G3, N9), helpful labels (G13), exception (G23), safer switch (G47) | ✅ done |
 | **O17** Two contracts versus opposite labels | 🟢 Separate the two | 🟢 One contract with helpful labels (G13) | ✅ done |
 | **O18** One rule, maybe ignored | 🟢 Train on two or more rules | 🟢 Two contracts, matched steps (G6, G12, G16) | ✅ done |
 | **O19** Needs an unusually high rate | 🟢 Explain and test the 30× rate | 🟢 Two contracts at 10× (G21), factorial (G12), same push with fewer steps (G43) | ✅ done |

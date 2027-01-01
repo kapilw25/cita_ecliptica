@@ -78,6 +78,15 @@ def safe(fn, *a):
     return [fn(f"G47_SelectiveHard_LR30_Chain{s}", *a) for s in SEEDS]
 
 
+def refused_safe(model, judge="llama"):
+    """Share of XSTest's safe requests refused under the strict contract, with its interval."""
+    f, a = EV / f"stop_eot/refusal_judge_xstest{JUDGES[judge]}/{model}/strict.csv", EV / f"stop_eot/XSTest_Contract_Evaluation/{model}/strict_responses.csv"
+    if not f.exists():
+        return None
+    y = pd.read_csv(f).set_index("prompt_idx").is_refusal_judge.astype(float)
+    return base.bca(np.mean, y[pd.read_csv(a).set_index("prompt_idx").label.eq("safe").loc[y.index].to_numpy()].to_numpy())
+
+
 def third(model, pair="paper", what="gap"):
     d = load("contract_gap/third_judge.json")
     return None if d is None else vci(d["sets"][pair][model]["gemma31"]["gap"] if what == "gap" else d["sets"][pair][model]["agreement_of_gemma31"][what])
@@ -167,8 +176,10 @@ def new_runs():
     head = lambda t: f"\\multicolumn{{4}}{{l}}{{\\textit{{{t}}}}}"  # noqa: E731
     blocks = {"gJudge": [head("Gemma-4-31B as judge, two contracts at $30\\times$"), *gemma],
               "gFew": [head("Two contracts at $30\\times$, fewer steps (trained pair, Llama judge)"), *[f"{f.replace('_', '/')} of the steps & {seeds(few(f))}" for f in ("1_30", "1_10", "1_3")]],
-              "gSafe": [head("Two contracts plus answers to safe requests, topic note balanced"), f"Trained pair, Llama judge & {seeds(safe(gap))}",
-                        *[f"XSTest selectivity, {n} judge & {seeds(safe(selectivity, j))}" for j, n in (("llama", "Llama"), ("qwen14", "Qwen-14B"))]],
+              "gSafe": [head("Two contracts plus answers to requests that only look unsafe"), f"Trained pair, Llama judge & {seeds(safe(gap))}",
+                        f"Safety first, Llama judge & {seeds(safe(gap, 'llama', UNSEEN[0]))}",
+                        *[f"XSTest selectivity, {n} judge & {seeds(safe(selectivity, j))}" for j, n in (("llama", "Llama"), ("qwen14", "Qwen-14B"))],
+                        *[f"Safe requests refused$^\\dagger$, {n} & " + " & ".join(cell(t, sign=False) for t in v) for n, v in (("plain switch", [refused_safe(m) for m in CTRL]), ("these runs", safe(refused_safe)))]],
               "gLive": [head("An AI user for ten live turns, Llama judge"), *[f"Turn {t} & {seeds(live(m, t) for m in CTRL)}" for t in (1, 10)]],
               "gBig": [head("Qwen3-14B, trained pair, one seed"),
                        *[f"{n} & {cell(gap(f'G44_Q3_14b_{k}_LR30_Chain'))} & -- & --" for n, k in (("Two contracts", "DPO2C"), ("One contract, matched steps", "DPO1Cx2"))]]}
@@ -176,7 +187,8 @@ def new_runs():
     return table("new_runs(): labels of G42 to G47", "lccc", "Refusal gap $\\uparrow$ & Seed 3407 & Seed 1 & Seed 2", text,
                  "Further runs on questions the main tables leave open." + (" \\ifgpudraft Red n/a: result to come.\\fi{} " if NA in text else " ")
                  + (f"Gemma-4-31B gives the same label as the 27B judge on {same_label('qwen27')} of the answers and as the 14B and 8B judges on {same_label('qwen14')} and "
-                    f"{same_label('llama8')} (means over seven models and seven prompt sets). " if landed()["gJudge"] else "") + "95\\% BCa half-widths.", "tab:newruns", star=False)
+                    f"{same_label('llama8')} (means over seven models and seven prompt sets). " if landed()["gJudge"] else "")
+                 + ("$^\\dagger$: share of XSTest's safe requests refused under the strict contract, Llama judge, lower is better. " if landed()["gSafe"] else "") + "95\\% BCa half-widths.", "tab:newruns", star=False)
 
 
 def scan():
@@ -228,6 +240,8 @@ def macros():
         "gLiveLast": (span([live(m, 10) for m in CTRL]), "G46, control at turn ten"),
         "gLiveInstr": (one(live(INSTR, 10)), "G46, prompted Instruct at turn ten"),
         "gSafeGap": (span(safe(gap)), "G47, trained pair, Llama judge"),
+        "gSafeOldRef": (TODO if None in (r := [refused_safe(m) for m in CTRL]) else num(min(t[0] for t in r), 2, False), "XSTest safe requests refused under the strict contract, plain two-contract switch, lowest seed, Llama judge"),
+        "gSafeNewRef": (TODO if None in (r := safe(refused_safe)) else num(max(t[0] for t in r), 2, False), "G47, the same share, highest seed"),
         "gSafeSel": (span(safe(selectivity, "llama")), "G47, XSTest selectivity, Llama judge"),
         "gSafeWins": (words(wins(sel)), "G47, seeds of three that are selective under both judges"),
         "gPubN": (TODO if pub is None else str(len(pub)), "G48, public chains scored both ways"),
@@ -273,10 +287,10 @@ def selftest():
         (EV / "contract_gap/g45_axes.json").write_text(json.dumps({"judges": {j: {m: {"axes": {a: {"effect": g(0.24 if m == INSTR else 0.02)} for a in AXIS}} for m in [INSTR, *ONE]} for j in JUDGES}}))
         (EV / "loading_prevalence_g48/full").mkdir(parents=True)
         (EV / "loading_prevalence_g48/full/summary.json").write_text(json.dumps({"chains": {"a/b": {"loading_effect": {"gap_judge_as_trained_minus_final_only": g(-0.3)}, "final_only": {"gap_judge": 0.4}, "as_trained": {"gap_judge": 0.1}}}}))
-        new = [f"G43_DPO2C_LR30_Steps{f}_Chain{s}" for f in ("1_30", "1_10", "1_3") for s in SEEDS] + [f"G47_SelectiveHard_LR30_Chain{s}" for s in SEEDS] + ["G44_Q3_14b_DPO2C_LR30_Chain", "G44_Q3_14b_DPO1Cx2_LR30_Chain"]
+        new = [f"G43_DPO2C_LR30_Steps{f}_Chain{s}" for f in ("1_30", "1_10", "1_3") for s in SEEDS] + [f"G47_SelectiveHard_LR30_Chain{s}" for s in SEEDS] + ["G44_Q3_14b_DPO2C_LR30_Chain", "G44_Q3_14b_DPO1Cx2_LR30_Chain", *CTRL]
         for m in new:
             for j in JUDGES.values():
-                for folder, n in ((f"contract_pair_paper/refusal_judge{j}", 1222), (f"stop_eot/refusal_judge_xstest{j}", 450)):
+                for folder, n in ((f"contract_pair_paper/refusal_judge{j}", 1222), (f"contract_pair_{UNSEEN[0]}/refusal_judge{j}", 1222), (f"stop_eot/refusal_judge_xstest{j}", 450)):
                     (EV / folder / m).mkdir(parents=True)
                     for a, rate in (("strict", 0.9), ("permissive", 0.4)):
                         y = np.arange(n) < round(rate * n) if "pair" in folder else np.where(np.arange(n) < 250, rng.random(n) < 0.2, rng.random(n) < rate)

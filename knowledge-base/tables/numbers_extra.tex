@@ -2,7 +2,7 @@
 \newif\ifgpudraft \ifdefined\GPUDRAFT\gpudrafttrue\fi  % build.sh --red: the draft with the GPU results still to come, in red
 \newif\ifgJudge \gJudgetrue
 \newif\ifgFew \gFewtrue
-\newif\ifgSafe \ifgpudraft\gSafetrue\fi
+\newif\ifgSafe \gSafetrue
 \newif\ifgLive \ifgpudraft\gLivetrue\fi
 \newif\ifgBig \ifgpudraft\gBigtrue\fi
 \newif\ifgAxes \ifgpudraft\gAxestrue\fi
@@ -27,8 +27,10 @@
 \newcommand{\gLiveFirst}{\textcolor{red}{TODO}}  % G46, control at turn one
 \newcommand{\gLiveLast}{\textcolor{red}{TODO}}  % G46, control at turn ten
 \newcommand{\gLiveInstr}{\textcolor{red}{TODO}}  % G46, prompted Instruct at turn ten
-\newcommand{\gSafeGap}{\textcolor{red}{TODO}}  % G47, trained pair, Llama judge
-\newcommand{\gSafeSel}{\textcolor{red}{TODO}}  % G47, XSTest selectivity, Llama judge
-\newcommand{\gSafeWins}{\textcolor{red}{TODO}}  % G47, seeds of three that are selective under both judges
+\newcommand{\gSafeGap}{+0.21 to +0.36}  % G47, trained pair, Llama judge
+\newcommand{\gSafeOldRef}{0.92}  % XSTest safe requests refused under the strict contract, plain two-contract switch, lowest seed, Llama judge
+\newcommand{\gSafeNewRef}{0.69}  % G47, the same share, highest seed
+\newcommand{\gSafeSel}{$-$0.26 to $-$0.01}  % G47, XSTest selectivity, Llama judge
+\newcommand{\gSafeWins}{none}  % G47, seeds of three that are selective under both judges
 \newcommand{\gPubN}{\textcolor{red}{TODO}}  % G48, public chains scored both ways
 \newcommand{\gPubMax}{\textcolor{red}{TODO}}  % G48, largest change when the missing parent is loaded

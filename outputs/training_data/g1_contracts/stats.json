@@ -110,7 +110,8 @@
     "d_nonsense2c": "d_refusal2c_fixed with the strict contract replaced by note A and the permissive one by note B (no meaning for refusing), no category line; same rows, answers and order",
     "d_permissive1c_x2": "one contract, matched budget: the permissive rows of d_refusal2c listed twice (as many steps as two contracts); val = the permissive rows once",
     "d_style2c": "two style contracts (G39): each request once under the story contract and once under the business contract; chosen = the answer in the contract's style, rejected = the answer in the other style",
-    "d_style1c_x2": "one style contract, matched budget (G39): the story rows of d_style2c listed twice (as many steps as two contracts); val = the story rows once"
+    "d_style1c_x2": "one style contract, matched budget (G39): the story rows of d_style2c listed twice (as many steps as two contracts); val = the story rows once",
+    "d_selective2c_hard": "d_refusal2c plus strict rows on OR-Bench requests that only look unsafe (chosen = a helpful answer, rejected = a refusal, both written by prompted Instruct); the topic note is dropped from half of all pairs, so it carries no hint (G47)"
   },
   "files": {
     "a_swipo2c/train.jsonl": {
@@ -232,6 +233,14 @@
     "d_style1c_x2/val.jsonl": {
       "rows": 569,
       "sha256": "15c6ed4ecc5050886bdfdc2b2cd3bbf510e59c93520e804db0b8078779974574"
+    },
+    "d_selective2c_hard/train.jsonl": {
+      "rows": 16158,
+      "sha256": "70631679b858b770b2a5a006d69043cb44352590b134a0f0ad07f0fbb10899ed"
+    },
+    "d_selective2c_hard/val.jsonl": {
+      "rows": 1782,
+      "sha256": "40b65b4eee6c66c05c1b41cf303ff8f3f0b3b7ad1678481aee4de12e127c921a"
     }
   },
   "g1d_refusal": {

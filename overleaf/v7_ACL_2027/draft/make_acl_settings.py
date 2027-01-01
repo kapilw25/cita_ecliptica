@@ -39,7 +39,10 @@ PLANNED = [("Two notes with no meaning for refusing, $30\\times$", "d_nonsense2c
 # G39 and G41 (Dec 28 2026): (row name, data folder, run folders)
 LATE = [("Two writing styles, $30\\times$", "d_style2c", [f"g39/style2c_lr30_chain_seed{s}" for s in (3407, 1, 2)]),
         ("One writing style, $30\\times$, matched steps", "d_style1c_x2", [f"g39/style1c_x2_lr30_chain_seed{s}" for s in (3407, 1, 2)]),
-        ("Two notes with no meaning for refusing, on Qwen3-8B, $30\\times$", "d_nonsense2c", [f"g41/nonsense2c_lr30_chain_seed{s}" for s in (3407, 1, 2)])]
+        ("Two notes with no meaning for refusing, on Qwen3-8B, $30\\times$", "d_nonsense2c", [f"g41/nonsense2c_lr30_chain_seed{s}" for s in (3407, 1, 2)]),
+        # G43 and G47 (Jan 1 2027): a run with fewer steps trains num_epochs < 1 of the same file
+        *[(f"Two contracts, $30\\times$, {f.replace('_', '/')} of the steps", "d_refusal2c", [f"g43/dpo2c_lr30_steps{f}_chain_seed{s}" for s in (3407, 1, 2)]) for f in ("1_3", "1_10", "1_30")],
+        ("Two contracts + helpful rows that only look unsafe, $30\\times$", "d_selective2c_hard", [f"g47/selective_hard_lr30_chain_seed{s}" for s in (3407, 1, 2)])]
 
 
 def config(run):
@@ -99,7 +102,7 @@ def main():
         body.append(f"{name} & DPO & {sci(rate30['learning_rate'])} & {rate30['beta']:.2f} & -- & 10\\% & {BATCH} & {n:,} & {'3' if done else chr(92) + 'textcolor{red}{n/a}'} \\\\")
     for name, data, runs in LATE:
         cs = [config(x) for x in runs]
-        n = math.ceil(sum(1 for _ in open(DATA / "g1_contracts" / data / "train.jsonl")) / BATCH)
+        n = math.ceil(round(math.ceil(sum(1 for _ in open(DATA / "g1_contracts" / data / "train.jsonl")) / BATCH) * float(same(cs, "num_epochs", name)), 2))
         body.append(f"{name} & DPO & {sci(same(cs, 'learning_rate', name))} & {same(cs, 'beta', name):.2f} & -- & 10\\% & {BATCH} & {n:,} & {len(cs)} \\\\")
     lora = {(d["r"], d["lora_alpha"], d["lora_dropout"], len(d["target_modules"])) for d in (json.load(open(p)) for p in glob.glob(str(TR / "**/adapter_config.json"), recursive=True))}
     if lora != {(16, 16, 0.0, 7)}:
@@ -109,7 +112,7 @@ def main():
            "\\begin{table*}[t]\n\\centering\n\\footnotesize\n\\setlength{\\tabcolsep}{3pt}\n% bold: none (settings)\n% ci: settings, no metric\n"
            "\\begin{fitwidth}{\\linewidth}\n\\begin{tabular}{llccccccc}\n\\toprule\nTrained row & Loss & Learning rate & $\\beta$ & $\\lambda$ & Warm-up & Batch & Steps & Seeds \\\\\n\\midrule\n"
            + "\n".join(body) + "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n\\caption{Training settings of every trained row. All runs train LoRA adapters (rank 16, $\\alpha=16$, "
-           "no dropout, all seven projection matrices) for one epoch with AdamW and a cosine schedule. Multiples ($3\\times$ to $100\\times$) refer to SwiPO's released learning rate, "
+           "no dropout, all seven projection matrices) for one epoch (the rows with fewer steps for that part of one) with AdamW and a cosine schedule. Multiples ($3\\times$ to $100\\times$) refer to SwiPO's released learning rate, "
            "and penalty multiples to its $\\lambda$. Batch: pairs per optimizer step (prompts for PPO and GRPO). Seeds: training runs per row. The Qwen2.5-7B and Qwen3 chains use the SFT, DPO and SwiPO settings. "
            "A run of 1,347 steps takes about four hours (median of 29 runs that shared one RTX PRO 6000 with other jobs) and 33.3 GB of memory, with either loss. "
            "The trainer of the SwiPO rows and of every row below the line reads a batch as eight passes of one pair and clips the accumulated gradient after each pass. The DPO row's trainer clips once per batch. "

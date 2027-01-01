@@ -71,7 +71,7 @@
 
 | ❓ Issue | 🔧 Asked | 🧭 Our fix | 🧰 Needs |
 |---|---|---|---|
-| **L3** No advice for practice (❌ 4, ✅ 1) | 🟡 Concrete guidance | 🟡 What to do when a check fails (N17), one command (N31), safer switch (G47) | 🖥️ GPU |
+| **L3** No advice for practice (❌ 4, ✅ 1) | 🟡 Concrete guidance | 🟢 What to do when a check fails (N17), one command (N31), safer switch (G47) | ✅ done |
 | **L6** Hard to read (❌ 2, ✅ 2) | 🟢 Fill gaps, define terms | 🟢 Cells filled, terms defined (N11, N19), XSTest (G32), appendix guide (N35) | ✅ done |
 | **L12** Contracts and prompts not printed (❌ 3, ✅ 3) | 🟢 Print them | 🟢 Appendix page (N21), code link (N6b) | ✅ done |
 

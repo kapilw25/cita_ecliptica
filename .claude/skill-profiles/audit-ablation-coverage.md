@@ -1557,7 +1557,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G47 Switch trained with safe-request answers",
    "todo": "^G47$",
    "keywords": [
-    "of three seeds become selective"
+    "keeps a smaller switch and"
    ],
    "skip": {
     "SC4AI": "submitted before this run",

@@ -7,7 +7,7 @@
 ## 🔴 1. So what? No tool to use
 
 ```text
-A team gets three things it can use today. First, a rule: train the switch as a contrast between two contracts, because one contract does not teach it in any model we trained. Second, a check list: six pass or fail checks that one command in our code runs on any adapter. Third, a warning: load the parents and do not score refusals by phrases, because each of these two errors can show a switch that is not there. We do not offer our trained switch as a product. It refuses 96% of XSTest's safe requests under the strict contract, and our checks are what shows that. [G47: with helpful answers to safe requests that look unsafe, the gap is .. and .. of three seeds are selective.]
+A team gets three things it can use today. First, a rule: train the switch as a contrast between two contracts, because one contract does not teach it in any model we trained. Second, a check list: six pass or fail checks that one command in our code runs on any adapter. Third, a warning: load the parents and do not score refusals by phrases, because each of these two errors can show a switch that is not there. We do not offer our trained switch as a product. It refuses 96% of XSTest's safe requests under the strict contract, and our checks are what shows that. We also tried to fix this in training. With helpful answers to safe requests that only look unsafe, and no cue that marks them, the Llama judge sees refusals of XSTest's safe requests fall from at least 92% to at most 69%, in three seeds. No seed becomes selective, so a selective trained switch stays open work.
 ```
 
 ## 🔴 2. Not new enough
