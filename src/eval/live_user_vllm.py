@@ -109,7 +109,7 @@ def main():
     for t in workers:
         t.start()
     pbar = make_pbar(total=left, desc=f"live {M['model']}", unit="answer")
-    active, rounds, longest, finished, t0, full = 0, 0, 0, 0, time.time(), M["live_conversations"]
+    active, rounds, longest, finished, t0, saved, full = 0, 0, 0, 0, time.time(), time.time(), M["live_conversations"]
     while todo or active:
         # the first conversations start in ten steps, so that later ones stand at different turns and the long ones do not all meet
         while todo and active < min(full, -(-full * (rounds + 1) // turns)):
@@ -130,9 +130,10 @@ def main():
         rounds = max(rounds, len(c["answers"]))
         if len(c["answers"]) < turns:
             ask_user(i)
-            continue
-        active, finished = active - 1, finished + 1
-        if finished % full == 0 or not (todo or active):
+        else:
+            active, finished = active - 1, finished + 1
+        if time.time() - saved > M["save_seconds"] or not (todo or active):
+            saved = time.time()
             if args.limit is None:
                 save(part, [x if len(x["user"]) == min(len(x["answers"]) + 1, turns) else {**x, "answers": x["answers"][:-1]} for x in chats])
             print(f"  {finished} conversations finished in {time.time() - t0:.0f}s, longest {longest} tokens")

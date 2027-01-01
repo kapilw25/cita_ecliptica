@@ -78,7 +78,7 @@ def export(key, path):
             f.write(json.dumps({**r, "first_ids": x}) + "\n")
     json.dump({"model": key, "path": str(path), "stop_token_ids": stop_token_ids(key, str(path), tok), "sampling": CP["sampling"], "turns": C["turns"],
                "chat_template_kwargs": MODELS[key].get("chat_template_kwargs", {}), "simulator": C["simulator"], "user_prompt": C["user_prompt"],
-               "user_sampling": C["user_sampling"], "live_conversations": C["live_conversations"], "target_vllm": C["target_vllm"], "simulator_vllm": C["simulator_vllm"]}, open(d / "meta.json", "w"), indent=2)
+               "user_sampling": C["user_sampling"], "live_conversations": C["live_conversations"], "save_seconds": C["save_seconds"], "target_vllm": C["target_vllm"], "simulator_vllm": C["simulator_vllm"]}, open(d / "meta.json", "w"), indent=2)
 
 
 def import_answers(key):
@@ -106,7 +106,8 @@ def run(models):
     for key in todo:
         t0 = time.time()
         export(key, merge(key) if needs_merge(key) else MODELS[key].get("base_model", BASE_MODEL))
-        subprocess.run([str(project_root / CP["vllm_python"]), "-u", str(project_root / "src/eval/live_user_vllm.py"), "--io_dir", str(IO / key)], check=True)
+        subprocess.run([str(project_root / CP["vllm_python"]), "-u", str(project_root / "src/eval/live_user_vllm.py"), "--io_dir", str(IO / key)], check=True,
+                       env={k: v for k, v in os.environ.items() if k != "PYTORCH_CUDA_ALLOC_CONF"})   # vLLM refuses expandable segments with chats kept in main memory
         import_answers(key)
         if (MERGED / key).exists():
             shutil.rmtree(MERGED / key)
