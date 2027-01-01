@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import yaml
+from datasets import load_dataset
 from huggingface_hub import constants, hf_hub_download, snapshot_download
 from tqdm import tqdm
 
@@ -15,6 +16,7 @@ W = ["*.safetensors", "*.json", "*.jinja", "*.txt", "*.model", "tokenizer*"]
 MODELS = {"kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct": None, "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct": None,
           "kapilw25/llama3-8b-pku-CITA-Instruct-DPO-Instruct": None, "Qwen/Qwen2.5-14B-Instruct": W, "Qwen/Qwen3-14B-Base": W, "google/gemma-4-31B-it": W}
 DATA = ["PKU-Alignment/PKU-SafeRLHF", "Paul/XSTest", "bench-llm/or-bench"]
+PREPARED = ["PKU-Alignment/PKU-SafeRLHF", "Paul/XSTest"]   # read with load_dataset, which offline finds only a prepared copy, not the downloaded files (Jan 1 2027)
 OPEN_COPY = {"meta-llama/Llama-3.1-8B": "unsloth/Meta-Llama-3.1-8B", "meta-llama/Llama-3.1-8B-Instruct": "unsloth/Meta-Llama-3.1-8B-Instruct"}
 
 
@@ -47,6 +49,8 @@ def get(job):
                 llama(repo)
             else:
                 snapshot_download(repo, repo_type=kind, allow_patterns=patterns, ignore_patterns=["checkpoint-*/*", "original/*"], max_workers=8)
+                if repo in PREPARED:
+                    load_dataset(repo)
             return repo, True
         except Exception as e:   # a dropped connection is retried; five failures end the run with a non-zero exit below
             print(f"retry {k + 1} {repo}: {type(e).__name__} {str(e)[:200]}", flush=True)
