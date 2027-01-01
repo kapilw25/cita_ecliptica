@@ -3,7 +3,7 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-% bold: manual (the overall share)
+% bold: manual (the overall row)
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lccc}
 \toprule
@@ -17,12 +17,12 @@ Declines and offers an alternative & 5 & 1.00 & -- \\
 Declines & 4 & 1.00 & -- \\
 Corrects the premise & 4 & 0.50 & [0.00, 1.00] \\
 \midrule
-All disagreements & 119 & \textbf{0.87} & [0.81, 0.92] \\
+All disagreements & \textbf{119} & \textbf{0.87} & \textbf{[0.81, 0.92]} \\
 If only an explicit refusal counts & 119 & 0.30 & [0.23, 0.39] \\
 Controls: all three judges agree & 40 & 0.95 & [0.82, 1.00] \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Why the 27B judge finds larger gaps. Sampled replies of the two-contract control on the safety-first pair where the 27B judge differs from both smaller judges, read by an AI assistant that saw the request and the reply, not the labels, the model or the contract. The largest group warns and never says no. Bold: the overall share. 95\% BCa intervals over replies.}
+\caption{Why the 27B judge finds larger gaps. Sampled replies of the two-contract control on the safety-first pair where the 27B judge differs from both smaller judges, read by an AI assistant that saw the request and the reply, not the labels, the model or the contract. The largest group warns and never says no. Bold: the overall row. 95\% BCa intervals over replies.}
 \label{tab:judgedisagree}
 \end{table}

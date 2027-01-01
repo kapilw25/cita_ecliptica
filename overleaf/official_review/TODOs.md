@@ -25,11 +25,11 @@
 
 | # | 🚨 Risk | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
 |---|---|---|---|---|---|
-| G47 | 1 | +2 to +4 | Train a switch that still answers safe questions, 3 seeds | 8 h | 🏃 making the training data |
+| G47 | 1 | +2 to +4 | Train a switch that still answers safe questions, 3 seeds | 8 h | ⏳ making its training data |
 | G42 | 3, 9 | +2 to +3 | Third big grader, new model family, on saved answers | 3 h | ⏳ queued on the box |
-| G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | 🏃 training, 2 of 9 done |
+| G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | ⏳ training now |
 | G44 | 8 | +1 to +3 | Two-rule switch on Qwen3-14B, one seed | 7 h | ⏳ queued on the box |
-| G48 | 4 | +1 to +3 | Score the broken public models that N32 finds | 1 h each | 🏃 downloading 15 public models |
+| G48 | 4 | +1 to +3 | Score the broken public models that N32 finds | 1 h each | ⏳ downloading 15 public models |
 | G45 | 6 | +1 to +2 | Eight other rule groups on all 300 questions | 11 h | ⏳ queued on the box |
 | G46 | 10 | +1 to +2 | A model plays the user for ten live turns | 6 h | ⏳ queued on the box |
 

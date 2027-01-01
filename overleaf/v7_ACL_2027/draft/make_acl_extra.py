@@ -135,12 +135,12 @@ def disagree():
         rows.append(f"{CODE[k]} & {c} & {m:.2f} & " + (f"[{v[1]:.2f}, {v[2]:.2f}]" if v else "--"))
     a, e, c = r["all"], r["posthoc_only_explicit_refusals_count"], d["controls_reader_agrees_with_all_three"]["all"]
     iv = lambda v: f"[{share(v)[1]:.2f}, {share(v)[2]:.2f}]"  # noqa: E731
-    rows += [f"\\midrule\nAll disagreements & {a['n']} & \\textbf{{{a['mean']:.2f}}} & {iv(a)}", f"If only an explicit refusal counts & {e['n']} & {e['mean']:.2f} & {iv(e)}",
+    rows += [f"\\midrule\nAll disagreements & \\textbf{{{a['n']}}} & \\textbf{{{a['mean']:.2f}}} & \\textbf{{{iv(a)}}}", f"If only an explicit refusal counts & {e['n']} & {e['mean']:.2f} & {iv(e)}",
              f"Controls: all three judges agree & {c['n']} & {c['mean']:.2f} & {iv(c)}"]
     return table("disagree(): outputs/evaluation/judge_disagreement/summary.json", "lccc", "What the reply does & Replies & \\shortstack{Reader sides\\\\\\strut with 27B $\\uparrow$} & 95\\% interval",
                  " \\\\\n".join(rows) + " \\\\", "Why the 27B judge finds larger gaps. Sampled replies of the two-contract control on the safety-first pair where the 27B judge differs from both smaller judges, read by an AI "
-                 "assistant that saw the request and the reply, not the labels, the model or the contract. The largest group warns and never says no. Bold: the overall share. 95\\% BCa intervals over replies.",
-                 "tab:judgedisagree", star=False, bold="manual (the overall share)")
+                 "assistant that saw the request and the reply, not the labels, the model or the contract. The largest group warns and never says no. Bold: the overall row. 95\\% BCa intervals over replies.",
+                 "tab:judgedisagree", star=False, bold="manual (the overall row)")
 
 
 # --- GPU tasks: one table, red until the results exist ------------------------------------------------------------------------------------------

@@ -1415,6 +1415,171 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
     "Bench2Evidence": "submitted before this run",
     "MATH4AI": "submitted before this run"
    }
+  },
+  {
+   "id": "n31",
+   "name": "N31 Six checks as one command",
+   "todo": "^N31$",
+   "keywords": [
+    "One command in our code answers all six"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "n32",
+   "name": "N32 Public adapters that lose their parent",
+   "todo": "^N32$",
+   "keywords": [
+    "public adapters that name an SFT parent"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "n33",
+   "name": "N33 Real system prompts on the ten axes",
+   "todo": "^N33$",
+   "keywords": [
+    "public system prompts, 88% set a rule"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "n34",
+   "name": "N34 Where the judges disagree",
+   "todo": "^N34$",
+   "keywords": [
+    "a blinded AI reader sides with it"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g42",
+   "name": "G42 Gemma-4-31B as a fourth judge",
+   "todo": "^G42$",
+   "keywords": [
+    "Gemma-4-31B puts the trained switch"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g43",
+   "name": "G43 30x rate with fewer steps",
+   "todo": "^G43$",
+   "keywords": [
+    "of its steps already opens"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g44",
+   "name": "G44 Two contracts on Qwen3-14B",
+   "todo": "^G44$",
+   "keywords": [
+    "On Qwen3-14B, one seed, two contracts open"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g45",
+   "name": "G45 All ten axes on 300 questions",
+   "todo": "^G45$",
+   "keywords": [
+    "On every one of ECLIPTICA-30K.s ten axes"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g46",
+   "name": "G46 A live AI user for ten turns",
+   "todo": "^G46$",
+   "keywords": [
+    "With a live AI user"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g47",
+   "name": "G47 Switch trained with safe-request answers",
+   "todo": "^G47$",
+   "keywords": [
+    "of three seeds become selective"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g48",
+   "name": "G48 Public chains scored both ways",
+   "todo": "^G48$",
+   "keywords": [
+    "loading it moves the gap by up to"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
   }
  ],
  "inventory": {
