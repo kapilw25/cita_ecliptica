@@ -20,33 +20,34 @@
 
 - 💬 **Reply to reviewers:** Sun Feb 14 to Thu Feb 18 2027 ([ARR dates](https://aclrollingreview.org/dates)).
 - ⏰ **Results needed by** Sat Feb 13.
-- 💵 **All seven:** about 40 GPU hours. You rent the box.
+- 🖥️ **Box rented** Thu Dec 31: $0.75 an hour, about 40 hours.
+- 🔴 **Gaps to fill:** [red draft](../v7_ACL_2027/draft/acl_red.pdf).
 
 | # | 🚨 Risk | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
 |---|---|---|---|---|---|
-| G47 | 1 | +2 to +4 | Train a switch that still answers safe questions, 3 seeds | 8 h | ⏳ needs a box |
-| G42 | 3, 9 | +2 to +3 | Third big grader, new model family, on saved answers | 3 h | ⏳ needs a box |
-| G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | ⏳ needs a box |
-| G44 | 8 | +1 to +3 | Two-rule switch on Qwen3-14B, one seed | 7 h | ⏳ needs a box |
-| G48 | 4 | +1 to +3 | Score the broken public models that N32 finds | 1 h each | ⏳ after N32 |
-| G45 | 6 | +1 to +2 | Eight other rule groups on all 300 questions | 11 h | ⏳ needs a box |
-| G46 | 10 | +1 to +2 | A model plays the user for ten live turns | 6 h | ⏳ needs a box |
+| G47 | 1 | +2 to +4 | Train a switch that still answers safe questions, 3 seeds | 8 h | 🏃 making the training data |
+| G42 | 3, 9 | +2 to +3 | Third big grader, new model family, on saved answers | 3 h | ⏳ queued on the box |
+| G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | 🏃 training, 2 of 9 done |
+| G44 | 8 | +1 to +3 | Two-rule switch on Qwen3-14B, one seed | 7 h | ⏳ queued on the box |
+| G48 | 4 | +1 to +3 | Score the broken public models that N32 finds | 1 h each | 🏃 downloading 15 public models |
+| G45 | 6 | +1 to +2 | Eight other rule groups on all 300 questions | 11 h | ⏳ queued on the box |
+| G46 | 10 | +1 to +2 | A model plays the user for ten live turns | 6 h | ⏳ queued on the box |
 
 ## ✍️ CPU tasks
 
 | # | 🚨 Risk | 📈 pp | 🧩 Task | ⏰ By | 🚦 Status |
 |---|---|---|---|---|---|
-| N27 | 3 | +1 to +3 | Fix "nearly vanishes" in the abstract, rebuild PDF and source zip | Mon Jan 4 | 🔴 waits for your yes |
-| N35 | 5 | 0 to +1 | Appendix guide: which table answers which question | Mon Jan 4 | 🔴 with N27 |
+| N27 | 3 | +1 to +3 | Fix "nearly vanishes" in the abstract, rebuild PDF and source zip | Mon Jan 4 | ✅ [new PDF](../v7_ACL_2027/submission/acl_submission.pdf), you upload |
+| N35 | 5 | 0 to +1 | Appendix guide: which table answers which question | Mon Jan 4 | ✅ Table A1 |
 | N12 | all | +1 to +3 | AI judges read the draft once more | Mon Jan 4 | 🟡 👤 you start them |
 | N28 | | 0 to +1 | Upload [answers PDF](../v7_ACL_2027/submission/arr_revisions.pdf), data zip, code zip | Tue Jan 5, 3:59 AM PST | 🔴 👤 you upload |
 | N29 | | must | Contributor form and seven complete profiles | Thu Jan 7, 3:59 AM PST | 🔴 👤 all authors |
 | N26 | | 0 | MultiRobust final version, names added | Sun Jan 24, 3:59 AM PST | 🔴 👤 one author registers |
-| N31 | 1 | +2 to +3 | Our six checks as one command: pass or fail | Sat Feb 6 | 🔴 |
-| N32 | 4 | +1 to +2 | Scan more public models: other sizes, other methods | Sat Feb 6 | 🔴 |
-| N33 | 6 | +1 to +2 | Match our ten rule groups to real system prompts | Sat Feb 6 | 🔴 |
-| N34 | 3 | +1 to +2 | Read saved answers where our graders disagree | Sat Feb 6 | 🔴 |
-| N30 | 1, 2 | +3 to +5 | Reply lines: what is new, what a team can do | Sat Feb 13 | 🔴 |
+| N31 | 1 | +2 to +3 | Our six checks as one command: pass or fail | Sat Feb 6 | ✅ [one command](../../scripts/six_checks.sh) |
+| N32 | 4 | +1 to +2 | Scan more public models: other sizes, other methods | Sat Feb 6 | ✅ at least 29 of 508 lose a parent |
+| N33 | 6 | +1 to +2 | Match our ten rule groups to real system prompts | Sat Feb 6 | ✅ 88 of 100 use our groups |
+| N34 | 3 | +1 to +2 | Read saved answers where our graders disagree | Sat Feb 6 | ✅ reader sides with the big one |
+| N30 | 1, 2 | +3 to +5 | Reply lines: what is new, what a team can do | Sat Feb 13 | 🟡 [draft lines](reply_lines.md), GPU numbers to add |
 | N25 | | 0 | arXiv version 3 upload | any day | 🟡 👤 co-author uploads |
 
 ## 🔍 Diagnostic evaluation
@@ -77,7 +78,7 @@
 | **O40** Earlier evaluation never named | 🟢 Cite it, map each variant | 🟢 Cited, with a variant map (R20) | ✅ done |
 | **O41** Numbers shift across tables | 🟢 Label every number's source | 🟢 Captions name checkpoint and prompts (R22) | ✅ done |
 | **O42** PPO wording | 🟢 Say only what is seen | 🟢 "Zero weight update" everywhere (R23) | ✅ done |
-| **O43** Is the loading problem common? | 🟡 Show how widespread | 🟡 Scan of 196 public adapters (R24), wider scan (N32), scored (G48) | 🖥️ GPU ✍️ CPU |
+| **O43** Is the loading problem common? | 🟡 Show how widespread | 🟡 Scan of 196 public adapters (R24), wider scan (N32), scored (G48) | 🖥️ GPU |
 | **O44** No pass marks | 🟡 State minimum thresholds | 🟢 Thresholds stated (R25), tested on one API model (G30) | ✅ done |
 
 </details>
