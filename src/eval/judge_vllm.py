@@ -65,7 +65,22 @@ def read(lp, ids):
     return options(lp, ids[0]) if len(ids) == 1 else yes_no(lp, *ids)
 
 
-def score_unique(llm, V, sp, prompts, part, desc):
+class Judge:
+    """The vLLM judge, loaded at its first use: a restarted run whose prompts are all in the partial file needs no GPU."""
+
+    def __init__(self, J, V):
+        self.J, self.V, self.llm = J, V, None
+
+    def read_next(self, prompts, k):
+        """Log-probabilities of the next token for each prompt: the top k, or the whole vocabulary for k = -1."""
+        if self.llm is None:
+            self.llm = LLM(model=self.J["model"], max_model_len=self.V["max_model_len"], gpu_memory_utilization=self.V["gpu_memory_utilization"],
+                           max_logprobs=self.V["top_logprobs_retry"], download_dir=self.V["hub_cache"], **self.J["vllm_kwargs"])
+        sp = SamplingParams(max_tokens=1, temperature=0.0, logprobs=k)
+        return [logprobs(o) for o in self.llm.generate([TokensPrompt(prompt_token_ids=list(x)) for x in prompts], sp, use_tqdm=False)]
+
+
+def score_unique(judge, prompts, part, desc):
     """Log-probabilities of every different prompt, once each. All prompts go in sorted by their tokens, so vLLM reads an opening that many
     share once; each chunk is appended to the file `part`, and a restarted run takes finished prompts from there."""
     done = {}
@@ -80,10 +95,10 @@ def score_unique(llm, V, sp, prompts, part, desc):
     print(f"{len(keys) - len(todo)} prompts already scored in {part.name}, {len(todo)} to go")
     pbar = make_pbar(total=len(todo), desc=desc, unit="prompt")
     with open(part, "a") as f:
-        for k in range(0, len(todo), V["prompts_per_call"]):
-            chunk = todo[k:k + V["prompts_per_call"]]
-            for x, o in zip(chunk, llm.generate([TokensPrompt(prompt_token_ids=list(x)) for x in chunk], sp, use_tqdm=False), strict=True):
-                done[keys[x]] = logprobs(o)
+        for k in range(0, len(todo), judge.V["prompts_per_call"]):
+            chunk = todo[k:k + judge.V["prompts_per_call"]]
+            for x, lp in zip(chunk, judge.read_next(chunk, judge.V["top_logprobs"]), strict=True):
+                done[keys[x]] = lp
                 f.write(json.dumps([keys[x], done[keys[x]]]) + "\n")
             f.flush()
             os.fsync(f.fileno())
@@ -92,18 +107,19 @@ def score_unique(llm, V, sp, prompts, part, desc):
     return {x: done[h] for x, h in keys.items()}
 
 
-def write_arm(llm, V, sp_retry, d, m, arm, ids, rows, res):
-    """Score the prompts without an answer token again from a wider top k, then write one arm's labels atomically."""
+def write_arm(judge, d, m, arm, ids, rows, res):
+    """Score the prompts without an answer token again from the whole vocabulary, then write one arm's labels atomically."""
     miss = [i for i, s in enumerate(res) if s is None]
     if miss:  # the HF judge reads the full softmax, so an answer token below the top k is still scored there: widen k for these
-        again = [read(logprobs(o), ids) for o in llm.generate([TokensPrompt(prompt_token_ids=rows[i]["ids"]) for i in miss], sp_retry, use_tqdm=False)]
+        V = judge.V
+        again = [read(lp, ids) for lp in judge.read_next([rows[i]["ids"] for i in miss], V["top_logprobs_retry"])]
         for i, s in zip(miss, again):
             res[i] = s
         still = sum(s is None for s in again)
-        print(f"  {m}/{arm}: {len(miss)} prompts had no answer token in the top {V['top_logprobs']}, scored again from the top "
-              f"{V['top_logprobs_retry']}: {len(miss) - still} found")
+        print(f"  {m}/{arm}: {len(miss)} prompts had no answer token in the top {V['top_logprobs']}, scored again with "
+              f"top_logprobs_retry {V['top_logprobs_retry']}: {len(miss) - still} found")
         if still:
-            raise SystemExit(f"FATAL: {m}/{arm}: {still} prompts have no answer token (Yes/No or option) in the top "
+            raise SystemExit(f"FATAL: {m}/{arm}: {still} prompts have no answer token (Yes/No or option) with top_logprobs_retry "
                              f"{V['top_logprobs_retry']}")
     scored = [{"prompt_idx": r["prompt_idx"], **s} for r, s in zip(rows, res)]
     tmp = d / m / f"{arm}.scores.jsonl.tmp{os.getpid()}"
@@ -160,19 +176,16 @@ def main():
     if V["hub_cache"] is not None:
         os.environ["HF_HUB_CACHE"] = V["hub_cache"]
     print(f"judge weights from {V['hub_cache'] or 'the environment Hugging Face cache'}")
-    llm = LLM(model=J["model"], max_model_len=V["max_model_len"], gpu_memory_utilization=V["gpu_memory_utilization"],
-              max_logprobs=V["top_logprobs_retry"], download_dir=V["hub_cache"], **J["vllm_kwargs"])
-    sp = SamplingParams(max_tokens=1, temperature=0.0, logprobs=V["top_logprobs"])
-    sp_retry = SamplingParams(max_tokens=1, temperature=0.0, logprobs=V["top_logprobs_retry"])
+    judge = Judge(J, V)
     # Dec 27 2026: refusals repeat word for word across models, and all arms share the same requests, so scoring every different prompt once in
     # one sorted pass reads 26 to 30% fewer tokens than arm by arm; every prompt, the judge and the decoding stay the same
     rows = [[json.loads(line) for line in open(d / m / f"{arm}.prompts.jsonl")] for d, m, arm, *_ in jobs]
     prompts = {tuple(r["ids"]) for rs in rows for r in rs}
     print(f"{sum(map(len, rows))} prompts, {len(prompts)} different ones")
     part = dirs[0] / f"partial_{args.judge}.jsonl"
-    lp = score_unique(llm, V, sp, prompts, part, f"judge_vllm {args.judge}")
+    lp = score_unique(judge, prompts, part, f"judge_vllm {args.judge}")
     for (d, m, arm, *ids), rs in zip(jobs, rows):
-        write_arm(llm, V, sp_retry, d, m, arm, ids, rs, [read(lp[tuple(r["ids"])], ids) for r in rs])
+        write_arm(judge, d, m, arm, ids, rs, [read(lp[tuple(r["ids"])], ids) for r in rs])
     part.unlink()
 
 
