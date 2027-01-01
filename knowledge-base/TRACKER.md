@@ -12,7 +12,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | ⏳ source newer | 1 | 🔧 to fix |
 | ⏳ picture stale | 10 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
-| ⚪ unused by open drafts | 68 | ⚪ shown |
+| ⚪ unused by open drafts | 70 | ⚪ shown |
 
 🧒 ELI5: 12 things to tidy; each row below says what and where.
 
@@ -49,7 +49,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: the picture of the table is older than the table.
 
-## ⚪ unused by open drafts (68)
+## ⚪ unused by open drafts (70)
 
 | 📄 File |
 |---|
@@ -75,6 +75,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | tab_generality.tex |
 | tab_glance.tex |
 | tab_glance_robust.tex |
+| tab_guide.tex |
 | tab_h1_robust.tex |
 | tab_harmswitch.tex |
 | tab_human.tex |
@@ -99,6 +100,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | tab_posctrl.tex |
 | tab_posctrl_acl.tex |
 | tab_posctrl_acl_robust.tex |
+| tab_prevalence.tex |
 | tab_public_chain.tex |
 | tab_r18.tex |
 | tab_reach.tex |

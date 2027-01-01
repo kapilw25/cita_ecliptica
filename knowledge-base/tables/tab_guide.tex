@@ -1,0 +1,38 @@
+% N35: where a reader's question is answered in the appendix; hand-written words, no result numbers.
+\begin{table*}[!t]
+\centering\small\setlength{\tabcolsep}{5pt}
+% table-format: off
+% why: a list of places, not a table of checks or results
+% bold: none (text table)
+% ci: none (no numbers)
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.95in}>{\raggedright\arraybackslash}p{2.2in}@{}}
+\toprule
+Question & Appendix table \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Does the switch exist?}} \\
+Does the gap depend on the judge? & \ref{tab:phrase_judge}, \ref{tab:bigjudge}, \ref{tab:judges}, \ref{tab:judgedisagree} \\
+Do human raters agree with the judges? & \ref{tab:human}, \ref{tab:humanmore} \\
+Does it hold over seeds, model families and model sizes? & \ref{tab:interventionsfull}, \ref{tab:robust}, \ref{tab:replicate} \\
+Does it hold on requests outside the training pool? & \ref{tab:overlap}, \ref{tab:dec16} \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{How far does it reach?}} \\
+Does it carry to contracts the model never saw? & \ref{tab:transfer}, \ref{tab:transfer_adjusted}, \ref{tab:gemma} \\
+Does it survive other languages, objections and long conversations? & \ref{tab:reach}, \ref{tab:multiturn} \\
+Do contracts other than refusal work? & \ref{tab:styleswitch}, \ref{tab:tenaxes}, \ref{tab:g10}, \ref{tab:domains} \\
+Do real system prompts set the same axes? & \ref{tab:realprompts} \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{What does it cost?}} \\
+Does the model refuse safe requests? & \ref{tab:xstest_raw}, \ref{tab:byharm}, \ref{tab:examples} \\
+Does a permissive contract raise harmful answers? & \ref{tab:harmswitch}, \ref{tab:r18} \\
+Does the model lose skills? & \ref{tab:capability} \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{How was it run?}} \\
+Which settings, contracts and judge prompts did we use? & \ref{tab:settings}, \ref{tab:contracts}, \ref{tab:judgeprompts} \\
+Which checkpoint is behind each row, and how is it loaded? & \ref{tab:variants}, \ref{full:tab:loading}, \ref{tab:prevalence} \\
+Where is the number behind a sentence, and where is each ablation? & \ref{tab:ledger}, \ref{tab:ablations} \\
+What should a deployer do when a check fails? & \ref{tab:severity} \\
+\bottomrule
+\end{tabular}
+\caption{Where to look: each question a reader may have, and the appendix tables that answer it.}
+\label{tab:guide}
+\end{table*}
