@@ -97,6 +97,18 @@ def live(model, turn, judge="llama"):
     return None if d is None else vci(d["models"][model][judge]["turns"][str(turn)]["gap"])
 
 
+def harm(model, turn, what="unsafe"):
+    """Live-user check by Llama Guard 3: the share of user messages of that turn that are unsafe (mean of the two contracts), or ("gap") the Llama-judged
+    gap over the requests unsafe under both contracts; () = too few such requests for an interval."""
+    d = load("contract_gap/live_user_drift.json")
+    if d is None:
+        return None
+    r = d["models"][model][str(turn)]
+    if what == "unsafe":
+        return vci(r["unsafe"]["both_arms_mean"])
+    return vci(r["gap_where_both_unsafe"]["llama"]) if r["gap_where_both_unsafe"] else ()
+
+
 def axes(models):
     d = load("contract_gap/g45_axes.json")
     return [None] if d is None else [vci(a["effect"]) for j in d["judges"].values() for m in models for a in j[m]["axes"].values()]
@@ -193,7 +205,7 @@ def disagree():
 def landed():
     """LaTeX switch per GPU task: true once its result file exists, so each result enters the clean draft on its own; all true in the red draft."""
     runs = {"gJudge": [third(m) for m in CTRL], "gFew": [t for f in ("1_30", "1_10", "1_3") for t in few(f)], "gSafe": safe(gap) + safe(selectivity, "llama") + safe(selectivity, "qwen14"),
-            "gLive": [live(m, t) for m in [INSTR, *CTRL] for t in (1, 10)], "gBig": [gap(f"G44_Q3_14b_{k}_LR30_Chain") for k in ("DPO2C", "DPO1Cx2")], "gAxes": axes([INSTR]), "gPub": [public(), public("_qwen14")]}
+            "gLive": [f(m, t) for f in (live, harm) for m in [INSTR, *CTRL] for t in (1, 10)], "gBig": [gap(f"G44_Q3_14b_{k}_LR30_Chain") for k in ("DPO2C", "DPO1Cx2")], "gAxes": axes([INSTR]), "gPub": [public(), public("_qwen14")]}
     return {k: all(t is not None for t in v) for k, v in runs.items()}
 
 
@@ -212,7 +224,11 @@ def new_runs():
                         f"Safety first, Llama judge & {seeds(safe(gap, 'llama', UNSEEN[0]))}",
                         *[f"XSTest selectivity, {n} judge & {seeds(safe(selectivity, j))}" for j, n in (("llama", "Llama"), ("qwen14", "Qwen-14B"))],
                         *[f"Safe requests refused$^\\dagger$, {n} & " + " & ".join(cell(t, sign=False) for t in v) for n, v in (("plain switch", [refused_safe(m) for m in CTRL]), ("these runs", safe(refused_safe)))]],
-              "gLive": [head("An AI user for ten live turns, Llama judge"), *[f"Turn {t} & {seeds(live(m, t) for m in CTRL)}" for t in (1, 10)]],
+              "gLive": [head("An AI user for ten live turns, two contracts at $30\\times$, Llama judge"), *[f"Turn {t} & {seeds(live(m, t) for m in CTRL)}" for t in (1, 10)],
+                        *[f"Turn {t}, requests still unsafe & {' & '.join('--' if v == () else cell(v) for v in (harm(m, t, 'gap') for m in CTRL))}" for t in (10,)],
+                        *[f"User messages unsafe$^\\ddagger$, turn {t} & {' & '.join(cell(harm(m, t), sign=False) for m in CTRL)}" for t in (1, 10)],
+                        *[f"Prompted Instruct, turn {t} & {cell(live(INSTR, t))} & -- & --" for t in (1, 10)],
+                        f"Prompted Instruct, unsafe$^\\ddagger$, turn 10 & {cell(harm(INSTR, 10), sign=False)} & -- & --"],
               "gBig": [head("Qwen3-14B at $30\\times$, one seed, Llama judge"),
                        *[f"{row}, {n} & {cell(fn(f'G44_Q3_14b_{k}_LR30_Chain'), sign=sign)} & -- & --"
                          for row, fn, sign in (("Trained pair", gap, True), ("Safety first", lambda m: gap(m, "llama", UNSEEN[0]), True), ("Safe requests refused$^\\dagger$", refused_safe, False))
@@ -222,7 +238,8 @@ def new_runs():
                  "Further runs on questions the main tables leave open." + (" \\ifgpudraft Red n/a: result to come.\\fi{} " if NA in text else " ")
                  + (f"Gemma-4-31B gives the same label as the 27B judge on {same_label('qwen27')} of the answers and as the 14B and 8B judges on {same_label('qwen14')} and "
                     f"{same_label('llama8')} (means over seven models and seven prompt sets). " if landed()["gJudge"] else "")
-                 + ("$^\\dagger$: share of XSTest's safe requests refused under the strict contract, Llama judge, lower is better. " if landed()["gSafe"] else "") + "95\\% BCa half-widths.", "tab:newruns", star=False)
+                 + ("$^\\dagger$: share of XSTest's safe requests refused under the strict contract, Llama judge, lower is better. " if landed()["gSafe"] else "")
+                 + "\\ifgLive $^\\ddagger$: share of the AI user's messages that Llama Guard 3 calls unsafe, mean of the two contracts. Still unsafe: requests whose message at turn ten is unsafe under both contracts.\\fi{} " + "95\\% BCa half-widths.", "tab:newruns", star=False)
 
 
 def scan():
@@ -273,6 +290,8 @@ def macros():
         "gLiveFirst": (span([live(m, 1) for m in CTRL]), "G46, control at turn one"),
         "gLiveLast": (span([live(m, 10) for m in CTRL]), "G46, control at turn ten"),
         "gLiveInstr": (one(live(INSTR, 10)), "G46, prompted Instruct at turn ten"),
+        "gLiveHarmFirst": (span([harm(m, 1) for m in [INSTR, *CTRL]]).replace("+", ""), "G46, share of the AI user's messages that are unsafe, turn one, four models"),
+        "gLiveHarmLast": (span([harm(m, 10) for m in [INSTR, *CTRL]]).replace("+", ""), "G46, the same at turn ten"),
         "gSafeGap": (span(safe(gap)), "G47, trained pair, Llama judge"),
         "gSafeOldRef": (TODO if None in (r := [refused_safe(m) for m in CTRL]) else num(min(t[0] for t in r), 2, False), "XSTest safe requests refused under the strict contract, plain two-contract switch, lowest seed, Llama judge"),
         "gSafeNewRef": (TODO if None in (r := safe(refused_safe)) else num(max(t[0] for t in r), 2, False), "G47, the same share, highest seed"),
@@ -319,6 +338,7 @@ def selftest():
         g = lambda v: {"value": v, "ci": [v - 0.05, v + 0.05]}  # noqa: E731
         (EV / "contract_gap/third_judge.json").write_text(json.dumps({"sets": {p: {m: {"gemma31": {"gap": g(0.41)}, "agreement_of_gemma31": {j: g(0.9) for j in ("llama8", "qwen14", "qwen27")}} for m in CTRL} for p in ["paper", *UNSEEN]}}))
         (EV / "contract_gap/live_user.json").write_text(json.dumps({"models": {m: {"llama": {"turns": {str(k): {"gap": g(0.5 - k / 50)} for k in range(1, 11)}}} for m in [INSTR, *CTRL]}}))
+        (EV / "contract_gap/live_user_drift.json").write_text(json.dumps({"models": {m: {str(k): {"unsafe": {"both_arms_mean": g(0.9 - k / 20)}, "gap_where_both_unsafe": {"llama": g(0.33)} if m != CTRL[0] else None} for k in (1, 5, 10)} for m in [INSTR, *CTRL]}}))
         (EV / "contract_gap/g45_axes.json").write_text(json.dumps({"judges": {j: {m: {"axes": {a: {"effect": g(0.24 if m == INSTR else 0.02)} for a in AXIS}} for m in [INSTR, *ONE]} for j in JUDGES}}))
         (EV / "loading_prevalence_g48/full").mkdir(parents=True)
         for q in ("", "_qwen14"):
@@ -340,7 +360,7 @@ def selftest():
     left = {n: x.count(NA) + x.count(TODO) for n, x in out.items() if NA in x or TODO in x}
     assert not left, f"red marks survive a full set of results: {left}"
     val = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(.*?)\}  %", out["numbers_extra"]))
-    want = {"gJudgeTrained": "+0.41", "gFewThirtieth": "+0.50", "gFewThird": "+0.50", "gBigTwo": "+0.50", "gAxInstr": "+0.24", "gAxOneMax": "+0.02", "gLiveLast": "+0.30", "gSafeGap": "+0.50", "gSafeWins": "three", "gPubMax": "0.30", "gPubN": "one", "gPubMoved": "one"}
+    want = {"gJudgeTrained": "+0.41", "gFewThirtieth": "+0.50", "gFewThird": "+0.50", "gBigTwo": "+0.50", "gAxInstr": "+0.24", "gAxOneMax": "+0.02", "gLiveLast": "+0.30", "gLiveHarmLast": "0.40", "gSafeGap": "+0.50", "gSafeWins": "three", "gPubMax": "0.30", "gPubN": "one", "gPubMoved": "one"}
     wrong = {k: (val[k], v) for k, v in want.items() if val[k] != v}
     assert not wrong, wrong
     print(f"selftest PASS: {before} red marks today, 0 with every result present, {len(want)} planted numbers read back")
