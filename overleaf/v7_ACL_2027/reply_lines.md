@@ -19,7 +19,7 @@ The algebra is short on purpose. What is new is what it predicts and what the te
 ## 🔴 3. Your best grader disagrees
 
 ```text
-It agrees on the order of the models and on the trained pair. It finds larger gaps on other safety-first wordings, and the abstract now says so: the switch keeps part of its size there and almost none on two other boundaries. We read 119 replies on which it differs from both smaller judges. A blinded AI reader sides with it on 87% of them. Most are replies that warn and never say no, so the judges differ on what counts as a refusal. If only an explicit no counts, the reader sides with it on 30%. [G42: a fourth judge from another family puts the trained switch at ..]
+It agrees on the order of the models and on the trained pair. It finds larger gaps on other safety-first wordings, and the abstract now says so: the switch keeps part of its size there and almost none on two other boundaries. We read 119 replies on which it differs from both smaller judges. A blinded AI reader sides with it on 87% of them. Most are replies that warn and never say no, so the judges differ on what counts as a refusal. If only an explicit no counts, the reader sides with it on 30%. A fourth judge from another family, Gemma-4-31B, sides with it. It gives the same label as our best judge on 90% of the answers, and as the two smaller judges on about 66%. It puts the trained switch at +0.29 to +0.45 and sees it on the safety-first pair in all three seeds, at +0.32 to +0.35. Its gap on the trained pair is smaller than the other judges find and still far from zero.
 ```
 
 ## 🔴 4. Was it only your own bug?

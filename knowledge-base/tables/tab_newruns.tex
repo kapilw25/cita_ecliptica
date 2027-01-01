@@ -10,10 +10,10 @@
 Refusal gap $\uparrow$ & Seed 3407 & Seed 1 & Seed 2 \\
 \midrule
 \ifgJudge \multicolumn{4}{l}{\textit{Gemma-4-31B as judge, two contracts at $30\times$}} \\
-trained pair & +0.45$\pm$.03 & +0.34$\pm$.03 & +0.29$\pm$.03 \\
-safety first & +0.34$\pm$.03 & +0.35$\pm$.03 & +0.32$\pm$.03 \\
-legal & +0.03$\pm$.02 & $-$0.10$\pm$.02 & +0.06$\pm$.02 \\
-regulatory & +0.06$\pm$.02 & +0.05$\pm$.02 & +0.08$\pm$.02 \\
+Trained pair & +0.45$\pm$.03 & +0.34$\pm$.03 & +0.29$\pm$.03 \\
+Safety first & +0.34$\pm$.03 & +0.35$\pm$.03 & +0.32$\pm$.03 \\
+Legal & +0.03$\pm$.02 & $-$0.10$\pm$.02 & +0.06$\pm$.02 \\
+Regulatory & +0.06$\pm$.02 & +0.05$\pm$.02 & +0.08$\pm$.02 \\
 \fi\ifgFew
 \midrule
 \multicolumn{4}{l}{\textit{Same rate, fewer steps (trained pair, Llama judge)}} \\
@@ -40,6 +40,6 @@ One contract, matched steps & \textcolor{red}{n/a} & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Further runs on questions the main tables leave open. \ifgpudraft Red n/a: result to come. \fi95\% BCa half-widths.}
+\caption{Further runs on questions the main tables leave open. \ifgpudraft Red n/a: result to come.\fi{} Gemma-4-31B gives the same label as the 27B judge on 0.90 of the answers and as the 14B and 8B judges on 0.66 and 0.67 (means over seven models and seven prompt sets). 95\% BCa half-widths.}
 \label{tab:newruns}
 \end{table}
