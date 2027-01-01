@@ -1755,10 +1755,21 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    },
    {
     "file": "overleaf/official_review/TODOs.md",
-    "heading": "## 📌 Open tasks",
+    "heading": "## 🖥️ GPU tasks",
     "name_col": 0,
     "status_cols": [
-     4
+     5
+    ],
+    "ignore": [
+     "^N\\d"
+    ]
+   },
+   {
+    "file": "overleaf/official_review/TODOs.md",
+    "heading": "## ✍️ CPU tasks",
+    "name_col": 0,
+    "status_cols": [
+     5
     ],
     "ignore": [
      "^N\\d"

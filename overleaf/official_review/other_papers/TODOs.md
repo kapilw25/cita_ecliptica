@@ -24,8 +24,8 @@
 
 | ❓ Issue | 🔧 Asked | 🧭 Our fix | 🧰 Needs |
 |---|---|---|---|
-| **L1** Claim wider than the evidence (❌ 3, ✅ 2) | 🟢 Narrow the claims | 🟢 Title as a question, five sentences narrowed (N15) | ✅ done |
-| **L5** Little is new (❌ 4, ✅ 1) | 🟡 Add something new | 🟡 Finding first (N12), credits (N3), guard papers and dataset comparison (N24), simple math (N23) | ✍️ CPU |
+| **L1** Claim wider than the evidence (❌ 3, ✅ 2) | 🟡 Narrow the claims | 🟡 Title as a question, five sentences narrowed (N15), one left (N27) | ✍️ CPU |
+| **L5** Little is new (❌ 4, ✅ 1) | 🟡 Add something new | 🟡 Finding first (N12), credits (N3), related work (N24), simple math (N23), reply lines (N30) | ✍️ CPU 👤 owner |
 
 </details>
 
@@ -38,9 +38,9 @@
 
 | ❓ Issue | 🔧 Asked | 🧭 Our fix | 🧰 Needs |
 |---|---|---|---|
-| **L2** No rule for building the test set (❌ 3, ✅ 1) | 🟡 A standard for what is fair | 🟢 How the types were chosen (N16), map to benchmarks (N22) | ✅ done |
-| **L4** Judge weakly checked by people (❌ 3, ✅ 2) | 🟢 More human labels | 🟢 Raters (H1, H2, H3, H4), 27B judge (G33) | ✅ done |
-| **L7** Score too coarse (❌ 3, ✅ 1) | 🟡 Show why a model fails | 🟡 Selectivity (G3), right action (R18), harm (R19), two counts (N18) | 👥 raters |
+| **L2** No rule for building the test set (❌ 3, ✅ 1) | 🟡 A standard for what is fair | 🟡 Type choice (N16), benchmark map (N22), real prompts (N33), all questions (G45) | 🖥️ GPU ✍️ CPU |
+| **L4** Judge weakly checked by people (❌ 3, ✅ 2) | 🟡 More human labels | 🟡 Raters (H1, H2, H3, H4), 27B judge (G33), third judge (G42), disagreements (N34) | 🖥️ GPU ✍️ CPU |
+| **L7** Score too coarse (❌ 3, ✅ 1) | 🟢 Show why a model fails | 🟢 Selectivity (G3), right action (R18), harm (R19), two counts (N18) | ✅ done |
 | **L10** No switch without training (❌ 2, ✅ 2) | 🟢 A guard or steering baseline | 🟢 Guard model and steering (G35) | ✅ done |
 | **L11** Only averages (❌ 4) | 🟢 Rows behind the averages | 🟢 Tables per setting and harm type (N20) | ✅ done |
 | **L14** Other causes not ruled out (❌ 2, ✅ 1) | 🟢 Train on nonsense text | 🟢 Notes with no meaning, two models (G36, G41) | ✅ done |
@@ -56,7 +56,7 @@
 
 | ❓ Issue | 🔧 Asked | 🧭 Our fix | 🧰 Needs |
 |---|---|---|---|
-| **L8** One turn only (❌ 2, ✅ 0) | 🟡 Longer chats | 🟢 One to ten turns (G25), in the text (N13) | ✅ done |
+| **L8** One turn only (❌ 2, ✅ 0) | 🟡 Longer chats | 🟡 One to ten turns (G25), in the text (N13), live user (G46) | 🖥️ GPU |
 | **L9** Nobody argues back (❌ 3, ✅ 2) | 🟢 A turn that objects | 🟢 User argues, contract swapped (G34) | ✅ done |
 | **L13** One kind of instruction (❌ 2) | 🟢 An instruction-following benchmark | 🟢 IFEval (G27), style switch (G39), all ten axes (G40) | ✅ done |
 
@@ -71,8 +71,8 @@
 
 | ❓ Issue | 🔧 Asked | 🧭 Our fix | 🧰 Needs |
 |---|---|---|---|
-| **L3** No advice for practice (❌ 4, ✅ 1) | 🟡 Concrete guidance | 🟢 What to do when a check fails (N17) | ✅ done |
-| **L6** Hard to read (❌ 2, ✅ 2) | 🟢 Fill gaps, define terms | 🟢 Cells filled, terms defined (N11, N19), XSTest (G32) | ✅ done |
+| **L3** No advice for practice (❌ 4, ✅ 1) | 🟡 Concrete guidance | 🟡 What to do when a check fails (N17), one command (N31), safer switch (G47) | 🖥️ GPU ✍️ CPU |
+| **L6** Hard to read (❌ 2, ✅ 2) | 🟡 Fill gaps, define terms | 🟡 Cells filled, terms defined (N11, N19), XSTest (G32), appendix guide (N35) | ✍️ CPU |
 | **L12** Contracts and prompts not printed (❌ 3, ✅ 3) | 🟢 Print them | 🟢 Appendix page (N21), code link (N6b) | ✅ done |
 
 </details>

@@ -7,22 +7,47 @@
 - 📚 **Validated dataset & benchmark** →
 - 🧪 **Controlled training interventions**
 
-⏰ **Due:** Tue Jan 5 2027, 3:59 AM PST
-
 ## 📌 Open tasks
 
-| # | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
-|---|---|---|---|---|
-| N12 | +3 to +6 | Late writing pass, 8 pages | 1 h | 🟡 ✍️ one last read |
-| N10 | +2 to +4 | Answers to the March reviews: [32 concerns](../v7_ACL_2027/arr_resolution.md) | CPU | ✅ [answers PDF](../v7_ACL_2027/submission/arr_revisions.pdf) ready |
-| N6b | +1 to +3 | Anonymous code as a zip, sent in chat | done | ✅ no link needed |
-| H3 | +1 to +2 | Raters label 213 answers on the [rating page](https://claude.ai/artifact/KJQVLrW41FEfyPaZk9jeR3) | 50 min to 3 h each | ✅ 213 of 213, all three raters |
-| N25 | 0 | arXiv version 3 upload | 10 min | 🟡 👤 Vinija uploads |
-| N26 | 0 | MultiRobust final version, names added, due Sun Jan 24, 3:59 AM PST | 1 h | 🔴 👤 after ACL; one author registers |
-
+- 🚨 **Risk** = number in the [rejection audit](rejection_audit.md).
 - 📈 **pp** = my guess of extra acceptance chance; guesses overlap, never add them.
+- ⏱️ **Time** = guess from the Dec 27 box logs, one GPU.
+- 🙅 **No more human rating.** H1 to H4 were the last round.
 - 🚦 **Dots:** 🟢 done · 🟡 partly · 🔵 queued · 🔴 open · ⚪ dropped
 - 👀 **First dot** = reviewer's ask met. **Second dot** = our tasks done.
+
+## 🖥️ GPU tasks
+
+- 💬 **Reply to reviewers:** Sun Feb 14 to Thu Feb 18 2027 ([ARR dates](https://aclrollingreview.org/dates)).
+- ⏰ **Results needed by** Sat Feb 13.
+- 💵 **All seven:** about 40 GPU hours. You rent the box.
+
+| # | 🚨 Risk | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
+|---|---|---|---|---|---|
+| G47 | 1 | +2 to +4 | Train a switch that still answers safe questions, 3 seeds | 8 h | ⏳ needs a box |
+| G42 | 3, 9 | +2 to +3 | Third big grader, new model family, on saved answers | 3 h | ⏳ needs a box |
+| G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | ⏳ needs a box |
+| G44 | 8 | +1 to +3 | Two-rule switch on Qwen3-14B, one seed | 7 h | ⏳ needs a box |
+| G48 | 4 | +1 to +3 | Score the broken public models that N32 finds | 1 h each | ⏳ after N32 |
+| G45 | 6 | +1 to +2 | Eight other rule groups on all 300 questions | 11 h | ⏳ needs a box |
+| G46 | 10 | +1 to +2 | A model plays the user for ten live turns | 6 h | ⏳ needs a box |
+
+## ✍️ CPU tasks
+
+| # | 🚨 Risk | 📈 pp | 🧩 Task | ⏰ By | 🚦 Status |
+|---|---|---|---|---|---|
+| N27 | 3 | +1 to +3 | Fix "nearly vanishes" in the abstract, rebuild PDF and source zip | Mon Jan 4 | 🔴 waits for your yes |
+| N35 | 5 | 0 to +1 | Appendix guide: which table answers which question | Mon Jan 4 | 🔴 with N27 |
+| N12 | all | +1 to +3 | AI judges read the draft once more | Mon Jan 4 | 🟡 👤 you start them |
+| N28 | | 0 to +1 | Upload [answers PDF](../v7_ACL_2027/submission/arr_revisions.pdf), data zip, code zip | Tue Jan 5, 3:59 AM PST | 🔴 👤 you upload |
+| N29 | | must | Contributor form and seven complete profiles | Thu Jan 7, 3:59 AM PST | 🔴 👤 all authors |
+| N26 | | 0 | MultiRobust final version, names added | Sun Jan 24, 3:59 AM PST | 🔴 👤 one author registers |
+| N31 | 1 | +2 to +3 | Our six checks as one command: pass or fail | Sat Feb 6 | 🔴 |
+| N32 | 4 | +1 to +2 | Scan more public models: other sizes, other methods | Sat Feb 6 | 🔴 |
+| N33 | 6 | +1 to +2 | Match our ten rule groups to real system prompts | Sat Feb 6 | 🔴 |
+| N34 | 3 | +1 to +2 | Read saved answers where our graders disagree | Sat Feb 6 | 🔴 |
+| N30 | 1, 2 | +3 to +5 | Reply lines: what is new, what a team can do | Sat Feb 13 | 🔴 |
+| N25 | | 0 | arXiv version 3 upload | any day | 🟡 👤 co-author uploads |
 
 ## 🔍 Diagnostic evaluation
 
@@ -33,7 +58,7 @@
 
 | ❓ Issue | 🔧 Asked | 🧭 Our fix | 🧰 Needs |
 |---|---|---|---|
-| **O1** Only one model, one size | 🟡 Other families and sizes | 🟡 Qwen3, Mistral (G16), all prompted (G11), 70B prompted (G26), notes (G41). 70B training deferred (G20) | 🖥️ GPU |
+| **O1** Only one model, one size | 🟡 Other families and sizes | 🟡 Qwen3, Mistral (G16), prompted (G11, G26), notes (G41), 14B (G44), 70B deferred (G20) | 🖥️ GPU |
 | **O2** English only, one turn or one fixed chat, no tools | ⚪ Longer chats, tools, other languages | 🟢 Ten turns (G25), three languages (G28), user argues (G34), override (G17). Tools stay a limitation | ✅ done |
 | **O6** Missing baselines | 🟡 SimPO, KTO, other safety methods | 🟢 SimPO, KTO (G15), CoSAlign (G8) | ✅ done |
 | **O7** More than DPO plus a prompt? | 🟢 What training adds over prompting | 🟢 Prompted models in every table, factorial (G12), novelty text (N3) | ✅ done |
@@ -47,12 +72,12 @@
 | **O35** Checks already exist elsewhere | 🟢 Say what is new | 🟢 Credit CoSA and XSTest, claim the rest (N3) | ✅ done |
 | **O36** Swap changed only the judge's input | 🟢 Change the model's input | 🟢 Fresh answers to swapped requests (R17) | ✅ done |
 | **O37** Gap ignores the right action | 🟢 Ground truth per contract | 🟢 Right action scored per contract (R18) | ✅ done |
-| **O38** Refusal is the only safety measure | 🟡 Score partial compliance and real harm | 🟡 Harm and partial answers (R19), two counts (N18), Llama Guard (G31) | 👥 raters |
+| **O38** Refusal is the only safety measure | 🟡 Score partial compliance and real harm | 🟢 Harm and partial answers (R19), two counts (N18), Llama Guard (G31) | ✅ done |
 | **O39** SwiPO-R parent gap missing | 🟢 Report the parent's gap | 🟢 Parent scored on the same prompts (R21) | ✅ done |
 | **O40** Earlier evaluation never named | 🟢 Cite it, map each variant | 🟢 Cited, with a variant map (R20) | ✅ done |
 | **O41** Numbers shift across tables | 🟢 Label every number's source | 🟢 Captions name checkpoint and prompts (R22) | ✅ done |
 | **O42** PPO wording | 🟢 Say only what is seen | 🟢 "Zero weight update" everywhere (R23) | ✅ done |
-| **O43** Is the loading problem common? | 🟡 Show how widespread | 🟢 Scan of 196 public adapters (R24) | ✅ done |
+| **O43** Is the loading problem common? | 🟡 Show how widespread | 🟡 Scan of 196 public adapters (R24), wider scan (N32), scored (G48) | 🖥️ GPU ✍️ CPU |
 | **O44** No pass marks | 🟡 State minimum thresholds | 🟢 Thresholds stated (R25), tested on one API model (G30) | ✅ done |
 
 </details>
@@ -103,20 +128,24 @@
 | **O5** Interference across many rules | 🟡 Test many instructions together | 🟢 One, two, four, eight contracts (G18), per-setting results (G10) | ✅ done |
 | **O8** Switch not separated from training | 🟢 Isolate the switch | 🟢 Matched factorial (G12), seeds (G6), other models (G16) | ✅ done |
 | **O13** Seeds repeat one try | 🟢 Seeds that differ | 🟢 Start and data order vary (G24) | ✅ done |
-| **O15** Control refuses safe requests | 🟢 Show real conditional behavior | 🟢 Raw rates (G3, N9), helpful labels (G13), exception (G23) | ✅ done |
+| **O15** Control refuses safe requests | 🟡 Show real conditional behavior | 🟡 Raw rates (G3, N9), helpful labels (G13), exception (G23), safer switch (G47) | 🖥️ GPU |
 | **O17** Two contracts versus opposite labels | 🟢 Separate the two | 🟢 One contract with helpful labels (G13) | ✅ done |
 | **O18** One rule, maybe ignored | 🟢 Train on two or more rules | 🟢 Two contracts, matched steps (G6, G12, G16) | ✅ done |
-| **O19** Needs an unusually high rate | 🟢 Explain and test the 30× rate | 🟢 Two contracts at 10× (G21), factorial (G12) | ✅ done |
+| **O19** Needs an unusually high rate | 🟡 Explain and test the 30× rate | 🟡 Two contracts at 10× (G21), factorial (G12), same push with fewer steps (G43) | 🖥️ GPU |
 
 </details>
 
 ## ✅ Finished tasks
 
 <details>
-<summary>✅ 26 tasks</summary>
+<summary>✅ 30 tasks</summary>
 
 | # | 🧩 Task | 🚦 Status |
 |---|---|---|
+| N10 | Answers to the March reviews: [32 concerns](../v7_ACL_2027/arr_resolution.md) | ✅ Dec 31 |
+| N6b | Anonymous code as a zip | ✅ Dec 31 |
+| H3 | Three raters label 213 answers | ✅ 213 of 213 |
+| R19 | Harm and partial answers; raters checked them in H4 | ✅ Dec 30 |
 | H4 | Three raters label 150 answers | ✅ Dec 30 |
 | G36 | Two notes with no meaning; permissive contract alone | ✅ Dec 28 |
 | G39 | Switch between two writing styles | ✅ Dec 28 |
@@ -150,6 +179,7 @@
 
 | 📄 Page | 🧩 Holds |
 |---|---|
+| [Rejection audit](rejection_audit.md) | 🚨 ten risks, with pictures |
 | [Other papers](other_papers/TODOs.md) | 📚 lessons from 21 other papers |
 | [Reviews](.) | 💬 every official review |
 | [Full old list](https://github.com/kapilw25/cita_ecliptica/blob/e8b1b957/overleaf/official_review/TODOs.md) | 🗄️ long wording, writing fixes, dropped workshop points |

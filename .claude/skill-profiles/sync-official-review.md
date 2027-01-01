@@ -168,6 +168,7 @@ ELI5: where the reviews are, and where the to-do dots get their colors.
    "sections": {
     "Human rating": "raters",
     "Non-GPU tasks": "cpu",
+    "CPU tasks": "cpu",
     "GPU tasks": "gpu"
    },
    "markers": {

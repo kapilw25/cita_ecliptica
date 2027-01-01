@@ -53,7 +53,7 @@ ELI5: other papers got these complaints; the dots say whether ours still deserve
   "resources": {
    "header": "🧰 Needs",
    "kinds": {"gpu": "🖥️ GPU", "raters": "👥 raters", "cpu": "✍️ CPU", "api": "💵 API", "owner": "👤 owner", "done": "✅ done", "untracked": "❔ untracked", "dropped": "⚪ dropped"},
-   "sections": {"Human rating": "raters", "Non-GPU tasks": "cpu", "GPU tasks": "gpu"},
+   "sections": {"Human rating": "raters", "Non-GPU tasks": "cpu", "CPU tasks": "cpu", "GPU tasks": "gpu"},
    "markers": {"👥": "raters", "✍️": "cpu", "🖥️": "gpu", "💵": "api", "👤": "owner"}
   }
  },
