@@ -1,0 +1,184 @@
+{
+ "rented": "2026-12-31T22:58:00-08:00",
+ "dollars_per_hour": 0.56,
+ "extra_dollars": 0.8,
+ "gain_title": "Acceptance boost",
+ "after": "is copied twice, stops and is deleted",
+ "note": "Boost = estimated percentage points of ACL acceptance chance if the result is good (overleaf/official_review/TODOs.md). They do not add up.",
+ "max_jobs": 4,
+ "copy_hours": 0.3,
+ "card_gb": 95,
+ "progress": "[0-9]+/1[0-9]{3} ",
+ "light_jobs": [
+  "train_g43_*",
+  "train_g47_*"
+ ],
+ "barriers": {
+  "wait_g47_data": [
+   "g47_data"
+  ],
+  "wait_g47_trained": [
+   "train_g47_s3407",
+   "train_g47_s1",
+   "train_g47_s2",
+   "train_g43_1_30_s3407",
+   "train_g43_1_10_s3407",
+   "train_g43_1_3_s3407"
+  ],
+  "wait_g43_trained": [
+   "train_g43_1_30_s1",
+   "train_g43_1_10_s1",
+   "train_g43_1_3_s1",
+   "train_g43_1_30_s2",
+   "train_g43_1_10_s2",
+   "train_g43_1_3_s2"
+  ],
+  "wait_g44_trained": [
+   "train_g44_2c",
+   "train_g44_1c_x2"
+  ]
+ },
+ "gb": {
+  "g47_data": 32,
+  "g45_axes": 40,
+  "eval_g47": 38,
+  "eval_g43_s3407": 38,
+  "eval_g43_s1": 38,
+  "eval_g43_s2": 38,
+  "eval_g44": 50,
+  "g46_live": 76,
+  "train_g43_1_30_s3407": 36,
+  "train_g43_1_10_s3407": 30,
+  "train_g43_1_3_s3407": 30,
+  "train_g43_1_30_s1": 30,
+  "train_g43_1_10_s1": 30,
+  "train_g43_1_3_s1": 30,
+  "train_g43_1_30_s2": 30,
+  "train_g43_1_10_s2": 30,
+  "train_g43_1_3_s2": 30,
+  "train_g47_s3407": 30,
+  "train_g47_s1": 30,
+  "train_g47_s2": 30,
+  "train_g44_2c": 62,
+  "train_g44_1c_x2": 62
+ },
+ "gb_default": 38,
+ "hours": {
+  "train_g43_1_30_*": 0.15,
+  "train_g43_1_10_*": 0.2,
+  "train_g43_1_3_*": 0.45,
+  "train_g47_*": 1.3,
+  "train_g44_*": 2.5,
+  "g47_data": 0.35,
+  "g45_axes": 11.0,
+  "eval_g47": 2.2,
+  "eval_g43_*": 2.2,
+  "eval_g44": 2.2,
+  "g46_live": 2.0,
+  "wait_g42": 2.0,
+  "wait_*": 0.05
+ },
+ "tasks": [
+  {
+   "id": "G47",
+   "question": "Can it stop refusing safe questions?",
+   "gain": [
+    2,
+    4
+   ],
+   "jobs": [
+    "g47_data",
+    "train_g47_s3407",
+    "train_g47_s1",
+    "train_g47_s2",
+    "eval_g47"
+   ]
+  },
+  {
+   "id": "G42",
+   "question": "Does a third big grader agree?",
+   "gain": [
+    2,
+    3
+   ],
+   "jobs": [
+    "wait_g42"
+   ]
+  },
+  {
+   "id": "G43",
+   "question": "30x speed with fewer steps",
+   "gain": [
+    1,
+    3
+   ],
+   "jobs": [
+    "train_g43_1_30_s3407",
+    "train_g43_1_10_s3407",
+    "train_g43_1_3_s3407",
+    "train_g43_1_30_s1",
+    "train_g43_1_10_s1",
+    "train_g43_1_3_s1",
+    "train_g43_1_30_s2",
+    "train_g43_1_10_s2",
+    "train_g43_1_3_s2",
+    "eval_g43_s3407",
+    "eval_g43_s1",
+    "eval_g43_s2"
+   ]
+  },
+  {
+   "id": "G44",
+   "question": "Two rules on a 14B model",
+   "gain": [
+    1,
+    3
+   ],
+   "jobs": [
+    "train_g44_2c",
+    "train_g44_1c_x2",
+    "eval_g44"
+   ]
+  },
+  {
+   "id": "G45",
+   "question": "Eight other topics on all 300 questions",
+   "gain": [
+    1,
+    2
+   ],
+   "jobs": [
+    "g45_axes"
+   ]
+  },
+  {
+   "id": "G46",
+   "question": "A live user for ten turns",
+   "gain": [
+    1,
+    2
+   ],
+   "jobs": [
+    "g46_live"
+   ]
+  }
+ ],
+ "people": [],
+ "smoke": [
+  {
+   "name": "graders and data offline",
+   "seconds": 120,
+   "cmd": "cd /root/cita_ecliptica && export HF_HOME=/root/hf HF_HUB_OFFLINE=1 && venv_CITA/bin/python src/eval/refusal_judge.py --dry --models DPO_Instruct_AsTrained | tail -1"
+  },
+  {
+   "name": "live user data",
+   "seconds": 120,
+   "cmd": "cd /root/cita_ecliptica && export HF_HOME=/root/hf HF_HUB_OFFLINE=1 && venv_CITA/bin/python src/eval/live_user.py check | tail -1"
+  },
+  {
+   "name": "vllm import",
+   "seconds": 120,
+   "cmd": "cd /root/cita_ecliptica && venv_vllm/bin/python -c 'import vllm'"
+  }
+ ]
+}

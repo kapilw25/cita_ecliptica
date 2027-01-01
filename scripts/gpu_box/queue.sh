@@ -50,6 +50,7 @@ while true; do
     line=$(sed -n "$((i + 1))p" /root/jobs.txt)
     name=${line%%|*}
     cmd=${line#*|}
+    if [ -f "logs/$name.done" ]; then i=$((i + 1)); echo "$i" > /root/queue_pos; continue; fi   # finished earlier: boot.sh starts the list again after a pausable box comes back
     if [[ "$name" == wait_* ]]; then
         echo "$(date -u +%H:%M) holding queue: $name"
         bash -c "$cmd"
