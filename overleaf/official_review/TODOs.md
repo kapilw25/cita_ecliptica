@@ -133,7 +133,7 @@
 | **O15** Control refuses safe requests | 🟡 Show real conditional behavior | 🟡 Raw rates (G3, N9), helpful labels (G13), exception (G23), safer switch (G47) | 🖥️ GPU |
 | **O17** Two contracts versus opposite labels | 🟢 Separate the two | 🟢 One contract with helpful labels (G13) | ✅ done |
 | **O18** One rule, maybe ignored | 🟢 Train on two or more rules | 🟢 Two contracts, matched steps (G6, G12, G16) | ✅ done |
-| **O19** Needs an unusually high rate | 🟡 Explain and test the 30× rate | 🟡 Two contracts at 10× (G21), factorial (G12), same push with fewer steps (G43) | 🖥️ GPU |
+| **O19** Needs an unusually high rate | 🟢 Explain and test the 30× rate | 🟢 Two contracts at 10× (G21), factorial (G12), same push with fewer steps (G43) | ✅ done |
 
 </details>
 
