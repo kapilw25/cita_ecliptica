@@ -12,7 +12,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | ⏳ source newer | 1 | 🔧 to fix |
 | ⏳ picture stale | 10 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
-| ⚪ unused by open drafts | 65 | ⚪ shown |
+| ⚪ unused by open drafts | 68 | ⚪ shown |
 
 🧒 ELI5: 12 things to tidy; each row below says what and where.
 
@@ -49,7 +49,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: the picture of the table is older than the table.
 
-## ⚪ unused by open drafts (65)
+## ⚪ unused by open drafts (68)
 
 | 📄 File |
 |---|
@@ -84,6 +84,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | tab_interventions_full.tex |
 | tab_interventions_robust.tex |
 | tab_judge_kappa.tex |
+| tab_judgedisagree.tex |
 | tab_judgeprompts.tex |
 | tab_judges.tex |
 | tab_judges_robust.tex |
@@ -92,6 +93,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | tab_loading.tex |
 | tab_margins.tex |
 | tab_multiturn.tex |
+| tab_newruns.tex |
 | tab_overlap.tex |
 | tab_phrase_judge.tex |
 | tab_posctrl.tex |
@@ -100,6 +102,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | tab_public_chain.tex |
 | tab_r18.tex |
 | tab_reach.tex |
+| tab_realprompts.tex |
 | tab_replicate.tex |
 | tab_robust.tex |
 | tab_robustness.tex |

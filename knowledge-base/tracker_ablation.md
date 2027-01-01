@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 31 2026 1:38 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Thu Dec 31 2026 11:23 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -81,7 +81,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G26 Prompted Llama-3.1-70B | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
 | G27 HumanEval and IFEval | ⏳ queued | ⚪ left out | 🟡 early (text) | ✅ SC4AI (early text) |
 | G28 Spanish, German, Thai | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
-| G29 Coding, writing, tutoring requests | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
+| G29 Coding, writing, tutoring requests | ⏳ queued | ⚪ left out | ⏳ not yet | ⚪ none |
 | G30 Checks on one API chat model | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
 | G31 Llama Guard on the control | ⏳ queued | ⚪ left out | ⏳ not yet | ⚪ none |
 | G32 XSTest for wording and contract count | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (table) |
