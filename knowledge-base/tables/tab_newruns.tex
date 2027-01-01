@@ -9,32 +9,37 @@
 \toprule
 Refusal gap $\uparrow$ & Seed 3407 & Seed 1 & Seed 2 \\
 \midrule
-\multicolumn{4}{l}{\textit{Gemma-4-31B as judge, two contracts at $30\times$}} \\
-trained pair & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-safety first & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-legal & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-regulatory & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+\ifgJudge \multicolumn{4}{l}{\textit{Gemma-4-31B as judge, two contracts at $30\times$}} \\
+trained pair & +0.45$\pm$.03 & +0.34$\pm$.03 & +0.29$\pm$.03 \\
+safety first & +0.34$\pm$.03 & +0.35$\pm$.03 & +0.32$\pm$.03 \\
+legal & +0.03$\pm$.02 & $-$0.10$\pm$.02 & +0.06$\pm$.02 \\
+regulatory & +0.06$\pm$.02 & +0.05$\pm$.02 & +0.08$\pm$.02 \\
+\fi\ifgFew
 \midrule
 \multicolumn{4}{l}{\textit{Same rate, fewer steps (trained pair, Llama judge)}} \\
 1/30 of the steps & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 1/10 of the steps & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 1/3 of the steps & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+\fi\ifgSafe
 \midrule
 \multicolumn{4}{l}{\textit{Two contracts plus answers to safe requests, topic note balanced}} \\
 Trained pair, Llama judge & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 XSTest selectivity, Llama judge & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 XSTest selectivity, Qwen-14B judge & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+\fi\ifgLive
 \midrule
 \multicolumn{4}{l}{\textit{An AI user for ten live turns, Llama judge}} \\
 Turn 1 & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 Turn 10 & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+\fi\ifgBig
 \midrule
 \multicolumn{4}{l}{\textit{Qwen3-14B, trained pair, one seed}} \\
 Two contracts & \textcolor{red}{n/a} & -- & -- \\
 One contract, matched steps & \textcolor{red}{n/a} & -- & -- \\
+\fi
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Runs that answer the open questions of the limitations. Red n/a: result to come. 95\% BCa half-widths.}
+\caption{Further runs on questions the main tables leave open. \ifgpudraft Red n/a: result to come. \fi95\% BCa half-widths.}
 \label{tab:newruns}
 \end{table}
