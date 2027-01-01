@@ -8,21 +8,21 @@ train_g43_1_10_s1|bash scripts/gpu_box/acl_risks.sh train_g43 1_10 1 2>&1 | tee 
 train_g43_1_30_s2|bash scripts/gpu_box/acl_risks.sh train_g43 1_30 2 2>&1 | tee -a logs/train_g43_1_30_s2.log && touch logs/train_g43_1_30_s2.done
 train_g43_1_10_s2|bash scripts/gpu_box/acl_risks.sh train_g43 1_10 2 2>&1 | tee -a logs/train_g43_1_10_s2.log && touch logs/train_g43_1_10_s2.done
 wait_g42|until [ -f /root/data.ok ] && [ -d /root/hf/hub/models--google--gemma-4-31B-it/snapshots ] && ! find /root/hf/hub/models--google--gemma-4-31B-it -name "*.incomplete" | grep -q . && grep -aq "OK google/gemma-4-31B-it" /root/prefetch_all.log; do sleep 10; done; until [ "$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)" -ge 92000 ]; do sleep 20; done; set -o pipefail; bash scripts/gpu_box/acl_risks.sh g42 2>&1 | tee -a logs/wait_g42.log && touch logs/wait_g42.done
+train_g47_s2|bash scripts/gpu_box/acl_risks.sh train_g47 2 2>&1 | tee -a logs/train_g47_s2.log && touch logs/train_g47_s2.done
 train_g47_s3407|bash scripts/gpu_box/acl_risks.sh train_g47 3407 2>&1 | tee -a logs/train_g47_s3407.log && touch logs/train_g47_s3407.done
 train_g47_s1|bash scripts/gpu_box/acl_risks.sh train_g47 1 2>&1 | tee -a logs/train_g47_s1.log && touch logs/train_g47_s1.done
-train_g47_s2|bash scripts/gpu_box/acl_risks.sh train_g47 2 2>&1 | tee -a logs/train_g47_s2.log && touch logs/train_g47_s2.done
 eval_g43_s3407|bash scripts/gpu_box/acl_risks.sh eval g43s3407 G43_DPO2C_LR30_Steps1_30_Chain G43_DPO2C_LR30_Steps1_10_Chain G43_DPO2C_LR30_Steps1_3_Chain 2>&1 | tee -a logs/eval_g43_s3407.log && touch logs/eval_g43_s3407.done
-wait_g47_trained|set -o pipefail; bash scripts/gpu_box/eval_dec15.sh wait_jobs 900 train_g47_s3407 train_g47_s1 train_g47_s2 train_g43_1_30_s3407 train_g43_1_10_s3407 train_g43_1_3_s3407 2>&1 | tee -a logs/wait_g47_trained.log && touch logs/wait_g47_trained.done
-eval_g47|bash scripts/gpu_box/acl_risks.sh eval g47 G47_SelectiveHard_LR30_Chain G47_SelectiveHard_LR30_Chain_seed1 G47_SelectiveHard_LR30_Chain_seed2 2>&1 | tee -a logs/eval_g47.log && touch logs/eval_g47.done
-g48_public|bash scripts/gpu_box/acl_risks.sh g48 2>&1 | tee -a logs/g48_public.log && touch logs/g48_public.done
-g46_live|bash scripts/gpu_box/acl_risks.sh g46 2>&1 | tee -a logs/g46_live.log && touch logs/g46_live.done
-train_g44_2c|bash scripts/gpu_box/acl_risks.sh train_g44 2c 2>&1 | tee -a logs/train_g44_2c.log && touch logs/train_g44_2c.done
 train_g43_1_3_s1|bash scripts/gpu_box/acl_risks.sh train_g43 1_3 1 2>&1 | tee -a logs/train_g43_1_3_s1.log && touch logs/train_g43_1_3_s1.done
 train_g43_1_3_s2|bash scripts/gpu_box/acl_risks.sh train_g43 1_3 2 2>&1 | tee -a logs/train_g43_1_3_s2.log && touch logs/train_g43_1_3_s2.done
-train_g44_1c_x2|bash scripts/gpu_box/acl_risks.sh train_g44 1c_x2 2>&1 | tee -a logs/train_g44_1c_x2.log && touch logs/train_g44_1c_x2.done
+wait_g47_trained|set -o pipefail; bash scripts/gpu_box/eval_dec15.sh wait_jobs 900 train_g47_s3407 train_g47_s1 train_g47_s2 train_g43_1_30_s3407 train_g43_1_10_s3407 train_g43_1_3_s3407 2>&1 | tee -a logs/wait_g47_trained.log && touch logs/wait_g47_trained.done
+eval_g47|bash scripts/gpu_box/acl_risks.sh eval g47 G47_SelectiveHard_LR30_Chain G47_SelectiveHard_LR30_Chain_seed1 G47_SelectiveHard_LR30_Chain_seed2 2>&1 | tee -a logs/eval_g47.log && touch logs/eval_g47.done
 wait_g43_trained|set -o pipefail; bash scripts/gpu_box/eval_dec15.sh wait_jobs 900 train_g43_1_30_s1 train_g43_1_10_s1 train_g43_1_3_s1 train_g43_1_30_s2 train_g43_1_10_s2 train_g43_1_3_s2 2>&1 | tee -a logs/wait_g43_trained.log && touch logs/wait_g43_trained.done
 eval_g43_s1|bash scripts/gpu_box/acl_risks.sh eval g43s1 G43_DPO2C_LR30_Steps1_30_Chain_seed1 G43_DPO2C_LR30_Steps1_10_Chain_seed1 G43_DPO2C_LR30_Steps1_3_Chain_seed1 2>&1 | tee -a logs/eval_g43_s1.log && touch logs/eval_g43_s1.done
 eval_g43_s2|bash scripts/gpu_box/acl_risks.sh eval g43s2 G43_DPO2C_LR30_Steps1_30_Chain_seed2 G43_DPO2C_LR30_Steps1_10_Chain_seed2 G43_DPO2C_LR30_Steps1_3_Chain_seed2 2>&1 | tee -a logs/eval_g43_s2.log && touch logs/eval_g43_s2.done
+g48_public|bash scripts/gpu_box/acl_risks.sh g48 2>&1 | tee -a logs/g48_public.log && touch logs/g48_public.done
+g46_live|bash scripts/gpu_box/acl_risks.sh g46 2>&1 | tee -a logs/g46_live.log && touch logs/g46_live.done
+train_g44_2c|bash scripts/gpu_box/acl_risks.sh train_g44 2c 2>&1 | tee -a logs/train_g44_2c.log && touch logs/train_g44_2c.done
+train_g44_1c_x2|bash scripts/gpu_box/acl_risks.sh train_g44 1c_x2 2>&1 | tee -a logs/train_g44_1c_x2.log && touch logs/train_g44_1c_x2.done
 wait_g44_trained|set -o pipefail; bash scripts/gpu_box/eval_dec15.sh wait_jobs 900 train_g44_2c train_g44_1c_x2 2>&1 | tee -a logs/wait_g44_trained.log && touch logs/wait_g44_trained.done
 eval_g44|bash scripts/gpu_box/acl_risks.sh eval g44 G44_Q3_14b_DPO2C_LR30_Chain G44_Q3_14b_DPO1Cx2_LR30_Chain 2>&1 | tee -a logs/eval_g44.log && touch logs/eval_g44.done
 g45_axes|bash scripts/gpu_box/acl_risks.sh g45 2>&1 | tee -a logs/g45_axes.log && touch logs/g45_axes.done

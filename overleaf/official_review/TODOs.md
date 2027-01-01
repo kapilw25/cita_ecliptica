@@ -20,7 +20,7 @@
 
 - 💬 **Reply to reviewers:** Sun Feb 14 to Thu Feb 18 2027 ([ARR dates](https://aclrollingreview.org/dates)).
 - ⏰ **Goal:** into the paper by Tue Jan 5, 3:59 AM PST, else the reply.
-- 🖥️ **Dedicated box** since Fri Jan 1: $1.14 an hour, about $41 in total.
+- 🖥️ **Dedicated box** since Fri Jan 1: $1.14 an hour, about $35 in total.
 - 🥇 **Order:** most acceptance boost per GPU hour first.
 - 🔴 **Gaps to fill:** [red draft](../v7_ACL_2027/draft/acl_red.pdf).
 

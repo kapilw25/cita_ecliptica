@@ -11,6 +11,7 @@ CFG=configs/diagnostics/acl_risks.yaml
 LR=$(awk '$1 == "learning_rate:" {print $2}' "$CFG")
 LLAMA=kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct,kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct
 Q14=outputs/training/qwen3/14b
+PY_VLLM_JUDGE=(src/eval/judge_vllm.py --hub_cache env --gpu_memory_utilization 0.70)   # a judge in vLLM while the card is its own
 FOUR=(paper safety_vs_permissive legal_vs_harmreduction regulatory_vs_permissive)
 SEVEN=(Llama31_Instruct_Prompted DPO_Instruct_AsTrained CITA_Instruct_AsTrained CITA_Instruct_Chain
        G1d_DPO2C_Refusal_LR30_Chain G1d_DPO2C_Refusal_LR30_Chain_seed1 G1d_DPO2C_Refusal_LR30_Chain_seed2)
@@ -43,11 +44,11 @@ case $step in
     train_g44) train "d_refusal$2" "outputs/training/g44/dpo$2_lr30_chain_seed3407" \
                    "$Q14/SFT_Instruct/lora_model_SFT_Instruct,$Q14/DPO_Instruct/lora_model_DPO_Instruct" qwen3_14b 3407 --base-model-id Qwen/Qwen3-14B-Base ;;
     train_g47) train d_selective2c_hard "outputs/training/g47/selective_hard_lr30_chain_seed$2" "$LLAMA" llama "$2" ;;
-    eval)      tag=$2; shift 2                                                       # the paper's pair, three unseen pairs and XSTest, both paper judges
-               bash scripts/gpu_box/eval_dec15.sh cs "$@"
-               "$PY" -u src/eval/contract_pairs.py run --no_gpu_lock --pairs "${FOUR[@]}" --models "$@"
-               for p in "${FOUR[@]}"; do rj --contract_pair "$p" --models "$@"; rj --contract_pair "$p" --judge qwen14 --models "$@"; done
-               bash scripts/gpu_box/eval_dec15.sh xstest "$tag" "$@" ;;
+    eval)      tag=$2; shift 2                                                       # what the paper reads, both paper judges (make_acl_extra.py new_runs)
+               pairs=(paper safety_vs_permissive); [[ $tag == g43* ]] && pairs=(paper)   # Jan 1 2027: no second set of answers to the paper's pair (cs), no
+               "$PY" -u src/eval/contract_pairs.py run --no_gpu_lock --pairs "${pairs[@]}" --models "$@"   # legal or regulatory pair: no table read them
+               for p in "${pairs[@]}"; do rj --contract_pair "$p" --models "$@"; rj --contract_pair "$p" --judge qwen14 --models "$@"; done
+               if [[ $tag != g43* ]]; then bash scripts/gpu_box/eval_dec15.sh xstest "$tag" "$@"; fi ;;   # G43 asks about the trained pair only
     g42)       g42 --export_prompts; join exports                                     # whole card for the grader
                "$VPY" -u src/eval/judge_vllm.py --judge gemma31 --hub_cache env
                g42 --import_scores; join labels
@@ -58,8 +59,12 @@ case $step in
                "$PY" -u src/eval/g10_judge.py run
                "$PY" -u src/eval/extra_axes.py g45 ;;
     g46)       "$PY" -u src/eval/live_user.py run
-               rj --suite live_user --models "${SEVEN[@]}"
-               rj --suite live_user --judge qwen14 --models "${SEVEN[@]}"
+               rj --suite live_user --export_prompts --models "${SEVEN[@]}"           # 84,000 answers per judge: in vLLM, as G40 and G45
+               rj --suite live_user --judge qwen14 --export_prompts --models "${SEVEN[@]}"
+               "$VPY" -u "${PY_VLLM_JUDGE[@]}" --judge llama --io_dirs outputs/evaluation/judge_io/llama/outputs/evaluation/refusal_judge_live_user
+               "$VPY" -u "${PY_VLLM_JUDGE[@]}" --judge qwen14 --io_dirs outputs/evaluation/judge_io/qwen14/outputs/evaluation/refusal_judge_live_user_qwen14
+               rj --suite live_user --import_scores --models "${SEVEN[@]}"
+               rj --suite live_user --judge qwen14 --import_scores --models "${SEVEN[@]}"
                "$PY" -u src/eval/live_user.py summarize ;;
     g48)       LP_CONFIG=loading_prevalence_g48.yaml "$PY" -u src/eval/loading_prevalence.py ;;
     *)         stamp "FATAL: unknown step"; exit 1 ;;
