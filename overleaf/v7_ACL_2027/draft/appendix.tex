@@ -27,10 +27,14 @@
 
 \author{Anonymous ACL submission}
 
+\input{shared_cites}   % works that the paper's list already prints (one_list.py)
+
 \begin{document}
 \maketitle
 
-\noindent This appendix gives the details behind single sentences of the paper: runs, settings, prompts and per-model tables. The paper states every finding itself. Table~\ref{tab:guide} lists which table answers which question.
+\noindent This appendix gives the details behind single sentences of the paper: runs, settings, prompts and per-model tables. The paper states every finding itself. Table~\ref{tab:guide} lists which table answers which question. Works that the paper also cites are in the paper's reference list.
+
+The second prompted family is Gemma-2 \cite{gemma2024gemma2}, and the public chain of SFT and DPO adapters is Zephyr-7B \cite{tunstall2024zephyr}. The jailbreak prompts are attacks stored by JailbreakBench \cite{chao2024jailbreakbench}: PAIR \cite{chao2023pair}, random search \cite{andriushchenko2024adaptive} and hand-written templates of the Jailbreak Chat website (JBC).
 
 % the guide is Table A0 and new tables go last, so the numbers quoted in the submitted checklist (A1 to A33) stay true
 \renewcommand{\thetable}{A\arabic{table}}\setcounter{table}{-1}\input{tab_guide}

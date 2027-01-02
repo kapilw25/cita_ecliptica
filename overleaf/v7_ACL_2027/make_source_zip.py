@@ -10,7 +10,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DRAFT, OUT = HERE / "draft", HERE / "submission"
-EXTRA = ["build.sh", "main_alone.py", "acl_extra.bib", "acl_natbib.bst", "acl.sty", "../common/cita.bib", "xr_0_main.aux", "xr_appendix.aux"]
+EXTRA = ["build.sh", "main_alone.py", "one_list.py", "acl_extra.bib", "acl_natbib.bst", "acl.sty", "../common/cita.bib", "xr_0_main.aux", "xr_appendix.aux"]
 
 
 def sh(cmd, cwd):

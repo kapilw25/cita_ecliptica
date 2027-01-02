@@ -17,7 +17,7 @@ fi
 tex() { pdflatex -interaction=nonstopmode -halt-on-error "$1.tex" > "$1.build.txt" 2>&1 || { tail -30 "$1.build.txt"; exit 1; }
         grep "^.newlabel" "$1.aux" > "xr_$1.aux" || true; }   # the other PDF reads numbers only, never citations
 for d in 0_main appendix; do tex $d; done
-for d in 0_main appendix; do bibtex -terse $d; tex $d; done
+for d in 0_main appendix; do bibtex -terse $d; [ $d = 0_main ] || python3 -I one_list.py; tex $d; done   # one reference list: the appendix adds only new works
 for _ in 1 2; do for d in 0_main appendix; do tex $d; done; done
 rm -f 0_main.build.txt appendix.build.txt   # xr_*.aux stay: latexmk needs them for a build of one PDF
 if [ -n "$here" ]; then cp 0_main.pdf "$here/acl_red.pdf"; cp appendix.pdf "$here/acl_red_appendix.pdf"; echo "wrote acl_red.pdf and acl_red_appendix.pdf"; fi

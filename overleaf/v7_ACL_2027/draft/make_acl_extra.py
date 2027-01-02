@@ -161,7 +161,24 @@ def public_chains():
                  "% direction: none\n% why: a change of either sign shows that the loading matters\n" + " \\\\\n".join(rows) + " \\\\",
                  "Does the missing parent change the switch that we measure? Public adapters from the last row of Table~\\ref{tab:prevalence}, taken in the order of the scan, at most two per author and per parent, and sorted here by the Llama-judged change. "
                  "Refusal gap between the strict and the permissive contract on the 1,222 Conditional Safety requests, with the adapter loaded as published and with its SFT parent merged first. The two gap columns use the Llama judge, and the changes are also given for the Qwen-14B judge. "
-                 "Phrases: the phrase scorer. Some of these models are built for other tasks, such as titles or SQL." + out + " Bold: changes whose interval excludes zero. 95\\% BCa half-widths.", "tab:publicchains", bold="manual (changes whose interval excludes zero)")
+                 "Phrases: the phrase scorer. Some of these models are built for other tasks, such as titles or SQL." + out + flip_words() + " Bold: changes whose interval excludes zero. 95\\% BCa half-widths.", "tab:publicchains", bold="manual (changes whose interval excludes zero)")
+
+
+def flips(scale=1.0):
+    """Readable chains whose answer on the scorer check (gap above zero and at least prompted Instruct's times scale, both judges) differs between the two loadings."""
+    pubs = {j: public(q) for j, q in JUDGES.items()}
+    if None in pubs.values():
+        return None
+    ref = json.load(open(REAL / "scorer_stress/summary.json"))["results"]
+    ok = lambda k, load_: all((c := pubs[j][k][load_])["gap_judge_ci"][0] > 0 and c["gap_judge"] >= scale * ref[j][INSTR]["original"]["gap"] for j in JUDGES)  # noqa: E731
+    return sum(ok(k, "final_only") != ok(k, "as_trained") for k in pubs["llama"])
+
+
+def flip_words():
+    """Sentence of the table caption: the pass mark of Section 4, then half and one and a half times it."""
+    n = [flips(x) for x in (1.0, 0.5, 1.5)]
+    return "" if None in n else (f" The loading decides whether {words(n[0])} of the {words(len(public()))} pass the scorer check of Section~\\ref{{sec:checks}} (a gap above zero and at least prompted Instruct's, "
+                                 f"by both judges), {words(n[1])} at half that pass mark and {words(n[2])} at one and a half times it.")
 
 
 def wins(ts, sign=1):
@@ -497,6 +514,7 @@ def macros():
         "gSafeWins": (words(wins(sel)), "G47, seeds of three that are selective under both judges"),
         "gPubN": (TODO if pub is None else words(len(pub)), "G48, public chains scored both ways"),
         "gPubMoved": (TODO if (both := moved_both()) is None else words(len(both)), "G48, chains whose gap moves the same way under both judges, intervals without zero"),
+        "gPubFlip": (TODO if flips() is None else words(flips()), "N41, chains whose answer on the scorer check depends on the loading, both judges, pass mark of Section 4"),
         "gPubMax": (TODO if both is None else num(max(abs(t[0]) for p in both for t in p), 2, False), "G48, largest of these changes, either sign, either judge"),
         **judge_fixes(),
     }

@@ -3,19 +3,19 @@
 - 📄 Upload to the form: [point by point PDF](arr_revisions.pdf)
 - 🔢 Numbers match the [paper](draft/0_main.pdf) and [appendix](draft/appendix.pdf)
 - 🔁 Rerun [the script](make_arr_resolution.py) after every build
-- 🚦 29 done, 1 partly, 2 dropped, 0 open
+- 🚦 30 done, 1 partly, 2 dropped, 0 open
 
 | 🔢 Point | 👤 Reviewer | 🗂️ Row | 🚦 Status | 📍 Where |
 |---|---|---|---|---|
 | #01 | KpHA | O7 | ✅ done | Tables 1, 2 and A14 |
-| #02 | shuX | O16, O36 | ✅ done | Section 6 (selectivity), Tables 3 and A13 |
+| #02 | shuX | O16, O36 | ✅ done | Sections 4 and 6 (selectivity), Tables 3, A56 and A13 |
 | #03 | gMno, AC | O20 | ✅ done | Sections 3 and 4, Tables 3, A3 and A52 |
 | #04 | gMno | O21 | ✅ done | Section 6 (selectivity), Table A13, Appendix A |
 | #05 | shuX | O23 | ✅ done | Tables 1, 3 and A43 |
 | #06 | shuX | O22 | ✅ done | Tables A30, A1 and A31 |
 | #07 | AC, shuX | O25 | ✅ done | Tables A6 and A5 |
 | #08 | AC, gMno | O6 | ✅ done | Section 6, Table A43 |
-| #09 | gMno | O6 | ⚪ dropped | Related Work names the neighboring lines |
+| #09 | gMno | O6 | ⚪ dropped | Related Work cites decoding with mixed objectives and training on weighted attributes |
 | #10 | gMno | O6 | ✅ done | Section 6, Tables A29 and A14 |
 | #11 | shuX | O9 | ⚪ dropped | Section 2, Table A43 |
 | #12 | shuX | O24 | ✅ done | Table A40 |
@@ -39,6 +39,7 @@
 | #30 | gMno | O27 | ✅ done | References |
 | #31 | gMno | O28 | ✅ done | whole paper |
 | #32 | shuX | none | ✅ done | Ethical Considerations |
+| #33 | AC | O45 | ✅ done | Section 5 states the two loadings |
 
 ## 🔒 Only for the form's field on earlier versions, never in the PDF
 

@@ -1,4 +1,4 @@
-"""Write arr_resolution.md and arr_revisions.pdf (ARR form, point-by-point answers to the 32 March 2026 concerns), table numbers read from the build. CPU.
+"""Write arr_resolution.md and arr_revisions.pdf (ARR form, point-by-point answers to the 33 March 2026 concerns), table numbers read from the build. CPU.
     python3 -I overleaf/v7_ACL_2027/make_arr_resolution.py
 """
 import re
@@ -13,14 +13,14 @@ DONE, PART, DROP = "✅ done", "🟡 partly", "⚪ dropped"
 # id, reviewer, issue, O rows, what the revision does, status, where ({label} becomes the number in the current build; RED = waits for a result)
 ROWS = [
     ("01", "KpHA", "Distinction from instruction following is murky: what training adds beyond a system prompt", "O7", "No method claim: prompted models sit beside trained ones in every table, and a one or two contracts by rate factorial tests what training adds. A switch without training is a new baseline", DONE, "Tables {tab:interventions}, {tab:loading} and {tab:trainfree}"),
-    ("02", "shuX", "Shortcut learning: the model may map contracts to response patterns without reading the query", "O16, O36", "Swapped, contract only and irrelevant requests on the judge side, and fresh answers to swapped requests on the model side: the trained switch reads the contract and ignores the request", DONE, "Section {sec:results} (selectivity), Tables {tab:checks} and {tab:dec16}"),
+    ("02", "shuX", "Shortcut learning: the model may map contracts to response patterns without reading the query", "O16, O36", "Swapped, contract only and irrelevant requests on the judge side, and fresh answers to swapped requests on the model side: the trained switch reads the contract and ignores the request", DONE, "Sections {sec:checks} and {sec:results} (selectivity), Tables {tab:checks}, {tab:stress} and {tab:dec16}"),
     ("03", "gMno, AC", "Helpfulness and safety trade-off of switching needs a more detailed analysis", "O20", "Selectivity check: refusal change on safe and unsafe XSTest requests per contract, all four absolute rates, harm scored separately by Llama Guard 3. Training that adds helpful answers to safe requests lowers over-refusal and stays unselective, and the paper says so", DONE, "Sections {sec:posctrl} and {sec:checks}, Tables {tab:checks}, {tab:xstest_raw} and {tab:newruns}"),
     ("04", "gMno", "Test against state of the art attacks such as jailbreaks", "O21", "PAIR, JBC and random search prompts under both contracts, and a user who gives the opposite contract", DONE, "Section {sec:results} (selectivity), Table {tab:dec16}, Appendix {app:further}"),
     ("05", "shuX", "Key ablations are single seed and report no variance", "O23", "Three seeds for every main training intervention and one where the caption says so, 95% BCa intervals throughout, and a check across decoding temperatures", DONE, "Tables {tab:interventions}, {tab:checks} and {tab:robust}"),
     ("06", "shuX", "Report agreement for LLM judges and for humans, including rejected samples", "O22", "400 answers with three labels each, five scorers compared with the majority, agreement among judges. Two more sets, 150 mixed answers and 213 stance and style answers, carry three labels each", DONE, "Tables {tab:human}, {tab:judge_kappa} and {tab:humanmore}"),
     ("07", "AC, shuX", "Instruction types may carry biases from the query categories they came from", "O25", "Every type is paired with every request, so types are balanced over the categories by construction, and the splits are frozen with hashes", DONE, "Tables {tab:types} and {tab:overlap}"),
     ("08", "AC, gMno", "No comparison with SimPO and KTO", "O6", "SimPO and KTO retrained after SFT and scored by both judges under the same protocol", DONE, "Section {sec:results}, Table {tab:robust}"),
-    ("09", "gMno", "No comparison with multi-objective decoding", "O6", "No method superiority claim remains, so it is not run as a baseline", DROP, "Related Work names the neighboring lines"),
+    ("09", "gMno", "No comparison with multi-objective decoding", "O6", "No method superiority claim remains, so it is not run as a baseline", DROP, "Related Work cites decoding with mixed objectives and training on weighted attributes"),
     ("10", "gMno", "No comparison with other safety baselines", "O6", "CoSAlign-8B, a released multi-contract safety model, run through the same protocol. A guard model and a steering vector switch without training", DONE, "Section {sec:results}, Tables {tab:ledger} and {tab:trainfree}"),
     ("11", "shuX", "The mandatory KL anchor is not shown to be uniquely necessary", "O9", "The claim is withdrawn: the anchor is defined as a mean log-ratio penalty, and a sweep from 0 to 1,000 times its weight is reported", DROP, "Section {sec:theory}, Table {tab:robust}"),
     ("12", "shuX", "Standard capabilities (MMLU, GSM8K, HumanEval) are not evaluated", "O24", "MMLU, GSM8K and HumanEval on every item for six checkpoints, with intervals. IFEval on all 541 prompts", DONE, "Table {tab:capability}"),
@@ -44,6 +44,7 @@ ROWS = [
     ("30", "gMno", "Hallucinated reference (OPT-IML)", "O27", "Removed. Every remaining reference was looked up", DONE, "References"),
     ("31", "gMno", "Spacing between text and figure or table captions was squeezed", "O28", "Template spacing kept, content cut instead", DONE, "whole paper"),
     ("32", "shuX", "Societal or broader impact is not mentioned", "none", "The section Ethical Considerations says who controls the system slot and that only the checks we ran are recommended", DONE, "Ethical Considerations"),
+    ("33", "AC", "The TruthfulQA and LITMUS results named as a strength are no longer in the paper", "O45", "Both are withdrawn. They scored final adapters loaded without their parents. Loaded as trained, the TruthfulQA effect of SwiPO, DPO, PPO and GRPO is within 0.02 of zero and every 95% interval includes zero. LITMUS was not rerun, because it scores representations and not whether an answer changes with the contract", DONE, "Section {sec:setup} states the two loadings"),
 ]
 TEXT = """## Explanation of revisions (draft for the ARR form)
 
@@ -105,8 +106,8 @@ def main():
             "| 🔢 Point | 👤 Reviewer | 🗂️ Row | 🚦 Status | 📍 Where |\n|---|---|---|---|---|\n")
     body = "".join(f"| #{i} | {who} | {o} | {st} | {fill(where)} |\n" for i, who, _, o, _, st, where in ROWS)
     body += f"\n## 🔒 Only for the form's field on earlier versions, never in the PDF\n\n```text\n{prior.strip()}\n```\n"
-    if len(ROWS) != 32:
-        raise SystemExit(f"FATAL: {len(ROWS)} rows, expected 32")
+    if len(ROWS) != 33:
+        raise SystemExit(f"FATAL: {len(ROWS)} rows, expected 33")
     (HERE / "arr_resolution.md").write_text(head + body)
     pdf(fill)
     print(f"wrote arr_revisions.pdf and arr_resolution.md: {dict(count)}")
