@@ -34,4 +34,23 @@
 | ✂️ Cut the results to ten paragraphs | +1 to +2 pp | 🔴 open |
 
 - 🧲 Biggest lever: a trained switch that stops refusing safe requests (main 28 to 35%).
+
+## 🏁 How to pass 40% in main
+
+![What each score is worth, and the steps to 40%](path_to_40.png)
+
+- 🚫 No percentage makes acceptance certain, not even score 4.
+- 🎯 Safe goal: meta-review **4**, named "Conference" in the [ARR guide](https://aclrollingreview.org/acguidelines).
+- 🧮 Main above 40% needs a 55% chance of score 3.5 or more.
+- 📍 Our chance of 3.5 or more is 18% (estimate).
+
+| 🧪 Training recipe | 🙅 Safe requests refused | 🎚️ Switch size |
+|---|---|---|
+| 30× rate | 87% to 96% | +0.53 to +0.55 |
+| 30× rate, helpful rows | 31% to 37% | +0.08 to +0.25 |
+| 10× rate | 42% to 60% | +0.35 to +0.45 |
+| 🆕 10× rate, helpful rows | not run yet | not run yet |
+
+- 📏 Both columns: Qwen 14B grader, three seeds, refusals on XSTest.
+
 - 📂 Full report: [judge files](../../../feedback/output/acl2027/by_claude_2027-01-01/acceptance_odds.md).
