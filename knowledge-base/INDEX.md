@@ -1,13 +1,13 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (192 files: 27 figure files, 165 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Sat Jan 2 2027, 1:23 AM PST.
+Folder: `knowledge-base/` (196 files: 27 figure files, 169 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Sat Jan 2 2027, 2:38 AM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
 | 🧩 Kind | 🔢 Files |
 |---|---|
 | 🖼️ figures | 27 |
-| 📊 tables, numbers | 165 |
+| 📊 tables, numbers | 169 |
 
 🧒 ELI5: this is the drawer's label: one line per thing inside, with a link to look at it.
 
@@ -172,6 +172,8 @@ Folder: `knowledge-base/` (192 files: 27 figure files, 165 tables, number files 
 - ⚪ [tables/tab_robust.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_robust.tex) · 1 KB · read by no open draft
 - ⚪ [tables/tab_robustness.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_robustness.pdf) · 96 KB · read by no open draft
 - 📝 [tables/tab_robustness.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_robustness.tex) · 2 KB · ACL 2027
+- ⚪ [tables/tab_routed.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_routed.pdf) · 80 KB · read by no open draft
+- ⚪ [tables/tab_routed.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_routed.tex) · 3 KB · read by no open draft
 - ⚪ [tables/tab_selectivity.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_selectivity.pdf) · 87 KB · read by no open draft
 - 📝 [tables/tab_selectivity.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_selectivity.tex) · 2 KB · ACL 2027
 - ⚪ [tables/tab_settings.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_settings.pdf) · 120 KB · read by no open draft
@@ -182,6 +184,8 @@ Folder: `knowledge-base/` (192 files: 27 figure files, 165 tables, number files 
 - ⚪ [tables/tab_severity_protocol.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_severity_protocol.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_skeleton.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_skeleton.pdf) · 72 KB · read by no open draft
 - ⚪ [tables/tab_skeleton.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_skeleton.tex) · 1 KB · read by no open draft
+- ⚪ [tables/tab_stress.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_stress.pdf) · 83 KB · read by no open draft
+- ⚪ [tables/tab_stress.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_stress.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_styleswitch.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_styleswitch.pdf) · 85 KB · read by no open draft
 - ⚪ [tables/tab_styleswitch.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_styleswitch.tex) · 3 KB · read by no open draft
 - ⚪ [tables/tab_symbols.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_symbols.pdf) · 100 KB · read by no open draft

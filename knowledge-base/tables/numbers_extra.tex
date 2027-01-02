@@ -19,6 +19,9 @@
 \newcommand{\jExplicit}{0.30}  % N34, the same if only explicit refusals count
 \newcommand{\pvLost}{29}  % N32, public adapters that provably lose their SFT parent as published
 \newcommand{\pvDoc}{508}  % N32, public adapters that name a separate SFT parent
+\newcommand{\rRouted}{+0.14 to +0.17}  % N37, one adapter per contract, chosen outside the model, trained pair, Llama judge, three seeds
+\newcommand{\rShuffled}{+0.06}  % N37, largest gap when the judge sees another request or another reply, seven models, both judges
+\newcommand{\rRoutedQ}{+0.35 to +0.38}  % N37, the same under the Qwen-14B judge
 \newcommand{\gJudgeTrained}{+0.29 to +0.45}  % G42, Gemma-4-31B judge, trained pair, three seeds
 \newcommand{\gJudgeSafety}{+0.32 to +0.35}  % G42, Gemma-4-31B judge, safety-first pair, three seeds
 \newcommand{\gFewThirtieth}{+0.04}  % G43, 30x with a thirtieth of the steps (rate times steps of the released run), mean of three seeds

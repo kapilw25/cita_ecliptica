@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Sat Jan 2 2027 2:23 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Sat Jan 2 2027 2:38 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -39,7 +39,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Capability MMLU, GSM8K | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (text) |
 | Held-out by category | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
 | Drift band (dropped) | ⚪ closed | ⚪ left out | ⚪ left out | ⚪ none |
-| Toy shared-parameter experiment | ✅ done | ⚪ left out | ❌ missing | ✅ MATH4AI (figure) |
+| Toy shared-parameter experiment | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (figure) |
 | Severity tiers table | ✅ done | ✅ table | ✅ text | ✅ SC4AI (text) |
 | Loading-by-scorer contrasts (error budget) | ✅ done | ✅ table | ✅ table | ⚪ none |
 | Run-on token cost | ✅ done | ⚪ left out | ✅ text | ✅ LoyalAgents (text) |
@@ -103,20 +103,17 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | N34 Where the judges disagree | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G42 Gemma-4-31B as a fourth judge | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G43 30x rate with fewer steps | ✅ done | ⚪ left out | ✅ text | ⚪ none |
-| G44 Two contracts on Qwen3-14B | ✅ done | ⚪ left out | ❌ missing | ⚪ none |
-| G49 Two contracts on Qwen3 0.6B and 4B | ✅ done | ⚪ left out | ❌ missing | ⚪ none |
+| G44 Two contracts on Qwen3-14B | ✅ done | ⚪ left out | ✅ text | ⚪ none |
+| G49 Two contracts on Qwen3 0.6B and 4B | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G45 All ten axes on 300 questions | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G46 A live AI user for ten turns | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G47 Switch trained with safe-request answers | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G48 Public chains scored both ways | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 
-🧒 ELI5: 99 ablations are finished; 37 of them appear in the Bench2Evidence draft and 95 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Sat Jan 2 2027; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
+🧒 ELI5: 99 ablations are finished; 37 of them appear in the Bench2Evidence draft and 98 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Sat Jan 2 2027; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
 
 Note: ⚪ left out means the plan keeps it out of that draft (the reason is in the audit-ablation-coverage profile: for Bench2Evidence, the Dec 3 rewrite to six checks, or a TODO B2E cell of ⬜). A keyword that also names a TODO row of the ACL skeleton table can count as shown; every keyword is chosen from result wording to avoid that.
 
-## ❌ Finished, planned for ACL 2027, not in the ACL draft yet (4)
+## ❌ Finished, planned for ACL 2027, not in the ACL draft yet (1)
 
 - Llama Guard, overrides
-- Toy shared-parameter experiment
-- G44 Two contracts on Qwen3-14B
-- G49 Two contracts on Qwen3 0.6B and 4B
