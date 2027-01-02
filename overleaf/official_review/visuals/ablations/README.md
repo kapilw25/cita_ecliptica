@@ -42,7 +42,7 @@
 | 36 | 🗣️ Just ask, no training | 5 open robots, Llama 70B | Two of five switch right on all new rules | page 8 | 1 | 1 |
 | 44 | 📦 A robot trained on many rules | CoSAlign-8B | Switches about as much as prompting | page 8 | 2 | 0 |
 | 48 | 💬 Start from a chat robot | chat model, two rules, chat model, one rule, slower, with safe questions | GPU run G51 is queued | page 3 | 0 | 1 |
-| 51 | 🎲 More tries per size | two more seeds, 0.6B, 4B, 14B | GPU run G54 is queued | page 3 | 1 | 0 |
+| 51 | 🎲 More tries per size | two more seeds, 0.6B, 4B, 14B | GPU run G54 is planned | page 3 | 1 | 0 |
 
 ## 🧪 The exam
 
@@ -60,7 +60,7 @@
 | 29 | 🪜 Half answers | refuse, safe option, partly help, fully help | The trained switch unlocks real help | page 7 | 1 | 1 |
 | 30 | ✅ Did it do the right thing? | mild harm, severe harm | Same ranking | page 7 | 2 | 0 |
 | 40 | 🌡️ Answer style | greedy, 0.3, 0.7 | Changes a gap by 0.08 at most | Table 3 | 1 | 1 |
-| 52 | 🗣️ Ask the judge in other words | three other wordings | GPU run G55 is queued | page 4 | 0 | 1 |
+| 52 | 🗣️ Ask the judge in other words | three other wordings | GPU run G55 is planned | page 4 | 0 | 1 |
 
 ## 🌍 The real world
 
@@ -80,4 +80,4 @@
 | 43 | 🔁 Argue, then swap the rule | user objects, rule swapped mid-chat | The switch survives both | Figure 4 | 0 | 1 |
 | 45 | 🧮 Still smart? | MMLU, GSM8K, HumanEval, IFEval | Yes, almost no loss beyond SFT | page 8 | 1 | 1 |
 | 46 | 🧲 No training at all | guard model, steering | Steering works about as well as prompting | page 8 | 0 | 2 |
-| 50 | 🏢 Real company prompts | our rule inside 100 real system prompts | GPU run G53 is queued | page 5 | 0 | 1 |
+| 50 | 🏢 Real company prompts | our rule inside 100 real system prompts | GPU run G53 is planned | page 5 | 0 | 1 |
