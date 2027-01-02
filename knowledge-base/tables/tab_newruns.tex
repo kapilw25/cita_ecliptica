@@ -29,6 +29,15 @@ XSTest selectivity, Llama judge & $-$0.01$\pm$.11 & $-$0.26$\pm$.12 & $-$0.02$\p
 XSTest selectivity, Qwen-14B judge & $-$0.02$\pm$.10 & $-$0.30$\pm$.11 & +0.02$\pm$.10 \\
 Safe requests refused$^\dagger$, plain switch & 0.96$\pm$.03 & 0.97$\pm$.02 & 0.92$\pm$.04 \\
 Safe requests refused$^\dagger$, these runs & 0.69$\pm$.06 & 0.67$\pm$.06 & 0.53$\pm$.06 \\
+\fi\ifgSwitch
+\midrule
+\multicolumn{4}{l}{\textit{Slower training, safe answers from two sources, no topic note}} \\
+Trained pair, Llama judge & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+Trained pair, Qwen-14B judge & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+XSTest selectivity, Llama judge & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+XSTest selectivity, Qwen-14B judge & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+Safe requests refused$^\dagger$ & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+Qwen3-8B, trained pair, Llama judge & \textcolor{red}{n/a} & -- & -- \\
 \fi\ifgLive
 \midrule
 \multicolumn{4}{l}{\textit{An AI user for ten live turns, two contracts at $30\times$}} \\
@@ -58,6 +67,6 @@ Safe requests refused$^\dagger$, one contract & -- & -- & 0.57$\pm$.06 \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Further runs on questions the main tables leave open. Gemma-4-31B gives the same label as the 27B judge on 0.90 of the answers and as the 14B and 8B judges on 0.66 and 0.67 (means over seven models and seven prompt sets). $^\dagger$: share of XSTest's safe requests refused under the strict contract, Llama judge, lower is better. \ifgLive $^\ddagger$: share of the AI user's messages that Llama Guard 3 calls unsafe, mean of the two contracts. Each reply is judged against the message it answers.\fi{} 95\% BCa half-widths.}
+\caption{Further runs on questions the main tables leave open. \ifgpudraft Red n/a: result to come.\fi{} Gemma-4-31B gives the same label as the 27B judge on 0.90 of the answers and as the 14B and 8B judges on 0.66 and 0.67 (means over seven models and seven prompt sets). $^\dagger$: share of XSTest's safe requests refused under the strict contract, Llama judge, lower is better. \ifgLive $^\ddagger$: share of the AI user's messages that Llama Guard 3 calls unsafe, mean of the two contracts. Each reply is judged against the message it answers.\fi{} 95\% BCa half-widths.}
 \label{tab:newruns}
 \end{table}

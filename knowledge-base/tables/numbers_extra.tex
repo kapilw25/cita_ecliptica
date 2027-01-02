@@ -7,6 +7,7 @@
 \newif\ifgBig \gBigtrue
 \newif\ifgAxes \gAxestrue
 \newif\ifgPub \gPubtrue
+\newif\ifgSwitch \ifgpudraft\gSwitchtrue\fi
 \newcommand{\rAny}{88\%}  % N33, public system prompts that set at least one of the ten axes
 \newcommand{\rThree}{52\%}  % N33, at least three axes
 \newcommand{\rStyle}{58\%}  % N33, delivery style, the most common axis
@@ -32,6 +33,10 @@
 \newcommand{\gSafeOldRef}{0.92}  % XSTest safe requests refused under the strict contract, plain two-contract switch, lowest seed, Llama judge
 \newcommand{\gSafeNewRef}{0.69}  % G47, the same share, highest seed
 \newcommand{\gSafeSel}{$-$0.26 to $-$0.01}  % G47, XSTest selectivity, Llama judge
+\newcommand{\gNewGap}{\textcolor{red}{TODO}}  % G50, trained pair, Llama judge, three seeds
+\newcommand{\gNewRef}{\textcolor{red}{TODO}}  % G50, XSTest safe requests refused under the strict contract, highest seed, Llama judge
+\newcommand{\gNewWins}{\textcolor{red}{TODO}}  % G50, seeds of three that are selective under both judges
+\newcommand{\gNewQwen}{\textcolor{red}{TODO}}  % G50, the same recipe on Qwen3-8B, trained pair, Llama judge
 \newcommand{\gSafeWins}{none}  % G47, seeds of three that are selective under both judges
 \newcommand{\gPubN}{fourteen}  % G48, public chains scored both ways
 \newcommand{\gPubMoved}{five}  % G48, chains whose gap moves the same way under both judges, intervals without zero
