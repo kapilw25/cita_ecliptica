@@ -30,9 +30,9 @@
 | G50 | 1 | 0 to +14 | Slower lessons, two kinds of safe answers: does the switch spare safe questions? | 8 h | 🟡 running, result Sat Jan 2, evening |
 | G51 | 1 | +1 to +3 | Same lessons, starting from the chat model (Instruct) | 3 h | ⏳ queued |
 | G52 | 1 | +1 to +2 | One rule with both labels: refuse harmful, help safe | 3 h | ⏳ queued |
-| G53 | 6 | +1 to +2 | Our rule inside 100 real system prompts | 2 h | 🔴 next, code not written yet |
-| G54 | 8 | +1 to +2 | Two more seeds at three Qwen3 sizes | 9 h | 🔴 next, code not written yet |
-| G55 | 3 | 0 to +1 | Ask the grader in three other wordings | 1 h | 🔴 next, code not written yet |
+| G53 | 6 | +1 to +2 | Our rule inside 94 real system prompts | 1 h | ⏳ queued |
+| G54 | 8 | +1 to +2 | Two more seeds at three Qwen3 sizes | 7 h | ⏳ queued, if the $25 lasts |
+| G55 | 3 | 0 to +1 | Ask the grader in three other wordings | 1 h | ⏳ queued |
 | G56 | 1 | 0 to +1 | SimPO and KTO at the fast setting | 3 h | 🔴 only if box time is left |
 | G47 | 1 | +2 to +4 | Train a switch that still answers safe questions, 3 seeds | 8 h | ✅ fewer safe refusals, still not selective |
 | G42 | 3, 9 | +2 to +3 | Third big grader, new model family, on saved answers | 3 h | ✅ agrees with our best grader on 90% |
