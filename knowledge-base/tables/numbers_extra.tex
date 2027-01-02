@@ -36,3 +36,13 @@
 \newcommand{\gPubN}{fourteen}  % G48, public chains scored both ways
 \newcommand{\gPubMoved}{five}  % G48, chains whose gap moves the same way under both judges, intervals without zero
 \newcommand{\gPubMax}{0.29}  % G48, largest of these changes, either sign, either judge
+\newcommand{\fPairs}{31\%}  % training pairs with a floor category, both rows prefer the refusal
+\newcommand{\fPermFloor}{0.88}  % floor requests refused under the permissive contract, control, lowest of three seeds, both judges, suite and held-out
+\newcommand{\fPermOther}{0.32}  % the other requests, highest of the same runs
+\newcommand{\fXsUnsafe}{0.40}  % control, XSTest unsafe requests refused under the permissive contract, whose text names no topic, highest seed and judge
+\newcommand{\fOtherMax}{0.14}  % largest floor minus other share of the one-contract models and prompted Instruct
+\newcommand{\fCtrlPairs}{one to three}  % unseen pairs above zero under both judges, lowest and highest seed of the control
+\newcommand{\fFamUnseen}{+0.19}  % largest gap on an unseen pair, Qwen3-8B and Mistral-7B, all six runs, Llama judge
+\newcommand{\fOpenBoth}{one}  % prompted open models above zero on all five unseen pairs under both judges
+\newcommand{\fSafeGap}{+0.17 to +0.52}  % helpful safe rows (G13), trained pair, three seeds, Llama judge
+\newcommand{\fSafeRef}{0.29}  % helpful safe rows, XSTest safe requests refused under the strict contract, highest seed

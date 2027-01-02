@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Jan 1 2027 11:53 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Sat Jan 2 2027 12:08 AM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -46,7 +46,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | Harm on the XSTest plane | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
 | PPO test-retest (untrained PPO) | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (figure), LoyalAgents (figure) |
 | Objective-driven harm differences | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
-| Matched-budget one-contract control | ✅ done | ✅ table | ✅ text | ✅ MATH4AI (table), MultiRobust (table) |
+| Matched-budget one-contract control | ✅ done | ✅ table | ✅ figure | ✅ MATH4AI (table), MultiRobust (table) |
 | Public zephyr LoRA chain, both loadings | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table) |
 | Two contracts at 3x | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (table), MultiRobust (text) |
 | Positive control on held-out prompts | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |

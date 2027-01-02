@@ -1,13 +1,13 @@
 # Knowledge base: every file, one link each
 
-Folder: `knowledge-base/` (190 files: 27 figure files, 163 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Fri Jan 1 2027, 11:53 PM PST.
+Folder: `knowledge-base/` (192 files: 27 figure files, 165 tables, number files and their pictures). Written by knowledge-base/kb_lists.py, Sat Jan 2 2027, 12:08 AM PST.
 
 **Legend:** 🖼️ figure file · 📊 table or number file · 📝 read by an open draft at its last build · ⚪ kept, read by no open draft
 
 | 🧩 Kind | 🔢 Files |
 |---|---|
 | 🖼️ figures | 27 |
-| 📊 tables, numbers | 163 |
+| 📊 tables, numbers | 165 |
 
 🧒 ELI5: this is the drawer's label: one line per thing inside, with a link to look at it.
 
@@ -46,8 +46,8 @@ Folder: `knowledge-base/` (190 files: 27 figure files, 163 tables, number files 
 - ⚪ [tables/api_approved.json](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/api_approved.json) · 1 KB · read by no open draft
 - ⚪ [tables/numbers.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers.pdf) · 115 KB · read by no open draft
 - 📝 [tables/numbers.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers.tex) · 98 KB · ACL 2027, Bench2Evidence
-- ⚪ [tables/numbers_extra.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers_extra.pdf) · 100 KB · read by no open draft
-- ⚪ [tables/numbers_extra.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers_extra.tex) · 3 KB · read by no open draft
+- ⚪ [tables/numbers_extra.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers_extra.pdf) · 101 KB · read by no open draft
+- ⚪ [tables/numbers_extra.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers_extra.tex) · 4 KB · read by no open draft
 - ⚪ [tables/numbers_pending.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers_pending.pdf) · 90 KB · read by no open draft
 - ⚪ [tables/numbers_pending.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/numbers_pending.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_ablations.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_ablations.pdf) · 100 KB · read by no open draft
@@ -87,6 +87,8 @@ Folder: `knowledge-base/` (190 files: 27 figure files, 163 tables, number files 
 - ⚪ [tables/tab_domains.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_domains.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_examples.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_examples.pdf) · 80 KB · read by no open draft
 - ⚪ [tables/tab_examples.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_examples.tex) · 4 KB · read by no open draft
+- ⚪ [tables/tab_floor.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_floor.pdf) · 86 KB · read by no open draft
+- ⚪ [tables/tab_floor.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_floor.tex) · 3 KB · read by no open draft
 - ⚪ [tables/tab_g10.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_g10.pdf) · 82 KB · read by no open draft
 - ⚪ [tables/tab_g10.tex](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_g10.tex) · 2 KB · read by no open draft
 - ⚪ [tables/tab_gate.pdf](https://github.com/kapilw25/cita_ecliptica/blob/main/knowledge-base/tables/tab_gate.pdf) · 79 KB · read by no open draft
