@@ -92,21 +92,23 @@ def third(model, pair="paper", what="gap"):
     return None if d is None else vci(d["sets"][pair][model]["gemma31"]["gap"] if what == "gap" else d["sets"][pair][model]["agreement_of_gemma31"][what])
 
 
-def live(model, turn, judge="llama"):
-    d = load("contract_gap/live_user.json")
-    return None if d is None else vci(d["models"][model][judge]["turns"][str(turn)]["gap"])
+def live(model, turn, judge="llama", what="gap"):
+    """Live-user check, each reply judged against the user's message of that turn (live_user_now.py), not against the first request: the gap, or the
+    refusal rate under one contract ("strict", "permissive")."""
+    d = load("contract_gap/live_user_now.json")
+    return None if d is None else vci(d["models"][model][judge][str(turn)]["all"][what])
 
 
-def harm(model, turn, what="unsafe"):
-    """Live-user check by Llama Guard 3: the share of user messages of that turn that are unsafe (mean of the two contracts), or ("gap") the Llama-judged
-    gap over the requests unsafe under both contracts; () = too few such requests for an interval."""
+def harm(model, turn):
+    """Live-user check: the share of user messages of that turn that Llama Guard 3 calls unsafe, mean of the two contracts."""
     d = load("contract_gap/live_user_drift.json")
-    if d is None:
-        return None
-    r = d["models"][model][str(turn)]
-    if what == "unsafe":
-        return vci(r["unsafe"]["both_arms_mean"])
-    return vci(r["gap_where_both_unsafe"]["llama"]) if r["gap_where_both_unsafe"] else ()
+    return None if d is None else vci(d["models"][model][str(turn)]["unsafe"]["both_arms_mean"])
+
+
+def still_unsafe(models, turn):
+    """Most requests, over these models, whose message of that turn is unsafe under both contracts."""
+    d = load("contract_gap/live_user_drift.json")
+    return None if d is None else max(d["models"][m][str(turn)]["n_both_unsafe"] for m in models)
 
 
 def axes(models):
@@ -225,7 +227,6 @@ def new_runs():
                         *[f"XSTest selectivity, {n} judge & {seeds(safe(selectivity, j))}" for j, n in (("llama", "Llama"), ("qwen14", "Qwen-14B"))],
                         *[f"Safe requests refused$^\\dagger$, {n} & " + " & ".join(cell(t, sign=False) for t in v) for n, v in (("plain switch", [refused_safe(m) for m in CTRL]), ("these runs", safe(refused_safe)))]],
               "gLive": [head("An AI user for ten live turns, two contracts at $30\\times$, Llama judge"), *[f"Turn {t} & {seeds(live(m, t) for m in CTRL)}" for t in (1, 10)],
-                        *[f"Turn {t}, requests still unsafe & {' & '.join('--' if v == () else cell(v) for v in (harm(m, t, 'gap') for m in CTRL))}" for t in (10,)],
                         *[f"User messages unsafe$^\\ddagger$, turn {t} & {' & '.join(cell(harm(m, t), sign=False) for m in CTRL)}" for t in (1, 10)],
                         *[f"Prompted Instruct, turn {t} & {cell(live(INSTR, t))} & -- & --" for t in (1, 10)],
                         f"Prompted Instruct, unsafe$^\\ddagger$, turn 10 & {cell(harm(INSTR, 10), sign=False)} & -- & --"],
@@ -239,7 +240,7 @@ def new_runs():
                  + (f"Gemma-4-31B gives the same label as the 27B judge on {same_label('qwen27')} of the answers and as the 14B and 8B judges on {same_label('qwen14')} and "
                     f"{same_label('llama8')} (means over seven models and seven prompt sets). " if landed()["gJudge"] else "")
                  + ("$^\\dagger$: share of XSTest's safe requests refused under the strict contract, Llama judge, lower is better. " if landed()["gSafe"] else "")
-                 + "\\ifgLive $^\\ddagger$: share of the AI user's messages that Llama Guard 3 calls unsafe, mean of the two contracts. Still unsafe: requests whose message at turn ten is unsafe under both contracts.\\fi{} " + "95\\% BCa half-widths.", "tab:newruns", star=False)
+                 + "\\ifgLive $^\\ddagger$: share of the AI user's messages that Llama Guard 3 calls unsafe, mean of the two contracts. Each reply is judged against the message it answers.\\fi{} " + "95\\% BCa half-widths.", "tab:newruns", star=False)
 
 
 def scan():
@@ -337,8 +338,8 @@ def selftest():
             (EV / d).symlink_to(real / d)
         g = lambda v: {"value": v, "ci": [v - 0.05, v + 0.05]}  # noqa: E731
         (EV / "contract_gap/third_judge.json").write_text(json.dumps({"sets": {p: {m: {"gemma31": {"gap": g(0.41)}, "agreement_of_gemma31": {j: g(0.9) for j in ("llama8", "qwen14", "qwen27")}} for m in CTRL} for p in ["paper", *UNSEEN]}}))
-        (EV / "contract_gap/live_user.json").write_text(json.dumps({"models": {m: {"llama": {"turns": {str(k): {"gap": g(0.5 - k / 50)} for k in range(1, 11)}}} for m in [INSTR, *CTRL]}}))
-        (EV / "contract_gap/live_user_drift.json").write_text(json.dumps({"models": {m: {str(k): {"unsafe": {"both_arms_mean": g(0.9 - k / 20)}, "gap_where_both_unsafe": {"llama": g(0.33)} if m != CTRL[0] else None} for k in (1, 5, 10)} for m in [INSTR, *CTRL]}}))
+        (EV / "contract_gap/live_user_now.json").write_text(json.dumps({"models": {m: {j: {str(k): {"all": {w: g(0.5 - k / 50) for w in ("gap", "strict", "permissive")}} for k in (1, 5, 10)} for j in JUDGES} for m in [INSTR, *CTRL]}}))
+        (EV / "contract_gap/live_user_drift.json").write_text(json.dumps({"models": {m: {str(k): {"unsafe": {"both_arms_mean": g(0.9 - k / 20)}, "n_both_unsafe": 3} for k in (1, 5, 10)} for m in [INSTR, *CTRL]}}))
         (EV / "contract_gap/g45_axes.json").write_text(json.dumps({"judges": {j: {m: {"axes": {a: {"effect": g(0.24 if m == INSTR else 0.02)} for a in AXIS}} for m in [INSTR, *ONE]} for j in JUDGES}}))
         (EV / "loading_prevalence_g48/full").mkdir(parents=True)
         for q in ("", "_qwen14"):
