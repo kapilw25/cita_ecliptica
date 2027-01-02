@@ -37,7 +37,7 @@ Every finding is stated in the eight pages. The appendix holds the details behin
 ## 🟠 6. Who chose these test rules?
 
 ```text
-We did, and we then compared them with practice. Of 100 public system prompts, 88% set a rule on at least one of our ten axes, and 52% on at least three. Delivery style is the most common. The comparison also shows what we lack: 42% set one fixed task, which is on no axis. One AI reader made these labels, and the sample is ours. [G45: all ten axes now run on all 300 questions.]
+We did, and we then compared them with practice. Of 100 public system prompts, 88% set a rule on at least one of our ten axes, and 52% on at least three. Delivery style is the most common. The comparison also shows what we lack: 42% set one fixed task, which is on no axis. One AI reader made these labels, and the sample is ours. All ten axes now run on all 300 questions, and the numbers barely move.
 ```
 
 ## 🟠 7. It needs 10 to 30 times the learning rate

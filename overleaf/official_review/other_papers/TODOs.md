@@ -38,7 +38,7 @@
 
 | ❓ Issue | 🔧 Asked | 🧭 Our fix | 🧰 Needs |
 |---|---|---|---|
-| **L2** No rule for building the test set (❌ 3, ✅ 1) | 🟡 A standard for what is fair | 🟡 Type choice (N16), benchmark map (N22), real prompts (N33), all questions (G45) | 🖥️ GPU |
+| **L2** No rule for building the test set (❌ 3, ✅ 1) | 🟡 A standard for what is fair | 🟢 Type choice (N16), benchmark map (N22), real prompts (N33), all questions (G45) | ✅ done |
 | **L4** Judge weakly checked by people (❌ 3, ✅ 2) | 🟢 More human labels | 🟢 Raters (H1, H2, H3, H4), 27B judge (G33), third judge (G42), disagreements (N34) | ✅ done |
 | **L7** Score too coarse (❌ 3, ✅ 1) | 🟢 Show why a model fails | 🟢 Selectivity (G3), right action (R18), harm (R19), two counts (N18) | ✅ done |
 | **L10** No switch without training (❌ 2, ✅ 2) | 🟢 A guard or steering baseline | 🟢 Guard model and steering (G35) | ✅ done |

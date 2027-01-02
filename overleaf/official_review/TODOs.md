@@ -20,9 +20,9 @@
 
 - 💬 **Reply to reviewers:** Sun Feb 14 to Thu Feb 18 2027 ([ARR dates](https://aclrollingreview.org/dates)).
 - ⏰ **Goal:** into the paper by Tue Jan 5, 3:59 AM PST, else the reply.
-- 🖥️ **Dedicated box** since Fri Jan 1: $1.14 an hour, about $35 in total.
+- 🖥️ **Dedicated box** since Fri Jan 1: $1.14 an hour, about $28 in total.
 - 🥇 **Order:** most acceptance boost per GPU hour first.
-- 🔴 **Gaps to fill:** [red draft](../v7_ACL_2027/draft/acl_red.pdf).
+- ✅ **No gaps left:** every GPU result is in the [paper](../v7_ACL_2027/submission/acl_submission.pdf).
 
 | # | 🚨 Risk | 📈 pp | 🧩 Task | ⏱️ Time | 🚦 Status |
 |---|---|---|---|---|---|
@@ -31,7 +31,7 @@
 | G43 | 7 | +1 to +3 | 30× speed with 30 times fewer steps: is it speed? | 3 h | ✅ total training counts, not speed alone |
 | G44 | 8 | +1 to +3 | Two-rule switch on Qwen3-14B, one seed | 7 h | ✅ two rules +0.51, one +0.04 |
 | G48 | 4 | +1 to +3 | Score the broken public models that N32 finds | 2 h | ✅ both graders: matters in 5 of 14 |
-| G45 | 6 | +1 to +2 | Eight other rule groups on all 300 questions | 11 h | ⏳ last, 2 of 5 models answered |
+| G45 | 6 | +1 to +2 | Eight other rule groups on all 300 questions | 6.7 h | ✅ same result, largest one-rule effect +0.05 |
 | G46 | 10 | +1 to +2 | A model plays the user for ten live turns | 6 h | ✅ two of three seeds lose the switch |
 | G49 | 8 | +1 to +2 | Two-rule switch on Qwen3 0.6B and 4B, one seed | 3 h | ✅ two rules +0.35, one about zero |
 

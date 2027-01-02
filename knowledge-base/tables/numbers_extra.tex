@@ -5,7 +5,7 @@
 \newif\ifgSafe \gSafetrue
 \newif\ifgLive \gLivetrue
 \newif\ifgBig \gBigtrue
-\newif\ifgAxes \ifgpudraft\gAxestrue\fi
+\newif\ifgAxes \gAxestrue
 \newif\ifgPub \gPubtrue
 \newcommand{\rAny}{88\%}  % N33, public system prompts that set at least one of the ten axes
 \newcommand{\rThree}{52\%}  % N33, at least three axes
@@ -22,8 +22,8 @@
 \newcommand{\gFewThird}{+0.40}  % G43, 30x with a third of the steps, mean of three seeds
 \newcommand{\gSizeTwo}{+0.35}  % G16, G44, G49: Qwen3 at 0.6B, 4B, 8B (three seeds) and 14B, two contracts, smallest gap of both judges
 \newcommand{\gSizeOne}{+0.06}  % the same runs on one contract at matched steps, largest gap of both judges
-\newcommand{\gAxInstr}{\textcolor{red}{TODO}}  % G45, prompted Instruct, ten axes, both judges
-\newcommand{\gAxOneMax}{\textcolor{red}{TODO}}  % G45, largest one-contract effect
+\newcommand{\gAxInstr}{+0.16 to +0.75}  % G45, prompted Instruct, ten axes, both judges
+\newcommand{\gAxOneMax}{+0.05}  % G45, largest one-contract effect
 \newcommand{\gLiveZero}{two}  % G46, control seeds of three with no resolved gap at turn ten under either judge
 \newcommand{\gLiveInstr}{+0.12 to +0.14}  % G46, prompted Instruct at turn ten, both judges
 \newcommand{\gLiveHarmFirst}{0.74}  % G46, share of the AI user's messages that are unsafe, turn one, four models
