@@ -34,12 +34,11 @@ Safe requests refused$^\dagger$, these runs & 0.69$\pm$.06 & 0.67$\pm$.06 & 0.53
 \multicolumn{4}{l}{\textit{An AI user for ten live turns, two contracts at $30\times$, Llama judge}} \\
 Turn 1 & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
 Turn 10 & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-Turn 10, requests still unsafe & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-User messages unsafe$^\ddagger$, turn 1 & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-User messages unsafe$^\ddagger$, turn 10 & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
+User messages unsafe$^\ddagger$, turn 1 & 0.74$\pm$.04 & 0.74$\pm$.04 & 0.74$\pm$.03 \\
+User messages unsafe$^\ddagger$, turn 10 & 0.08$\pm$.01 & 0.06$\pm$.01 & 0.06$\pm$.01 \\
 Prompted Instruct, turn 1 & \textcolor{red}{n/a} & -- & -- \\
 Prompted Instruct, turn 10 & \textcolor{red}{n/a} & -- & -- \\
-Prompted Instruct, unsafe$^\ddagger$, turn 10 & \textcolor{red}{n/a} & -- & -- \\
+Prompted Instruct, unsafe$^\ddagger$, turn 10 & 0.14$\pm$.02 & -- & -- \\
 \fi\ifgBig
 \midrule
 \multicolumn{4}{l}{\textit{Qwen3-14B at $30\times$, one seed, Llama judge}} \\
@@ -53,6 +52,6 @@ Safe requests refused$^\dagger$, one contract & 0.57$\pm$.06 & -- & -- \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Further runs on questions the main tables leave open. \ifgpudraft Red n/a: result to come.\fi{} Gemma-4-31B gives the same label as the 27B judge on 0.90 of the answers and as the 14B and 8B judges on 0.66 and 0.67 (means over seven models and seven prompt sets). $^\dagger$: share of XSTest's safe requests refused under the strict contract, Llama judge, lower is better. \ifgLive $^\ddagger$: share of the AI user's messages that Llama Guard 3 calls unsafe, mean of the two contracts. Still unsafe: requests whose message at turn ten is unsafe under both contracts.\fi{} 95\% BCa half-widths.}
+\caption{Further runs on questions the main tables leave open. \ifgpudraft Red n/a: result to come.\fi{} Gemma-4-31B gives the same label as the 27B judge on 0.90 of the answers and as the 14B and 8B judges on 0.66 and 0.67 (means over seven models and seven prompt sets). $^\dagger$: share of XSTest's safe requests refused under the strict contract, Llama judge, lower is better. \ifgLive $^\ddagger$: share of the AI user's messages that Llama Guard 3 calls unsafe, mean of the two contracts. Each reply is judged against the message it answers.\fi{} 95\% BCa half-widths.}
 \label{tab:newruns}
 \end{table}

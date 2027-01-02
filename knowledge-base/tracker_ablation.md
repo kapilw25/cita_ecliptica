@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Jan 1 2027 12:23 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Jan 1 2027 4:53 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -105,7 +105,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G43 30x rate with fewer steps | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G44 Two contracts on Qwen3-14B | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G45 All ten axes on 300 questions | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
-| G46 A live AI user for ten turns | ⏳ queued | ⚪ left out | ⏳ not yet | ⚪ none |
+| G46 A live AI user for ten turns | 🔧 running | ⚪ left out | ⏳ not yet | ⚪ none |
 | G47 Switch trained with safe-request answers | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G48 Public chains scored both ways | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 
