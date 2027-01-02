@@ -61,7 +61,7 @@
 
 | ❓ Issue | 🔧 Asked | 🧭 Our fix | 🧰 Needs |
 |---|---|---|---|
-| **O1** Only one model, one size | 🟡 Other families and sizes | 🟡 Qwen3, Mistral (G16), prompted (G11, G26), notes (G41), 14B (G44), small (G49), 70B later (G20) | 🖥️ GPU |
+| **O1** Only one model, one size | 🟡 Other families and sizes | 🟢 Qwen3, Mistral (G16), prompted (G11, G26), notes (G41), 14B (G44), small (G49), 70B later (G20) | ✅ done |
 | **O2** English only, one turn or one fixed chat, no tools | ⚪ Longer chats, tools, other languages | 🟢 Ten turns (G25), three languages (G28), user argues (G34), override (G17). Tools stay a limitation | ✅ done |
 | **O6** Missing baselines | 🟡 SimPO, KTO, other safety methods | 🟢 SimPO, KTO (G15), CoSAlign (G8) | ✅ done |
 | **O7** More than DPO plus a prompt? | 🟢 What training adds over prompting | 🟢 Prompted models in every table, factorial (G12), novelty text (N3) | ✅ done |

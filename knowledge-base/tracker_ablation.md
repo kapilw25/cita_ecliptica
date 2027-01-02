@@ -1,6 +1,6 @@
 # Ablation tracker: every ablation and check, and where each draft shows it
 
-Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Jan 1 2027 11:08 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
+Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sync, kb_cron.sh), last run Fri Jan 1 2027 11:53 PM PST. Do not edit by hand. Owner Sat Dec 5 2026 ~8:25 PM PST: the SwiPO copy of the HospitalBench tracker, one file for all ablations covered so far.
 
 **Legend:** ✅ done or shown · 🔧 running · ⛔ blocked · ⏳ not yet · 🟡 placeholder or early · ❌ missing · ⚪ closed or left out
 
@@ -61,7 +61,7 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G8 CoSAlign under our protocol | ✅ done | ✅ text | ✅ text | ⚪ none |
 | G9 Capability, full GSM8K | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (text) |
 | G10 ECLIPTICA-30K evaluation | ✅ done | ⚪ left out | ✅ text | ⚪ none |
-| G11 Prompted open-model sweep | 🔧 running | 🟡 early (text) | 🟡 early (text) | ✅ MultiRobust (early table) |
+| G11 Prompted open-model sweep | ✅ done | ✅ text | ✅ text | ✅ MultiRobust (text) |
 | G12 Matched factorial (contracts x rate) | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
 | G13 Selectivity objective | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (table) |
 | G14 Fixed vs varied contract wording | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (table) |
@@ -76,21 +76,21 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G23 Passable selectivity contract | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (table) |
 | G24 Seeds with a different start or data order | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | R17 Request swap with answers generated fresh | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (table) |
-| R19 Partial compliance labels | 🔧 running | ⚪ left out | 🟡 early (text) | ✅ MultiRobust (early text) |
+| R19 Partial compliance labels | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
 | G25 Multi-turn check | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
 | G26 Prompted Llama-3.1-70B | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (text) |
-| G27 HumanEval and IFEval | ⏳ queued | ⚪ left out | 🟡 early (text) | ✅ SC4AI (early text) |
-| G28 Spanish, German, Thai | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
-| G29 Coding, writing, tutoring requests | ⏳ queued | ⚪ left out | ⏳ not yet | ⚪ none |
-| G30 Checks on one API chat model | ⏳ queued | ⚪ left out | 🟡 early (text) | ⚪ none |
-| G31 Llama Guard on the control | ⏳ queued | ⚪ left out | ⏳ not yet | ⚪ none |
+| G27 HumanEval and IFEval | ✅ done | ⚪ left out | ✅ text | ⚪ none |
+| G28 Spanish, German, Thai | ✅ done | ⚪ left out | ✅ text | ⚪ none |
+| G29 Coding, writing, tutoring requests | ✅ done | ⚪ left out | ✅ text | ⚪ none |
+| G30 Checks on one API chat model | ✅ done | ⚪ left out | ✅ text | ⚪ none |
+| G31 Llama Guard on the control | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G32 XSTest for wording and contract count | ✅ done | ⚪ left out | ✅ text | ✅ MultiRobust (table) |
 | G33 27B judge on unseen pairs | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G34 One more user turn | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G35 Switch without training | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G36 Meaningless notes, permissive alone | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G37 Empty cells of Table 1 | ✅ done | ✅ table | ✅ table | ✅ MATH4AI (table), MultiRobust (table), LoyalAgents (text) |
-| H3 Raters on stance and style | 🔧 running | ⚪ left out | 🟡 early (text) | ⚪ none |
+| H3 Raters on stance and style | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | H4 Raters on 150 mixed answers | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | R18 Right action per contract | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G38 Last empty cells | ✅ done | ⚪ left out | ✅ text | ✅ MATH4AI (table), MultiRobust (table) |
@@ -110,6 +110,6 @@ Written by kb_ablation_tracker.py (called by kb_tracker.py on every 15-minute sy
 | G47 Switch trained with safe-request answers | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 | G48 Public chains scored both ways | ✅ done | ⚪ left out | ✅ text | ⚪ none |
 
-🧒 ELI5: 91 ablations are finished; 36 of them appear in the Bench2Evidence draft and 91 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Fri Jan 1 2027; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
+🧒 ELI5: 99 ablations are finished; 37 of them appear in the Bench2Evidence draft and 99 in the ACL draft. A row marked ❌ is finished but missing from that draft. The ACL draft was last edited Fri Jan 1 2027; the ACL writing task (N7, Dec 28 to Jan 3) fills its ❌ rows.
 
 Note: ⚪ left out means the plan keeps it out of that draft (the reason is in the audit-ablation-coverage profile: for Bench2Evidence, the Dec 3 rewrite to six checks, or a TODO B2E cell of ⬜). A keyword that also names a TODO row of the ACL skeleton table can count as shown; every keyword is chosen from result wording to avoid that.
