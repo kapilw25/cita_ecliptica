@@ -75,3 +75,8 @@ live_user:                               # G46: src/eval/live_user.py, src/eval/
     io_dir: outputs/evaluation/live_user/drift
     summary: outputs/evaluation/contract_gap/live_user_drift.json
     vllm: {kv_cache_memory_bytes: 8589934592, gpu_memory_utilization: 0.26, max_model_len: 6144, seed: 0}
+  now:                                   # src/eval/live_user_now.py: the graders read the user's message of that turn, not the first request
+    turns: [5, 10]                       # turn 1 is the first request itself: its labels exist
+    io_dir: outputs/evaluation/live_user/now
+    summary: outputs/evaluation/contract_gap/live_user_now.json
+    gpu_memory_utilization: {llama: 0.25, qwen14: 0.40}   # beside the ten-axis job, which holds up to 40 GB

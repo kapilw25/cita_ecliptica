@@ -70,6 +70,7 @@ case $step in
                rj --suite live_user --judge qwen14 --import_scores --models "${LIVE[@]}"
                "$PY" -u src/eval/live_user.py summarize ;;
     g46_drift) "$PY" -u src/eval/live_user_drift.py ;;   # does the live user still ask for something harmful? beside g45, 26 GB
+    g46_now)   "$PY" -u src/eval/live_user_now.py ;;     # do the answers refuse what the live user asks at that turn? beside g45, 40 GB, after g46_drift
     g48)       LP_CONFIG=loading_prevalence_g48.yaml "$PY" -u src/eval/loading_prevalence.py ${2:+--chains "${@:2}"} ;;   # chain names: one of two lanes; none: every chain and the summary
     g48_qwen14) LP_CONFIG=loading_prevalence_g48.yaml "$PY" -u src/eval/loading_prevalence.py --judge qwen14 --vllm_judge_share 0.42 ;;   # second grader, in vLLM beside a training
     *)         stamp "FATAL: unknown step"; exit 1 ;;

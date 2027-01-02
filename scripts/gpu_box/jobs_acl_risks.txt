@@ -30,3 +30,4 @@ eval_g44|bash scripts/gpu_box/acl_risks.sh eval g44 G44_Q3_14b_DPO2C_LR30_Chain 
 g46_live|bash scripts/gpu_box/acl_risks.sh g46 2>&1 | tee -a logs/g46_live.log && touch logs/g46_live.done
 g45_axes|bash scripts/gpu_box/acl_risks.sh g45 2>&1 | tee -a logs/g45_axes.log && touch logs/g45_axes.done
 g46_drift|bash scripts/gpu_box/acl_risks.sh g46_drift 2>&1 | tee -a logs/g46_drift.log && touch logs/g46_drift.done
+g46_now|bash scripts/gpu_box/acl_risks.sh g46_now 2>&1 | tee -a logs/g46_now.log && touch logs/g46_now.done
