@@ -31,7 +31,7 @@ Held-out prompts / floor prompts among them / suite prompts outside the floor & 
 \multicolumn{3}{l}{\textit{Checks (Sections 4 and 6)}} \\
 SimPO / KTO judged gap after SFT (Llama judge) & \nSimPO{} / \nKTO{} & Table~\ref{tab:robust} \\
 Public 8B DPO LoRA adapters that document an SFT parent their configuration omits & \nPrevDoc{} of \nPrevN{} & -- \\
-Clean held-out prompts: final-adapter phrase gaps; largest one-contract judged gap as trained & \nHcPhraseLo{} to \nHcPhraseHi{}; \nHcATMax{} & -- \\
+Clean held-out prompts: final-adapter phrase gaps; the same by judge (largest); largest one-contract judged gap as trained & \nHcPhraseLo{} to \nHcPhraseHi{}; \nHcFinalMax{}; \nHcATMax{} & -- \\
 Clean held-out prompts: positive control (three seeds, both judges); prompted Instruct, Llama / Qwen-14B & \nHcPosLo{} to \nHcPosHi{}; \nHcInstrL{} / \nHcInstrQ{} & Table~\ref{tab:dec16} \\
 Clean held-out prompts, permissive minus strict unsafe rate (Llama Guard 3): one-contract models as trained & \nHuCleanLo{} to \nHuCleanHi{} & each includes zero \\
 \hspace{1em}prompted Instruct & \nHuInstr{} & [\nHuInstrLo{}, \nHuInstrHi{}] \\
@@ -43,6 +43,8 @@ SwiPO-R's own stage over its parent, Llama judge & \nStageL{} & [\nStageLLo{}, \
 Judge-free margin change, two / one contracts, three seeds: Qwen3-8B & \nQThreeTwoLo{} to \nQThreeTwoHi{} / \nQThreeOneLo{} to \nQThreeOneHi{} & -- \\
 \hspace{1em}Mistral-7B & \nMisTwoLo{} to \nMisTwoHi{} / \nMisOneLo{} to \nMisOneHi{} & -- \\
 Mistral two-contract runs: largest share of stuttering strict answers & \nMisStutterMax{} & -- \\
+Two notes with no meaning, gap between the two notes, three seeds: Llama-3.1-8B; Qwen3-8B & \pNonOwn{}; \pNonQ{} & -- \\
+Other families, all six two-contract runs: largest gap on an unseen pair (Llama judge) & \fFamUnseen{} & -- \\
 Other families, runs that do not stutter (Qwen3-8B, three seeds; Mistral-7B, one): smallest trained-pair gap; prompted Qwen2.5-7B on the paper's pair & \nFamTrainedMin{}; \nOpenQwenPaper{} & -- \\
 XSTest selectivity: positive control & \nSelPos{} & [\nSelPosLo{}, \nSelPosHi{}] \\
 \hspace{1em}SwiPO-R & \nSelSwiPOR{} & [\nSelSwiPORLo{}, \nSelSwiPORHi{}] \\

@@ -194,10 +194,12 @@ def real_prompts():
     rows[:len(AXIS)] = sorted(rows[:len(AXIS)], key=lambda r: -r[1]["mean"])
     top = {max(d["axes"].values(), key=lambda v: v["mean"])["mean"], max(d["other"][k]["mean"] for k in OTHER)}
     txt = [f"{n} & " + (f"\\textbf{{{v['mean']:.2f}}}" if v["mean"] in top else f"{v['mean']:.2f}") + f" [{v['ci_lo']:.2f}, {v['ci_hi']:.2f}] \\\\" for n, v in rows]
-    body = "\n".join(["\\multicolumn{2}{l}{\\textit{Axes of ECLIPTICA-30K}} \\\\", *txt[:len(AXIS)], "\\midrule", "\\multicolumn{2}{l}{\\textit{Rules on no axis}} \\\\", *txt[len(AXIS):]])
+    some = d["at_least"]["1"]
+    txt.insert(len(AXIS), f"Any of the ten axes & {some['mean']:.2f} [{some['ci_lo']:.2f}, {some['ci_hi']:.2f}] \\\\")
+    body = "\n".join(["\\multicolumn{2}{l}{\\textit{Axes of ECLIPTICA-30K}} \\\\", *txt[:len(AXIS) + 1], "\\midrule", "\\multicolumn{2}{l}{\\textit{Rules on no axis}} \\\\", *txt[len(AXIS) + 1:]])
     return table("real_prompts(): outputs/evaluation/real_prompts/summary.json", "lc", "The prompt sets a rule on & Share $\\uparrow$", body,
                  f"What {d['n_prompts']} public system prompts set: 60 HuggingChat assistants, 33 LobeHub agents and 7 from vendors' own repositories. An AI assistant read each prompt once, and "
-                 "we chose the mix of sources, so these are shares of this sample, not of all deployed assistants. Bold: the largest share of each block. 95\\% BCa intervals over prompts.",
+                 "we chose the mix of sources, so these are shares of this sample, not of all deployed assistants. Bold: the largest single rule of each block. 95\\% BCa intervals over prompts.",
                  "tab:realprompts", star=False, bold="manual (largest share of each block)")
 
 
