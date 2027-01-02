@@ -9,12 +9,12 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 🔁 same name, two values | 1 | 🔧 to fix |
 | 🔁 same name, same value | 0 | ✅ none |
 | 🔁 same bytes | 0 | ✅ none |
-| ⏳ source newer | 2 | 🔧 to fix |
+| ⏳ source newer | 3 | 🔧 to fix |
 | ⏳ picture stale | 10 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
 | ⚪ unused by open drafts | 71 | ⚪ shown |
 
-🧒 ELI5: 13 things to tidy; each row below says what and where.
+🧒 ELI5: 14 things to tidy; each row below says what and where.
 
 ## 🔁 same name, two values (1)
 
@@ -24,12 +24,13 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: one name, two different numbers: the paper shows whichever file loads last.
 
-## ⏳ source newer (2)
+## ⏳ source newer (3)
 
 | 📄 Table | 📦 Source | 🕒 Source changed |
 |---|---|---|
 | tab_examples.tex | outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/G44_Q3_14b_DPO1Cx2_LR30_Chain/permissive_responses.csv | Fri Jan 1 12:01 PM PST |
-| tab_ten_jb_robust.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14.json | Mon Dec 28 12:40 PM PST |
+| tab_ten_jb_robust.tex | outputs/evaluation/contract_gap/refusal_judge_contract_pair_paper.json | Fri Jan 1 4:35 PM PST |
+| tab_transfer_adjusted.tex | outputs/evaluation/contract_gap/refusal_judge_contract_pair_paper.json | Fri Jan 1 4:35 PM PST |
 
 🧒 ELI5: the data changed after this table was made, so the table may be old.
 

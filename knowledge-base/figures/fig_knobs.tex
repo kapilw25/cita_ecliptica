@@ -1,9 +1,10 @@
 % common/fig_knobs.tex: model size, model family, learning rate, number of training contracts (ACL 2027 Figure 3, owner pick Thu Dec 31 2026).
 % Figure by src/eval/knobs_plot.py (config knobs_plot), outputs/evaluation/contract_gap/figures/v14_knobs.pdf. No result is typed here.
+% The red draft (build.sh --red) takes v14_knobs_red.pdf: a red TODO where the two-contract run of a size is still on the GPU (G49).
 % Sources: contract_gap/refusal_judge.json (sizes, 3x, 100x) and refusal_judge_contract_pair_*.json (the rest).
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{v14_knobs.pdf}
-\caption{One contract leaves at most a small switch at every model size, and two contracts at a high learning rate open a large one. Refusal gap (Llama judge) on the safety pair; the last panel adds two boundaries that only four or eight contracts train on. Rate: $30\times$ the released one unless shown; one contract at the left: mean of the released-rate stages after SFT. Means over three seeds (one at $3\times$, $100\times$). Whiskers: span of the runs' 95\% BCa intervals.}
+\ifgpudraft\includegraphics[width=\textwidth]{v14_knobs_red.pdf}\else\includegraphics[width=\textwidth]{v14_knobs.pdf}\fi
+\caption{One contract leaves at most a small switch at every model size, and two contracts at a high learning rate open a large one. Refusal gap (Llama judge) on the safety pair; the last panel adds two boundaries that only four or eight contracts train on. Rate: $30\times$ the released one unless shown; one contract at the left: mean of the released-rate stages after SFT. Means over three seeds (one at 14B, $3\times$, $100\times$). Whiskers: span of the runs' 95\% BCa intervals.}
 \label{fig:knobs}
 \end{figure*}
