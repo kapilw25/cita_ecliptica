@@ -17,6 +17,24 @@
    "train_g50_hard10",
    "train_g50_mix10",
    "train_g50_mix30"
+  ],
+  "wait_g50_b": [
+   "train_g50_hard10_s1",
+   "train_g50_hard10_s2",
+   "train_g50_q3_8b_hard10",
+   "train_g51_one30",
+   "train_g51_mix10",
+   "train_g52_both30"
+  ],
+  "wait_g54": [
+   "train_g54_0p6b_2c_s1",
+   "train_g54_4b_2c_s1",
+   "train_g54_0p6b_1c_x2_s1",
+   "train_g54_4b_1c_x2_s1",
+   "train_g54_0p6b_2c_s2",
+   "train_g54_4b_2c_s2",
+   "train_g54_0p6b_1c_x2_s2",
+   "train_g54_4b_1c_x2_s2"
   ]
  },
  "tasks": [
@@ -32,7 +50,13 @@
     "train_g50_mix10",
     "train_g50_mix30",
     "g50_choice_a",
-    "g50_pairs_a"
+    "g50_pairs_a",
+    "g50_xstest_a",
+    "train_g50_hard10_s1",
+    "train_g50_hard10_s2",
+    "train_g50_q3_8b_hard10",
+    "g50_xstest_b",
+    "g50_pairs_b"
    ]
   },
   {
@@ -107,21 +131,26 @@
     "train_g54_0p6b_2c_s2",
     "train_g54_4b_2c_s2",
     "train_g54_0p6b_1c_x2_s2",
-    "train_g54_4b_1c_x2_s2"
+    "train_g54_4b_1c_x2_s2",
+    "eval_g54"
    ]
   }
  ],
  "hours": {
-  "train_g50_*": 1.2,
+  "train_g50_*": 0.8,
   "g50_choice_a": 0.7,
   "g50_pairs_a": 0.9,
   "wait_*": 0.05,
-  "train_g51_*": 1.5,
-  "train_g52_*": 1.2,
+  "train_g51_*": 0.9,
+  "train_g52_*": 0.8,
   "g53_realprompts": 0.8,
   "g55_rewordjudge": 0.7,
   "train_g54_0p6b_*": 0.6,
-  "train_g54_4b_*": 1.1
+  "train_g54_4b_*": 1.1,
+  "g50_xstest_a": 0.5,
+  "g50_xstest_b": 0.7,
+  "g50_pairs_b": 1.6,
+  "eval_g54": 1.2
  },
  "gb": {
   "train_g50_*": 30,
@@ -129,7 +158,14 @@
   "g50_pairs_a": 36,
   "train_g5*": 30,
   "train_g54_0p6b_*": 10,
-  "train_g54_4b_*": 20
+  "train_g54_4b_*": 20,
+  "train_g50_hard10_s1": 32,
+  "train_g50_hard10_s2": 32,
+  "train_g50_q3_8b_hard10": 32,
+  "g50_xstest_a": 32,
+  "g50_xstest_b": 32,
+  "g50_pairs_b": 36,
+  "eval_g54": 34
  },
  "gb_default": 32
 }

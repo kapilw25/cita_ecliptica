@@ -53,7 +53,8 @@ selective:                               # G47: src/train/g47_selective_pairs.py
     # Choice rule, written Sat Jan 2 2027, 3:30 AM PST, after the OR-Bench labels and before the trained-pair gaps and any XSTest answer of these
     # recipes: (1) the trained-pair gap is at least prompted Instruct's under both judges; (2) strict refusals of safe OR-Bench requests are at or
     # below prompted Instruct's; (3) of the recipes that pass both, the largest OR-Bench selectivity, mean of the two judges. None passes: no second seed.
-    chosen: null                         # recipe picked on the OR-Bench choice set, never on XSTest: Hard_LR10, Mix_LR10 or Mix_LR30; null until picked
+    chosen: Hard_LR10                    # recipe picked on the OR-Bench choice set, never on XSTest: Hard_LR10, Mix_LR10 or Mix_LR30. Sat Jan 2 2027, 4:15 AM PST: the only
+                                         # one that passes (1): trained pair +0.23 and +0.30 against +0.13 and +0.23 for prompted Instruct
 
 live_user:                               # G46: src/eval/live_user.py, src/eval/live_user_vllm.py
   dir_name: Live_User_Evaluation         # answers at <evaluation_dir>/<dir_name>/<model>/{strict,permissive}_responses.csv

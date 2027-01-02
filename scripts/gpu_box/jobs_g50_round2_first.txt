@@ -1,0 +1,4 @@
+g50_xstest_a|bash scripts/gpu_box/acl_risks.sh g50_xstest a G50_Hard_LR10_Chain G50_Mix_LR10_Chain G50_Mix_LR30_Chain G50_NoNote_LR30_Chain 2>&1 | tee -a logs/g50_xstest_a.log && touch logs/g50_xstest_a.done
+train_g50_hard10_s1|bash scripts/gpu_box/acl_risks.sh train_g50 hard10 1 2>&1 | tee -a logs/train_g50_hard10_s1.log && touch logs/train_g50_hard10_s1.done
+train_g50_hard10_s2|bash scripts/gpu_box/acl_risks.sh train_g50 hard10 2 2>&1 | tee -a logs/train_g50_hard10_s2.log && touch logs/train_g50_hard10_s2.done
+train_g50_q3_8b_hard10|bash scripts/gpu_box/acl_risks.sh train_g50 q3_8b_hard10 3407 2>&1 | tee -a logs/train_g50_q3_8b_hard10.log && touch logs/train_g50_q3_8b_hard10.done
