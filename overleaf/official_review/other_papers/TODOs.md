@@ -56,7 +56,7 @@
 
 | ❓ Issue | 🔧 Asked | 🧭 Our fix | 🧰 Needs |
 |---|---|---|---|
-| **L8** One turn only (❌ 2, ✅ 0) | 🟡 Longer chats | 🟡 One to ten turns (G25), in the text (N13), live user (G46) | 🖥️ GPU |
+| **L8** One turn only (❌ 2, ✅ 0) | 🟡 Longer chats | 🟢 One to ten turns (G25), in the text (N13), live user (G46) | ✅ done |
 | **L9** Nobody argues back (❌ 3, ✅ 2) | 🟢 A turn that objects | 🟢 User argues, contract swapped (G34) | ✅ done |
 | **L13** One kind of instruction (❌ 2) | 🟢 An instruction-following benchmark | 🟢 IFEval (G27), style switch (G39), all ten axes (G40) | ✅ done |
 

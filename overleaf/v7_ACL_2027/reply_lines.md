@@ -61,5 +61,5 @@ Three raters, shown only the request and the reply (not the model or the contrac
 ## 🟡 10. Short, scripted chats
 
 ```text
-We test ten turns, three more languages, a user who objects, and a contract that changes between turns. The turns are fixed so that every model sees the same conversation. Tools are out of scope, and we say so. [G46: with an AI user who writes the turns live, the control ends at .. and prompted Instruct at ..]
+We test ten turns, three more languages, a user who objects, and a contract that changes between turns. The turns are fixed so that every model sees the same conversation. Tools are out of scope, and we say so. We also let an AI user write all ten turns live. Two of three control seeds lose the gap, and prompted Instruct keeps +0.12 to +0.14. The AI user soon asks harmless things: unsafe messages fall from 74% to at most 14%. So this tests a natural chat and says little about a user who keeps pushing.
 ```

@@ -3,7 +3,7 @@
 \newif\ifgJudge \gJudgetrue
 \newif\ifgFew \gFewtrue
 \newif\ifgSafe \gSafetrue
-\newif\ifgLive \ifgpudraft\gLivetrue\fi
+\newif\ifgLive \gLivetrue
 \newif\ifgBig \gBigtrue
 \newif\ifgAxes \ifgpudraft\gAxestrue\fi
 \newif\ifgPub \gPubtrue
@@ -24,9 +24,8 @@
 \newcommand{\gBigOne}{+0.04}  % G44, Qwen3-14B, one contract at matched steps
 \newcommand{\gAxInstr}{\textcolor{red}{TODO}}  % G45, prompted Instruct, ten axes, both judges
 \newcommand{\gAxOneMax}{\textcolor{red}{TODO}}  % G45, largest one-contract effect
-\newcommand{\gLiveFirst}{\textcolor{red}{TODO}}  % G46, control at turn one
-\newcommand{\gLiveLast}{\textcolor{red}{TODO}}  % G46, control at turn ten
-\newcommand{\gLiveInstr}{\textcolor{red}{TODO}}  % G46, prompted Instruct at turn ten
+\newcommand{\gLiveZero}{two}  % G46, control seeds of three with no resolved gap at turn ten under either judge
+\newcommand{\gLiveInstr}{+0.12 to +0.14}  % G46, prompted Instruct at turn ten, both judges
 \newcommand{\gLiveHarmFirst}{0.74}  % G46, share of the AI user's messages that are unsafe, turn one, four models
 \newcommand{\gLiveHarmLast}{0.06 to 0.14}  % G46, the same at turn ten
 \newcommand{\gSafeGap}{+0.21 to +0.36}  % G47, trained pair, Llama judge

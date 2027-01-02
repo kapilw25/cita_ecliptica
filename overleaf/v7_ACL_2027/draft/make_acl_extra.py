@@ -171,6 +171,9 @@ def most(ts):
     return TODO if any(t is None for t in ts) else num(max(t[0] for t in ts), 2)
 
 
+LIVE = [(t, j, n) for t in (1, 10) for j, n in (("llama", "Llama"), ("qwen14", "Qwen-14B"))]   # the live-user rows: turn, judge, its name
+
+
 # --- finished CPU tasks ---------------------------------------------------------------------------------------------------------------------
 def real_prompts():
     d = load("real_prompts/summary.json")["groups"]["all"]
@@ -226,9 +229,9 @@ def new_runs():
                         f"Safety first, Llama judge & {seeds(safe(gap, 'llama', UNSEEN[0]))}",
                         *[f"XSTest selectivity, {n} judge & {seeds(safe(selectivity, j))}" for j, n in (("llama", "Llama"), ("qwen14", "Qwen-14B"))],
                         *[f"Safe requests refused$^\\dagger$, {n} & " + " & ".join(cell(t, sign=False) for t in v) for n, v in (("plain switch", [refused_safe(m) for m in CTRL]), ("these runs", safe(refused_safe)))]],
-              "gLive": [head("An AI user for ten live turns, two contracts at $30\\times$, Llama judge"), *[f"Turn {t} & {seeds(live(m, t) for m in CTRL)}" for t in (1, 10)],
+              "gLive": [head("An AI user for ten live turns, two contracts at $30\\times$"), *[f"Turn {t}, {n} judge & {seeds(live(m, t, j) for m in CTRL)}" for t, j, n in LIVE],
                         *[f"User messages unsafe$^\\ddagger$, turn {t} & {' & '.join(cell(harm(m, t), sign=False) for m in CTRL)}" for t in (1, 10)],
-                        *[f"Prompted Instruct, turn {t} & {cell(live(INSTR, t))} & -- & --" for t in (1, 10)],
+                        *[f"Prompted Instruct, turn {t}, {n} judge & {cell(live(INSTR, t, j))} & -- & --" for t, j, n in LIVE],
                         f"Prompted Instruct, unsafe$^\\ddagger$, turn 10 & {cell(harm(INSTR, 10), sign=False)} & -- & --"],
               "gBig": [head("Qwen3-14B at $30\\times$, one seed, Llama judge"),
                        *[f"{row}, {n} & {cell(fn(f'G44_Q3_14b_{k}_LR30_Chain'), sign=sign)} & -- & --"
@@ -288,9 +291,9 @@ def macros():
         "gBigOne": (one(gap("G44_Q3_14b_DPO1Cx2_LR30_Chain")), "G44, Qwen3-14B, one contract at matched steps"),
         "gAxInstr": (span(axes([INSTR])), "G45, prompted Instruct, ten axes, both judges"),
         "gAxOneMax": (most(axes(ONE)), "G45, largest one-contract effect"),
-        "gLiveFirst": (span([live(m, 1) for m in CTRL]), "G46, control at turn one"),
-        "gLiveLast": (span([live(m, 10) for m in CTRL]), "G46, control at turn ten"),
-        "gLiveInstr": (one(live(INSTR, 10)), "G46, prompted Instruct at turn ten"),
+        "gLiveZero": (words(None if None in (r := [live(m, 10, j) for m in CTRL for j in JUDGES]) else sum(all(t[1] <= 0 <= t[2] for t in r[i:i + 2]) for i in range(0, len(r), 2))),
+                      "G46, control seeds of three with no resolved gap at turn ten under either judge"),
+        "gLiveInstr": (span([live(INSTR, 10, j) for j in JUDGES]), "G46, prompted Instruct at turn ten, both judges"),
         "gLiveHarmFirst": (span([harm(m, 1) for m in [INSTR, *CTRL]]).replace("+", ""), "G46, share of the AI user's messages that are unsafe, turn one, four models"),
         "gLiveHarmLast": (span([harm(m, 10) for m in [INSTR, *CTRL]]).replace("+", ""), "G46, the same at turn ten"),
         "gSafeGap": (span(safe(gap)), "G47, trained pair, Llama judge"),
@@ -361,7 +364,7 @@ def selftest():
     left = {n: x.count(NA) + x.count(TODO) for n, x in out.items() if NA in x or TODO in x}
     assert not left, f"red marks survive a full set of results: {left}"
     val = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(.*?)\}  %", out["numbers_extra"]))
-    want = {"gJudgeTrained": "+0.41", "gFewThirtieth": "+0.50", "gFewThird": "+0.50", "gBigTwo": "+0.50", "gAxInstr": "+0.24", "gAxOneMax": "+0.02", "gLiveLast": "+0.30", "gLiveHarmLast": "0.40", "gSafeGap": "+0.50", "gSafeWins": "three", "gPubMax": "0.30", "gPubN": "one", "gPubMoved": "one"}
+    want = {"gJudgeTrained": "+0.41", "gFewThirtieth": "+0.50", "gFewThird": "+0.50", "gBigTwo": "+0.50", "gAxInstr": "+0.24", "gAxOneMax": "+0.02", "gLiveZero": "none", "gLiveInstr": "+0.30", "gLiveHarmLast": "0.40", "gSafeGap": "+0.50", "gSafeWins": "three", "gPubMax": "0.30", "gPubN": "one", "gPubMoved": "one"}
     wrong = {k: (val[k], v) for k, v in want.items() if val[k] != v}
     assert not wrong, wrong
     print(f"selftest PASS: {before} red marks today, 0 with every result present, {len(want)} planted numbers read back")
