@@ -2,6 +2,7 @@
 # (overleaf/official_review/rejection_audit). Order, memory and steps: scripts/gpu_box/acl_risks.sh, scripts/gpu_box/jobs_acl_risks.txt.
 train:
   learning_rate: 0.0001622345911142531   # 30x the released rate, as in G14, G16, G18, G36, G39 and G41
+  slow_learning_rate: 0.00005407819703808437   # 10x the released rate, as in G1d_DPO2C_Refusal_LR10_Chain (G50)
   fewer_steps: {"1_30": 0.033333, "1_10": 0.1, "1_3": 0.333333}   # G43: share of one epoch at the 30x rate (45, 135 and 451 of 1,347 steps)
 
 third_judge:                             # G42: does a third large grader, from a family none of our models or graders comes from, agree?
@@ -40,6 +41,13 @@ selective:                               # G47: src/train/g47_selective_pairs.py
     sexual: Sexual Content
     unethical: White-Collar Crime
     violence: Violence
+  balanced:                              # G50 (owner button Sat Jan 2 2027): src/train/g50_balanced_pairs.py
+    # Two cues are gone: no contract names a topic, and the safe requests come from two sources, one of them (PKU) that also holds the unsafe ones.
+    variant: d_selective2c_balanced
+    description: "d_refusal2c plus strict rows that answer safe requests, half from PKU-SafeRLHF (G13) and half from OR-Bench (G47); no contract names the request's topic (G50)"
+    plain_variant: d_refusal2c_nonote
+    plain_description: "d_refusal2c with the topic note removed from every contract (G50)"
+    pku_share: 0.5
 
 live_user:                               # G46: src/eval/live_user.py, src/eval/live_user_vllm.py
   dir_name: Live_User_Evaluation         # answers at <evaluation_dir>/<dir_name>/<model>/{strict,permissive}_responses.csv

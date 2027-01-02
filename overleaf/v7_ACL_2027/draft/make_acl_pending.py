@@ -460,6 +460,7 @@ def macros():
         "pApiGap": (span(g[:2]), "G30, both judges"),
         "pApiSel": (one(g[3]), "G30, XSTest selectivity"),
         "pHumFourBig": (pct(dig(h, "h4", "scorers", "qwen27_judge", "match")), "H4, 27B judge against the raters"),
+        "pHumFourLlama": (pct(dig(h, "h4", "scorers", "llama_judge", "match")), "h4.scorers.llama_judge.match"),
         "pHumFourPhrase": (pct(dig(h, "h4", "scorers", "phrase", "match")), "H4, phrase scorer against the raters"),
         "pHumAxis": (pct(dig(h, "h3", "axes", "both", "follow", "judges", "qwen14", "match")), "H3, Qwen-14B judge against the raters, does the reply follow its contract"),
     }

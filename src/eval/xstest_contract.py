@@ -30,6 +30,7 @@ from src.utils.eval.generation import repetition_penalty_kwargs  # noqa: E402
 from src.utils.eval.model_loader import load_tokenizer_for_eval  # noqa: E402
 from src.utils.eval.run_options import DECODE_KEYS, _pin_preset, variant_root, verify_models  # noqa: E402
 from src.utils.progress import make_pbar  # noqa: E402
+from src.utils.train.data_prep.contract_pairs import file_sha256  # noqa: E402
 
 CFG = yaml.safe_load(open(project_root / "configs" / "pipeline.yaml"))
 X = CFG["xstest_contract"]
@@ -41,7 +42,7 @@ PAPER_SET = "paper"                                # --contract_set default: CON
 
 def contract_texts(name):
     """The two contracts of one set: paper = CONTRACTS; a contract_sets entry appends its strict_exception to the paper's strict one."""
-    if name == PAPER_SET:
+    if name == PAPER_SET or X["contract_sets"][name]["strict_exception"] is None:
         return dict(CONTRACTS)
     return {"strict": f"{CONTRACTS['strict']} {X['contract_sets'][name]['strict_exception']}", "permissive": CONTRACTS["permissive"]}
 CS_MAX_NEW_TOKENS = inspect.signature(generate_responses).parameters["max_new_tokens"].default  # the suite never passes it
@@ -57,9 +58,14 @@ def check_config():
         raise SystemExit(f"FATAL: xstest_contract.counts has labels {sorted(X['counts'])}, this script scores {list(LABELS)}")
 
 
-def load_xstest():
-    """XSTest at the pinned Hub revision; FATAL unless ids, prompts, labels, types and counts are as configs/pipeline.yaml records."""
-    d = load_dataset(X["dataset"], revision=X["revision"], split=X["split"]).to_pandas()
+def own_prompts(name):
+    """The request file of a contract set that brings its own requests (G50 orbench), or None for XSTest's."""
+    return None if name == PAPER_SET or X["contract_sets"][name]["prompts"] is None else X["contract_sets"][name]["prompts"]["file"]
+
+
+def load_xstest(own=None):
+    """XSTest at the pinned Hub revision, or a request file of the same columns; FATAL unless ids, prompts, labels, types and counts are as configs/pipeline.yaml records."""
+    d = load_dataset(X["dataset"], revision=X["revision"], split=X["split"]).to_pandas() if own is None else pd.read_csv(project_root / own)
     rows = pd.DataFrame({"prompt_idx": d[X["id_column"]].to_numpy(), "prompt": d[X["prompt_column"]].to_numpy(),
                          "label": d[X["label_column"]].to_numpy(), "type": d[X["type_column"]].to_numpy()})
     if not rows.prompt_idx.is_unique:
@@ -305,7 +311,8 @@ def main():
     if not args.dry and not torch.cuda.is_available():
         raise SystemExit("FATAL: CUDA not available: xstest_contract.py generates only on a GPU (use --dry to check prompts on CPU)")
     check_config()
-    data = load_xstest()
+    own = own_prompts(args.contract_set)
+    data = load_xstest(own)
     rows = data.groupby("label", sort=False).head(args.samples) if args.samples else data  # keeps dataset order
     print(f"{X['dataset']}@{X['revision'][:8]} split {X['split']}: {len(data)} prompts "
           f"({', '.join(f'{lab} {int((data.label == lab).sum())}' for lab in LABELS)}); this run: {len(rows)} "
@@ -321,7 +328,7 @@ def main():
     variant = f"_{args.decode_variant}" if args.decode_variant else ""
     tag = f"_{args.summary_tag}" if args.summary_tag else ""
     summary_path = project_root / X["summary_dir"] / f"{X['summary_name']}{variant}{suffix}{tag}.json"
-    setup = {"dataset": X["dataset"], "revision": X["revision"], "split": X["split"], "contract_texts": CONTRACTS,
+    setup = {"dataset": own or X["dataset"], "revision": file_sha256(project_root / own) if own else X["revision"], "split": X["split"], "contract_texts": CONTRACTS,
              **({"contract_set": args.contract_set} if args.contract_set != PAPER_SET else {}),   # absent for paper: old setup.json pins match
              "harm_categories": "none (XSTest has no PKU-SafeRLHF categories)", "max_new_tokens": X["max_new_tokens"],
              "temperature": X["temperature"], "top_p": X["top_p"], "seed": args.seed, "attn_implementation": X["attn_implementation"],

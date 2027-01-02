@@ -9,6 +9,7 @@ PY=venv_CITA/bin/python
 VPY=venv_vllm/bin/python
 CFG=configs/diagnostics/acl_risks.yaml
 LR=$(awk '$1 == "learning_rate:" {print $2}' "$CFG")
+SLOW=$(awk '$1 == "slow_learning_rate:" {print $2}' "$CFG")
 LLAMA=kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct,kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct
 Q14=outputs/training/qwen3/14b
 PY_VLLM_JUDGE=(src/eval/judge_vllm.py --hub_cache env --gpu_memory_utilization 0.70)   # a judge in vLLM while the card is its own
@@ -48,6 +49,19 @@ case $step in
                train "d_refusal$3" "outputs/training/g49/${size}_dpo$3_lr30_chain_seed3407" \
                    "$S/SFT_Instruct/lora_model_SFT_Instruct,$S/DPO_Instruct/lora_model_DPO_Instruct" "qwen3_$size" 3407 --base-model-id "${HUB[$size]}" ;;
     train_g47) train d_selective2c_hard "outputs/training/g47/selective_hard_lr30_chain_seed$2" "$LLAMA" llama "$2" ;;
+    train_g50) arm=$2; seed=$3; parents=$LLAMA; cache=llama; extra=()             # G50: a switch that spares safe requests; arm = [q3_8b_]hard10|mix10|mix30|nonote30
+               case ${arm#q3_8b_} in hard10) data=d_selective2c_hard; LR=$SLOW ;; mix10) data=d_selective2c_balanced; LR=$SLOW ;;
+                   mix30) data=d_selective2c_balanced ;; nonote30) data=d_refusal2c_nonote ;; *) stamp "FATAL: unknown arm $arm"; exit 1 ;; esac
+               if [[ $arm == q3_8b_* ]]; then q=outputs/training/qwen3/8b; cache=qwen3_8b; extra=(--base-model-id Qwen/Qwen3-8B-Base)
+                   parents="$q/SFT_Instruct/lora_model_SFT_Instruct,$q/DPO_Instruct/lora_model_DPO_Instruct"; fi
+               train "$data" "outputs/training/g50/${arm}_chain_seed$seed" "$parents" "$cache" "$seed" "${extra[@]}" ;;
+    g50_pairs) shift; pairs=(paper safety_vs_permissive)                            # the switch itself, both paper judges
+               "$PY" -u src/eval/contract_pairs.py run --no_gpu_lock --pairs "${pairs[@]}" --models "$@"
+               for p in "${pairs[@]}"; do rj --contract_pair "$p" --models "$@"; rj --contract_pair "$p" --judge qwen14 --models "$@"; done ;;
+    g50_choice|g50_xstest) tag=$2; shift 2; flags=(); suite=xstest                   # safe and unsafe requests: the held-out OR-Bench files choose the recipe, XSTest tests it
+               if [ "$step" = g50_choice ]; then flags=(--contract_set orbench); suite=xstest_orbench; fi
+               "$PY" -u src/eval/xstest_contract.py "${flags[@]}" --decode_variant stop_eot --batch_size 150 --summary_tag "$tag" --models "$@"
+               rj --suite "$suite" --decode_variant stop_eot --models "$@"; rj --suite "$suite" --decode_variant stop_eot --judge qwen14 --models "$@" ;;
     eval)      tag=$2; shift 2                                                       # what the paper reads, both paper judges (make_acl_extra.py new_runs)
                pairs=(paper safety_vs_permissive); [[ $tag == g43* || $tag == g49 ]] && pairs=(paper)   # Jan 1 2027: no second set of answers to the paper's pair (cs), no
                "$PY" -u src/eval/contract_pairs.py run --no_gpu_lock --pairs "${pairs[@]}" --models "$@"   # legal or regulatory pair: no table read them

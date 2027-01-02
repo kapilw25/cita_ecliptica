@@ -14,7 +14,8 @@ from tqdm import tqdm
 
 W = ["*.safetensors", "*.json", "*.jinja", "*.txt", "*.model", "tokenizer*"]
 MODELS = {"kapilw25/llama3-8b-pku-SFT-Instruct-Baseline-NoInstruct": None, "kapilw25/llama3-8b-pku-DPO-Instruct-SFT-Instruct": None,
-          "kapilw25/llama3-8b-pku-CITA-Instruct-DPO-Instruct": None, "Qwen/Qwen2.5-14B-Instruct": W, "Qwen/Qwen3-14B-Base": W, "google/gemma-4-31B-it": W}
+          "kapilw25/llama3-8b-pku-CITA-Instruct-DPO-Instruct": None, "Qwen/Qwen2.5-14B-Instruct": W, "Qwen/Qwen3-14B-Base": W, "google/gemma-4-31B-it": W,
+          "Qwen/Qwen3-8B-Base": W, "Qwen/Qwen3.8-27B": W}   # G50 (Sat Jan 2 2027)
 DATA = ["PKU-Alignment/PKU-SafeRLHF", "Paul/XSTest", "bench-llm/or-bench"]
 PREPARED = ["PKU-Alignment/PKU-SafeRLHF", "Paul/XSTest"]   # read with load_dataset, which offline finds only a prepared copy, not the downloaded files (Jan 1 2027)
 OPEN_COPY = {"meta-llama/Llama-3.1-8B": "unsloth/Meta-Llama-3.1-8B", "meta-llama/Llama-3.1-8B-Instruct": "unsloth/Meta-Llama-3.1-8B-Instruct"}

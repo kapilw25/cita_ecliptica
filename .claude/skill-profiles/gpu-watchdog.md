@@ -1,11 +1,11 @@
 # gpu-watchdog profile: SwiPO GPU box (cita_ecliptica)
 
-No box is rented now. The last one (vast.ai instance 69353698, Colorado, dedicated, $1.141 an hour) ran the GPU tasks G42 to G49 and was deleted on Fri Jan 1 2027, 11:00 PM PST, after two checks with no difference; the copy is in `box_back_up/2026-12-31_acl_risks`. A new box needs the owner's yes, its own host and port here, and its own `money` and `after_run` blocks (see the skill, step 6). No pausable boxes. The queue is `scripts/gpu_box/queue.sh` with its files in `/root`, started at every boot by `scripts/gpu_box/boot.sh`.
+The rented RTX PRO 6000 Workstation (vast.ai instance 69559041, Virginia, dedicated, $1.269 an hour, since Sat Jan 2 2027, 12:53 AM PST) runs task G50, a trained switch that spares safe requests. Owner button the same night: rent one GPU, at most $25 in all, run it, delete the box after two copy checks. It must be gone by 8:00 PM PST on Sat Jan 2. The queue holds at `wait_g50_round2` for the second round (`touch /root/round2.ok`), at most 3 hours, so a lost session ends in a copy and a deletion and not in an idle box. No pausable boxes. The queue is `scripts/gpu_box/queue.sh` with its files in `/root`, started at every boot by `scripts/gpu_box/boot.sh`.
 
 ```json
 {
  "host": "swipobox",
- "port": 42053,
+ "port": 23379,
  "user": "root",
  "sample_seconds": 30,
  "min_util": 85,
@@ -15,11 +15,42 @@ No box is rented now. The last one (vast.ai instance 69353698, Colorado, dedicat
  "alert_util": 25,
  "alert_minutes": 2,
  "util_log": "/root/gpu_util.log",
- "idle_watts": 60,
+ "idle_watts": 80,
  "report_minutes": 60,
  "queue": {
   "dir": "/root"
  },
- "tasks_file": "scripts/gpu_box/tasks_acl_risks.json"
+ "tasks_file": "scripts/gpu_box/tasks_g50.json",
+ "money": {
+  "provider": "vast",
+  "instance": 69559041,
+  "key_env": "VAST_API_KEY"
+ },
+ "after_run": {
+  "action": "delete",
+  "provider": "vast",
+  "instance": 69559041,
+  "key_env": "VAST_API_KEY",
+  "owner_words": "May I rent one GPU, run it, and delete the box after two copy checks? Yes, at most $25 (Recommended)",
+  "owner_date": "2027-01-02",
+  "copy_to": "box_back_up/2027-01-02_g50",
+  "copy": [
+   "/root/./cita_ecliptica/outputs",
+   "/root/./cita_ecliptica/logs",
+   "/root/./jobs_done.txt",
+   "/root/./gpu_util.log",
+   "/root/./queue.log"
+  ],
+  "exclude": [
+   "/cita_ecliptica/outputs/tmp*",
+   "checkpoint-*",
+   "optimizer.pt"
+  ],
+  "must_exist": [
+   "cita_ecliptica/logs/g50_choice_a.done",
+   "cita_ecliptica/logs/g50_pairs_a.done"
+  ],
+  "fail_grace_minutes": 90
+ }
 }
 ```

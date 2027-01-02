@@ -47,6 +47,9 @@ A line is added only after the owner picks it on AskUserQuestion; the pick is qu
 - Table headers: Scorer against the raters, 150 mixed answers. Does the reply follow its contract? Raters say yes, kappa among raters, Judge, Match.
   - Owner pick Sun Dec 27 2026: "Approve as shown (Recommended)" for both sentences and the whole table, all red TODO or n/a until the ratings land, after a picture of the rendered page.
 
+- ✅ The Llama judge, our main one, matches the raters on \pHumFourLlama{}.
+  - 🗓️ Picked Sat Jan 2 2027: "Yes, add it (Recommended)", page 7.
+
 ## arXiv version of the ACL draft (overleaf/v7_ACL_2027/arxiv/tab_todo.tex)
 
 - Do people see the stance and style contracts? & Three raters label 213 answers & TODO

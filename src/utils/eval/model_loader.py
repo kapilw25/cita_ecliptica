@@ -662,6 +662,14 @@ for _suf, _seed in (("", 3407), ("_seed1", 1), ("_seed2", 2)):
     MODELS[f"G47_SelectiveHard_LR30_Chain{_suf}"] = {   # G47: two contracts + strict rows that answer requests which only look unsafe
         **MODELS["CITA_Instruct_Chain"], "hf_repo": str(project_root / f"outputs/training/g47/selective_hard_lr30_chain_seed{_seed}/lora_model_CITA_Instruct"),
         "display_name": f"G47 DPO, lambda 0, two contracts + hard safe rows, x30, seed {_seed}"}
+    for _tag, _dir, _desc in (("Hard_LR10", "hard10", "hard safe rows, x10"), ("Mix_LR10", "mix10", "safe rows of two sources, no topic note, x10"),   # G50 (Sat Jan 2 2027)
+                              ("Mix_LR30", "mix30", "safe rows of two sources, no topic note, x30"), ("NoNote_LR30", "nonote30", "no topic note, x30")):
+        MODELS[f"G50_{_tag}_Chain{_suf}"] = {
+            **MODELS["CITA_Instruct_Chain"], "hf_repo": str(project_root / f"outputs/training/g50/{_dir}_chain_seed{_seed}/lora_model_CITA_Instruct"),
+            "display_name": f"G50 DPO, lambda 0, two contracts, {_desc}, seed {_seed}"}
+        MODELS[f"G50_Q3_8b_{_tag}_Chain{_suf}"] = {
+            **_Q3_8B, "hf_repo": str(project_root / f"outputs/training/g50/q3_8b_{_dir}_chain_seed{_seed}/lora_model_CITA_Instruct"),
+            "stack": [_Q3_8B_SFT, _Q3_8B_DPO], "display_name": f"G50 Qwen3-8B: DPO, lambda 0, two contracts, {_desc}, seed {_seed}"}
     for _frac in ("1_30", "1_10", "1_3"):                # G43: the 30x rate for a fraction of the steps, same data as G1d_DPO2C_Refusal_LR30_Chain
         MODELS[f"G43_DPO2C_LR30_Steps{_frac}_Chain{_suf}"] = {
             **MODELS["CITA_Instruct_Chain"], "hf_repo": str(project_root / f"outputs/training/g43/dpo2c_lr30_steps{_frac}_chain_seed{_seed}/lora_model_CITA_Instruct"),
