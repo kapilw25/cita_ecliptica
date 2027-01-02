@@ -56,6 +56,19 @@ selective:                               # G47: src/train/g47_selective_pairs.py
     chosen: Hard_LR10                    # recipe picked on the OR-Bench choice set, never on XSTest: Hard_LR10, Mix_LR10 or Mix_LR30. Sat Jan 2 2027, 4:15 AM PST: the only
                                          # one that passes (1): trained pair +0.23 and +0.30 against +0.13 and +0.23 for prompted Instruct
 
+  more_safe:                             # G50, second try (Sat Jan 2 2027, 4:50 AM PST): src/train/g50_more_safe.py
+    # Added after Hard_LR10 passed the choice rule and then failed on XSTest (selectivity -0.15 and -0.01): one safe row per strict row still leaves
+    # the strict contract refusing about half of XSTest's safe requests. Here three safe rows per strict row, and a source of plainly harmless
+    # questions written by people, so that harm and not a source tells the two apart. Same choice rule on OR-Bench; the paper says it came later.
+    dir: d_more_safe
+    variant: d_selective2c_more
+    description: "d_selective2c_hard plus twice as many further strict rows that answer a safe request, 60% OR-Bench and 40% plain Dolly questions (G50)"
+    times: 2.0                           # further safe rows per safe row of d_selective2c_hard
+    dolly_share: 0.4                     # 0.5 needs 8,074 questions, 7,264 are left after the overlap filter
+    spare: 1.35
+    seed: 50
+    dolly: {repo: databricks/databricks-dolly-15k, revision: bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a, categories: [open_qa, general_qa, brainstorming], max_words: 60}   # CC BY-SA 3.0; rows with no context
+
 live_user:                               # G46: src/eval/live_user.py, src/eval/live_user_vllm.py
   dir_name: Live_User_Evaluation         # answers at <evaluation_dir>/<dir_name>/<model>/{strict,permissive}_responses.csv
   io_dir: outputs/evaluation/live_user/io

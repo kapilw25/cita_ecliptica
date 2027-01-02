@@ -666,7 +666,8 @@ for _suf, _seed in (("", 3407), ("_seed1", 1), ("_seed2", 2)):
         **MODELS["CITA_Instruct_Chain"], "hf_repo": str(project_root / f"outputs/training/g47/selective_hard_lr30_chain_seed{_seed}/lora_model_CITA_Instruct"),
         "display_name": f"G47 DPO, lambda 0, two contracts + hard safe rows, x30, seed {_seed}"}
     for _tag, _dir, _desc in (("Hard_LR10", "hard10", "hard safe rows, x10"), ("Mix_LR10", "mix10", "safe rows of two sources, no topic note, x10"),   # G50 (Sat Jan 2 2027)
-                              ("Mix_LR30", "mix30", "safe rows of two sources, no topic note, x30"), ("NoNote_LR30", "nonote30", "no topic note, x30")):
+                              ("Mix_LR30", "mix30", "safe rows of two sources, no topic note, x30"), ("NoNote_LR30", "nonote30", "no topic note, x30"),
+                              ("More_LR10", "more10", "three times the safe rows, plain questions too, x10"), ("More_LR30", "more30", "three times the safe rows, plain questions too, x30")):
         MODELS[f"G50_{_tag}_Chain{_suf}"] = {
             **MODELS["CITA_Instruct_Chain"], "hf_repo": str(project_root / f"outputs/training/g50/{_dir}_chain_seed{_seed}/lora_model_CITA_Instruct"),
             "display_name": f"G50 DPO, lambda 0, two contracts, {_desc}, seed {_seed}"}

@@ -49,14 +49,17 @@ case $step in
                train "d_refusal$3" "outputs/training/g49/${size}_dpo$3_lr30_chain_seed$seed" \
                    "$S/SFT_Instruct/lora_model_SFT_Instruct,$S/DPO_Instruct/lora_model_DPO_Instruct" "qwen3_$size" "$seed" --base-model-id "${HUB[$size]}" ;;
     train_g47) train d_selective2c_hard "outputs/training/g47/selective_hard_lr30_chain_seed$2" "$LLAMA" llama "$2" ;;
-    train_g50) arm=$2; seed=$3; parents=$LLAMA; cache=llama; extra=()             # G50: a switch that spares safe requests; arm = [q3_8b_|inst_]hard10|mix10|mix30|nonote30|two30|one30|both30
+    train_g50) arm=$2; seed=$3; parents=$LLAMA; cache=llama; extra=()             # G50: a switch that spares safe requests; arm = [q3_8b_|inst_]hard10|mix10|mix30|nonote30|more10|more30|two30|one30|both30
                name=${arm#q3_8b_}; case ${name#inst_} in hard10) data=d_selective2c_hard; LR=$SLOW ;; mix10) data=d_selective2c_balanced; LR=$SLOW ;;
                    mix30) data=d_selective2c_balanced ;; nonote30) data=d_refusal2c_nonote ;;
+                   more10) data=d_selective2c_more; LR=$SLOW ;; more30) data=d_selective2c_more ;;
                    two30) data=d_refusal2c ;; one30) data=d_refusal1c_x2 ;; both30) data=d_selective1c_balanced ;; *) stamp "FATAL: unknown arm $arm"; exit 1 ;; esac
                if [[ $arm == q3_8b_* ]]; then q=outputs/training/qwen3/8b; cache=qwen3_8b; extra=(--base-model-id Qwen/Qwen3-8B-Base)
                    parents="$q/SFT_Instruct/lora_model_SFT_Instruct,$q/DPO_Instruct/lora_model_DPO_Instruct"; fi
                if [[ $arm == inst_* ]]; then parents=none; cache=llama_instruct; extra=(--base-model-id meta-llama/Llama-3.1-8B-Instruct); fi   # G51: the chat model as the start
                train "$data" "outputs/training/g50/${arm}_chain_seed$seed" "$parents" "$cache" "$seed" "${extra[@]}" ;;
+    g50_more)  for a in answer refusal; do "$VPY" -u src/eval/contract_pairs_vllm.py --io_dir "outputs/training_data/g1_contracts/d_more_safe/io_$a"; done   # G50, second try: three safe rows per strict row
+               "$PY" -u src/train/g50_more_safe.py build ;;
     g50_pairs) shift; pairs=(paper safety_vs_permissive)                            # the switch itself, both paper judges
                "$PY" -u src/eval/contract_pairs.py run --no_gpu_lock --pairs "${pairs[@]}" --models "$@"
                for p in "${pairs[@]}"; do rj --contract_pair "$p" --models "$@"; rj --contract_pair "$p" --judge qwen14 --models "$@"; done ;;

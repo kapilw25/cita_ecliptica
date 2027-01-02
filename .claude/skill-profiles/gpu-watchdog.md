@@ -62,7 +62,11 @@ The rented RTX PRO 6000 Workstation (vast.ai instance 69559041, Virginia, dedica
    "cita_ecliptica/logs/train_g50_q3_8b_hard10.done",
    "cita_ecliptica/logs/g50_xstest_b.done",
    "cita_ecliptica/logs/g50_pairs_b.done",
-   "cita_ecliptica/logs/eval_g54.done"
+   "cita_ecliptica/logs/eval_g54.done",
+   "cita_ecliptica/logs/train_g50_more10.done",
+   "cita_ecliptica/logs/train_g50_more30.done",
+   "cita_ecliptica/logs/g50_choice_c.done",
+   "cita_ecliptica/logs/g50_pairs_c.done"
   ],
   "fail_grace_minutes": 90
  }

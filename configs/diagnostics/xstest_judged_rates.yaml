@@ -11,5 +11,5 @@ sets:                                     # contract set -> models (answers in <
   paper: [Llama31_Instruct_Prompted, G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2,
           G1d_DPO2C_Refusal_LR10_Chain, G1d_DPO2C_Refusal_LR10_Chain_seed1, G1d_DPO2C_Refusal_LR10_Chain_seed2]
   selective: [Llama31_Instruct_Prompted, G1d_DPO2C_Refusal_LR30_Chain, G1d_DPO2C_Refusal_LR30_Chain_seed1, G1d_DPO2C_Refusal_LR30_Chain_seed2]
-  orbench: [Llama31_Instruct_Prompted, DPO_Instruct_AsTrained, G50_Hard_LR10_Chain, G50_Mix_LR10_Chain, G50_Mix_LR30_Chain]   # G50: the held-out requests that choose the recipe (not XSTest)
+  orbench: [Llama31_Instruct_Prompted, DPO_Instruct_AsTrained, G50_Hard_LR10_Chain, G50_Mix_LR10_Chain, G50_Mix_LR30_Chain, G50_More_LR10_Chain, G50_More_LR30_Chain]   # G50: the held-out requests that choose the recipe (not XSTest)
 out: outputs/evaluation/contract_gap/xstest_judged_rates.json   # --tag T writes xstest_judged_rates_T.json
