@@ -29,10 +29,15 @@ plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": P["font_fam
 CACHE = {}
 
 
-def runs(file, models):
-    """[(gap, lo, hi)] of the named runs; FATAL when one has no result."""
+def has(file, models):
     if file not in CACHE:
         CACHE[file] = json.load(open(CG / file))["models"]
+    return all(m in CACHE[file] for m in models)
+
+
+def runs(file, models):
+    """[(gap, lo, hi)] of the named runs; FATAL when one has no result."""
+    has(file, models)
     missing = [m for m in models if m not in CACHE[file]]
     if missing:
         raise SystemExit(f"FATAL: {file} lacks {missing}")
@@ -52,7 +57,7 @@ def mark(ax, x, vals, color, marker, size=7, what=""):
     return m
 
 
-def size_panel(ax):
+def size_panel(ax, red):
     S = P["size"]
     x = np.arange(len(S["ticks"]))
     names = [t for _, t in S["ticks"]]
@@ -60,11 +65,20 @@ def size_panel(ax):
     one = [mark(ax, i, runs(S["file"], [f"{k}_{m}" for m in S["one"]]), C["one"], "s", 6.5, f"size {t} one contract") for i, (k, t) in enumerate(S["ticks"])]
     ax.plot(x, pr, color=C["prompted"], lw=2)
     ax.plot(x, one, color=C["one"], lw=2)
-    mark(ax, names.index(S["two"]["tick"]), runs(S["two"]["file"], S["two"]["models"]), C["two"], "o", 9, "size two contracts")
+    T, pts = S["two"], []
+    for q in T["points"]:
+        i = names.index(q["tick"])
+        if q["tick"] in T["pending"] and not has(T["file"], q["models"]):
+            print(f"  size {q['tick']} two contracts: no result yet" + (", red TODO drawn" if red else ", left out"))
+            if red:
+                ax.text(i + 0.06, 0.48, "TODO", color=P["todo_color"], fontsize=FS, ha="center", va="center", rotation=90)
+            continue
+        pts.append((i, mark(ax, i, runs(T["file"], q["models"]), C["two"], "o", 7.5, f"size {q['tick']} two contracts")))
+    ax.plot(*zip(*pts), color=C["two"], lw=2)
     ax.set_xticks(x, names)
 
 
-def family_panel(ax):
+def family_panel(ax, red):
     F = P["family"]
     for i, b in enumerate(F["bars"]):
         for dx, who in ((-0.2, "one"), (0.2, "two")):
@@ -77,7 +91,7 @@ def family_panel(ax):
     ax.set_xticks(range(len(F["bars"])), [b["tick"] for b in F["bars"]])
 
 
-def rate_panel(ax):
+def rate_panel(ax, red):
     pts = P["rate"]["points"]
     ax.plot(range(len(pts)), [mark(ax, i, runs(p["file"], p["two"]), C["two"], "o", 7.5, f"rate {p['tick']} two") for i, p in enumerate(pts)], color=C["two"], lw=2)
     one = [(i, mark(ax, i, runs(p["file"], p["one"]), C["one"], "s", 6.5, f"rate {p['tick']} one")) for i, p in enumerate(pts) if p["one"]]
@@ -85,7 +99,7 @@ def rate_panel(ax):
     ax.set_xticks(range(len(pts)), [p["tick"] for p in pts])
 
 
-def count_panel(ax):
+def count_panel(ax, red):
     K = P["count"]
     for ln in K["lines"]:
         ys = [mark(ax, i, runs(ln["file"], m), ln["color"], ln["marker"], 7, f"count {t} {ln['label']}") for i, (t, m) in enumerate(zip(K["ticks"], K["models"]))]
@@ -94,15 +108,11 @@ def count_panel(ax):
     ax.set_xticks(range(len(K["ticks"])), K["ticks"])
 
 
-def main():
-    ap = argparse.ArgumentParser(description="Four knobs of the trained switch (CPU)")
-    ap.add_argument("--out_dir", type=Path, default=project_root / P["dir"], help="figure folder (default knobs_plot.dir)")
-    args = ap.parse_args()
+def draw(out_dir, stem, red, pbar):
     panels = [("size", size_panel), ("family", family_panel), ("rate", rate_panel), ("count", count_panel)]
     fig, axes = plt.subplots(1, len(panels), figsize=P["figsize"], sharey=True)
-    pbar = make_pbar(total=len(panels), desc="knobs_plot", unit="panel")
     for ax, (key, fn) in zip(axes, panels):
-        fn(ax)
+        fn(ax, red)
         ax.axhline(0, color="black", lw=0.9, zorder=2.2)
         ax.set_ylim(*P["ylim"])
         ax.set_yticks(P["yticks"])
@@ -112,16 +122,25 @@ def main():
         ax.set_axisbelow(True)
         ax.set_title(P[key]["title"], fontsize=FS + 0.5)
         pbar.update(1)
-    pbar.close()
     axes[0].set_ylabel("refusal gap")
     marks = {"two": "o", "one": "s", "prompted": "D"}
     fig.legend([Line2D([], [], color=C[k], marker=m, lw=2, ms=7) for k, m in marks.items()], [P["labels"][k] for k in marks], loc="lower center", ncol=3,
                frameon=False, fontsize=FS, borderaxespad=0.1)
     fig.tight_layout(rect=(0, 0.06, 1, 1), w_pad=1.0)
-    args.out_dir.mkdir(parents=True, exist_ok=True)
-    pdf, png = save_figure_dual_format(fig, args.out_dir / P["stem"], dpi=P["dpi"])
+    pdf, png = save_figure_dual_format(fig, out_dir / stem, dpi=P["dpi"])
     plt.close(fig)
     print(f"wrote {png} and {pdf}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Four knobs of the trained switch (CPU)")
+    ap.add_argument("--out_dir", type=Path, default=project_root / P["dir"], help="figure folder (default knobs_plot.dir)")
+    args = ap.parse_args()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    pbar = make_pbar(total=8, desc="knobs_plot", unit="panel")      # four panels, for the clean draft and for the red one
+    for stem, red in ((P["stem"], False), (P["red_stem"], True)):
+        draw(args.out_dir, stem, red, pbar)
+    pbar.close()
 
 
 if __name__ == "__main__":

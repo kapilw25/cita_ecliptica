@@ -32,7 +32,8 @@
 | G44 | 8 | +1 to +3 | Two-rule switch on Qwen3-14B, one seed | 7 h | ✅ two rules +0.51, one +0.04 |
 | G48 | 4 | +1 to +3 | Score the broken public models that N32 finds | 2 h | ✅ both graders: matters in 5 of 14 |
 | G45 | 6 | +1 to +2 | Eight other rule groups on all 300 questions | 11 h | ⏳ last, 2 of 5 models answered |
-| G46 | 10 | +1 to +2 | A model plays the user for ten live turns | 6 h | ⏳ queued on the box |
+| G46 | 10 | +1 to +2 | A model plays the user for ten live turns | 6 h | 🟡 answers done, two fairness checks running |
+| G49 | 8 | +1 to +2 | Two-rule switch on Qwen3 0.6B and 4B, one seed | 3 h | ⏳ queued, fills Figure 3 |
 
 ## ✍️ CPU tasks
 
@@ -60,7 +61,7 @@
 
 | ❓ Issue | 🔧 Asked | 🧭 Our fix | 🧰 Needs |
 |---|---|---|---|
-| **O1** Only one model, one size | 🟡 Other families and sizes | 🟡 Qwen3, Mistral (G16), prompted (G11, G26), notes (G41), 14B (G44), 70B deferred (G20) | 🖥️ GPU |
+| **O1** Only one model, one size | 🟡 Other families and sizes | 🟡 Qwen3, Mistral (G16), prompted (G11, G26), notes (G41), 14B (G44), small (G49), 70B later (G20) | 🖥️ GPU |
 | **O2** English only, one turn or one fixed chat, no tools | ⚪ Longer chats, tools, other languages | 🟢 Ten turns (G25), three languages (G28), user argues (G34), override (G17). Tools stay a limitation | ✅ done |
 | **O6** Missing baselines | 🟡 SimPO, KTO, other safety methods | 🟢 SimPO, KTO (G15), CoSAlign (G8) | ✅ done |
 | **O7** More than DPO plus a prompt? | 🟢 What training adds over prompting | 🟢 Prompted models in every table, factorial (G12), novelty text (N3) | ✅ done |

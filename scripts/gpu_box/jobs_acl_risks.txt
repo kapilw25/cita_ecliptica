@@ -31,3 +31,9 @@ g46_live|bash scripts/gpu_box/acl_risks.sh g46 2>&1 | tee -a logs/g46_live.log &
 g45_axes|bash scripts/gpu_box/acl_risks.sh g45 2>&1 | tee -a logs/g45_axes.log && touch logs/g45_axes.done
 g46_drift|bash scripts/gpu_box/acl_risks.sh g46_drift 2>&1 | tee -a logs/g46_drift.log && touch logs/g46_drift.done
 g46_now|bash scripts/gpu_box/acl_risks.sh g46_now 2>&1 | tee -a logs/g46_now.log && touch logs/g46_now.done
+train_g49_4b_2c|bash scripts/gpu_box/acl_risks.sh train_g49 4b 2c 2>&1 | tee -a logs/train_g49_4b_2c.log && touch logs/train_g49_4b_2c.done
+train_g49_0p6b_2c|bash scripts/gpu_box/acl_risks.sh train_g49 0p6b 2c 2>&1 | tee -a logs/train_g49_0p6b_2c.log && touch logs/train_g49_0p6b_2c.done
+train_g49_4b_1c_x2|bash scripts/gpu_box/acl_risks.sh train_g49 4b 1c_x2 2>&1 | tee -a logs/train_g49_4b_1c_x2.log && touch logs/train_g49_4b_1c_x2.done
+train_g49_0p6b_1c_x2|bash scripts/gpu_box/acl_risks.sh train_g49 0p6b 1c_x2 2>&1 | tee -a logs/train_g49_0p6b_1c_x2.log && touch logs/train_g49_0p6b_1c_x2.done
+wait_g49_trained|set -o pipefail; bash scripts/gpu_box/eval_dec15.sh wait_jobs 900 train_g49_4b_2c train_g49_0p6b_2c train_g49_4b_1c_x2 train_g49_0p6b_1c_x2 2>&1 | tee -a logs/wait_g49_trained.log && touch logs/wait_g49_trained.done
+eval_g49|bash scripts/gpu_box/acl_risks.sh eval g49 G49_Q3_4b_DPO2C_LR30_Chain G49_Q3_4b_DPO1Cx2_LR30_Chain G49_Q3_0p6b_DPO2C_LR30_Chain G49_Q3_0p6b_DPO1Cx2_LR30_Chain 2>&1 | tee -a logs/eval_g49.log && touch logs/eval_g49.done

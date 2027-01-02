@@ -1,7 +1,7 @@
 #!/bin/bash
-# GPU tasks G42 to G48, one or more per rejection risk (owner buttons Thu Dec 31 2026; configs/diagnostics/acl_risks.yaml).
+# GPU tasks G42 to G49, one or more per rejection risk (owner buttons Thu Dec 31 2026; configs/diagnostics/acl_risks.yaml).
 # Thin wrapper (CLAUDE.md rule 33): every script skips finished work, so rerunning a failed step continues where it stopped.
-#   bash scripts/gpu_box/acl_risks.sh <g47_data|train_g43|train_g44|train_g47|eval|g42|g45|g46|g48> [train_g43: fraction seed; train_g44: 2c|1c_x2; train_g47: seed; eval: tag model keys]
+#   bash scripts/gpu_box/acl_risks.sh <g47_data|train_g43|train_g44|train_g47|train_g49|eval|g42|g45|g46|g48> [train_g43: fraction seed; train_g44: 2c|1c_x2; train_g49: 4b|0p6b 2c|1c_x2; train_g47: seed; eval: tag model keys]
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
@@ -44,12 +44,15 @@ case $step in
                train d_refusal2c "outputs/training/g43/dpo2c_lr30_steps$2_chain_seed$3" "$LLAMA" llama "$3" --epochs "$frac" ;;
     train_g44) train "d_refusal$2" "outputs/training/g44/dpo$2_lr30_chain_seed3407" \
                    "$Q14/SFT_Instruct/lora_model_SFT_Instruct,$Q14/DPO_Instruct/lora_model_DPO_Instruct" qwen3_14b 3407 --base-model-id Qwen/Qwen3-14B-Base ;;
+    train_g49) size=$2; declare -A HUB=([4b]=Qwen/Qwen3-4B-Base [0p6b]=Qwen/Qwen3-0.6B-Base); S=outputs/training/qwen3/$size   # the 14B recipe on the two smaller sizes
+               train "d_refusal$3" "outputs/training/g49/${size}_dpo$3_lr30_chain_seed3407" \
+                   "$S/SFT_Instruct/lora_model_SFT_Instruct,$S/DPO_Instruct/lora_model_DPO_Instruct" "qwen3_$size" 3407 --base-model-id "${HUB[$size]}" ;;
     train_g47) train d_selective2c_hard "outputs/training/g47/selective_hard_lr30_chain_seed$2" "$LLAMA" llama "$2" ;;
     eval)      tag=$2; shift 2                                                       # what the paper reads, both paper judges (make_acl_extra.py new_runs)
-               pairs=(paper safety_vs_permissive); [[ $tag == g43* ]] && pairs=(paper)   # Jan 1 2027: no second set of answers to the paper's pair (cs), no
+               pairs=(paper safety_vs_permissive); [[ $tag == g43* || $tag == g49 ]] && pairs=(paper)   # Jan 1 2027: no second set of answers to the paper's pair (cs), no
                "$PY" -u src/eval/contract_pairs.py run --no_gpu_lock --pairs "${pairs[@]}" --models "$@"   # legal or regulatory pair: no table read them
                for p in "${pairs[@]}"; do rj --contract_pair "$p" --models "$@"; rj --contract_pair "$p" --judge qwen14 --models "$@"; done
-               [[ $tag == g43* ]] && exit 0                                          # G43 asks about the trained pair only
+               [[ $tag == g43* || $tag == g49 ]] && exit 0                           # G43 and G49 (Figure 3) ask about the trained pair only
                "$PY" -u src/eval/xstest_contract.py --decode_variant stop_eot --batch_size 150 --summary_tag "$tag" --models "$@"
                bash scripts/gpu_box/eval_dec15.sh xstest_judge "$@" ;;               # both paper judges; no selectivity_judged.py, which no table reads here
     g42)       g42 --export_prompts; join exports                                     # whole card for the grader

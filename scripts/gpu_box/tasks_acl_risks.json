@@ -36,6 +36,12 @@
   "wait_g44_trained": [
    "train_g44_2c",
    "train_g44_1c_x2"
+  ],
+  "wait_g49_trained": [
+   "train_g49_4b_2c",
+   "train_g49_0p6b_2c",
+   "train_g49_4b_1c_x2",
+   "train_g49_0p6b_1c_x2"
   ]
  },
  "gb": {
@@ -63,9 +69,15 @@
   "train_g47_s2": 32,
   "train_g44_2c": 62,
   "train_g44_1c_x2": 62,
-  "g48_public": 20, "g48_qwen14": 42,
+  "g48_public": 20,
+  "g48_qwen14": 42,
   "g48_a": 36,
-  "g48_b": 36
+  "g48_b": 36,
+  "train_g49_4b_2c": 20,
+  "train_g49_4b_1c_x2": 20,
+  "train_g49_0p6b_2c": 10,
+  "train_g49_0p6b_1c_x2": 10,
+  "eval_g49": 34
  },
  "gb_default": 38,
  "hours": {
@@ -86,7 +98,11 @@
   "wait_g42": 2.75,
   "wait_*": 0.05,
   "g48_a": 1.25,
-  "g48_b": 1.03, "g48_qwen14": 1.4
+  "g48_b": 1.03,
+  "g48_qwen14": 1.4,
+  "train_g49_4b_*": 0.45,
+  "train_g49_0p6b_*": 0.2,
+  "eval_g49": 0.7
  },
  "tasks": [
   {
@@ -171,7 +187,23 @@
    "jobs": [
     "g48_a",
     "g48_b",
-    "g48_public", "g48_qwen14"
+    "g48_public",
+    "g48_qwen14"
+   ]
+  },
+  {
+   "id": "G49",
+   "question": "Two rules on the two smaller models",
+   "gain": [
+    1,
+    2
+   ],
+   "jobs": [
+    "train_g49_4b_2c",
+    "train_g49_0p6b_2c",
+    "train_g49_4b_1c_x2",
+    "train_g49_0p6b_1c_x2",
+    "eval_g49"
    ]
   },
   {

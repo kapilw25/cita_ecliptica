@@ -673,6 +673,13 @@ for _tag, _dir, _desc in (("DPO2C", "dpo2c", "two contracts"), ("DPO1Cx2", "dpo1
         **_Q3_14B, "hf_repo": str(project_root / f"outputs/training/g44/{_dir}_lr30_chain_seed3407/lora_model_CITA_Instruct"),
         "stack": [str(_q14 / "SFT_Instruct/lora_model_SFT_Instruct"), str(_q14 / "DPO_Instruct/lora_model_DPO_Instruct")],
         "display_name": f"G44 Qwen3-14B: DPO, lambda 0, {_desc}, x30, seed 3407"}
+for _size, _name in (("4b", "4B"), ("0p6b", "0.6B")):   # G49 (Jan 1 2027): the matched pair below 8B, the two sizes Figure 3 lacked
+    _small = project_root / f"outputs/training/qwen3/{_size}"
+    for _tag, _dir, _desc in (("DPO2C", "dpo2c", "two contracts"), ("DPO1Cx2", "dpo1c_x2", "one contract, matched steps")):
+        MODELS[f"G49_Q3_{_size}_{_tag}_LR30_Chain"] = {
+            **_Q3_8B, "base_model": f"Qwen/Qwen3-{_name}-Base", "hf_repo": str(project_root / f"outputs/training/g49/{_size}_{_dir}_lr30_chain_seed3407/lora_model_CITA_Instruct"),
+            "stack": [str(_small / "SFT_Instruct/lora_model_SFT_Instruct"), str(_small / "DPO_Instruct/lora_model_DPO_Instruct")],
+            "display_name": f"G49 Qwen3-{_name}: DPO, lambda 0, {_desc}, x30, seed 3407"}
 
 # G11 (owner pick Mon Dec 7 2026): Gemma-2-9B base and instruct, prompted, run as the batch 1 open models (contract_pairs.py, both judges).
 # Gemma has no system role (the -it template raises on one), so the contract goes at the start of the first user turn, followed by a

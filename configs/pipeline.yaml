@@ -545,6 +545,8 @@ qwen3_scale_plot:
 knobs_plot:
   dir: outputs/evaluation/contract_gap/figures
   stem: v14_knobs
+  red_stem: v14_knobs_red                # the same figure for acl_red.pdf, with a red TODO where a GPU result is still to come
+  todo_color: "#D32F2F"
   dpi: 300
   font_family: [Arimo]
   font_size: 11.5
@@ -559,7 +561,14 @@ knobs_plot:
     ticks: [[Q3_0p6b, 0.6B], [Q3_4b, 4B], [Q3_8b, 8B], [Q3_14b, 14B]]
     prompted: Base_Prompted
     one: [SFT_Instruct, DPO_Instruct_AsTrained, CITA_Instruct_Chain]   # every stage after SFT; the point is their mean
-    two: {tick: 8B, file: refusal_judge_contract_pair_paper.json, models: [G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed3407, G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed1, G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed2]}
+    two:                                 # two contracts at 30x: three seeds at 8B (G16), one at the other sizes (G44, G49)
+      file: refusal_judge_contract_pair_paper.json
+      pending: [0.6B, 4B]                # may still lack a result: left out of the clean figure, a red TODO in the red draft's; empty the list when G49 lands
+      points:
+        - {tick: 0.6B, models: [G49_Q3_0p6b_DPO2C_LR30_Chain]}
+        - {tick: 4B, models: [G49_Q3_4b_DPO2C_LR30_Chain]}
+        - {tick: 8B, models: [G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed3407, G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed1, G16_Q3_8b_DPO2C_Refusal_LR30_Chain_seed2]}
+        - {tick: 14B, models: [G44_Q3_14b_DPO2C_LR30_Chain]}
   family:
     title: "Model family"
     file: refusal_judge_contract_pair_paper.json
