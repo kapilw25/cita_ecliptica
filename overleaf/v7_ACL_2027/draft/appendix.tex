@@ -32,7 +32,8 @@
 
 \noindent This appendix gives the details behind single sentences of the paper: runs, settings, prompts and per-model tables. The paper states every finding itself. Table~\ref{tab:guide} lists which table answers which question.
 
-\renewcommand{\thetable}{A\arabic{table}}\input{tab_guide}
+% the guide is Table A0 and new tables go last, so the numbers quoted in the submitted checklist (A1 to A33) stay true
+\renewcommand{\thetable}{A\arabic{table}}\setcounter{table}{-1}\input{tab_guide}
 
 \input{app_further}
 
@@ -67,11 +68,6 @@
 
 \input{tab_human}
 \input{tab_humanmore}
-\input{tab_judgedisagree}
-\input{tab_realprompts}
-\input{tab_prevalence}
-\ifgPub\input{tab_publicchains}\fi
-\ifgJudge\input{tab_newruns}\fi
 \input{tab_multiturn}
 
 \input{tab_judgeprompts}
@@ -109,6 +105,13 @@
 \input{../common/tab_coupleseeds}
 
 \input{../common/tab_severity}
+
+\input{tab_judgedisagree}
+\input{tab_realprompts}
+\input{tab_prevalence}
+\ifgJudge\input{tab_newruns}\fi
+\ifgPub\input{tab_publicchains}\fi
+\FloatBarrier
 
 \bibliography{../common/cita,acl_extra}
 

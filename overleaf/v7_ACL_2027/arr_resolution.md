@@ -9,7 +9,7 @@
 |---|---|---|---|---|
 | #01 | KpHA | O7 | ✅ done | Tables 1, 2 and A14 |
 | #02 | shuX | O16, O36 | ✅ done | Section 6 (selectivity), Tables 3 and A13 |
-| #03 | gMno, AC | O20 | ✅ done | Section 4, Tables 3 and A3 |
+| #03 | gMno, AC | O20 | ✅ done | Sections 3 and 4, Tables 3, A3 and A52 |
 | #04 | gMno | O21 | ✅ done | Section 6 (selectivity), Table A13, Appendix A |
 | #05 | shuX | O23 | ✅ done | Tables 1, 3 and A43 |
 | #06 | shuX | O22 | ✅ done | Tables A30, A1 and A31 |
@@ -23,7 +23,7 @@
 | #14 | KpHA | O7, O42 | ✅ done | Figure 1, Section 5 |
 | #15 | AC, gMno, shuX | O7, O35 | ✅ done | Sections 1 and 2, Related Work, Table A12 |
 | #16 | shuX | O9, O11 | ✅ done | Section 2, Tables A45, A46 and A16 |
-| #17 | AC, KpHA, shuX, gMno | O1 | 🟡 partly | Figure 3 (size and family panels), Section 6, Tables A42 and A29, Figure A2 |
+| #17 | AC, KpHA, shuX, gMno | O1 | 🟡 partly | Figure 3 (size and family panels), Section 6, Tables A42, A29 and A52, Figure A2 |
 | #18 | AC, KpHA, gMno | O3 | ✅ done | Section 5, Tables A6, A24 and A23 |
 | #19 | KpHA | O4 | ✅ done | Section 5, Table A39 |
 | #20 | gMno | O2 | ✅ done | Table A15, Figure 4 |
