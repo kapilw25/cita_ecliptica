@@ -28,7 +28,7 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 | 📄 Table | 📦 Source | 🕒 Source changed |
 |---|---|---|
-| tab_examples.tex | outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/G44_Q3_14b_DPO1Cx2_LR30_Chain/permissive_responses.csv | Fri Jan 1 12:01 PM PST |
+| tab_examples.tex | outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/G50_NoNote_LR30_Chain/permissive_responses.csv | Sat Jan 2 4:29 AM PST |
 | tab_ten_jb_robust.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_paper.json | Fri Jan 1 7:24 PM PST |
 | tab_transfer_adjusted.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_paper.json | Fri Jan 1 7:24 PM PST |
 
