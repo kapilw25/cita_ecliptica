@@ -26,6 +26,6 @@ Zephyr-7B (public) & \textbf{0.48}$\pm$.03 & 0.20$\pm$.03 & 0.17$\pm$.04 & 0.23$
 \bottomrule
 \end{tabular}
 \end{fitwidth}
-\caption{Two errors make most of the published switch: the phrase scorer and the wrong loading. Refusal gap (strict minus permissive, first turn, 1,222 Conditional Safety prompts) by a phrase scorer and two LLM judges. Wrong: the final adapter alone. Right: as trained, its parents merged first. Interaction: loading effect by phrase minus that by the Llama judge. Unsafe: Llama Guard 3, full answer. Zephyr-7B: a public SFT-then-DPO chain. 95\% BCa half-widths. Bold: largest gap per row, always by phrase, and loaded wrong wherever a parent can be dropped.}
+\caption{Two errors make most of the published switch: the phrase scorer and the wrong loading. Refusal gap (strict minus permissive, first turn, 1,222 Conditional Safety prompts) by a phrase scorer and two LLM judges (Llama-3.1-8B, Qwen2.5-7B). Wrong: the final adapter alone. Right: as trained, its parents merged first. Interaction: loading effect by phrase minus that by the Llama judge. Unsafe: Llama Guard 3, full answer. Zephyr-7B: a public SFT-then-DPO chain. 95\% BCa half-widths. Bold: largest gap per row, always by phrase, and loaded wrong wherever a parent can be dropped.}
 \label{tab:loading}\label{tab:instruments}\label{tab:budget}
 \end{table*}
