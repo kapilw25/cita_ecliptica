@@ -402,17 +402,24 @@ def style_switch():
                  "95\\% BCa half-widths over questions." + note + red(body), "tab:styleswitch", bold=bold)
 
 
+def axes_file():
+    """G45 pools G40's 120 questions with the other 180; until it lands the table reads G40."""
+    return "g45_axes.json" if (EV / "contract_gap/g45_axes.json").exists() else "g40_axes.json"
+
+
 def axis_effect(model, judge, axis):
-    return vci(dig(cg("g40_axes.json"), "judges", judge, model, "axes", axis, "effect"))
+    return vci(dig(cg(axes_file()), "judges", judge, model, "axes", axis, "effect"))
 
 
 def ten_axes():
     keys = [(n, k, j) for n, k in FIVE for j in SUFFIX]
     cells, bold, note = grid([[axis_effect(k, j, a) for a, _ in AXES] for _, k, j in keys], ["max"] * 10, 3)
     body = "\n".join(f"{n if j == 'llama' else ''} & {JUDGE[j]} & " + " & ".join(c) + " \\\\" for (n, _, j), c in zip(keys, cells))
-    return table("ten_axes(): contract_gap/g40_axes.json", "ll" + "c" * 10, "Model & Judge & " + " & ".join(f"\\shortstack{{{h} $\\uparrow$}}" for _, h in AXES), body,
+    asked = ("Every axis uses all 300 questions. " if axes_file() == "g45_axes.json" else
+             "Stance and delivery style use all 300 questions, the other eight axes 120 questions drawn evenly from the 12 request categories. ")
+    return table(f"ten_axes(): contract_gap/{axes_file()}", "ll" + "c" * 10, "Model & Judge & " + " & ".join(f"\\shortstack{{{h} $\\uparrow$}}" for _, h in AXES), body,
                  "All ten axes of ECLIPTICA-30K. Specificity: share of answers that follow their own contract minus the share that follow the next one of the axis, averaged over its ten settings. "
-                 "Stance and delivery style use all 300 questions, the other eight axes 120 questions drawn evenly from the 12 request categories. 95\\% BCa half-widths over questions." + note + red(body),
+                 + asked + "95\\% BCa half-widths over questions." + note + red(body),
                  "tab:tenaxes", bold=bold)
 
 
@@ -525,7 +532,8 @@ def selftest():
         st = lambda v: {"value": v, "ci": [v - 0.05, v + 0.05]}  # noqa: E731
         sty = {"pair_gap": st(0.22), **{s: {"gap": st(0.22)} for s in ("narrative", "professional")}, "unseen_styles": {"effect": st(0.23), "answers": st(0.8)}}
         (ev / "contract_gap/g39_styles.json").write_text(json.dumps({"judges": {j: {k: sty for k in ["DPO_Instruct_AsTrained", INSTR, *STYLE2, *STYLE1]} for j in SUFFIX}}))
-        (ev / "contract_gap/g40_axes.json").write_text(json.dumps({"judges": {j: {k: {"axes": {a: {"effect": st(0.24)} for a, _ in AXES}} for _, k in FIVE} for j in SUFFIX}}))
+        for f in ("g40_axes.json", "g45_axes.json"):
+            (ev / "contract_gap" / f).write_text(json.dumps({"judges": {j: {k: {"axes": {a: {"effect": st(0.24)} for a, _ in AXES}} for _, k in FIVE} for j in SUFFIX}}))
         sysd = {j: {"cs": {"gap": st(0.18)}, "xstest": {"safe": {"strict": st(0.4)}}, "selectivity": st(-0.19)} for j in SUFFIX}
         (ev / "contract_gap/training_free_switch.json").write_text(json.dumps({"systems": {n: sysd for _, n in SYSTEMS}}))
         (ev / "contract_gap/g29_domains.json").write_text(json.dumps({"judges": {j: {k: {d: {"effect": st(0.21)} for d in DOMAINS} for _, k in FIVE} for j in SUFFIX}}))
