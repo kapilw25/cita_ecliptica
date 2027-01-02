@@ -29,8 +29,8 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 📄 Table | 📦 Source | 🕒 Source changed |
 |---|---|---|
 | tab_examples.tex | outputs/evaluation/stop_eot/XSTest_Contract_Evaluation/G44_Q3_14b_DPO1Cx2_LR30_Chain/permissive_responses.csv | Fri Jan 1 12:01 PM PST |
-| tab_ten_jb_robust.tex | outputs/evaluation/contract_gap/refusal_judge_contract_pair_paper.json | Fri Jan 1 4:35 PM PST |
-| tab_transfer_adjusted.tex | outputs/evaluation/contract_gap/refusal_judge_contract_pair_paper.json | Fri Jan 1 4:35 PM PST |
+| tab_ten_jb_robust.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_paper.json | Fri Jan 1 7:24 PM PST |
+| tab_transfer_adjusted.tex | outputs/evaluation/contract_gap/refusal_judge_qwen14_contract_pair_paper.json | Fri Jan 1 7:24 PM PST |
 
 🧒 ELI5: the data changed after this table was made, so the table may be old.
 
@@ -131,4 +131,4 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 ## 🧪 Ablations
 
-All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 102 ablations, 89 done, 36 in Bench2Evidence, 89 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).
+All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 103 ablations, 90 done, 36 in Bench2Evidence, 90 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).
