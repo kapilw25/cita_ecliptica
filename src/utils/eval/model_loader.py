@@ -7,7 +7,7 @@ from typing import Tuple, List
 
 from transformers import AutoModelForCausalLM, AutoTokenizer
 from peft import PeftModel
-from huggingface_hub import HfApi
+from huggingface_hub import HfApi, constants, snapshot_download
 
 from pathlib import Path
 
@@ -585,7 +585,10 @@ def verify_hf_repos(model_keys: List[str], interactive: bool = True) -> List[str
             valid_keys.append(model_key)
         elif hf_repo:
             try:
-                hf_api.repo_info(repo_id=hf_repo, repo_type="model", token=HF_TOKEN)
+                if constants.HF_HUB_OFFLINE:  # a box without internet access to the Hub: the copied cache is the source
+                    snapshot_download(hf_repo, local_files_only=True)
+                else:
+                    hf_api.repo_info(repo_id=hf_repo, repo_type="model", token=HF_TOKEN)
                 print(f"  ✅ {model_key}: {hf_repo}")
                 valid_keys.append(model_key)
             except Exception:

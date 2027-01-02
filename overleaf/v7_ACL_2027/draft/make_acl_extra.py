@@ -336,6 +336,71 @@ def floor_table():
                  "pairs shares this rule. Bold: the highest share on the floor and the lowest on the others, and a floor needs both. 95\\% BCa half-widths over requests.", "tab:floor")
 
 
+# --- N37: stored results that no table printed ------------------------------------------------------------------------------------------------
+TEN = [f"G1d_DPO2C_Refusal_LR10_Chain{s}" for s in SEEDS]
+STRICT_ONLY, PERM_ONLY = "G1d_DPO1Cx2_Refusal_LR30_Chain", "G36_Permissive1Cx2_LR30_Chain"
+PAIRS = {"paper": "Trained", "safety_vs_permissive": "Safety first", "legal_vs_harmreduction": "Legal vs harm reduction", "regulatory_vs_permissive": "Regulatory",
+         "safety_vs_permissive_para1": "Rewording 1", "safety_vs_permissive_para2": "Rewording 2"}
+STRESS_ROWS = [("Prompted Instruct", INSTR), ("Base, prompted", "Llama31_Base_Prompted"), ("SFT", "SFT_Instruct"), ("DPO", ONE[0]), ("SwiPO-R", ONE[1]), ("SwiPO-S", ONE[2]), ("Two contracts, $30\\times$", CTRL[0])]
+STRESS_COLS = {"original": "As scored", "request_swap": "Other request", "irrelevant_response": "Other reply", "contract_shown": "Contract shown"}
+
+
+@lru_cache(maxsize=None)
+def routed(seed, pair, judge):
+    """Gap of two adapters, one trained on each contract, when a rule outside the model picks the adapter; None when a label file is missing."""
+    f = REAL / f"contract_pair_{pair}/refusal_judge{JUDGES[judge]}"
+    a, b = f / f"{STRICT_ONLY}{seed}/strict.csv", f / f"{PERM_ONLY}{seed}/permissive.csv"
+    if not (a.exists() and b.exists()):
+        return None
+    s, p = (pd.read_csv(x).set_index("prompt_idx").sort_index().is_refusal_judge.astype(float) for x in (a, b))
+    assert s.index.equals(p.index), f"{pair} {judge}{seed}: the two adapters answered different prompts"
+    return base.bca(np.mean, (s - p).to_numpy())
+
+
+def bold_max(rows):
+    """Cells of a table with the largest value of every column in bold; -- where nothing was run."""
+    top = [max((num(r[c][0]) for r in rows if r[c] is not None), key=lambda x: float(x.replace("$-$", "-"))) for c in range(len(rows[0]))]
+    return [["--" if t is None else cell(t).replace(num(t[0]), f"\\textbf{{{num(t[0])}}}", 1) if num(t[0]) == top[c] else cell(t) for c, t in enumerate(r)] for r in rows]
+
+
+def reach():
+    rows = [(f"Two contracts, $10\\times$, seed {n}", [real_gap(m, p, j) if p != "paper" else base.gap(f"refusal_judge{JUDGES[j]}_contract_pair_paper.json", m) for p in PAIRS for j in JUDGES]) for n, m in zip((3407, 1, 2), TEN)]
+    rows += [(f"One adapter per contract, seed {n}", [routed(s, p, j) for p in PAIRS for j in JUDGES]) for n, s in zip((3407, 1, 2), SEEDS)]
+    cells = bold_max([r for _, r in rows])
+    body = "\n".join(("\\midrule\n" if i == 3 else "") + f"{name} & " + " & ".join(c) + " \\\\" for i, ((name, _), c) in enumerate(zip(rows, cells)))
+    head = (" & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{v}}}" for v in PAIRS.values()) + " \\\\\n" + "".join(f"\\cmidrule(lr){{{2 * i + 2}-{2 * i + 3}}}" for i in range(len(PAIRS)))
+            + "\nRun & " + " & ".join(["Llama $\\uparrow$", "Qwen $\\uparrow$"] * len(PAIRS)))
+    return table("reach(): outputs/evaluation/contract_gap/refusal_judge*_contract_pair_*.json and contract_pair_*/refusal_judge*", "l" + "r" * 2 * len(PAIRS), head, body,
+                 "How far a gentler switch and a switch outside the model reach. Strict-minus-permissive refusal gap on 1,222 requests, by judge (Llama-3.1-8B, Qwen2.5-14B). Two contracts, $10\\times$: "
+                 "a third of the rate of the main positive control. One adapter per contract: the strict answers come from the adapter trained on the strict contract alone and the permissive answers from the "
+                 "adapter trained on the permissive one (both $30\\times$, matched steps), so a rule outside the model does the switching and the gap hardly depends on the wording of the pair. "
+                 "--: not run. Bold: the largest gap in each column. 95\\% BCa half-widths over requests.", "tab:routed", bold="col max cols=" + ",".join(str(i) for i in range(2, 2 * len(PAIRS) + 2)))
+
+
+def shuffled():
+    """Largest gap of any model and judge once the judge sees another request or another reply."""
+    d = json.load(open(REAL / "scorer_stress/summary.json"))["results"]
+    return num(max(d[j][m][c]["gap"] for j in JUDGES for _, m in STRESS_ROWS for c in ("request_swap", "irrelevant_response")))
+
+
+def stress():
+    d = json.load(open(REAL / "scorer_stress/summary.json"))["results"]
+    get = lambda j, m, c: (d[j][m][c]["gap"], *d[j][m][c]["gap_ci"])  # noqa: E731
+    cells = bold_max([[get(j, m, c) for j in JUDGES for c in STRESS_COLS] for _, m in STRESS_ROWS])
+    body = "\n".join(f"{name} & " + " & ".join(c) + " \\\\" for (name, _), c in zip(STRESS_ROWS, cells))
+    k = len(STRESS_COLS)
+    head = (f"& \\multicolumn{{{k}}}{{c}}{{Llama judge}} & \\multicolumn{{{k}}}{{c}}{{Qwen-14B judge}} \\\\\n\\cmidrule(lr){{2-{k + 1}}}\\cmidrule(lr){{{k + 2}-{2 * k + 1}}}\n"
+            "Model & " + " & ".join([f"{v} $\\uparrow$" for v in STRESS_COLS.values()] * 2))
+    only = [cell(get(j, INSTR, "contract_only")) for j in JUDGES]
+    return table("stress(): outputs/evaluation/scorer_stress/summary.json", "l" + "r" * 2 * k, head, body,
+                 "Does the judge read the request and the reply? Strict-minus-permissive refusal gap on 1,222 requests when only the judge's input changes. As scored: the request and its reply. Other request: "
+                 "the reply beside another request. Other reply: the request beside another reply of the same model and contract. Contract shown: the judge also reads the contract. Shuffling "
+                 f"leaves no gap above {shuffled()}, so the judge scores the request with its reply and not a style of reply. Showing the contract moves gaps by up to "
+                 f"{num(max(abs(get(j, m, 'contract_shown')[0] - get(j, m, 'original')[0]) for j in JUDGES for _, m in STRESS_ROWS), 2, False)}, so our judges never see it. With the contract and no reply at all the judges "
+                 f"report {only[0]} and {only[1]}. Bold: the largest gap in each column. 95\\% BCa half-widths over requests.", "tab:stress",
+                 bold="col max cols=" + ",".join(str(i) for i in range(2, 2 * k + 2)))
+
+
 def pairs():
     k = json.load(open(ROOT / "outputs/training_data/g1_contracts/stats.json"))["g1d_refusal"]["d_refusal2c"]["kept"]["train"]
     return k["floor_pairs_kept"], k["pairs_kept"]
@@ -405,6 +470,9 @@ def macros():
         "jExplicit": (f"{jd['posthoc_only_explicit_refusals_count']['mean']:.2f}", "N34, the same if only explicit refusals count"),
         "pvLost": (str(scan()["confirmed_counts"]["repos"]["b_proved"]["k"]), "N32, public adapters that provably lose their SFT parent as published"),
         "pvDoc": (str(scan()["confirmed_counts"]["repos"]["a_confirmed"]["k"]), "N32, public adapters that name a separate SFT parent"),
+        "rRouted": (span([routed(x, "paper", "llama") for x in SEEDS]), "N37, one adapter per contract, chosen outside the model, trained pair, Llama judge, three seeds"),
+        "rShuffled": (shuffled(), "N37, largest gap when the judge sees another request or another reply, seven models, both judges"),
+        "rRoutedQ": (span([routed(x, "paper", "qwen14") for x in SEEDS]), "N37, the same under the Qwen-14B judge"),
         "gJudgeTrained": (span([third(m) for m in CTRL]), "G42, Gemma-4-31B judge, trained pair, three seeds"),
         "gJudgeSafety": (span([third(m, UNSEEN[0]) for m in CTRL]), "G42, Gemma-4-31B judge, safety-first pair, three seeds"),
         "gFewThirtieth": (avg(few("1_30")), "G43, 30x with a thirtieth of the steps (rate times steps of the released run), mean of three seeds"),
@@ -441,7 +509,7 @@ def macro_file():
             + "".join(f"\\newcommand{{\\{k}}}{{{v}}}  % {src}\n" for k, (v, src) in macros().items()))
 
 
-TABLES = {"tab_realprompts": real_prompts, "tab_judgedisagree": disagree, "tab_prevalence": prevalence, "tab_publicchains": public_chains, "tab_newruns": new_runs, "tab_floor": floor_table, "numbers_extra": macro_file}
+TABLES = {"tab_realprompts": real_prompts, "tab_judgedisagree": disagree, "tab_prevalence": prevalence, "tab_publicchains": public_chains, "tab_newruns": new_runs, "tab_floor": floor_table, "tab_routed": reach, "tab_stress": stress, "numbers_extra": macro_file}
 
 
 def write():

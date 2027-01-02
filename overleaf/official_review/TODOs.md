@@ -48,7 +48,7 @@
 | # | 🚨 Risk | 📈 pp | 🧩 Task | ⏰ By | 🚦 Status |
 |---|---|---|---|---|---|
 | N36 | 5 | +1 to +2 | Honest sentences: what training adds, who wrote the data, size and LoRA limits | Mon Jan 4 | 🔴 |
-| N37 | 3 | +1 to +2 | Print stored results: swapped requests, 10× transfer, one adapter per rule | Mon Jan 4 | 🔴 |
+| N37 | 3 | +1 to +2 | Print stored results: swapped requests, 10× transfer, one adapter per rule | Mon Jan 4 | ✅ Tables A55, A56 |
 | N41 | 4 | +1 to +2 | Count the public models that flip from pass to fail | Mon Jan 4 | 🔴 |
 | N38 | 4 | 0 to +1 | Data zip: grader labels, the 29 broken adapters, README fix | Mon Jan 4 | 🔴 |
 | N39 | | 0 to +1 | Answers PDF: two wrong pointers, one result never explained | Mon Jan 4 | 🔴 |

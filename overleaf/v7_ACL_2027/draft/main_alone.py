@@ -82,6 +82,9 @@ def main():
     log = "".join((HERE / f"{d}.log").read_text(errors="replace") for d in ("0_main", "appendix"))
     bad = check(src, pages(HERE / "0_main.pdf"), log, (HERE / "appendix.pdf").exists(), [] if red else coverage())
     bad += [f"a dash in a table of the paper: {x}" for x in dashes(body)]
+    if not red:                   # Jan 2 2027: Table 1 of the clean draft said "Red: result to come" with nothing red in it
+        bad += [f"{d}.pdf, page {n}: a mark of the red draft is left: {w}" for d in ("0_main", "appendix") for n, t in enumerate(pages(HERE / f"{d}.pdf"), 1)
+                for w in re.findall(r"result to come|\bTODO\b", t)]
     for b in bad:
         print(f"FAIL: {b}")
     if red:

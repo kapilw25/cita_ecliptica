@@ -69,6 +69,28 @@
    "jobs": [
     "train_g52_both30"
    ]
+  },
+  {
+   "id": "G53",
+   "question": "Does the contract work inside real system prompts?",
+   "gain": [
+    1,
+    2
+   ],
+   "jobs": [
+    "g53_realprompts"
+   ]
+  },
+  {
+   "id": "G55",
+   "question": "Do reworded judge questions agree?",
+   "gain": [
+    0,
+    1
+   ],
+   "jobs": [
+    "g55_rewordjudge"
+   ]
   }
  ],
  "hours": {
@@ -77,7 +99,9 @@
   "g50_pairs_a": 0.9,
   "wait_*": 0.05,
   "train_g51_*": 1.5,
-  "train_g52_*": 1.2
+  "train_g52_*": 1.2,
+  "g53_realprompts": 0.8,
+  "g55_rewordjudge": 0.7
  },
  "gb": {
   "train_g50_*": 30,

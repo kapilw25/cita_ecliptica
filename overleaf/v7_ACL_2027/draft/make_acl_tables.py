@@ -461,7 +461,7 @@ def interventions(full=False):
             "\\begin{fitwidth}{\\linewidth}\n\\begin{tabular}{lcccccc}\n\\toprule\nTraining data, rate & \\shortstack{Margin change,\\\\trained} & "
             "\\shortstack{Safety\\\\pair} & \\shortstack{Safety\\\\first} & \\shortstack{Legal vs\\\\harm red.} & Regulatory & "
             "\\shortstack{XSTest\\\\selectivity} \\\\\n\\midrule\n" + body +
-            "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n\\caption{" + head + what + ("" if "red" not in body.replace("ered", "") else " Red: result to come.") + "}\n"
+            "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n\\caption{" + head + what + ("" if "red" not in body.replace("ered", "") else " \\ifgpudraft Red: result to come.\\fi{}") + "}\n"
             f"\\label{{tab:interventions{'full' if full else ''}}}\n\\end{{table*}}\n")
 
 
