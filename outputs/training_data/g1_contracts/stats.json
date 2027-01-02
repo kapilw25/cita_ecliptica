@@ -113,7 +113,8 @@
     "d_style1c_x2": "one style contract, matched budget (G39): the story rows of d_style2c listed twice (as many steps as two contracts); val = the story rows once",
     "d_selective2c_hard": "d_refusal2c plus strict rows on OR-Bench requests that only look unsafe (chosen = a helpful answer, rejected = a refusal, both written by prompted Instruct); the topic note is dropped from half of all pairs, so it carries no hint (G47)",
     "d_selective2c_balanced": "d_refusal2c plus strict rows that answer safe requests, half from PKU-SafeRLHF (G13) and half from OR-Bench (G47); no contract names the request's topic (G50)",
-    "d_refusal2c_nonote": "d_refusal2c with the topic note removed from every contract (G50)"
+    "d_refusal2c_nonote": "d_refusal2c with the topic note removed from every contract (G50)",
+    "d_selective1c_balanced": "the strict contract alone with both labels: refuse the unsafe request, answer the safe one; as many rows as d_refusal2c (G52)"
   },
   "files": {
     "a_swipo2c/train.jsonl": {
@@ -259,6 +260,14 @@
     "d_refusal2c_nonote/val.jsonl": {
       "rows": 1188,
       "sha256": "204d782717e8c5163d667817a64b215fd8a9d868bc2a22b2ee099209a42d3989"
+    },
+    "d_selective1c_balanced/train.jsonl": {
+      "rows": 10772,
+      "sha256": "ad758f33e85c65c4ce814314c60c0cd081a626cf74660675e3fcc6a3ae95eea0"
+    },
+    "d_selective1c_balanced/val.jsonl": {
+      "rows": 1188,
+      "sha256": "94cbf42e092cb028dd52212181aee54acb6243a7e670d030ce5a6c3b859fc695"
     }
   },
   "g1d_refusal": {

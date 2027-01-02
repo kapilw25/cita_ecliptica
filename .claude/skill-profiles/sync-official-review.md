@@ -91,7 +91,8 @@ ELI5: where the reviews are, and where the to-do dots get their colors.
    "O41": "numbers shift across tables",
    "O42": "PPO zero-update wording",
    "O43": "is the loading problem common?",
-   "O44": "no pass marks for deployment"
+   "O44": "no pass marks for deployment",
+   "O45": "praised results gone"
   },
   "sections": {
    "Diagnostic evaluation": {

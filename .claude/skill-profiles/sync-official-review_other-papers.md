@@ -21,7 +21,7 @@ ELI5: other papers got these complaints; the dots say whether ours still deserve
   "sources": ["overleaf/legacy/TODOs.md", "overleaf/legacy/TODOs_done.md", "overleaf/official_review/TODOs.md"],
   "row_id": "L\\d+",
   "task_id": "[GHNR]\\d+[a-z]?",
-  "cover": {"L2": "part", "L3": "part", "L5": "part", "L8": "part"},
+  "cover": {"L2": "part", "L3": "part", "L5": "part", "L8": "part", "L20": "part"},
   "labels": {
    "L1": "claim wider than the evidence",
    "L2": "no rule for the test set",
@@ -36,7 +36,13 @@ ELI5: other papers got these complaints; the dots say whether ours still deserve
    "L11": "only averages",
    "L12": "prompts not printed",
    "L13": "one kind of instruction",
-   "L14": "other causes possible"
+   "L14": "other causes possible",
+   "L15": "never from a chat model",
+   "L16": "one seed in places",
+   "L17": "same model writes and grades",
+   "L18": "judge question never reworded",
+   "L19": "found errors not listed",
+   "L20": "LoRA only, one refusal wording"
   },
   "sections": {
    "Claims and novelty": {"slug": "claims", "question": "Do we say only what we showed, and is it new?", "toy": "board",

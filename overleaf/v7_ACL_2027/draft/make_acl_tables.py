@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 import numpy as np
+import yaml
 import pandas as pd
 from scipy.stats import bootstrap
 
@@ -376,10 +377,12 @@ def interventions(full=False):
 
     mar = {"fact": margins("marginsfactorial"), "word": margins("marginswording"), "g13": margins("marginsg13"),
            "one30": margins("margins", "marginsseed2"),
+           "g50": margins("marginsg50") if (PL / "marginsg50/margins.json").exists() else {},
            "g36": margins(*[f for f in ("marginsg36", "marginsnotes") if (PL / f / "margins.json").exists()])}
     pair = {p: json.load(open(EV / "contract_gap" / f"refusal_judge_contract_pair_{p}.json"))["models"]
             for p in ("paper", "safety_vs_permissive", "legal_vs_harmreduction", "regulatory_vs_permissive")}
     sel = json.load(open(EV / "selectivity_judged/selectivity_judged.json"))
+    chosen = yaml.safe_load(open(ROOT / "configs/diagnostics/acl_risks.yaml"))["selective"]["balanced"]["chosen"]   # G50
 
     def fmt(x, dec):
         dec = 0 if abs(x) >= 100 else dec
@@ -434,7 +437,8 @@ def interventions(full=False):
             ("Permissive alone, $30\\times$, matched steps", "g36", seeds("G36_Permissive1Cx2_LR30_Chain")),
             ("\\textit{Other training data or wordings do not widen it}",),
             ("Two contracts + helpful safe rows, $30\\times$", "g13", seeds("G13_Selective2C_LR30_Chain")),
-            ("Two contracts, one fixed wording, $30\\times$", "word", seeds("G14_DPO2C_Fixed_LR30_Chain")),
+            *([("\\ifgSwitch Two contracts + safe rows of two kinds, $10\\times$", "g50", seeds(f"G50_{chosen or 'open'}_Chain"))]),
+            ("\\fi Two contracts, one fixed wording, $30\\times$", "word", seeds("G14_DPO2C_Fixed_LR30_Chain")),
             ("Two notes with no meaning, $30\\times$ (own pair: \\pNonOwn{})", "g36", seeds("G36_Nonsense2C_LR30_Chain")),
             ("\\textit{More contracts widen it to the boundaries they train on}",),
             ("Four contracts ($k=4$), $30\\times$", "count", seeds("G18_K4_LR30_Chain", "G18_K4_LR30_Chain_seed3407")),

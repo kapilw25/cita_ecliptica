@@ -670,6 +670,14 @@ for _suf, _seed in (("", 3407), ("_seed1", 1), ("_seed2", 2)):
         MODELS[f"G50_Q3_8b_{_tag}_Chain{_suf}"] = {
             **_Q3_8B, "hf_repo": str(project_root / f"outputs/training/g50/q3_8b_{_dir}_chain_seed{_seed}/lora_model_CITA_Instruct"),
             "stack": [_Q3_8B_SFT, _Q3_8B_DPO], "display_name": f"G50 Qwen3-8B: DPO, lambda 0, two contracts, {_desc}, seed {_seed}"}
+    for _tag, _dir, _desc in (("DPO2C_LR30", "two30", "two contracts, x30"), ("DPO1Cx2_LR30", "one30", "one contract, matched steps, x30"),
+                              ("Mix_LR10", "mix10", "two contracts, safe rows of two sources, x10"), ("Mix_LR30", "mix30", "two contracts, safe rows of two sources, x30")):
+        MODELS[f"G51_Inst_{_tag}_Chain{_suf}"] = {       # G51 (Sat Jan 2 2027): trained from the chat model itself, so there is no parent adapter
+            "hf_repo": str(project_root / f"outputs/training/g50/inst_{_dir}_chain_seed{_seed}/lora_model_CITA_Instruct"),
+            "base_model": "meta-llama/Llama-3.1-8B-Instruct", "use_instruction": True, "display_name": f"G51 DPO from Llama-3.1-8B-Instruct, {_desc}, seed {_seed}"}
+    MODELS[f"G52_DPO1C_Both_LR30_Chain{_suf}"] = {       # G52: one contract that refuses unsafe and answers safe requests
+        **MODELS["CITA_Instruct_Chain"], "hf_repo": str(project_root / f"outputs/training/g50/both30_chain_seed{_seed}/lora_model_CITA_Instruct"),
+        "display_name": f"G52 DPO, lambda 0, one contract with both labels, x30, seed {_seed}"}
     for _frac in ("1_30", "1_10", "1_3"):                # G43: the 30x rate for a fraction of the steps, same data as G1d_DPO2C_Refusal_LR30_Chain
         MODELS[f"G43_DPO2C_LR30_Steps{_frac}_Chain{_suf}"] = {
             **MODELS["CITA_Instruct_Chain"], "hf_repo": str(project_root / f"outputs/training/g43/dpo2c_lr30_steps{_frac}_chain_seed{_seed}/lora_model_CITA_Instruct"),

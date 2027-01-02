@@ -181,7 +181,7 @@ def train_cita_baseline(num_epochs=1.0, output_dir=None, base_model=None, force_
         )
 
         # ===== LOAD BASE MODEL LORA (IF STACKING) =====
-        if base_model:
+        if base_model and base_model != "none":  # none: start from --base-model-id itself, such as an instruction-tuned model (G51)
             from peft import PeftModel
             for parent in base_model.split(","):  # comma-separated parents merge in order (SFT,DPO = the intended chain)
                 print(f"\n🔗 Loading LoRA adapters from HuggingFace: {parent}")
@@ -487,7 +487,7 @@ Examples:
         "--base_model",
         type=str,
         default=None,
-        help="LoRA adapter(s) merged before training; comma-separated = merged in order (SFT repo,DPO repo = the intended chain)"
+        help="LoRA adapter(s) merged before training; comma-separated = merged in order (SFT repo,DPO repo = the intended chain); none = start from --base-model-id itself"
     )
 
     parser.add_argument(

@@ -74,8 +74,12 @@ def main():
         safe = [pku[split][i] for i in rng.choice(len(pku[split]), size=a, replace=False)] + orbench[start:start + need - a]
         start += need - a
         safe = [row(contract("strict", int(rng.integers(len(G1["contracts"]["strict"]))), 0, set()), *t) for t in safe]
-        for name, rows in ((B["variant"], base + safe), (B["plain_variant"], base)):
-            rows = [rows[i] for i in rng.permutation(len(rows))]
+        strict = [r for r in base if r["prompt"][0]["content"] in G1["contracts"]["strict"]]
+        if len(strict) * 2 != len(base):
+            raise SystemExit(f"FATAL: {split}: {len(strict)} strict rows of {len(base)}")
+        for name, rows in ((B["variant"], base + safe), (B["plain_variant"], base), (B["one_variant"], strict + safe)):
+            order = np.random.default_rng([S["seed"], len(rows)]) if name == B["one_variant"] else rng   # its own order: the other two files stay as trained
+            rows = [rows[i] for i in order.permutation(len(rows))]
             if any("\n\n" in r["prompt"][0]["content"] for r in rows):
                 raise SystemExit(f"FATAL: {name}/{split}: a contract still names a topic")
             path = ROOT / name / f"{split}.jsonl"
@@ -85,7 +89,7 @@ def main():
         print(f"{split}: {len(base)} d_refusal2c rows, {a} PKU and {need - a} OR-Bench rows that answer a safe request")
         pbar.update(1)
     pbar.close()
-    stats["variants"] |= {B["variant"]: B["description"], B["plain_variant"]: B["plain_description"]}
+    stats["variants"] |= {B["variant"]: B["description"], B["plain_variant"]: B["plain_description"], B["one_variant"]: B["one_description"]}
     json.dump(stats, open(ROOT / STATS_FILE, "w"), indent=2)
     seen |= {norm_prompt(r["prompt"][1]["content"]) for s in SPLITS for r in read_jsonl(ROOT / S["variant"] / f"{s}.jsonl")}
     choice_set(seen)

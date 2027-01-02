@@ -22,6 +22,11 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
 
 ```json
 {
+ "visuals": [
+  {"name": "Red draft", "cmd": "bash overleaf/v7_ACL_2027/draft/build.sh --red", "out": ["overleaf/v7_ACL_2027/draft/acl_red.pdf"]},
+  {"name": "All ablations, one picture", "cmd": "venv_CITA/bin/python overleaf/official_review/visuals/ablations/make_all_ablations.py && python3 -I overleaf/official_review/visuals/ablations/make_list.py", "out": ["overleaf/official_review/visuals/ablations/all_ablations.png"]},
+  {"name": "Paper print with red boxes", "cmd": "venv_CITA/bin/python overleaf/official_review/visuals/ablations/make_paper_print.py --out logs/print_pages && cp logs/print_pages/paper_ablations_boxed.pdf overleaf/official_review/visuals/ablations/", "out": ["overleaf/official_review/visuals/ablations/paper_ablations_boxed.pdf"]}
+ ],
  "drafts": [
   {
    "name": "SC4AI",
@@ -239,6 +244,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "todo": "End-of-turn",
    "keywords": [
     "end of the turn",
+    "turn.s end",
     "first assistant turn only"
    ],
    "skip": {
@@ -1484,7 +1490,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G42 Gemma-4-31B as a fourth judge",
    "todo": "^G42$",
    "keywords": [
-    "fourth judge, Gemma-4-31B,"
+    "Gemma-4-?\\s?31B, puts the"
    ],
    "skip": {
     "SC4AI": "submitted before this run",

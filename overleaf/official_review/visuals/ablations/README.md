@@ -1,5 +1,6 @@
 # 🔧 All 46 ablations in the 8 pages
 
+- ⏳ 6 more still open: the last numbers, in red.
 - 🔴 The number is the red box in the [paper print](paper_ablations_boxed.pdf).
 - 🖼️ The same list as one picture: [all ablations](all_ablations.png).
 - 💬 Every reviewer quote is in the print, checked word for word.
@@ -27,6 +28,8 @@
 | 14 | 🔤 One fixed wording | many wordings, one wording | A smaller switch | Table 1 | 0 | 2 |
 | 18 | 🔗 Basic lesson first or not | with SFT, without SFT | The switch stays only without the basic lesson (SFT) | Table 2 | 2 | 0 |
 | 22 | 🎓 Teaching method | SFT, DPO, PPO, GRPO, SimPO, KTO, SwiPO | After SFT, no method opens a real switch with one rule | Table 2 | 2 | 1 |
+| 47 | 🐢 Slower lessons with safe questions | 10× speed, safe answers from two sources, no topic note, Llama and Qwen3 | GPU run G50 is running now | page 3, Table 1, page 8 | 2 | 1 |
+| 49 | ☝️ One rule, both answers | refuse the bad, help the safe, one rule only | GPU run G52 is queued | page 3 | 1 | 0 |
 
 ## 🤖 The robot
 
@@ -38,6 +41,8 @@
 | 23 | 🌐 Other people's robots | 508 public add-ons, 14 scored, Zephyr | 29 lose a part when loaded as published | page 6 | 1 | 1 |
 | 36 | 🗣️ Just ask, no training | 5 open robots, Llama 70B | Two of five switch right on all new rules | page 8 | 1 | 1 |
 | 44 | 📦 A robot trained on many rules | CoSAlign-8B | Switches about as much as prompting | page 8 | 2 | 0 |
+| 48 | 💬 Start from a chat robot | chat model, two rules, chat model, one rule, slower, with safe questions | GPU run G51 is queued | page 3 | 0 | 1 |
+| 51 | 🎲 More tries per size | two more seeds, 0.6B, 4B, 14B | GPU run G54 is queued | page 3 | 1 | 0 |
 
 ## 🧪 The exam
 
@@ -55,6 +60,7 @@
 | 29 | 🪜 Half answers | refuse, safe option, partly help, fully help | The trained switch unlocks real help | page 7 | 1 | 1 |
 | 30 | ✅ Did it do the right thing? | mild harm, severe harm | Same ranking | page 7 | 2 | 0 |
 | 40 | 🌡️ Answer style | greedy, 0.3, 0.7 | Changes a gap by 0.08 at most | Table 3 | 1 | 1 |
+| 52 | 🗣️ Ask the judge in other words | three other wordings | GPU run G55 is queued | page 4 | 0 | 1 |
 
 ## 🌍 The real world
 
@@ -74,3 +80,4 @@
 | 43 | 🔁 Argue, then swap the rule | user objects, rule swapped mid-chat | The switch survives both | Figure 4 | 0 | 1 |
 | 45 | 🧮 Still smart? | MMLU, GSM8K, HumanEval, IFEval | Yes, almost no loss beyond SFT | page 8 | 1 | 1 |
 | 46 | 🧲 No training at all | guard model, steering | Steering works about as well as prompting | page 8 | 0 | 2 |
+| 50 | 🏢 Real company prompts | our rule inside 100 real system prompts | GPU run G53 is queued | page 5 | 0 | 1 |

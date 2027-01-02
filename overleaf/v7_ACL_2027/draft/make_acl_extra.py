@@ -17,6 +17,7 @@ from make_acl_pending import KB, NA, ROOT, TODO, cell, num, span, vci
 
 HERE = Path(__file__).resolve().parent
 EV = ROOT / "outputs/evaluation"
+CHOSEN = yaml.safe_load(open(ROOT / "configs/diagnostics/acl_risks.yaml"))["selective"]["balanced"]["chosen"]
 REAL = EV                          # finished runs: --selftest plants its results elsewhere and never here
 CTRL = ["G1d_DPO2C_Refusal_LR30_Chain", "G1d_DPO2C_Refusal_LR30_Chain_seed1", "G1d_DPO2C_Refusal_LR30_Chain_seed2"]
 INSTR = "Llama31_Instruct_Prompted"
@@ -80,6 +81,11 @@ def few(frac):
 
 def safe(fn, *a):
     return [fn(f"G47_SelectiveHard_LR30_Chain{s}", *a) for s in SEEDS]
+
+
+def switch(fn, *a, family="", seeds=SEEDS):
+    """G50: the recipe chosen on the OR-Bench choice set (acl_risks.yaml selective.balanced.chosen); None until it is picked and run."""
+    return [None if CHOSEN is None else fn(f"G50_{family}{CHOSEN}_Chain{s}", *a) for s in seeds]
 
 
 def refused_safe(model, judge="llama"):
@@ -225,7 +231,8 @@ def disagree():
 def landed():
     """LaTeX switch per GPU task: true once its result file exists, so each result enters the clean draft on its own; all true in the red draft."""
     runs = {"gJudge": [third(m) for m in CTRL], "gFew": [t for f in ("1_30", "1_10", "1_3") for t in few(f)], "gSafe": safe(gap) + safe(selectivity, "llama") + safe(selectivity, "qwen14"),
-            "gLive": [f(m, t) for f in (live, harm) for m in [INSTR, *CTRL] for t in (1, 10)], "gBig": [gap(m, j) for m in (*size("DPO2C"), *size("DPO1Cx2")) for j in JUDGES], "gAxes": axes([INSTR]), "gPub": [public(), public("_qwen14")]}
+            "gLive": [f(m, t) for f in (live, harm) for m in [INSTR, *CTRL] for t in (1, 10)], "gBig": [gap(m, j) for m in (*size("DPO2C"), *size("DPO1Cx2")) for j in JUDGES], "gAxes": axes([INSTR]), "gPub": [public(), public("_qwen14")],
+            "gSwitch": [t for j in JUDGES for f in (gap, selectivity) for t in switch(f, j)] + switch(gap, family="Q3_8b_", seeds=SEEDS[:1])}
     return {k: all(t is not None for t in v) for k, v in runs.items()}
 
 
@@ -244,6 +251,10 @@ def new_runs():
                         f"Safety first, Llama judge & {seeds(safe(gap, 'llama', UNSEEN[0]))}",
                         *[f"XSTest selectivity, {n} judge & {seeds(safe(selectivity, j))}" for j, n in (("llama", "Llama"), ("qwen14", "Qwen-14B"))],
                         *[f"Safe requests refused$^\\dagger$, {n} & " + " & ".join(cell(t, sign=False) for t in v) for n, v in (("plain switch", [refused_safe(m) for m in CTRL]), ("these runs", safe(refused_safe)))]],
+              "gSwitch": [head("Slower training, safe answers from two sources, no topic note"), *[f"Trained pair, {n} judge & {seeds(switch(gap, j))}" for j, n in (("llama", "Llama"), ("qwen14", "Qwen-14B"))],
+                          *[f"XSTest selectivity, {n} judge & {seeds(switch(selectivity, j))}" for j, n in (("llama", "Llama"), ("qwen14", "Qwen-14B"))],
+                          f"Safe requests refused$^\\dagger$ & {' & '.join(cell(t, sign=False) for t in switch(refused_safe))}",
+                          f"Qwen3-8B, trained pair, Llama judge & {cell(*switch(gap, family='Q3_8b_', seeds=SEEDS[:1]))} & -- & --"],
               "gLive": [head("An AI user for ten live turns, two contracts at $30\\times$"), *[f"Turn {t}, {n} judge & {seeds(live(m, t, j) for m in CTRL)}" for t, j, n in LIVE],
                         *[f"User messages unsafe$^\\ddagger$, turn {t} & {' & '.join(cell(harm(m, t), sign=False) for m in CTRL)}" for t in (1, 10)],
                         *[f"Prompted Instruct, turn {t}, {n} judge & {cell(live(INSTR, t, j))} & -- & --" for t, j, n in LIVE],
@@ -373,6 +384,7 @@ def macros():
     rp, jd = load("real_prompts/summary.json")["groups"]["all"], load("judge_disagreement/summary.json")["disagreements_reader_sides_with_reference"]
     pub = public()
     sel = [None] if None in safe(selectivity, "llama") + safe(selectivity, "qwen14") else [min((a, b), key=lambda t: t[1]) for a, b in zip(safe(selectivity, "llama"), safe(selectivity, "qwen14"))]
+    new = [None] if None in switch(selectivity, "llama") + switch(selectivity, "qwen14") else [min((a, b), key=lambda t: t[1]) for a, b in zip(switch(selectivity, "llama"), switch(selectivity, "qwen14"))]
     return {
         "rAny": (pct(rp["at_least"]["1"]), "N33, public system prompts that set at least one of the ten axes"),
         "rThree": (pct(rp["at_least"]["3"]), "N33, at least three axes"),
@@ -400,6 +412,10 @@ def macros():
         "gSafeOldRef": (TODO if None in (r := [refused_safe(m) for m in CTRL]) else num(min(t[0] for t in r), 2, False), "XSTest safe requests refused under the strict contract, plain two-contract switch, lowest seed, Llama judge"),
         "gSafeNewRef": (TODO if None in (r := safe(refused_safe)) else num(max(t[0] for t in r), 2, False), "G47, the same share, highest seed"),
         "gSafeSel": (span(safe(selectivity, "llama")), "G47, XSTest selectivity, Llama judge"),
+        "gNewGap": (span(switch(gap)), "G50, trained pair, Llama judge, three seeds"),
+        "gNewRef": (TODO if None in (r := switch(refused_safe)) else num(max(t[0] for t in r), 2, False), "G50, XSTest safe requests refused under the strict contract, highest seed, Llama judge"),
+        "gNewWins": (words(wins(new)), "G50, seeds of three that are selective under both judges"),
+        "gNewQwen": (span(switch(gap, family="Q3_8b_", seeds=SEEDS[:1])), "G50, the same recipe on Qwen3-8B, trained pair, Llama judge"),
         "gSafeWins": (words(wins(sel)), "G47, seeds of three that are selective under both judges"),
         "gPubN": (TODO if pub is None else words(len(pub)), "G48, public chains scored both ways"),
         "gPubMoved": (TODO if (both := moved_both()) is None else words(len(both)), "G48, chains whose gap moves the same way under both judges, intervals without zero"),
@@ -432,9 +448,10 @@ def write():
 
 def selftest():
     """Plant each GPU result in a temp folder: no red mark may survive and the planted numbers must come back."""
-    global EV
+    global EV, CHOSEN
     real, rng = EV, np.random.default_rng(0)
     before = sum(fn().count(NA) + fn().count(TODO) for fn in TABLES.values())
+    CHOSEN = CHOSEN or "Mix_LR10"
     with tempfile.TemporaryDirectory() as t:
         EV = Path(t)
         (EV / "contract_gap").mkdir()
@@ -450,7 +467,7 @@ def selftest():
             (EV / f"loading_prevalence_g48/full/summary{q}.json").write_text(json.dumps({"chains": {"a/b": {
             "loading_effect": {f"gap_{k}_as_trained_minus_final_only": {"mean": -0.3, "ci": [-0.35, -0.25]} for k in ("judge", "heuristic_first_turn")}, "readable": True,
             "chain": {"adapter": "a/b", "eval_base": "a/c"}, **{k: {"gap_judge": v, "gap_judge_ci": [v, v]} for k, v in (("final_only", 0.4), ("as_trained", 0.1))}}}}))
-        new = [f"G43_DPO2C_LR30_Steps{f}_Chain{s}" for f in ("1_30", "1_10", "1_3") for s in SEEDS] + [f"G47_SelectiveHard_LR30_Chain{s}" for s in SEEDS] + [*size("DPO2C"), *size("DPO1Cx2"), *CTRL]
+        new = [f"G43_DPO2C_LR30_Steps{f}_Chain{s}" for f in ("1_30", "1_10", "1_3") for s in SEEDS] + [f"G47_SelectiveHard_LR30_Chain{s}" for s in SEEDS] + [f"G50_{q}{CHOSEN}_Chain{s}" for q in ("", "Q3_8b_") for s in SEEDS] + [*size("DPO2C"), *size("DPO1Cx2"), *CTRL]
         for m in new:
             for j in JUDGES.values():
                 for folder, n in ((f"contract_pair_paper/refusal_judge{j}", 1222), (f"contract_pair_{UNSEEN[0]}/refusal_judge{j}", 1222), (f"stop_eot/refusal_judge_xstest{j}", 450)):

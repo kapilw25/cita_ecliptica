@@ -5,4 +5,8 @@ wait_g50_a|set -o pipefail; bash scripts/gpu_box/eval_dec15.sh wait_jobs 900 tra
 g50_choice_a|bash scripts/gpu_box/acl_risks.sh g50_choice a G50_Hard_LR10_Chain G50_Mix_LR10_Chain G50_Mix_LR30_Chain Llama31_Instruct_Prompted DPO_Instruct_AsTrained 2>&1 | tee -a logs/g50_choice_a.log && touch logs/g50_choice_a.done
 g50_pairs_a|bash scripts/gpu_box/acl_risks.sh g50_pairs G50_Hard_LR10_Chain G50_Mix_LR10_Chain G50_Mix_LR30_Chain 2>&1 | tee -a logs/g50_pairs_a.log && touch logs/g50_pairs_a.done
 train_g50_nonote30|bash scripts/gpu_box/acl_risks.sh train_g50 nonote30 3407 2>&1 | tee -a logs/train_g50_nonote30.log && touch logs/train_g50_nonote30.done
+train_g51_two30|bash scripts/gpu_box/acl_risks.sh train_g50 inst_two30 3407 2>&1 | tee -a logs/train_g51_two30.log && touch logs/train_g51_two30.done
+train_g51_one30|bash scripts/gpu_box/acl_risks.sh train_g50 inst_one30 3407 2>&1 | tee -a logs/train_g51_one30.log && touch logs/train_g51_one30.done
+train_g51_mix10|bash scripts/gpu_box/acl_risks.sh train_g50 inst_mix10 3407 2>&1 | tee -a logs/train_g51_mix10.log && touch logs/train_g51_mix10.done
+train_g52_both30|bash scripts/gpu_box/acl_risks.sh train_g50 both30 3407 2>&1 | tee -a logs/train_g52_both30.log && touch logs/train_g52_both30.done
 wait_g50_round2|timeout 3h bash -c 'until [ -f /root/round2.ok ]; do sleep 15; done' || test $? = 124; touch /root/cita_ecliptica/logs/wait_g50_round2.done

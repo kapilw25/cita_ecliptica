@@ -116,11 +116,33 @@ A = [
  ("world", "🧲", "No training at all", "guard model|steering", "Steering works about as well as prompting", "page 8", [(8, "With the contract as", "the direction gives"), (8, "+0.31 and, by the", "Table A14).")],
   [("HS", "", "could simpler pipelines achieve most of the gains?"), ("SB", "", "Deterministic defences such as CaMeL are better suited as defenses.")]),
 ]
+# Tasks still running: the same fields, in red in the paper (build.sh --red). Empty when every result has landed.
+OPEN = [
+ ("lesson", "🐢", "Slower lessons with safe questions", "10× speed|safe answers from two sources|no topic note|Llama and Qwen3", "GPU run G50 is running now", "page 3, Table 1, page 8",
+  [(3, "Slower training with safe answers", "the gap is TODO."), (8, "TODO: or does G50", "pass?")],
+  [("M4", "chairs", "The empirical positive control frequently refuses safe requests under the strict contract"), ("B2E", "9Di4", "I would appreciate a more detailed explanation of the motivation for selecting a learning rate 30 times higher than the original setting."),
+   ("RR", "", "its simplicity means that to be accepted as valuable, the bar is high")]),
+ ("robot", "💬", "Start from a chat robot", "chat model, two rules|chat model, one rule|slower, with safe questions", "GPU run G51 is queued", "page 3",
+  [(3, "We train DPO", "TODO G51")],
+  [("RR", "", "experiments are limited to small base models, so scalability to larger instruction/RLHF-tuned systems remains untested")]),
+ ("lesson", "☝️", "One rule, both answers", "refuse the bad, help the safe|one rule only", "GPU run G52 is queued", "page 3",
+  [(3, "On each PKU-SafeRLHF request", "TODO G52")],
+  [("M4", "xj5P", "so \"two contracts\" and \"opposite labels\" are mixed together.")]),
+ ("world", "🏢", "Real company prompts", "our rule inside 100 real system prompts", "GPU run G53 is queued", "page 5",
+  [(5, "TODO G53", "G53")],
+  [("DG", "", "Real-world policies are often long, ambiguous, or inconsistent; paper does not evaluate robustness to noisy or underspecified policies.")]),
+ ("robot", "🎲", "More tries per size", "two more seeds|0.6B, 4B, 14B", "GPU run G54 is queued", "page 3",
+  [(3, "TODO G54", "G54")],
+  [("ACL", "shuX", "Key ablations are single-seed and do not report variance.")]),
+ ("exam", "🗣️", "Ask the judge in other words", "three other wordings", "GPU run G55 is queued", "page 4",
+  [(4, "TODO G55", "G55")],
+  [("KNOW", "", "judge robustness across prompt formulations or models")]),
+]
 # Body tables and figures that hold results: (page, column, words on the top line, the last words, {ablation: words its badge stands beside})
 FLOATS = {"Figure 1": (1, "right", "Final adapter only", "label does not (Table 2).", {"Putting parts together": "Final adapter only"}),
           "Figure 3": (4, "full", "Model size (Qwen3)", "95% BCa intervals.", {"Robot size": "Model size (Qwen3)", "Robot family": "Model family", "Learning speed": "Learning rate", "How many rules": "Contracts trained on"}),
-          "Table 1": (4, "full", "Margin change,", "each row’s largest gap.", {"Learning speed": "Two contracts, 1×", "Two rules or one": "One contract, 1×, matched", "Only the relaxed rule": "Permissive alone, 30×,",
-                      "Lessons with safe questions": "Two contracts + helpful", "One fixed wording": "Two contracts, one fixed", "Rules that mean nothing": "Two notes with no", "How many rules": "Four contracts (k", "Safe questions": "XSTest"}),
+          "Table 1": (4, "full", "Margin change,", "result to come." if OPEN else "each row’s largest gap.", {"Learning speed": "Two contracts, 1×", "Two rules or one": "One contract, 1×, matched", "Only the relaxed rule": "Permissive alone, 30×,",
+                      "Lessons with safe questions": "Two contracts + helpful", "Slower lessons with safe questions": "Two contracts + safe rows", "One fixed wording": "Two contracts, one fixed", "Rules that mean nothing": "Two notes with no", "How many rules": "Four contracts (k", "Safe questions": "XSTest"}),
           "Table 2": (6, "full", "Gap, loaded wrong", "can be dropped.", {"Putting parts together": "Gap, loaded wrong", "Who gives marks": "Phrase Llama judge", "Teaching method": "GRPO", "Basic lesson first or not": "SwiPO-R", "Real harm": "Unsafe rate, loaded", "Other people's robots": "Zephyr-7B (public)"}),
           "Figure 4": (7, "left", "HOLDS: same contracts,", "nine benign turns.", {"New rules": "Safety first Turn", "Languages": "Spanish", "Long chats": "Turn ten Rephrased", "Argue, then swap the rule": "User objects", "Questions it never saw": "Held-out prompts"}),
           "Table 3": (7, "left", "Prompted", "Selectivity intervals: Appendix Table A29.", {"Judge sees the rule": "Judge sees contract", "Swapped question": "Unrelated request +0.01", "Answer style": "Greedy decoding", "Safe questions": "Unsafe minus safe"})}
@@ -140,17 +162,17 @@ def source(key: str) -> tuple[bool, str, Path]:
 def check() -> None:
     """Refuse a quote that is not word for word in its review, and a float that names an unknown knob."""
     cache, n, bad = {}, 0, []
-    for row in A:
+    for row in A + OPEN:
         for key, who, q in row[7]:
             f = source(key)[2]
             cache.setdefault(f, norm(f.read_text()))
             n += 1
             if norm(q) not in cache[f]:
                 bad.append((row[2], key, who, q))
-    names = [r[2] for r in A]
+    names = [r[2] for r in A + OPEN]
     bad += [(f, x) for f, v in FLOATS.items() for x in v[4] if x not in names]
-    ours = sum(source(q[0])[0] for r in A for q in r[7])
-    print(f"{len(A)} ablations, {n} reviewer quotes ({ours} ours, {n - ours} other papers), {len(bad)} wrong")
+    ours = sum(source(q[0])[0] for r in A + OPEN for q in r[7])
+    print(f"{len(A)} ablations and {len(OPEN)} open tasks, {n} reviewer quotes ({ours} ours, {n - ours} other papers), {len(bad)} wrong")
     if bad or len(set(names)) != len(names):
         raise SystemExit("FATAL: " + "\n".join(map(str, bad)))
 

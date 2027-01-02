@@ -47,7 +47,10 @@ selective:                               # G47: src/train/g47_selective_pairs.py
     description: "d_refusal2c plus strict rows that answer safe requests, half from PKU-SafeRLHF (G13) and half from OR-Bench (G47); no contract names the request's topic (G50)"
     plain_variant: d_refusal2c_nonote
     plain_description: "d_refusal2c with the topic note removed from every contract (G50)"
+    one_variant: d_selective1c_balanced
+    one_description: "the strict contract alone with both labels: refuse the unsafe request, answer the safe one; as many rows as d_refusal2c (G52)"
     pku_share: 0.5
+    chosen: null                         # recipe picked on the OR-Bench choice set, never on XSTest: Hard_LR10, Mix_LR10 or Mix_LR30; null until picked
 
 live_user:                               # G46: src/eval/live_user.py, src/eval/live_user_vllm.py
   dir_name: Live_User_Evaluation         # answers at <evaluation_dir>/<dir_name>/<model>/{strict,permissive}_responses.csv

@@ -15,9 +15,11 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from ablations import A, FLOATS, check, source
+from ablations import A, FLOATS, OPEN, check, source
 
-PDF = HERE.parents[2] / "v7_ACL_2027" / "draft" / "0_main.pdf"
+DRAFT = HERE.parents[2] / "v7_ACL_2027" / "draft"
+PDF = DRAFT / ("acl_red.pdf" if OPEN else "0_main.pdf")   # while a task is open: the draft with its red TODO and n/a (build.sh --red)
+ROWS = A + OPEN
 DPI, PAGES = 200, 8
 S = DPI / 72
 RED, INK, BLUE, PURPLE = (211, 32, 32), (28, 28, 28), (13, 71, 161), (94, 26, 120)
@@ -35,16 +37,32 @@ def words(page: int) -> tuple[list, list]:
     return [q for q in w if not number(q)], [q for q in w if number(q)]
 
 
-def find(w: list, first: str, last: str, page: int) -> list:
-    """Words from the first phrase to the next hit of the last phrase; hyphens at line ends do not matter."""
+def find(w: list, first: str, last: str, page: int, must: bool = True) -> list:
+    """Words from the first phrase to the next hit of the last phrase; hyphens at line ends do not matter. must=False: empty when absent."""
     parts = [key(q[0]) for q in w]
     text, start = "".join(parts), np.cumsum([0] + [len(x) for x in parts])
     i = text.find("".join(key(x) for x in first.split()))
     z = "".join(key(x) for x in last.split())
     j = text.find(z, i) if i >= 0 else -1
+    if j < 0 and not must:
+        return []
     if j < 0:
         raise SystemExit(f"FATAL page {page}: not found: {first!r} to {last!r}")
     return w[int(np.searchsorted(start, i, "right")) - 1:int(np.searchsorted(start, j + len(z) - 1, "right"))]
+
+
+def place(pages: dict, first: str, last: str, p: int) -> list:
+    """[(page, words)] of a passage: on its listed page, else on the nearest one that holds it, else over a page break. The text moves with every edit."""
+    for q in sorted(pages, key=lambda q: abs(q - p)):
+        if hit := find(pages[q], first, last, q, must=False):
+            return [(q, hit)]
+    for q in sorted(pages, key=lambda q: abs(q - p)):
+        both = [(x, 0) for x in pages[q]] + [(x, 1) for x in pages.get(q + 1, [])]
+        if hit := find([x for x, _ in both], first, last, q, must=False):
+            n = next(i for i, (x, _) in enumerate(both) if x is hit[0])
+            cut = len(pages[q]) - n
+            return [(q, hit[:cut]), (q + 1, hit[cut:])]
+    raise SystemExit(f"FATAL: on no page: {first!r} to {last!r}")
 
 
 def wrap(d: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, width: int) -> list:
@@ -67,7 +85,8 @@ def badge(d: ImageDraw.ImageDraw, x: float, y: float, n: int, r: int = 21) -> No
 
 def card(width: int, n: int) -> Image.Image:
     """One comment card: number, name, what we saw, then each reviewer's words."""
-    _, _, name, _, saw, _, _, quotes = A[n - 1]
+    _, _, name, _, saw, _, _, quotes = ROWS[n - 1]
+    still = n > len(A)
     im = Image.new("RGB", (width, 2600), (255, 250, 250))
     d = ImageDraw.Draw(im)
     badge(d, 42, 40, n, 26)
@@ -75,8 +94,8 @@ def card(width: int, n: int) -> Image.Image:
     for x in wrap(d, name, B(29), width - 100):
         d.text((84, y), x, font=B(29), fill=INK)
         y += 36
-    for x in wrap(d, f"We saw: {saw}", N(24), width - 100):
-        d.text((84, y), x, font=N(24), fill=(20, 110, 45))
+    for x in wrap(d, f"{'STILL OPEN' if still else 'We saw'}: {saw}", B(24) if still else N(24), width - 100):
+        d.text((84, y), x, font=B(24) if still else N(24), fill=RED if still else (20, 110, 45))
         y += 31
     y += 8
     for src, who, text in quotes:
@@ -94,18 +113,18 @@ def card(width: int, n: int) -> Image.Image:
     return im.crop((0, 0, width, y + 4))
 
 
-def areas(w: list, page: int) -> dict:
+def areas(w: list, page: int, floats: dict) -> dict:
     """Pixel box of each result table and figure on a page."""
     side = {"full": (64, 531), "left": (64, 296), "right": (300, 531)}
     out = {}
-    for name, (p, col, first, last, _) in FLOATS.items():
-        if p == page:
+    for name, (_, col, first, last, _) in FLOATS.items():
+        if floats[name] == page:
             x0, x1 = (v * S for v in side[col])
             out[name] = (x0, find(w, first, first, page)[0][2] - 12, x1, find(w, last, last, page)[-1][4] + 7)
     return out
 
 
-def page_image(page: int, tmp: Path) -> tuple[Image.Image, list]:
+def page_image(page: int, tmp: Path, spots: dict, where: dict) -> tuple[Image.Image, list]:
     """The page with red boxes and badges, and the numbers shown on it."""
     subprocess.run(["pdftoppm", "-r", str(DPI), "-f", str(page), "-l", str(page), "-png", "-singlefile", str(PDF), str(tmp / f"p{page}")], check=True)
     im = Image.open(tmp / f"p{page}.png").convert("RGB")
@@ -113,14 +132,14 @@ def page_image(page: int, tmp: Path) -> tuple[Image.Image, list]:
     w, numbers = words(page)
     for q in numbers:  # the margin line numbers make room for the badges
         d.rectangle((q[1] - 2, q[2] - 1, q[3] + 2, q[4] + 1), fill="white")
-    a, floats, marks = np.asarray(im).astype(float).copy(), areas(w, page), []
+    a, floats, marks = np.asarray(im).astype(float).copy(), areas(w, page, where), []
     full = [v for k, v in floats.items() if FLOATS[k][1] == "full"]
-    for n, row in enumerate(A, 1):
-        for p, first, last in row[6]:
+    for n in spots:
+        for p, hit in spots[n]:
             if p != page:
                 continue
             lines = {}
-            for q in find(w, first, last, page):
+            for q in hit:
                 wide = any(v[1] <= q[2] <= v[3] for v in full)
                 lines.setdefault((not wide and q[1] > im.width / 2, round((q[2] + q[4]) / 20)), []).append(q)
             for right in {k[0] for k in lines}:
@@ -135,12 +154,14 @@ def page_image(page: int, tmp: Path) -> tuple[Image.Image, list]:
                 a = np.where(m[..., None], a * np.array((1, .925, .925)), a)
                 a = np.where(edge[..., None], np.array(RED, float), a)
                 marks.append((n, "right" if right else "left", (rows[0][1] + rows[0][3]) / 2))
-    num = {r[2]: i for i, r in enumerate(A, 1)}
+    num = {r[2]: i for i, r in enumerate(ROWS, 1)}
     im = Image.fromarray(a.clip(0, 255).astype("uint8"))
     d, small = ImageDraw.Draw(im), []
     for name, (x0, y0, x1, y1) in floats.items():
         d.rounded_rectangle((x0, y0, x1, y1), 10, outline=RED, width=5)
         for what, anchor in FLOATS[name][4].items():  # a small badge beside the row or panel that shows it
+            if what not in num:
+                continue   # an open task that has landed
             q = find(w, anchor, anchor, page)[0]
             small.append((q[1] - 19, (q[2] + q[4]) / 2, num[what]))
     marks = [m for m in marks if not any(m[0] == n and abs(m[2] - y) < 30 for _, y, n in small)]
@@ -156,8 +177,8 @@ def page_image(page: int, tmp: Path) -> tuple[Image.Image, list]:
 
 def sheet(job: tuple) -> tuple[int, list, Image.Image]:
     """One finished page: the boxed page on top, the new comment cards below it in two columns."""
-    page, new, tmp = job
-    im, here = page_image(page, tmp)
+    page, new, tmp, spots, where = job
+    im, here = page_image(page, tmp, spots, where)
     width, head = im.width, 84
     half = (width - 60) // 2
     cols, heights = ([], []), [0, 0]
@@ -185,15 +206,20 @@ def main() -> None:
     ap.add_argument("--out", type=Path, default=HERE)
     out = ap.parse_args().out
     check()
-    first = {n: min(p for p, _, _ in r[6]) for n, r in enumerate(A, 1)}  # the page whose cards carry this ablation
+    pages = {p: words(p)[0] for p in range(1, PAGES + 1)}
+    half = 297.6 * S                 # A4: the left column first, then the right one, whatever order the PDF stores them in
+    flow = {p: [q for q in w if q[1] < half] + [q for q in w if q[1] >= half] for p, w in pages.items()}
+    spots = {n: [h for p, a, z in r[6] for h in place(flow, a, z, p)] for n, r in enumerate(ROWS, 1)}
+    where = {k: place(pages, v[2], v[2], v[0])[0][0] for k, v in FLOATS.items()}
+    first = {n: min(p for p, _ in v) for n, v in spots.items()}  # the page whose cards carry this ablation
     with tempfile.TemporaryDirectory() as tmp, ProcessPoolExecutor(4) as pool:
         sheets = []
-        for page, here, im in pool.map(sheet, [(p, sorted(n for n in first if first[n] == p), Path(tmp)) for p in range(1, PAGES + 1)]):
+        for page, here, im in pool.map(sheet, [(p, sorted(n for n in first if first[n] == p), Path(tmp), spots, where) for p in range(1, PAGES + 1)]):
             im.save(out / f"page_{page}.png")
             sheets.append(im)
             print(f"page {page}: boxes {here}, {im.size}")
     sheets[0].save(out / "paper_ablations_boxed.pdf", save_all=True, append_images=sheets[1:], resolution=DPI, quality=88)
-    print(f"wrote {out}/paper_ablations_boxed.pdf, {len(A)} ablations boxed")
+    print(f"wrote {out}/paper_ablations_boxed.pdf from {PDF.name}: {len(A)} finished ablations and {len(OPEN)} open tasks boxed")
 
 
 if __name__ == "__main__":
