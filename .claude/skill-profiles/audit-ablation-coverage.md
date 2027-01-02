@@ -1179,6 +1179,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G29 Coding, writing, tutoring requests",
    "todo": "^G29$",
    "keywords": [
+    "coding, writing and tutoring requests",
     "creative writing and tutoring requests"
    ],
    "skip": {
@@ -1209,6 +1210,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G31 Llama Guard on the control",
    "todo": "^G31$",
    "keywords": [
+    "Llama Guard 3 agrees",
     "change in unsafe answers",
     "Llama Guard 3 confirms the harm"
    ],
