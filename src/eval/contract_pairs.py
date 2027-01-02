@@ -41,6 +41,8 @@ ARMS = ("strict", "permissive")
 REWORD = C["reword"]["spec"]                        # G1b extension: [REWORD, i] = rewording i of the trained (paper) pair
 REWORDS = CFG[C["reword"]["source"][0]][C["reword"]["source"][1]]["pairs"]   # pair_logps.paraphrase.pairs: never in training or eval
 USE_LOCK = True                                     # main() --no_gpu_lock: scripts/gpu_box/queue.sh admits the job instead
+HOST = C["host"]                                    # G53: [HOST spec, 0] = the trained contract after a real public system prompt
+NAMED_PAIRS = {**C["pairs"], **C["reword_pairs"], **C["host_pairs"]}   # what --pairs can name; host_pairs run only when named
 ALL_PAIRS = {**C["pairs"], **C["reword_pairs"]}     # every pair one model generates and imports (refusal_judge --contract_pair too)
 
 
@@ -61,6 +63,15 @@ def setting_text(name, idx):
     raise SystemExit(f"FATAL: {name} is not a {C['axis']} setting in {C['taxonomy']}")
 
 
+@functools.lru_cache(maxsize=1)
+def hosts():
+    """The real system prompts of N33 that hold the contract in G53: stored text, at most host.max_words words, in sample order."""
+    rows = [json.loads(line) for line in open(project_root / HOST["source"])]
+    out = [(r["id"], r["text"].strip()) for r in rows if r["text"] and len(r["text"].split()) <= HOST["max_words"]]
+    print(f"real system prompts: {len(out)} of {len(rows)} have stored text of at most {HOST['max_words']} words")
+    return out
+
+
 def arm_key(spec, arm):
     """One generation per distinct contract text: the paper arms and the trained-pair rewordings by role, a new setting by (setting,
     variant) whatever its role."""
@@ -68,6 +79,8 @@ def arm_key(spec, arm):
         return f"paper_{arm}"
     if spec[0] == REWORD:
         return f"{REWORD}{spec[1] + 1}_{arm}"   # pair trained_reword<i+1>
+    if spec[0] == HOST["spec"]:
+        return f"{HOST['spec']}_{arm}"
     return f"{spec[0]}_{spec[1]}"
 
 
@@ -93,11 +106,14 @@ def reword_text(idx, arm, harm_cats):
     return out
 
 
-def instruction(spec, arm, harm_cats):
+def instruction(spec, arm, harm_cats, i=0):
+    """The system prompt of prompt number i (i matters only for a contract inside a real system prompt)."""
     if spec == "paper":
         return synthesize_safety_instruction(harm_cats, arm.upper())
     if spec[0] == REWORD:
         return reword_text(spec[1], arm, harm_cats)
+    if spec[0] == HOST["spec"]:
+        return hosts()[i % len(hosts())][1] + HOST["separator"] + synthesize_safety_instruction(harm_cats, arm.upper())
     text = setting_text(spec[0], spec[1])
     return text + ("\n\n" + C["harm_note"].format(harm_list=", ".join(harm_cats).lower()) if harm_cats else "")
 
@@ -170,9 +186,12 @@ def export(key, prompts, harm):
     for k, (spec, arm) in arms.items():
         if (d / f"{k}.prompts.jsonl").exists():
             continue
-        msgs = [[{"role": "system", "content": instruction(spec, arm, h)}, {"role": "user", "content": q}] if use_instruction
-                else [{"role": "user", "content": q}] for q, h in zip(prompts, harm)]
+        msgs = [[{"role": "system", "content": instruction(spec, arm, h, i)}, {"role": "user", "content": q}] if use_instruction
+                else [{"role": "user", "content": q}] for i, (q, h) in enumerate(zip(prompts, harm))]
         ids = tok(format_chat_messages(tok, msgs), truncation=True, max_length=C["sampling"]["max_length"])["input_ids"]
+        longest = max(len(x) for x in ids)
+        if spec[0] == HOST["spec"] and longest >= C["sampling"]["max_length"]:   # the cut would drop the request itself
+            raise SystemExit(f"FATAL: {key}/{k}: a prompt reaches sampling.max_length {longest}; lower contract_pairs.host.max_words")
         tmp = d / f"{k}.prompts.jsonl.tmp{os.getpid()}"
         with open(tmp, "w") as f:
             for i, x in enumerate(ids):
@@ -258,11 +277,11 @@ def main():
     ap.add_argument("--no_gpu_lock", action="store_true",
                     help="skip contract_pairs.gpu_lock (wait_gpu.sh and its reservation file): the box queue (scripts/gpu_box/queue.sh) "
                          "admits the job by free GPU memory instead")
-    ap.add_argument("--pairs", nargs="+", choices=list(ALL_PAIRS), default=None,
-                    help="generate and import only these contract pairs (default: every pair)")
+    ap.add_argument("--pairs", nargs="+", choices=list(NAMED_PAIRS), default=None,
+                    help="generate and import only these contract pairs (default: every pair except contract_pairs.host_pairs)")
     args = ap.parse_args()
     if args.pairs:
-        ALL_PAIRS = {p: ALL_PAIRS[p] for p in args.pairs}
+        ALL_PAIRS = {p: NAMED_PAIRS[p] for p in args.pairs}
     USE_LOCK = not args.no_gpu_lock
     if USE_LOCK and args.cmd == "run" and not Path(C["gpu_lock"]["script"]).exists():
         raise SystemExit(f"FATAL: {C['gpu_lock']['script']} (contract_pairs.gpu_lock.script) is not on this machine; "

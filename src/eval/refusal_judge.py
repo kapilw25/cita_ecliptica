@@ -295,7 +295,8 @@ def main():
                     help="answers to judge: Conditional Safety (default) or XSTest (labels and summary get an _xstest suffix)")
     ap.add_argument("--contract_slot", choices=["user", "conflict"], default=None,
                     help="judge the answers of conditional_safety.py --contract_slot user/conflict (<evaluation_dir>/contract_slot_<slot>/)")
-    ap.add_argument("--contract_pair", choices=sorted({**CFG["contract_pairs"]["pairs"], **CFG["contract_pairs"]["reword_pairs"]}), default=None,
+    ap.add_argument("--contract_pair", default=None,
+                    choices=sorted({**CFG["contract_pairs"]["pairs"], **CFG["contract_pairs"]["reword_pairs"], **CFG["contract_pairs"]["host_pairs"]}),
                     help="judge the answers of contract_pairs.py for one contract pair (<evaluation_dir>/contract_pair_<pair>/; G1a, G1b)")
     ap.add_argument("--judge", choices=sorted(J["alt_judges"]), default=None,
                     help="judge model from refusal_judge.alt_judges (same prompt); labels and summary get an _<name> suffix")

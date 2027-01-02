@@ -15,5 +15,7 @@ xstest: {labels: "stop_eot/{judge}", answers: stop_eot/XSTest_Contract_Evaluatio
 runs_on_regex: "(?:user|assistant)\n\n"            # a decoded role header inside an answer: the model kept writing the next turn
 seed_suffixes: ["", _seed1, _seed2]
 min_seeds: 3
+first_stage: ["*SFT_*", "G51_Inst_*"]                # adapters trained on the base model itself, so they have no parent; any other adapter with no
+                                                   # listed parent gets no answer on composition instead of a pass (N36, Jan 2 2027)
 adapter_norms: outputs/evaluation/contract_gap/adapter_norms.json   # weights of adapters that live on the Hub
 bootstrap: {n_resamples: 10000, method: BCa, seed: 42, level: 0.95}

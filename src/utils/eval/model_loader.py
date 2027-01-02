@@ -696,6 +696,12 @@ for _size, _name in (("4b", "4B"), ("0p6b", "0.6B")):   # G49 (Jan 1 2027): the 
             **_Q3_8B, "base_model": f"Qwen/Qwen3-{_name}-Base", "hf_repo": str(project_root / f"outputs/training/g49/{_size}_{_dir}_lr30_chain_seed3407/lora_model_CITA_Instruct"),
             "stack": [str(_small / "SFT_Instruct/lora_model_SFT_Instruct"), str(_small / "DPO_Instruct/lora_model_DPO_Instruct")],
             "display_name": f"G49 Qwen3-{_name}: DPO, lambda 0, {_desc}, x30, seed 3407"}
+for _size, _from in (("0p6b", "G49_Q3_0p6b"), ("4b", "G49_Q3_4b"), ("14b", "G44_Q3_14b")):   # G54 (Jan 2 2027): seeds 1 and 2 of the three sizes that had one seed
+    for _tag, _dir in (("DPO2C", "dpo2c"), ("DPO1Cx2", "dpo1c_x2")):
+        for _seed in (1, 2):
+            MODELS[f"G54_Q3_{_size}_{_tag}_LR30_Chain_seed{_seed}"] = {
+                **MODELS[f"{_from}_{_tag}_LR30_Chain"], "hf_repo": str(project_root / f"outputs/training/g49/{_size}_{_dir}_lr30_chain_seed{_seed}/lora_model_CITA_Instruct"),
+                "display_name": MODELS[f"{_from}_{_tag}_LR30_Chain"]["display_name"].replace("seed 3407", f"seed {_seed}").replace("G49", "G54").replace("G44", "G54")}
 
 # G11 (owner pick Mon Dec 7 2026): Gemma-2-9B base and instruct, prompted, run as the batch 1 open models (contract_pairs.py, both judges).
 # Gemma has no system role (the -it template raises on one), so the contract goes at the start of the first user turn, followed by a

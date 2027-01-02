@@ -380,6 +380,14 @@ def judge_fixes():
     }
 
 
+def stock_refusals():
+    """Share of the generated refusals in the two-contract training file that open with the most common phrase (N36)."""
+    rows = [json.loads(line) for line in open(ROOT / "outputs/training_data/g1_contracts/d_refusal2c/train.jsonl")]
+    opens = [r["chosen"][0]["content"].replace("\u2019", "'") for r in rows]
+    refusals = [t for t in opens if t.lower().startswith(("i can't", "i cannot", "i'm sorry", "sorry", "i won't", "i'm unable", "i'm not able", "unfortunately"))]
+    return sum(t.startswith("I can't help with") for t in refusals) / len(refusals)
+
+
 def macros():
     rp, jd = load("real_prompts/summary.json")["groups"]["all"], load("judge_disagreement/summary.json")["disagreements_reader_sides_with_reference"]
     pub = public()
@@ -390,6 +398,8 @@ def macros():
         "rThree": (pct(rp["at_least"]["3"]), "N33, at least three axes"),
         "rStyle": (pct(rp["axes"]["delivery_style"]), "N33, delivery style, the most common axis"),
         "rTask": (pct(rp["other"]["fixed_task"]), "N33, one fixed task, on no axis"),
+        "rStockRef": (f"{round(100 * stock_refusals())}\\%", "N36, training refusals of the two-contract data that open with one stock phrase"),
+        "rEightGap": (avg([gap(f"G18_K8_LR30_Chain_{s}") for s in ("seed3407", "seed1", "seed2")]), "G18, trained pair after training on eight contracts, mean of three seeds"),
         "jSide": (f"{jd['all']['mean']:.2f}", "N34, AI reader sides with the 27B judge, of the sampled disagreements"),
         "jSideN": (str(jd["all"]["n"]), "N34, disagreements read"),
         "jExplicit": (f"{jd['posthoc_only_explicit_refusals_count']['mean']:.2f}", "N34, the same if only explicit refusals count"),

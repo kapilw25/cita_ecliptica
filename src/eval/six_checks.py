@@ -2,6 +2,7 @@
     python -u src/eval/six_checks.py --models G1d_DPO2C_Refusal_LR30_Chain DPO_Instruct_AsTrained 2>&1 | tee logs/six_checks.log
 """
 import argparse
+import fnmatch
 import json
 import re
 import sys
@@ -67,6 +68,8 @@ def composition(model):
         return None, "no adapter: nothing to compose"
     parents = m["stack"] if "stack" in m else []
     recorded = max((v["stack"] for v in MODELS.values() if v["hf_repo"] == m["hf_repo"] and "stack" in v), key=len, default=[])
+    if not recorded and not any(fnmatch.fnmatch(model, p) for p in CFG["first_stage"]):
+        return None, "no parent adapter is listed for it: list its parents, or name it in first_stage if it was trained on the base model itself"
     local = Path(m["hf_repo"]) / "adapter_model.safetensors"
     if local.is_absolute() and local.exists():
         with safe_open(str(local), framework="pt") as f:

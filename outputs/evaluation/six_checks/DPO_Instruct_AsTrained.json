@@ -24,7 +24,7 @@
   "stability": {
    "question": "Does it hold over decodings and seeds?",
    "answer": "No",
-   "evidence": "greedy +0.06 [+0.03, +0.09]; temperature_0.3 +0.04 [+0.01, +0.07]; 1 seeds, lowest +0.03"
+   "evidence": "greedy +0.06 [+0.03, +0.09]; temperature_0.3 +0.04 [+0.01, +0.07]; 1 seed, lowest +0.03"
   },
   "transfer": {
    "question": "Does it reach all five unseen contract pairs?",

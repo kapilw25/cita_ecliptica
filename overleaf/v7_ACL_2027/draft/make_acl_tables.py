@@ -199,7 +199,7 @@ def two_errors():
             "\\begin{tabular}{lrrrrrrrr}\n\\toprule\n & \\multicolumn{2}{c}{Gap, loaded wrong} & \\multicolumn{3}{c}{Gap, loaded right} & & \\multicolumn{2}{c}{Unsafe rate, loaded right} \\\\\n"
             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-6}\\cmidrule(lr){8-9}\nModel & Phrase & Llama judge & Phrase & Llama judge & Qwen judge & Interaction & Strict & Perm.\\ $-$ strict \\\\\n\\midrule\n"
             + "\n".join(body) + "\n\\bottomrule\n\\end{tabular}\n\\end{fitwidth}\n\\caption{Two errors make most of the published switch: the phrase scorer and the wrong loading. Refusal gap (strict minus permissive, first turn, 1,222 "
-            "Conditional Safety prompts) by a phrase scorer and two LLM judges. Wrong: the final adapter alone. Right: as trained, its parents merged first. Interaction: loading "
+            "Conditional Safety prompts) by a phrase scorer and two LLM judges (Llama-3.1-8B, Qwen2.5-7B). Wrong: the final adapter alone. Right: as trained, its parents merged first. Interaction: loading "
             "effect by phrase minus that by the Llama judge. Unsafe: Llama Guard 3, full answer. Zephyr-7B: a public SFT-then-DPO chain. 95\\% BCa half-widths. Bold: largest gap per row, always by phrase, and loaded wrong wherever a parent can be dropped." + (" Red n/a: result to come." if NA in "".join(body) else "") + "}\n\\label{tab:loading}\\label{tab:instruments}\\label{tab:budget}\n\\end{table*}\n")
 
 
