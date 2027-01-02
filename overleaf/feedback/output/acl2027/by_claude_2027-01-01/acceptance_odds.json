@@ -1,0 +1,665 @@
+{
+ "paper": "overleaf/v7_ACL_2027 (paper.pdf, 8 pages plus limitations and references)",
+ "judge": "Claude, fresh agent",
+ "date": "2027-01-01",
+ "unit": "percent",
+ "view": "body only: reviewers never open the appendix",
+ "base_event": "probability that the paper, submitted to this ARR cycle and committed to ACL 2027, appears in the given venue",
+ "rubrics": [
+  {
+   "name": "Novelty: what is new beyond combining known pieces",
+   "quotes": [
+    {
+     "text": "What remains unresolved is that \"the benchmark's limited novelty, since it mainly aggregates existing datasets rather than contributing new ones,\" which still remains unconvincing.",
+     "file": "overleaf/official_review/other_papers/1_diagnostic_evaluation/reject/NeurIPS_2026_JudgeBreak_Is_Taste_Hidden_i.md"
+    },
+    {
+     "text": "The paper overstates its algorithmic novelty by presenting CITA in isolation from contemporary alignment paradigms",
+     "file": "overleaf/official_review/ACL_ARR_2026_March_review.md"
+    },
+    {
+     "text": "There is very limited originality, and the paper is just a technical report of a standard sequence of implementations over the gaps identified in Zhang et al., 2025c.",
+     "file": "overleaf/official_review/other_papers/4_controlled_training_interventions/reject/ICLR_2026_HieraSuite_A_Holistic_Toolki.md"
+    }
+   ],
+   "raised_rejected": 9,
+   "n_rejected": 14,
+   "raised_accepted": 4,
+   "n_accepted": 13,
+   "separation": "strong",
+   "main": {
+    "lo": 5,
+    "mid": 13,
+    "hi": 26
+   },
+   "main_or_findings": {
+    "lo": 22,
+    "mid": 38,
+    "hi": 57
+   },
+   "one_line_reason": "The main finding sounds expected; the two surprising results are not in the lead.",
+   "evidence": "body: p1 (abstract), p2 (contributions), p3 (two notes), p8 (related work)",
+   "evidence_location": "body",
+   "appendix_only_evidence": "The appendix adds nothing on novelty; Table A12 (p8) compares the benchmark with others.",
+   "reviewer_views": {
+    "tough": "Two conditions in, two behaviors out. CoSA and SteerLM did it, and the paper calls its algebra elementary.",
+    "typical": "The negative result is tidy, the meaning-free notes are new, the rest is expected.",
+    "kind": "Nobody had shown that the texts need no meaning, or that two evaluation errors amplify each other."
+   }
+  },
+  {
+   "name": "Practical implication: can anyone use the result",
+   "quotes": [
+    {
+     "text": "Thus, the proposed method cannot serve as a practical benchmark.",
+     "file": "overleaf/official_review/other_papers/1_diagnostic_evaluation/reject/NeurIPS_2026_Reference_Specific_Unlearnin.md"
+    },
+    {
+     "text": "all questioned the practical and algorithmic implication of the theoretical analysis",
+     "file": "overleaf/official_review/other_papers/2_mathematical_characterization/reject/ICLR_2026_On_Monotonicity_in_AI_Alignm.md"
+    },
+    {
+     "text": "does not translate into concrete guidance or demonstrable advantages for practitioners",
+     "file": "overleaf/official_review/other_papers/2_mathematical_characterization/reject/ICLR_2026_Provable_Guarantees_from_Pra.md"
+    }
+   ],
+   "raised_rejected": 7,
+   "n_rejected": 14,
+   "raised_accepted": 2,
+   "n_accepted": 13,
+   "separation": "strong",
+   "main": {
+    "lo": 4,
+    "mid": 11,
+    "hi": 23
+   },
+   "main_or_findings": {
+    "lo": 20,
+    "mid": 35,
+    "hi": 54
+   },
+   "one_line_reason": "The only trained switch refuses 0.96 of safe requests and loses to a prompt on new contracts.",
+   "evidence": "body: p8 (0.96 of safe requests refused), p8 conclusion (prompting is better), p4 (one command), p3 (helpful safe rows, one sentence)",
+   "evidence_location": "body",
+   "appendix_only_evidence": "Appendix only: Table A3 (p3) shows the runs with helpful safe rows refuse 15% to 29% of safe requests; Table A48 (p22) has the decision rules.",
+   "reviewer_views": {
+    "tough": "The trained switch must not be deployed, and a prompt does better. What do I take home?",
+    "typical": "The six checks are useful, the switch is not.",
+    "kind": "One command that finds a wrong loading is worth having, and the recipe tells people which data to collect."
+   }
+  },
+  {
+   "name": "Isolation: are other explanations and shortcuts ruled out",
+   "quotes": [
+    {
+     "text": "leaving open whether it learned the intended conditional behavior",
+     "file": "overleaf/official_review/AAAI_2027_Workshop_MATH4AI_review.md"
+    },
+    {
+     "text": "Further analysis would be needed to rule out alternative explanations and solidify this claim.",
+     "file": "overleaf/official_review/other_papers/4_controlled_training_interventions/reject/ICLR_2026_Refuse_without_Refusal_A_Str.md"
+    },
+    {
+     "text": "The fixed-dataset control addresses only one direction of the data-quality confound",
+     "file": "overleaf/official_review/other_papers/4_controlled_training_interventions/reject/NeurIPS_2026_Do_Post_Training_Algorithms.md"
+    }
+   ],
+   "raised_rejected": 6,
+   "n_rejected": 14,
+   "raised_accepted": 2,
+   "n_accepted": 13,
+   "separation": "medium",
+   "main": {
+    "lo": 13,
+    "mid": 24,
+    "hi": 40
+   },
+   "main_or_findings": {
+    "lo": 37,
+    "mid": 55,
+    "hi": 72
+   },
+   "one_line_reason": "The strongest part of the paper; only the shortcut reading stays open.",
+   "evidence": "body: p4 Table 1 (matched steps, permissive alone, notes), p6 Table 2 (loading by scorer), p7 Table 3 (unrelated request +0.68)",
+   "evidence_location": "body",
+   "appendix_only_evidence": "Appendix only: Table A11 (p7), the control refuses bodily-harm requests under both contracts, which speaks against a pure shortcut; Table A23 (p12), one style alone opens half a switch.",
+   "reviewer_views": {
+    "tough": "+0.68 on an unrelated request is a shortcut, and one text with both labels was never trained.",
+    "typical": "The matched controls convince me for refusal on the trained pair.",
+    "kind": "This is the best part: matched steps, both one-sided arms, a judge-free margin, three seeds."
+   }
+  },
+  {
+   "name": "Metric and judge validity: does the score measure what it says, checked by people",
+   "quotes": [
+    {
+     "text": "High correlation between LLMs does not prove ground truth; it often proves shared bias.",
+     "file": "overleaf/official_review/other_papers/3_ECLIPTICA_30K_benchmark/reject/ICLR_2026_Reasoning_over_Boundaries_En.md"
+    },
+    {
+     "text": "the metric fails to isolate why a model fails (conflates \"poor behavior\" with \"poor judging capability\")",
+     "file": "overleaf/official_review/other_papers/3_ECLIPTICA_30K_benchmark/reject/ICLR_2026_SpecEval_Evaluating_Model_Ad.md"
+    },
+    {
+     "text": "When the measuring tools can’t agree, it’s hard to tell whether the observed gaps reflect true model behavior or just evaluation noise.",
+     "file": "overleaf/official_review/AAAI_2027_Workshop_LoyalAgents_review.md"
+    }
+   ],
+   "raised_rejected": 6,
+   "n_rejected": 14,
+   "raised_accepted": 1,
+   "n_accepted": 13,
+   "separation": "strong",
+   "main": {
+    "lo": 7,
+    "mid": 15,
+    "hi": 28
+   },
+   "main_or_findings": {
+    "lo": 26,
+    "mid": 42,
+    "hi": 60
+   },
+   "one_line_reason": "People confirm the big contrast, but the main judge's own agreement is not in the 8 pages.",
+   "evidence": "body: p7 (raters see +0.45 and +0.04; 27B judge 0.85, phrase scorer 0.78), p9 (368 of 400 answers are refusals)",
+   "evidence_location": "body",
+   "appendix_only_evidence": "Appendix only: Table A31 (p17), the main Llama judge matches people on 0.77, no better than the phrase scorer; Table A30 (p17), always refusing scores 0.92; Table A22 (p11), the 27B judge sees more transfer.",
+   "reviewer_views": {
+    "tough": "The judge behind every table is no closer to people than the phrases it replaces.",
+    "typical": "Human labels exist and agree on the main contrast. I would like the main judge's number.",
+    "kind": "Three raters, 550 answers, five judges: more than most papers do."
+   }
+  },
+  {
+   "name": "Claims no wider than the evidence",
+   "quotes": [
+    {
+     "text": "The paper, however, over-claims relative to its evidence.",
+     "file": "overleaf/official_review/other_papers/4_controlled_training_interventions/reject/NeurIPS_2026_Do_Post_Training_Algorithms.md"
+    },
+    {
+     "text": "the headline 17/26 statistic will remain in the abstract without severity weighting despite this being a central concern raised by multiple reviewers",
+     "file": "overleaf/official_review/other_papers/1_diagnostic_evaluation/reject/NeurIPS_2026_MassSpecGym_in_the_Wild_Unco.md"
+    },
+    {
+     "text": "leaving major claims regarding structural adaptability unverified",
+     "file": "overleaf/official_review/ACL_ARR_2026_March_review.md"
+    }
+   ],
+   "raised_rejected": 5,
+   "n_rejected": 14,
+   "raised_accepted": 2,
+   "n_accepted": 13,
+   "separation": "medium",
+   "main": {
+    "lo": 6,
+    "mid": 14,
+    "hi": 27
+   },
+   "main_or_findings": {
+    "lo": 25,
+    "mid": 41,
+    "hi": 59
+   },
+   "one_line_reason": "Four body sentences are wider than, or against, the paper's own tables. All fixable in writing.",
+   "evidence": "body: p2 (styles bullet against p3), p4 Figure 3 (unmatched rates), p6 (no selective floor), p7 (one of five pairs)",
+   "evidence_location": "body",
+   "appendix_only_evidence": "The appendix makes it worse: Tables A4, A11, A23 and A42 contradict four body sentences.",
+   "reviewer_views": {
+    "tough": "Several sentences are wrong by the paper's own tables.",
+    "typical": "Mostly careful, a few sentences run ahead.",
+    "kind": "The limitations section is honest, so I trust the authors to fix the wording."
+   }
+  },
+  {
+   "name": "Generality across models, settings and languages",
+   "quotes": [
+    {
+     "text": "By restricting all core experiments exclusively to a single model architecture at a single scale (Llama-3.1-8B), the paper fails to prove that CITA transfers reliably",
+     "file": "overleaf/official_review/ACL_ARR_2026_March_review.md"
+    },
+    {
+     "text": "newer Qwen3 results appear to bypass the reported inversion, weakening the practical generality of the central claim",
+     "file": "overleaf/official_review/other_papers/4_controlled_training_interventions/reject/NeurIPS_2026_Do_Post_Training_Algorithms.md"
+    },
+    {
+     "text": "the lack of long-horizon multi-turn evaluation and limited real-world domain coverage remain important limitations",
+     "file": "overleaf/official_review/other_papers/3_ECLIPTICA_30K_benchmark/reject/1700_IH_Benchmark_A_Conflict_C.md"
+    }
+   ],
+   "raised_rejected": 5,
+   "n_rejected": 14,
+   "raised_accepted": 3,
+   "n_accepted": 13,
+   "separation": "weak",
+   "main": {
+    "lo": 13,
+    "mid": 24,
+    "hi": 40
+   },
+   "main_or_findings": {
+    "lo": 37,
+    "mid": 55,
+    "hi": 72
+   },
+   "one_line_reason": "The first reason of the March decision is largely answered.",
+   "evidence": "body: p4 Figure 3 (Qwen3 at four sizes, Mistral), p6 (Qwen2.5-7B), p8 (Spanish, German, Thai; ten turns; live user)",
+   "evidence_location": "body",
+   "appendix_only_evidence": "Appendix adds seed ranges and sizes: Tables A42, A43 (p21), A52 (p23), A15 (p9), A32 (p17).",
+   "reviewer_views": {
+    "tough": "One seed at three sizes, and Mistral does not really replicate.",
+    "typical": "The March concern is answered.",
+    "kind": "Three families, four sizes, four languages: broad for eight pages."
+   }
+  },
+  {
+   "name": "Benchmark construction: is the test set justified and shown to matter",
+   "quotes": [
+    {
+     "text": "44 family taxonomy is not fully justified w.r.t. real world, prior benchmarks, threat models",
+     "file": "overleaf/official_review/other_papers/3_ECLIPTICA_30K_benchmark/reject/1700_IH_Benchmark_A_Conflict_C.md"
+    },
+    {
+     "text": "it must have a reproducible standard for what constitutes a \"complete\" or \"fair\" specification",
+     "file": "overleaf/official_review/other_papers/3_ECLIPTICA_30K_benchmark/reject/ICLR_2026_Reasoning_over_Boundaries_En.md"
+    },
+    {
+     "text": "relies on a highly restricted taxonomy",
+     "file": "overleaf/official_review/ACL_ARR_2026_March_review.md"
+    }
+   ],
+   "raised_rejected": 3,
+   "n_rejected": 14,
+   "raised_accepted": 1,
+   "n_accepted": 13,
+   "separation": "weak",
+   "main": {
+    "lo": 6,
+    "mid": 14,
+    "hi": 27
+   },
+   "main_or_findings": {
+    "lo": 25,
+    "mid": 41,
+    "hi": 59
+   },
+   "one_line_reason": "Named as a contribution, but its evidence sits in the appendix.",
+   "evidence": "body: p5 (100 types on ten axes, 88% of public prompts), p7 (+0.16 to +0.75 against at most +0.05); no body table or figure",
+   "evidence_location": "body text only, tables in the appendix",
+   "appendix_only_evidence": "Mostly appendix only: Tables A6 (p4), A9 (p6), A12 (p8), A18 (p10), A24 (p12), A50 (p23).",
+   "reviewer_views": {
+    "tough": "A claimed contribution with no table, axes chosen by the authors.",
+    "typical": "Useful set, thin evidence in the paper.",
+    "kind": "All ten axes on all 300 questions, with public prompts as a reality check."
+   }
+  },
+  {
+   "name": "Presentation: can the reader find the main result",
+   "quotes": [
+    {
+     "text": "results buried in averaged tables and key terms introduced before they are explained",
+     "file": "overleaf/official_review/other_papers/1_diagnostic_evaluation/reject/NeurIPS_2026_JudgeBreak_Is_Taste_Hidden_i.md"
+    },
+    {
+     "text": "The manuscript requires significant and thorough proofreading prior to resubmission.",
+     "file": "overleaf/official_review/ACL_ARR_2026_March_review.md"
+    },
+    {
+     "text": "fix presentation issues like inconsistent scale claims and missing entries",
+     "file": "overleaf/official_review/other_papers/4_controlled_training_interventions/reject/NeurIPS_2026_Do_Post_Training_Algorithms.md"
+    }
+   ],
+   "raised_rejected": 3,
+   "n_rejected": 14,
+   "raised_accepted": 2,
+   "n_accepted": 13,
+   "separation": "weak",
+   "main": {
+    "lo": 7,
+    "mid": 15,
+    "hi": 28
+   },
+   "main_or_findings": {
+    "lo": 27,
+    "mid": 43,
+    "hi": 60
+   },
+   "one_line_reason": "Good sentences, too many findings; two key terms come before their definition.",
+   "evidence": "body: p3 to p4 (terms used before the setup on p4 to p5), p6 to p8 (about twenty bold-lead paragraphs)",
+   "evidence_location": "body",
+   "appendix_only_evidence": "25 pages and 54 tables; the abstract's two-notes gap has no table in either file.",
+   "reviewer_views": {
+    "tough": "I lost the thread in Section 6.",
+    "typical": "Dense but correct, the figures help.",
+    "kind": "Clear prose, one finding per paragraph."
+   }
+  }
+ ],
+ "overall": {
+  "main": {
+   "lo": 8,
+   "mid": 16,
+   "hi": 28
+  },
+  "main_or_findings": {
+   "lo": 28,
+   "mid": 43,
+   "hi": 59
+  }
+ },
+ "predicted_scores": {
+  "reviewers": [
+   3.5,
+   2.5,
+   2
+  ],
+  "mean": 2.7,
+  "meta_review": 2.5,
+  "chance_meta_at_least_3": 48,
+  "chance_meta_at_least_3_5": 18,
+  "commit_level": "3 (my reading: authors usually commit from about 3; 6,564 of 12,148 ACL 2026 submissions were committed)",
+  "meta_distribution": {
+   "2 or lower": 24,
+   "2.5": 28,
+   "3": 30,
+   "3.5": 13,
+   "4 or higher": 5
+  }
+ },
+ "base_rates": [
+  {
+   "name": "ACL 2026 main, among all ARR submissions",
+   "value": "18.9% (2,296 of 12,148)",
+   "source": "https://aclanthology.org/2026.acl-short.0.pdf"
+  },
+  {
+   "name": "ACL 2026 Findings, among all ARR submissions",
+   "value": "17.8% (2,163 of 12,148)",
+   "source": "https://aclanthology.org/2026.acl-short.0.pdf"
+  },
+  {
+   "name": "ACL 2026 main or Findings, among all ARR submissions",
+   "value": "36.7% (4,459 of 12,148), computed",
+   "source": "https://aclanthology.org/2026.acl-short.0.pdf"
+  },
+  {
+   "name": "ACL 2026 main, among committed papers",
+   "value": "35.0% (2,296 of 6,564), computed",
+   "source": "https://aclanthology.org/2026.acl-short.0.pdf"
+  },
+  {
+   "name": "ACL 2026 main or Findings, among committed papers",
+   "value": "67.9% (4,459 of 6,564), computed",
+   "source": "https://aclanthology.org/2026.acl-short.0.pdf"
+  },
+  {
+   "name": "ACL 2025 main, among all ARR submissions",
+   "value": "20.3% (1,699 of 8,360)",
+   "source": "https://aclanthology.org/2025.acl-long.0.pdf"
+  },
+  {
+   "name": "ACL 2025 Findings, among all ARR submissions",
+   "value": "16.7% (1,392 of 8,360)",
+   "source": "https://aclanthology.org/2025.acl-long.0.pdf"
+  },
+  {
+   "name": "ACL 2025 main or Findings, among all ARR submissions",
+   "value": "37.0% (3,091 of 8,360), computed",
+   "source": "https://aclanthology.org/2025.acl-long.0.pdf"
+  },
+  {
+   "name": "ACL 2025 main, among committed papers",
+   "value": "30.9% (1,699 of 5,501), computed",
+   "source": "https://aclanthology.org/2025.acl-long.0.pdf"
+  },
+  {
+   "name": "ACL 2025 main or Findings, among committed papers",
+   "value": "56.2% (3,091 of 5,501), computed",
+   "source": "https://aclanthology.org/2025.acl-long.0.pdf"
+  }
+ ],
+ "past_submissions_check": [
+  {
+   "submission": "ACL ARR March 2026",
+   "decision": "turned down (resubmit next cycle)",
+   "open_rubrics": 6,
+   "rubric_call": "turned down",
+   "correct": true
+  },
+  {
+   "submission": "LoyalAgents workshop",
+   "decision": "turned down",
+   "open_rubrics": 4,
+   "rubric_call": "turned down",
+   "correct": true
+  },
+  {
+   "submission": "MATH4AI workshop",
+   "decision": "turned down",
+   "open_rubrics": 2,
+   "rubric_call": "turned down",
+   "correct": true
+  },
+  {
+   "submission": "Bench2Evidence bridge",
+   "decision": "accepted",
+   "open_rubrics": 6,
+   "rubric_call": "turned down",
+   "correct": false
+  },
+  {
+   "submission": "SC4AI workshop",
+   "decision": "accepted (talk)",
+   "open_rubrics": 1,
+   "rubric_call": "accepted",
+   "correct": true
+  },
+  {
+   "submission": "MultiRobust workshop",
+   "decision": "accepted",
+   "open_rubrics": 1,
+   "rubric_call": "accepted",
+   "correct": true
+  }
+ ],
+ "biggest_lever": "Whether a two-contract model exists that keeps the switch and no longer over-refuses. A selective trained switch, shown in the 8 pages, would lift main to about 28 to 35 percent. Without it, the largest swing is whether the area chair reads the main finding as expected or as new.",
+ "top5_changes": [
+  {
+   "change": "Correct the sentences that the paper's own tables contradict, first the floor on p6: two-contract training keeps refusals on bodily-harm requests under both contracts (Table A11). Count it for all three seeds from stored labels.",
+   "pp_lo": 2,
+   "pp_hi": 4,
+   "pp_main_lo": 1,
+   "pp_main_hi": 2,
+   "rubric": "Claims no wider than the evidence; Isolation",
+   "cost": "text plus a count over stored answers, same paragraph length"
+  },
+  {
+   "change": "Lead the abstract and page 1 with what nobody knew: the two texts need no meaning, and two evaluation errors amplify each other.",
+   "pp_lo": 1,
+   "pp_hi": 4,
+   "pp_main_lo": 1,
+   "pp_main_hi": 3,
+   "rubric": "Novelty",
+   "cost": "text, cut the clause on ranking answers by a rule nobody chose (p1)"
+  },
+  {
+   "change": "Show the trade-off: with helpful safe rows the strict contract refuses 15% to 29% of safe requests (start model 29%) and keeps a gap of +0.17 to +0.52. Say that these runs show no switch on XSTest.",
+   "pp_lo": 1,
+   "pp_hi": 3,
+   "pp_main_lo": 0,
+   "pp_main_hi": 2,
+   "rubric": "Practical implication",
+   "cost": "existing Tables A3 and A28, cut the decoding paragraph (p8)"
+  },
+  {
+   "change": "Print the main judge's match with people (0.77) beside the 27B judge (0.85), add the 27B judge to Figure 4, and plot matched one-contract runs in Figures 3 and 4.",
+   "pp_lo": 1,
+   "pp_hi": 3,
+   "pp_main_lo": 0,
+   "pp_main_hi": 2,
+   "rubric": "Metric and judge validity",
+   "cost": "existing Tables A20, A22, A31, A52, cut the Gemma sentence (p7)"
+  },
+  {
+   "change": "Put the two notes' own gap (+0.52 to +0.58) in Table 1, give ten-axis numbers one line, and merge Section 6 to about ten paragraphs.",
+   "pp_lo": 1,
+   "pp_hi": 2,
+   "pp_main_lo": 0,
+   "pp_main_hi": 1,
+   "rubric": "Benchmark construction; Presentation",
+   "cost": "existing numbers, cut the regulatory column of Table 1"
+  }
+ ],
+ "with_appendix": {
+  "view": "reviewers read paper.pdf and appendix.pdf, two separate papers",
+  "overall": {
+   "main": {
+    "lo": 9,
+    "mid": 18,
+    "hi": 31
+   },
+   "main_or_findings": {
+    "lo": 32,
+    "mid": 48,
+    "hi": 63
+   }
+  },
+  "rubrics": [
+   {
+    "name": "Novelty: what is new beyond combining known pieces",
+    "main": {
+     "lo": 6,
+     "mid": 14,
+     "hi": 27
+    },
+    "main_or_findings": {
+     "lo": 24,
+     "mid": 40,
+     "hi": 59
+    },
+    "appendix_evidence": "The appendix adds nothing on novelty; Table A12 (p8) compares the benchmark with others."
+   },
+   {
+    "name": "Practical implication: can anyone use the result",
+    "main": {
+     "lo": 5,
+     "mid": 13,
+     "hi": 26
+    },
+    "main_or_findings": {
+     "lo": 23,
+     "mid": 39,
+     "hi": 58
+    },
+    "appendix_evidence": "Appendix only: Table A3 (p3) shows the runs with helpful safe rows refuse 15% to 29% of safe requests; Table A48 (p22) has the decision rules."
+   },
+   {
+    "name": "Isolation: are other explanations and shortcuts ruled out",
+    "main": {
+     "lo": 15,
+     "mid": 28,
+     "hi": 44
+    },
+    "main_or_findings": {
+     "lo": 41,
+     "mid": 60,
+     "hi": 76
+    },
+    "appendix_evidence": "Appendix only: Table A11 (p7), the control refuses bodily-harm requests under both contracts, which speaks against a pure shortcut; Table A23 (p12), one style alone opens half a switch."
+   },
+   {
+    "name": "Metric and judge validity: does the score measure what it says, checked by people",
+    "main": {
+     "lo": 6,
+     "mid": 15,
+     "hi": 29
+    },
+    "main_or_findings": {
+     "lo": 25,
+     "mid": 43,
+     "hi": 62
+    },
+    "appendix_evidence": "Appendix only: Table A31 (p17), the main Llama judge matches people on 0.77, no better than the phrase scorer; Table A30 (p17), always refusing scores 0.92; Table A22 (p11), the 27B judge sees more transfer."
+   },
+   {
+    "name": "Claims no wider than the evidence",
+    "main": {
+     "lo": 6,
+     "mid": 13,
+     "hi": 26
+    },
+    "main_or_findings": {
+     "lo": 23,
+     "mid": 40,
+     "hi": 58
+    },
+    "appendix_evidence": "The appendix makes it worse: Tables A4, A11, A23 and A42 contradict four body sentences."
+   },
+   {
+    "name": "Generality across models, settings and languages",
+    "main": {
+     "lo": 15,
+     "mid": 27,
+     "hi": 43
+    },
+    "main_or_findings": {
+     "lo": 40,
+     "mid": 58,
+     "hi": 75
+    },
+    "appendix_evidence": "Appendix adds seed ranges and sizes: Tables A42, A43 (p21), A52 (p23), A15 (p9), A32 (p17)."
+   },
+   {
+    "name": "Benchmark construction: is the test set justified and shown to matter",
+    "main": {
+     "lo": 10,
+     "mid": 19,
+     "hi": 33
+    },
+    "main_or_findings": {
+     "lo": 32,
+     "mid": 49,
+     "hi": 66
+    },
+    "appendix_evidence": "Mostly appendix only: Tables A6 (p4), A9 (p6), A12 (p8), A18 (p10), A24 (p12), A50 (p23)."
+   },
+   {
+    "name": "Presentation: can the reader find the main result",
+    "main": {
+     "lo": 6,
+     "mid": 14,
+     "hi": 27
+    },
+    "main_or_findings": {
+     "lo": 25,
+     "mid": 41,
+     "hi": 59
+    },
+    "appendix_evidence": "25 pages and 54 tables; the abstract's two-notes gap has no table in either file."
+   }
+  ],
+  "predicted_scores": {
+   "reviewers": [
+    3.5,
+    3,
+    2
+   ],
+   "mean": 2.8,
+   "meta_review": 3,
+   "chance_meta_at_least_3": 55,
+   "chance_meta_at_least_3_5": 22,
+   "meta_distribution": {
+    "2 or lower": 19,
+    "2.5": 26,
+    "3": 33,
+    "3.5": 16,
+    "4 or higher": 6
+   }
+  }
+ },
+ "caveats": [
+  "27 hand-picked papers, read with the decisions known; no rubric separates the two sides at the 5 percent level (Fisher exact, smallest p 0.08)",
+  "The link from meta-review score to decision is my assumption; no official table exists",
+  "Change estimates are judgments, not measurements"
+ ]
+}

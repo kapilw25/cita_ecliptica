@@ -560,7 +560,14 @@ knobs_plot:
     file: refusal_judge.json
     ticks: [[Q3_0p6b, 0.6B], [Q3_4b, 4B], [Q3_8b, 8B], [Q3_14b, 14B]]
     prompted: Base_Prompted
-    one: [SFT_Instruct, DPO_Instruct_AsTrained, CITA_Instruct_Chain]   # every stage after SFT; the point is their mean
+    one:                                 # one contract at 30x and matched steps, the twin of every two-contract run (judge report, Jan 2 2027)
+      file: refusal_judge_contract_pair_paper.json
+      pending: []
+      points:
+        - {tick: 0.6B, models: [G49_Q3_0p6b_DPO1Cx2_LR30_Chain]}
+        - {tick: 4B, models: [G49_Q3_4b_DPO1Cx2_LR30_Chain]}
+        - {tick: 8B, models: [G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed3407, G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed1, G16_Q3_8b_DPO1Cx2_Refusal_LR30_Chain_seed2]}
+        - {tick: 14B, models: [G44_Q3_14b_DPO1Cx2_LR30_Chain]}
     two:                                 # two contracts at 30x: three seeds at 8B (G16), one at the other sizes (G44, G49)
       file: refusal_judge_contract_pair_paper.json
       pending: []                        # sizes that still lack a result: left out of the clean figure, a red TODO in the red draft's

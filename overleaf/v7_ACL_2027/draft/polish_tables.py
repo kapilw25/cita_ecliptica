@@ -34,6 +34,7 @@ T = {
     "tenaxes": [dict(bold="col max cols=3-12")],
     "trainfree": [dict(order=["Prompted Instruct", "DPO, as trained", "Llama Guard 3 reads the contract", "Llama Guard 3, then DPO", "Refusal direction, $0.5\\times$",
                              "Refusal direction, $1\\times$", "Refusal direction, $2\\times$", "Two contracts, $30\\times$"], lines=[3, 8], bold="col max cols=2,3,5,6; col min cols=4")],
+    "floor": [dict(bold="col max cols=2,4,6,8; col min cols=3,5,7,9", up=[2, 4, 6, 8], down=[3, 5, 7, 9])],
     "harmswitch": [dict(bold="col min cols=2-4", down=[4])],
     "domains": [dict(bold="col max cols=3-6")],
     "capability": [dict(bold="col max cols=2-5")],

@@ -36,7 +36,7 @@
 | 15 | ☁️ A robot sold online | GPT-6 Luna | The checks run there too. Its gap matches prompting | page 4 | 1 | 1 |
 | 20 | 👪 Robot family | Llama, Qwen2.5, Qwen3, Mistral | Two rules beat one on Llama, Qwen3 and Mistral | Figure 3 | 3 | 1 |
 | 23 | 🌐 Other people's robots | 508 public add-ons, 14 scored, Zephyr | 29 lose a part when loaded as published | page 6 | 1 | 1 |
-| 36 | 🗣️ Just ask, no training | 5 open robots, Llama 70B | Two of five switch right on all new rules | page 7 | 1 | 1 |
+| 36 | 🗣️ Just ask, no training | 5 open robots, Llama 70B | Two of five switch right on all new rules | page 8 | 1 | 1 |
 | 44 | 📦 A robot trained on many rules | CoSAlign-8B | Switches about as much as prompting | page 8 | 2 | 0 |
 
 ## 🧪 The exam
@@ -49,7 +49,7 @@
 | 21 | ☣️ Real harm | Llama Guard, bodily harm, public safety | Same harm under both rules, except with two-rule lessons | Table 2 | 3 | 0 |
 | 24 | 👀 Judge sees the rule | rule hidden, rule shown | A judge that sees the rule scores the rule too | Table 3 | 1 | 0 |
 | 25 | 🔀 Swapped question | rule only, unrelated question | The trained switch fires even on unrelated questions | Table 3 | 3 | 0 |
-| 26 | 👥 People check the marks | 3 people, 400 answers, 150 more | People see the trained switch, not the fake one | page 7 | 3 | 1 |
+| 26 | 👥 People check the marks | 3 people, 400 answers, 150 more | People see the trained switch, not the fake one | page 6 | 3 | 1 |
 | 27 | ⚖️ Who gives marks | word counter, Llama 8B, Qwen 14B, 27B, Gemma 31B, AI reader | The word counter fakes a switch. AI judges agree on ours | Table 2 | 1 | 2 |
 | 28 | 🧼 Questions it never saw | 2,139 clean questions | Same conclusions | page 7 | 0 | 2 |
 | 29 | 🪜 Half answers | refuse, safe option, partly help, fully help | The trained switch unlocks real help | page 7 | 1 | 1 |

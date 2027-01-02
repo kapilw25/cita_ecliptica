@@ -435,7 +435,7 @@ def interventions(full=False):
             ("\\textit{Other training data or wordings do not widen it}",),
             ("Two contracts + helpful safe rows, $30\\times$", "g13", seeds("G13_Selective2C_LR30_Chain")),
             ("Two contracts, one fixed wording, $30\\times$", "word", seeds("G14_DPO2C_Fixed_LR30_Chain")),
-            ("Two notes with no meaning for refusing, $30\\times$", "g36", seeds("G36_Nonsense2C_LR30_Chain")),
+            ("Two notes with no meaning, $30\\times$ (own pair: \\pNonOwn{})", "g36", seeds("G36_Nonsense2C_LR30_Chain")),
             ("\\textit{More contracts widen it to the boundaries they train on}",),
             ("Four contracts ($k=4$), $30\\times$", "count", seeds("G18_K4_LR30_Chain", "G18_K4_LR30_Chain_seed3407")),
             ("Eight contracts ($k=8$), $30\\times$", "count", seeds("G18_K8_LR30_Chain", "G18_K8_LR30_Chain_seed3407"))]

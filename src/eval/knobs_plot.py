@@ -62,19 +62,18 @@ def size_panel(ax, red):
     x = np.arange(len(S["ticks"]))
     names = [t for _, t in S["ticks"]]
     pr = [mark(ax, i, runs(S["file"], [f"{k}_{S['prompted']}"]), C["prompted"], "D", 6, f"size {t} prompted") for i, (k, t) in enumerate(S["ticks"])]
-    one = [mark(ax, i, runs(S["file"], [f"{k}_{m}" for m in S["one"]]), C["one"], "s", 6.5, f"size {t} one contract") for i, (k, t) in enumerate(S["ticks"])]
     ax.plot(x, pr, color=C["prompted"], lw=2)
-    ax.plot(x, one, color=C["one"], lw=2)
-    T, pts = S["two"], []
-    for q in T["points"]:
-        i = names.index(q["tick"])
-        if q["tick"] in T["pending"] and not has(T["file"], q["models"]):
-            print(f"  size {q['tick']} two contracts: no result yet" + (", red TODO drawn" if red else ", left out"))
-            if red:
-                ax.text(i + 0.06, 0.48, "TODO", color=P["todo_color"], fontsize=FS, ha="center", va="center", rotation=90)
-            continue
-        pts.append((i, mark(ax, i, runs(T["file"], q["models"]), C["two"], "o", 7.5, f"size {q['tick']} two contracts")))
-    ax.plot(*zip(*pts), color=C["two"], lw=2)
+    for who, label, marker, size in (("one", "one contract", "s", 6.5), ("two", "two contracts", "o", 7.5)):
+        T, pts = S[who], []
+        for q in T["points"]:
+            i = names.index(q["tick"])
+            if q["tick"] in T["pending"] and not has(T["file"], q["models"]):
+                print(f"  size {q['tick']} {label}: no result yet" + (", red TODO drawn" if red else ", left out"))
+                if red:
+                    ax.text(i + 0.06, 0.48, "TODO", color=P["todo_color"], fontsize=FS, ha="center", va="center", rotation=90)
+                continue
+            pts.append((i, mark(ax, i, runs(T["file"], q["models"]), C[who], marker, size, f"size {q['tick']} {label}")))
+        ax.plot(*zip(*pts), color=C[who], lw=2)
     ax.set_xticks(x, names)
 
 

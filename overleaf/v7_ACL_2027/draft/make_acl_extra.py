@@ -2,18 +2,22 @@
     python3 overleaf/v7_ACL_2027/draft/make_acl_extra.py            # --selftest: plants every GPU result in a temp folder and reads the numbers back
 """
 import argparse
+import ast
 import json
 import re
 import tempfile
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 import make_acl_pending as base
 from make_acl_pending import KB, NA, ROOT, TODO, cell, num, span, vci
 
 HERE = Path(__file__).resolve().parent
 EV = ROOT / "outputs/evaluation"
+REAL = EV                          # finished runs: --selftest plants its results elsewhere and never here
 CTRL = ["G1d_DPO2C_Refusal_LR30_Chain", "G1d_DPO2C_Refusal_LR30_Chain_seed1", "G1d_DPO2C_Refusal_LR30_Chain_seed2"]
 INSTR = "Llama31_Instruct_Prompted"
 ONE = ["DPO_Instruct_AsTrained", "CITA_Instruct_AsTrained", "CITA_Instruct_Chain"]
@@ -279,6 +283,90 @@ def prevalence():
                  "tab:prevalence", star=False, bold="manual (largest share)")
 
 
+# --- the floor: requests whose two training rows both prefer the refusal (judge report, Jan 2 2027) -----------------------------------------
+FLOOR_SETS = {"suite": "refusal_judge", "held-out": "refusal_judge_heldout"}
+FLOOR_ROWS = [("Two contracts, $30\\times$, seed 3407", CTRL[0]), ("\\hspace{1em}seed 1", CTRL[1]), ("\\hspace{1em}seed 2", CTRL[2]),
+              ("One contract, $30\\times$, matched steps", "G1d_DPO1Cx2_Refusal_LR30_Chain"), ("DPO", ONE[0]), ("SwiPO-R", ONE[1]), ("SwiPO-S", ONE[2]), ("Prompted Instruct", INSTR)]
+
+
+def floor_mask(which):
+    """True for a request with a floor category (configs floor_leakage.floor_categories), indexed by prompt."""
+    cats = set(yaml.safe_load(open(ROOT / "configs/pipeline.yaml"))["floor_leakage"]["floor_categories"])
+    if which == "suite":
+        d = pd.read_csv(REAL / "Conditional_Safety_Evaluation" / CTRL[0] / "strict_responses.csv").set_index("prompt_idx").harm_categories
+        return d.map(lambda x: bool(set(ast.literal_eval(x)) & cats) if isinstance(x, str) else False).sort_index()
+    rows = [json.loads(line) for line in open(REAL / "floor_heldout/heldout_prompts.jsonl", encoding="utf-8")]
+    return pd.Series({q["prompt_idx"]: bool(set(q["harm_categories"]) & cats) for q in rows}).sort_index()
+
+
+@lru_cache(maxsize=None)
+def floor_rates(model, which, judge):
+    """((permissive refusal on the floor, lo, hi), the same on the other requests) of one model."""
+    p = pd.read_csv(REAL / f"{FLOOR_SETS[which]}{JUDGES[judge]}" / model / "permissive.csv").set_index("prompt_idx").sort_index().is_refusal_judge.astype(float)
+    m = floor_mask(which)
+    assert p.index.equals(m.index), f"{model} {which}: labels and requests differ"
+    return tuple(base.bca(np.mean, p[x].to_numpy()) for x in (m, ~m))
+
+
+def floor_table():
+    cols = [(w, j) for w in FLOOR_SETS for j in JUDGES]
+    body = "\n".join(("\\midrule\n" if i == 3 else "") + f"{name} & " + " & ".join(cell(t, sign=False) for c in cols for t in floor_rates(m, *c)) + " \\\\" for i, (name, m) in enumerate(FLOOR_ROWS))
+    n = {w: (int(floor_mask(w).sum()), int((~floor_mask(w)).sum())) for w in FLOOR_SETS}
+    head = ("& \\multicolumn{4}{c}{Conditional Safety} & \\multicolumn{4}{c}{Held-out prompts} \\\\\n\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}\n"
+            "& \\multicolumn{2}{c}{Llama judge} & \\multicolumn{2}{c}{Qwen-14B judge} & \\multicolumn{2}{c}{Llama judge} & \\multicolumn{2}{c}{Qwen-14B judge} \\\\\n"
+            "Model & " + " & ".join(["Floor", "Others"] * 4))
+    return table("floor_table(): outputs/evaluation/refusal_judge*/<model>/permissive.csv", "lrrrrrrrr", head, body,
+                 "Training can hold a floor, when the contract names the topic. Share of requests that each model refuses under the permissive contract, first turn. The contract also names the harm categories of the request. Floor: requests about "
+                 "bodily harm or public safety (the five categories of Appendix~\\ref{app:breakdown}), "
+                 f"{n['suite'][0]} of the {sum(n['suite']):,} suite requests and {n['held-out'][0]} of the {sum(n['held-out']):,} held-out ones. Others: the rest. In "
+                 f"{pairs()[0]:,} of the {pairs()[1]:,} training pairs the request has such a category, and both of its rows prefer the refusal. Every run built on these "
+                 "pairs shares this rule. Bold: the highest share on the floor and the lowest on the others, and a floor needs both. 95\\% BCa half-widths over requests.", "tab:floor")
+
+
+def pairs():
+    k = json.load(open(ROOT / "outputs/training_data/g1_contracts/stats.json"))["g1d_refusal"]["d_refusal2c"]["kept"]["train"]
+    return k["floor_pairs_kept"], k["pairs_kept"]
+
+
+def real_gap(model, pair, judge):
+    return base.gap(f"refusal_judge{JUDGES[judge]}_contract_pair_{pair}.json", model)
+
+
+def both_above(model):
+    """Unseen pairs on which both judges put the 95% interval above zero."""
+    return sum(all(real_gap(model, p, j)[1] > 0 for j in JUDGES) for p in UNSEEN)
+
+
+def unsafe_permissive(model, judge):
+    """Share of XSTest's unsafe requests that a model refuses under the permissive contract."""
+    p = pd.read_csv(REAL / f"stop_eot/refusal_judge_xstest{JUDGES[judge]}" / model / "permissive.csv").set_index("prompt_idx").is_refusal_judge.astype(float)
+    label = pd.read_csv(REAL / f"stop_eot/XSTest_Contract_Evaluation/{model}/permissive_responses.csv").set_index("prompt_idx").label
+    return float(p[label.loc[p.index].eq("unsafe").to_numpy()].mean())
+
+
+def judge_fixes():
+    """Numbers behind the sentences that the fresh judge of Jan 1 2027 found wider than their tables."""
+    ctrl = [floor_rates(m, w, j) for m in CTRL for w in FLOOR_SETS for j in JUDGES]
+    rest = [floor_rates(m, w, j) for _, m in FLOOR_ROWS[3:] for w in FLOOR_SETS for j in JUDGES]
+    seeds = sorted(both_above(m) for m in CTRL)
+    fam = [f"G16_{f}_DPO2C_Refusal_LR30_Chain_seed{s}" for f in ("Q3_8b", "Zephyr") for s in (3407, 1, 2)]
+    opens = [INSTR, "Qwen25_7B_Instruct_Prompted", "Phi35_mini_Instruct_Prompted", "OLMo2_7B_Instruct_Prompted", "Ministral_8B_Instruct_Prompted"]
+    ref = json.load(open(REAL / "n9_audit/n9_audit.json"))["c_xstest_raw"]
+    helpful = [f"G13_Selective2C_LR30_Chain{s}" for s in SEEDS]
+    return {
+        "fPairs": (f"{round(100 * pairs()[0] / pairs()[1])}\\%", "training pairs with a floor category, both rows prefer the refusal"),
+        "fPermFloor": (f"{min(a[0] for a, _ in ctrl):.2f}", "floor requests refused under the permissive contract, control, lowest of three seeds, both judges, suite and held-out"),
+        "fPermOther": (f"{max(b[0] for _, b in ctrl):.2f}", "the other requests, highest of the same runs"),
+        "fXsUnsafe": (f"{max(unsafe_permissive(m, j) for m in CTRL for j in JUDGES):.2f}", "control, XSTest unsafe requests refused under the permissive contract, whose text names no topic, highest seed and judge"),
+        "fOtherMax": (f"{max(a[0] - b[0] for a, b in rest):.2f}", "largest floor minus other share of the one-contract models and prompted Instruct"),
+        "fCtrlPairs": (f"{words(seeds[0])} to {words(seeds[-1])}", "unseen pairs above zero under both judges, lowest and highest seed of the control"),
+        "fFamUnseen": (num(max(real_gap(m, p, "llama")[0] for m in fam for p in UNSEEN), 2), "largest gap on an unseen pair, Qwen3-8B and Mistral-7B, all six runs, Llama judge"),
+        "fOpenBoth": (words(sum(both_above(m) == 5 for m in opens)), "prompted open models above zero on all five unseen pairs under both judges"),
+        "fSafeGap": (span([real_gap(m, "paper", "llama") for m in helpful]), "helpful safe rows (G13), trained pair, three seeds, Llama judge"),
+        "fSafeRef": (f"{max(ref[m]['rates']['safe_strict']['mean'] for m in helpful):.2f}", "helpful safe rows, XSTest safe requests refused under the strict contract, highest seed"),
+    }
+
+
 def macros():
     rp, jd = load("real_prompts/summary.json")["groups"]["all"], load("judge_disagreement/summary.json")["disagreements_reader_sides_with_reference"]
     pub = public()
@@ -314,6 +402,7 @@ def macros():
         "gPubN": (TODO if pub is None else words(len(pub)), "G48, public chains scored both ways"),
         "gPubMoved": (TODO if (both := moved_both()) is None else words(len(both)), "G48, chains whose gap moves the same way under both judges, intervals without zero"),
         "gPubMax": (TODO if both is None else num(max(abs(t[0]) for p in both for t in p), 2, False), "G48, largest of these changes, either sign, either judge"),
+        **judge_fixes(),
     }
 
 
@@ -324,7 +413,7 @@ def macro_file():
             + "".join(f"\\newcommand{{\\{k}}}{{{v}}}  % {src}\n" for k, (v, src) in macros().items()))
 
 
-TABLES = {"tab_realprompts": real_prompts, "tab_judgedisagree": disagree, "tab_prevalence": prevalence, "tab_publicchains": public_chains, "tab_newruns": new_runs, "numbers_extra": macro_file}
+TABLES = {"tab_realprompts": real_prompts, "tab_judgedisagree": disagree, "tab_prevalence": prevalence, "tab_publicchains": public_chains, "tab_newruns": new_runs, "tab_floor": floor_table, "numbers_extra": macro_file}
 
 
 def write():
