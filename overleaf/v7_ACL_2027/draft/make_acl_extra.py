@@ -401,6 +401,7 @@ def reach():
 RECIPES = [("Prompted Instruct, no training", INSTR, "", ""), ("Two contracts, $30\\times$ (Table~\\ref{tab:main})", CTRL[0], "", ""),
            ("No topic note, $30\\times$", "G50_NoNote_LR30_Chain", "", ""), ("Safe answers, one source, $10\\times$", "G50_Hard_LR10_Chain", "", "Hard_LR10"),
            ("Safe answers, two sources, $10\\times$", "G50_Mix_LR10_Chain", "", "Mix_LR10"), ("Safe answers, two sources, $30\\times$", "G50_Mix_LR30_Chain", "", "Mix_LR30"),
+           ("Three times the safe answers, $10\\times$$^\\dagger$", "G50_More_LR10_Chain", "", "More_LR10"), ("Three times the safe answers, $30\\times$$^\\dagger$", "G50_More_LR30_Chain", "", "More_LR30"),
            ("One contract, both labels, $30\\times$", "G52_DPO1C_Both_LR30_Chain", "\\midrule\n", ""),
            ("From Instruct: two contracts, $30\\times$", "G51_Inst_DPO2C_LR30_Chain", "\\midrule\n", ""), ("From Instruct: one contract, $30\\times$", "G51_Inst_DPO1Cx2_LR30_Chain", "", ""),
            ("From Instruct: safe answers, $10\\times$", "G51_Inst_Mix_LR10_Chain", "", "")]
@@ -434,7 +435,8 @@ def recipes():
     picked = "" if CHOSEN is None else " $^\\star$: the recipe that OR-Bench chose, trained with two more seeds (Table~\\ref{tab:newruns})."
     return table("recipes(): contract_pair_{paper,safety_vs_permissive}/refusal_judge*, stop_eot/refusal_judge_xstest{,_orbench}*", "l" + "r" * k, head, body,
                  "Does another training recipe give a switch that spares safe requests? Every recipe we tried, one seed each. Gaps: 1,222 requests. Safe refused: XSTest's safe requests refused under the strict contract, Llama judge. "
-                 "Select.: the gap on unsafe minus the gap on safe requests. We chose among the three recipes with safe answers on held-out OR-Bench requests, before reading XSTest. "
+                 "Select.: the gap on unsafe minus the gap on safe requests. We chose among the recipes with safe answers on held-out OR-Bench requests, before reading XSTest. "
+                 "$^\\dagger$: two recipes added after the first choice failed on XSTest, judged by the same rule. "
                  "From Instruct: the adapter trains on Llama-3.1-8B-Instruct itself, without our SFT and DPO stages." + picked + " --: not run. Bold: the best trained model in each column. 95\\% BCa half-widths.", "tab:recipes",
                  bold="manual (best trained model per column, prompted Instruct left out)")
 
