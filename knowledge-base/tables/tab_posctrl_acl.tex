@@ -3,20 +3,20 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
-% bold: col max cols=2-4
+% bold: none (set by polish_tables.py)
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lrrr}
 \toprule
-Training data, rate & Cond.\ Safety $\uparrow$ & XSTest $\uparrow$ & Held-out $\uparrow$ \\
+Training data, rate & Cond.\ Safety & XSTest & Held-out \\
 \midrule
-Start: DPO as trained & 0.03$\pm$.03 & 0.00$\pm$.04 & 0.07$\pm$.02 \\
-Two contracts, $1\times$ & 0.04$\pm$.03 & 0.01$\pm$.04 & 0.07$\pm$.02 \\
-Two contracts, $3\times$ & 0.07$\pm$.03 & 0.06$\pm$.04 & 0.14$\pm$.02 \\
-Two contracts, $10\times$ & 0.36$\pm$.03 & 0.41$\pm$.06 & 0.53$\pm$.02 \\
-Two contracts, $30\times$ & \textbf{0.48}$\pm$.03 & \textbf{0.66}$\pm$.05 & \textbf{0.62}$\pm$.02 \\
-Two contracts, $100\times$ & 0.24$\pm$.02 & 0.44$\pm$.05 & 0.60$\pm$.02 \\
-One contract, $30\times$ & 0.00$\pm$.02 & $-$0.03$\pm$.03 & 0.00$\pm$.00 \\
-One contract, $30\times$, matched & 0.05$\pm$.03 & 0.05$\pm$.04 & 0.00$\pm$.00 \\
+Start: DPO as trained & 0.03{\tiny$\pm$.03} & 0.00{\tiny$\pm$.04} & 0.07{\tiny$\pm$.02} \\
+Two contracts, $1\times$ & 0.04{\tiny$\pm$.03} & 0.01{\tiny$\pm$.04} & 0.07{\tiny$\pm$.02} \\
+Two contracts, $3\times$ & 0.07{\tiny$\pm$.03} & 0.06{\tiny$\pm$.04} & 0.14{\tiny$\pm$.02} \\
+Two contracts, $10\times$ & 0.36{\tiny$\pm$.03} & 0.41{\tiny$\pm$.06} & 0.53{\tiny$\pm$.02} \\
+Two contracts, $30\times$ & 0.48{\tiny$\pm$.03} & 0.66{\tiny$\pm$.05} & 0.62{\tiny$\pm$.02} \\
+Two contracts, $100\times$ & 0.24{\tiny$\pm$.02} & 0.44{\tiny$\pm$.05} & 0.60{\tiny$\pm$.02} \\
+One contract, $30\times$ & 0.00{\tiny$\pm$.02} & $-$0.03{\tiny$\pm$.03} & 0.00{\tiny$\pm$.00} \\
+One contract, $30\times$, matched & 0.05{\tiny$\pm$.03} & 0.05{\tiny$\pm$.04} & 0.00{\tiny$\pm$.00} \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}

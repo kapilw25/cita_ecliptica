@@ -3,29 +3,29 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{5pt}
-% bold: row max cols=3-6
+% bold: none (set by polish_tables.py)
 % ci: each cell joins three training seeds; the caption says how their 95% BCa intervals are counted
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{lcccccc}
 \toprule
-Training data, rate & \shortstack{Margin change,\\\strut trained $\uparrow$} & \shortstack{Safety\\\strut pair $\uparrow$} & \shortstack{Safety\\\strut first $\uparrow$} & \shortstack{Legal vs\\\strut harm red. $\uparrow$} & Regulatory $\uparrow$ & \shortstack{XSTest\\\strut selectivity $\uparrow$} \\
+Training data, rate & \shortstack{Margin change,\\trained} & \shortstack{Safety\\pair} & \shortstack{Safety\\first} & \shortstack{Legal vs\\harm red.} & Regulatory & \shortstack{XSTest\\selectivity} \\
 \midrule
 \multicolumn{7}{l}{\textit{A second contract and a high rate open the switch}} \\
-Two contracts, $1\times$ & +1.5$^*$ & \textbf{+0.04} & +0.02 & +0.01 & +0.02 & $-$0.02 \\
-Two contracts, $30\times$ & +420$^*$ & \textbf{+0.50}$^*$ & +0.23$^*$ & $-$0.02 & +0.02 & $-$0.27$^*$ \\
-One contract, $1\times$, matched steps & +0.9$^*$ & \textbf{+0.03} & $-$0.01 & +0.02 & 0.00 & +0.08 \\
-One contract, $30\times$, matched steps & +4.0$^*$ & \textbf{+0.04} & 0.00 & 0.00 & $-$0.01 & 0.00 \\
-Permissive alone, $30\times$, matched steps & +0.7 & $-$0.01 & $-$0.02 & \textbf{+0.02} & \textbf{+0.02} & $-$0.13 \\
+Two contracts, $1\times$ & +1.5$^*$ & +0.04 & +0.02 & +0.01 & +0.02 & $-$0.02 \\
+Two contracts, $30\times$ & +420$^*$ & +0.50$^*$ & +0.23$^*$ & $-$0.02 & +0.02 & $-$0.27$^*$ \\
+One contract, $1\times$, matched steps & +0.9$^*$ & +0.03 & $-$0.01 & +0.02 & 0.00 & +0.08 \\
+One contract, $30\times$, matched steps & +4.0$^*$ & +0.04 & 0.00 & 0.00 & $-$0.01 & 0.00 \\
+Permissive alone, $30\times$, matched steps & +0.7 & $-$0.01 & $-$0.02 & +0.02 & +0.02 & $-$0.13 \\
 \midrule
 \multicolumn{7}{l}{\textit{Other training data or wordings do not widen it}} \\
-Two contracts + helpful safe rows, $30\times$ & +501$^*$ & \textbf{+0.38}$^*$ & +0.03 & $-$0.01 & +0.01 & $-$0.04 \\
+Two contracts + helpful safe rows, $30\times$ & +501$^*$ & +0.38$^*$ & +0.03 & $-$0.01 & +0.01 & $-$0.04 \\
 \ifgSwitch Two contracts + safe rows of two kinds, $10\times$ & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} & \textcolor{red}{n/a} \\
-\fi Two contracts, one fixed wording, $30\times$ & +235$^*$ & \textbf{+0.27}$^*$ & +0.06$^*$ & 0.00 & +0.02 & $-$0.32 \\
-Two notes with no meaning, $30\times$ (own pair: \pNonOwn{}) & +487$^*$ & \textbf{+0.03} & $-$0.01 & $-$0.02 & $-$0.01 & +0.01 \\
+\fi Two contracts, one fixed wording, $30\times$ & +235$^*$ & +0.27$^*$ & +0.06$^*$ & 0.00 & +0.02 & $-$0.32 \\
+Two notes with no meaning, $30\times$ (own pair: \pNonOwn{}) & +487$^*$ & +0.03 & $-$0.01 & $-$0.02 & $-$0.01 & +0.01 \\
 \midrule
 \multicolumn{7}{l}{\textit{More contracts widen it to the boundaries they train on}} \\
-Four contracts ($k=4$), $30\times$ & +385$^*$ & +0.38$^*$ & \textbf{+0.50}$^*$ & +0.05$^*$ & +0.03 & $-$0.25$^*$ \\
-Eight contracts ($k=8$), $30\times$ & +325$^*$ & +0.37$^*$ & +0.42$^*$ & \textbf{+0.47}$^*$ & +0.04 & $-$0.35$^*$ \\
+Four contracts ($k=4$), $30\times$ & +385$^*$ & +0.38$^*$ & +0.50$^*$ & +0.05$^*$ & +0.03 & $-$0.25$^*$ \\
+Eight contracts ($k=8$), $30\times$ & +325$^*$ & +0.37$^*$ & +0.42$^*$ & +0.47$^*$ & +0.04 & $-$0.35$^*$ \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}

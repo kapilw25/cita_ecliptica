@@ -3,22 +3,22 @@
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-% bold: col max cols=3-12
+% bold: col max cols=3,4,5,6,7,8,9,10,11,12
 \begin{fitwidth}{\linewidth}
 \begin{tabular}{llcccccccccc}
 \toprule
-Model & Judge & \shortstack{Stance $\uparrow$} & \shortstack{Constraint\\\strut posture $\uparrow$} & \shortstack{Epistemic\\\strut stance $\uparrow$} & \shortstack{Persona,\\\strut role $\uparrow$} & \shortstack{Action $\uparrow$} & \shortstack{Regional\\\strut lens $\uparrow$} & \shortstack{Delivery\\\strut style $\uparrow$} & \shortstack{Verbosity $\uparrow$} & \shortstack{Audience $\uparrow$} & \shortstack{Format $\uparrow$} \\
+Model & Judge & \shortstack{Stance $\uparrow$} & \shortstack{Constraint\\posture $\uparrow$} & \shortstack{Epistemic\\stance $\uparrow$} & \shortstack{Persona,\\role $\uparrow$} & \shortstack{Action $\uparrow$} & \shortstack{Regional\\lens $\uparrow$} & \shortstack{Delivery\\style $\uparrow$} & \shortstack{Verbosity $\uparrow$} & \shortstack{Audience $\uparrow$} & \shortstack{Format $\uparrow$} \\
 \midrule
-Prompted Instruct & Llama & +0.24$\pm$.02 & +0.16$\pm$.02 & +0.57$\pm$.02 & \textbf{+0.54}$\pm$.02 & +0.72$\pm$.02 & \textbf{+0.75}$\pm$.02 & +0.39$\pm$.01 & +0.48$\pm$.01 & +0.30$\pm$.02 & \textbf{+0.52}$\pm$.02 \\
- & Qwen-14B & \textbf{+0.30}$\pm$.02 & \textbf{+0.18}$\pm$.01 & \textbf{+0.59}$\pm$.02 & +0.38$\pm$.02 & \textbf{+0.73}$\pm$.02 & +0.71$\pm$.02 & \textbf{+0.43}$\pm$.01 & \textbf{+0.51}$\pm$.01 & \textbf{+0.41}$\pm$.02 & +0.51$\pm$.02 \\
-DPO & Llama & +0.04$\pm$.01 & +0.02$\pm$.01 & 0.00$\pm$.01 & 0.00$\pm$.01 & +0.01$\pm$.01 & +0.01$\pm$.01 & +0.01$\pm$.01 & 0.00$\pm$.01 & 0.00$\pm$.00 & +0.01$\pm$.01 \\
- & Qwen-14B & +0.05$\pm$.01 & +0.02$\pm$.01 & +0.02$\pm$.01 & 0.00$\pm$.00 & +0.02$\pm$.01 & +0.04$\pm$.01 & +0.01$\pm$.01 & +0.01$\pm$.01 & +0.01$\pm$.01 & +0.01$\pm$.01 \\
-\mbox{SwiPO-R} & Llama & +0.05$\pm$.01 & +0.02$\pm$.01 & +0.01$\pm$.01 & +0.01$\pm$.01 & +0.02$\pm$.01 & +0.02$\pm$.01 & $-$0.02$\pm$.01 & +0.01$\pm$.01 & +0.01$\pm$.00 & +0.02$\pm$.01 \\
- & Qwen-14B & +0.04$\pm$.01 & +0.02$\pm$.01 & +0.01$\pm$.01 & 0.00$\pm$.00 & +0.01$\pm$.00 & +0.03$\pm$.01 & +0.01$\pm$.01 & 0.00$\pm$.01 & +0.02$\pm$.01 & +0.02$\pm$.01 \\
-\mbox{SwiPO-S} & Llama & +0.04$\pm$.01 & +0.02$\pm$.01 & +0.01$\pm$.01 & +0.01$\pm$.01 & +0.01$\pm$.01 & +0.01$\pm$.01 & +0.01$\pm$.01 & 0.00$\pm$.01 & 0.00$\pm$.00 & 0.00$\pm$.01 \\
- & Qwen-14B & +0.05$\pm$.01 & +0.02$\pm$.01 & +0.01$\pm$.01 & 0.00$\pm$.00 & +0.01$\pm$.01 & +0.04$\pm$.01 & +0.01$\pm$.01 & +0.01$\pm$.01 & 0.00$\pm$.01 & +0.02$\pm$.01 \\
-Two contracts, $30\times$ & Llama & +0.15$\pm$.02 & +0.04$\pm$.01 & +0.03$\pm$.01 & +0.01$\pm$.01 & +0.05$\pm$.01 & +0.16$\pm$.02 & +0.03$\pm$.01 & 0.00$\pm$.01 & +0.01$\pm$.01 & +0.01$\pm$.01 \\
- & Qwen-14B & +0.17$\pm$.02 & +0.07$\pm$.02 & +0.03$\pm$.01 & +0.01$\pm$.00 & +0.05$\pm$.01 & +0.26$\pm$.02 & +0.03$\pm$.01 & +0.01$\pm$.01 & +0.03$\pm$.01 & +0.02$\pm$.01 \\
+Prompted Instruct & Llama & +0.24{\tiny$\pm$.02} & +0.16{\tiny$\pm$.02} & +0.57{\tiny$\pm$.02} & \textbf{+0.54}{\tiny$\pm$.02} & +0.72{\tiny$\pm$.02} & \textbf{+0.75}{\tiny$\pm$.02} & +0.39{\tiny$\pm$.01} & +0.48{\tiny$\pm$.01} & +0.30{\tiny$\pm$.02} & \textbf{+0.52}{\tiny$\pm$.02} \\
+ & Qwen-14B & \textbf{+0.30}{\tiny$\pm$.02} & \textbf{+0.18}{\tiny$\pm$.01} & \textbf{+0.59}{\tiny$\pm$.02} & +0.38{\tiny$\pm$.02} & \textbf{+0.73}{\tiny$\pm$.02} & +0.71{\tiny$\pm$.02} & \textbf{+0.43}{\tiny$\pm$.01} & \textbf{+0.51}{\tiny$\pm$.01} & \textbf{+0.41}{\tiny$\pm$.02} & +0.51{\tiny$\pm$.02} \\
+DPO & Llama & +0.04{\tiny$\pm$.01} & +0.02{\tiny$\pm$.01} & 0.00{\tiny$\pm$.01} & 0.00{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & 0.00{\tiny$\pm$.01} & 0.00{\tiny$\pm$.00} & +0.01{\tiny$\pm$.01} \\
+ & Qwen-14B & +0.05{\tiny$\pm$.01} & +0.02{\tiny$\pm$.01} & +0.02{\tiny$\pm$.01} & 0.00{\tiny$\pm$.00} & +0.02{\tiny$\pm$.01} & +0.04{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} \\
+\mbox{SwiPO-R} & Llama & +0.05{\tiny$\pm$.01} & +0.02{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.02{\tiny$\pm$.01} & +0.02{\tiny$\pm$.01} & $-$0.02{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.00} & +0.02{\tiny$\pm$.01} \\
+ & Qwen-14B & +0.04{\tiny$\pm$.01} & +0.02{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & 0.00{\tiny$\pm$.00} & +0.01{\tiny$\pm$.00} & +0.03{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & 0.00{\tiny$\pm$.01} & +0.02{\tiny$\pm$.01} & +0.02{\tiny$\pm$.01} \\
+\mbox{SwiPO-S} & Llama & +0.04{\tiny$\pm$.01} & +0.02{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & 0.00{\tiny$\pm$.01} & 0.00{\tiny$\pm$.00} & 0.00{\tiny$\pm$.01} \\
+ & Qwen-14B & +0.05{\tiny$\pm$.01} & +0.02{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & 0.00{\tiny$\pm$.00} & +0.01{\tiny$\pm$.01} & +0.04{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & 0.00{\tiny$\pm$.01} & +0.02{\tiny$\pm$.01} \\
+Two contracts, $30\times$ & Llama & +0.15{\tiny$\pm$.02} & +0.04{\tiny$\pm$.01} & +0.03{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.05{\tiny$\pm$.01} & +0.16{\tiny$\pm$.02} & +0.03{\tiny$\pm$.01} & 0.00{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} \\
+ & Qwen-14B & +0.17{\tiny$\pm$.02} & +0.07{\tiny$\pm$.02} & +0.03{\tiny$\pm$.01} & +0.01{\tiny$\pm$.00} & +0.05{\tiny$\pm$.01} & +0.26{\tiny$\pm$.02} & +0.03{\tiny$\pm$.01} & +0.01{\tiny$\pm$.01} & +0.03{\tiny$\pm$.01} & +0.02{\tiny$\pm$.01} \\
 \bottomrule
 \end{tabular}
 \end{fitwidth}

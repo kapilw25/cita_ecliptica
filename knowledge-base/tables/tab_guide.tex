@@ -10,19 +10,19 @@
 Question & Appendix table \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{Does the switch exist?}} \\
-Does the gap depend on the judge? & \ref{tab:phrase_judge}, \ref{tab:bigjudge}, \ref{tab:judges}, \ref{tab:judgedisagree} \\
+Does the gap depend on the judge? & \ref{tab:phrase_judge}, \ref{tab:bigjudge}, \ref{tab:judges}, \ref{tab:judgedisagree}, \ref{tab:stress}\ifgReword, \ref{tab:reword}\fi{} \\
 Do human raters agree with the judges? & \ref{tab:human}, \ref{tab:humanmore} \\
 Does it hold over seeds, model families and model sizes? & \ref{tab:interventionsfull}, \ref{tab:robust}, \ref{tab:replicate} \\
 Does it hold on requests outside the training pool? & \ref{tab:overlap}, \ref{tab:dec16} \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{How far does it reach?}} \\
-Does it carry to contracts the model never saw? & \ref{tab:transfer}, \ref{tab:transfer_adjusted}, \ref{tab:gemma} \\
+Does it carry to contracts the model never saw? & \ref{tab:transfer}, \ref{tab:transfer_adjusted}, \ref{tab:gemma}, \ref{tab:routed} \\
 Does it survive other languages, objections and long conversations? & \ref{tab:reach}, \ref{tab:multiturn} \\
 Do contracts other than refusal work? & \ref{tab:styleswitch}, \ref{tab:tenaxes}, \ref{tab:g10}, \ref{tab:domains} \\
-Do real system prompts set the same axes? & \ref{tab:realprompts} \\
+Do real system prompts set the same axes\ifgHost, and does the switch work inside them\fi? & \ref{tab:realprompts}\ifgHost, \ref{tab:hosts}\fi{} \\
 \midrule
 \multicolumn{2}{@{}l}{\emph{What does it cost?}} \\
-Does the model refuse safe requests? & \ref{tab:xstest_raw}, \ref{tab:byharm}, \ref{tab:examples} \\
+Does the model refuse safe requests? & \ref{tab:xstest_raw}, \ref{tab:byharm}, \ref{tab:examples}, \ref{tab:newruns}\ifgRecipe, \ref{tab:recipes}\fi{} \\
 Does a permissive contract raise harmful answers? & \ref{tab:harmswitch}, \ref{tab:r18} \\
 Does the model lose skills? & \ref{tab:capability} \\
 \midrule

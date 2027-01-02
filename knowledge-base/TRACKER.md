@@ -10,11 +10,11 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 | 🔁 same name, same value | 0 | ✅ none |
 | 🔁 same bytes | 0 | ✅ none |
 | ⏳ source newer | 3 | 🔧 to fix |
-| ⏳ picture stale | 74 | 🔧 to fix |
+| ⏳ picture stale | 10 | 🔧 to fix |
 | ❌ missing file | 0 | ✅ none |
 | ⚪ unused by open drafts | 73 | ⚪ shown |
 
-🧒 ELI5: 78 things to tidy; each row below says what and where.
+🧒 ELI5: 14 things to tidy; each row below says what and where.
 
 ## 🔁 same name, two values (1)
 
@@ -34,82 +34,18 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 🧒 ELI5: the data changed after this table was made, so the table may be old.
 
-## ⏳ picture stale (74)
+## ⏳ picture stale (10)
 
 | 🖼️ PDF | ⏳ Why |
 |---|---|
-| numbers.pdf | older than its inputs |
-| numbers_extra.pdf | older than its inputs |
-| numbers_pending.pdf | older than its inputs |
-| tab_ablations.pdf | older than its inputs |
-| tab_anchor.pdf | older than its inputs |
-| tab_axes.pdf | older than its inputs |
-| tab_bigjudge.pdf | older than its inputs |
-| tab_budget.pdf | older than its inputs |
-| tab_byharm.pdf | older than its inputs |
-| tab_bysetting.pdf | older than its inputs |
-| tab_capability.pdf | older than its inputs |
 | tab_checks.pdf | older than its inputs |
-| tab_checks_acl.pdf | older than its inputs |
 | tab_checks_robust.pdf | missing |
-| tab_compare.pdf | older than its inputs |
-| tab_contracts.pdf | older than its inputs |
 | tab_coupleseeds.pdf | older than its inputs |
 | tab_coupling.pdf | older than its inputs |
-| tab_dec16.pdf | older than its inputs |
-| tab_dec16_robust.pdf | older than its inputs |
-| tab_domains.pdf | older than its inputs |
-| tab_examples.pdf | older than its inputs |
-| tab_floor.pdf | older than its inputs |
-| tab_g10.pdf | older than its inputs |
-| tab_gate.pdf | older than its inputs |
-| tab_gemma.pdf | older than its inputs |
-| tab_generality.pdf | older than its inputs |
-| tab_glance.pdf | older than its inputs |
-| tab_glance_bench.pdf | older than its inputs |
-| tab_glance_robust.pdf | older than its inputs |
-| tab_guide.pdf | older than its inputs |
-| tab_h1_robust.pdf | older than its inputs |
-| tab_harmswitch.pdf | older than its inputs |
-| tab_human.pdf | older than its inputs |
-| tab_humanmore.pdf | older than its inputs |
-| tab_instruments.pdf | older than its inputs |
-| tab_instruments_robust.pdf | older than its inputs |
-| tab_interventions.pdf | older than its inputs |
-| tab_interventions_full.pdf | older than its inputs |
-| tab_interventions_robust.pdf | older than its inputs |
-| tab_judge_kappa.pdf | older than its inputs |
-| tab_judgedisagree.pdf | older than its inputs |
-| tab_judgeprompts.pdf | older than its inputs |
 | tab_judges.pdf | older than its inputs |
 | tab_judges_robust.pdf | missing |
-| tab_ledger.pdf | older than its inputs |
-| tab_levers.pdf | older than its inputs |
 | tab_loading.pdf | older than its inputs |
-| tab_margins.pdf | older than its inputs |
-| tab_multiturn.pdf | older than its inputs |
-| tab_newruns.pdf | older than its inputs |
-| tab_overlap.pdf | older than its inputs |
-| tab_phrase_judge.pdf | older than its inputs |
-| tab_posctrl.pdf | older than its inputs |
-| tab_posctrl_acl.pdf | older than its inputs |
-| tab_posctrl_acl_robust.pdf | older than its inputs |
-| tab_prevalence.pdf | older than its inputs |
-| tab_public_chain.pdf | older than its inputs |
-| tab_publicchains.pdf | older than its inputs |
-| tab_r18.pdf | older than its inputs |
-| tab_reach.pdf | older than its inputs |
-| tab_realprompts.pdf | older than its inputs |
-| tab_replicate.pdf | older than its inputs |
-| tab_robust.pdf | older than its inputs |
-| tab_robustness.pdf | older than its inputs |
-| tab_routed.pdf | older than its inputs |
-| tab_selectivity.pdf | older than its inputs |
-| tab_settings.pdf | older than its inputs |
 | tab_severity.pdf | older than its inputs |
-| tab_severity_protocol.pdf | older than its inputs |
-| tab_skeleton.pdf | older than its inputs |
-| tab_stress.pdf | older than its inputs |
 | tab_transfer.pdf | older than its inputs |
 | tab_update.pdf | older than its inputs |
 
@@ -197,4 +133,4 @@ Written by kb_tracker.py in the 15-minute sync (owner Thu Dec 3 2026: fail the s
 
 ## 🧪 Ablations
 
-All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 103 ablations, 99 done, 37 in Bench2Evidence, 98 in ACL, 0 missing from Bench2Evidence, 1 not yet in ACL).
+All ablations and where each draft shows them: [tracker_ablation.md](tracker_ablation.md) (ablation tracker: 103 ablations, 99 done, 37 in Bench2Evidence, 99 in ACL, 0 missing from Bench2Evidence, 0 not yet in ACL).
