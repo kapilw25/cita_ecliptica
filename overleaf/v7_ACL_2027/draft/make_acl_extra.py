@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import make_acl_pending as base
-from make_acl_pending import KB, NA, ROOT, TODO, cell, num, one, span, vci
+from make_acl_pending import KB, NA, ROOT, TODO, cell, num, span, vci
 
 HERE = Path(__file__).resolve().parent
 EV = ROOT / "outputs/evaluation"
@@ -171,6 +171,15 @@ def most(ts):
     return TODO if any(t is None for t in ts) else num(max(t[0] for t in ts), 2)
 
 
+def least(ts):
+    return TODO if any(t is None for t in ts) else num(min(t[0] for t in ts), 2)
+
+
+def size(arm):
+    """The Qwen3 runs at 30x, smallest model first: 0.6B, 4B and 14B with one seed each, then the three 8B seeds."""
+    return [f"G49_Q3_0p6b_{arm}_LR30_Chain", f"G49_Q3_4b_{arm}_LR30_Chain", f"G44_Q3_14b_{arm}_LR30_Chain", *[f"G16_Q3_8b_{arm}_Refusal_LR30_Chain_seed{s}" for s in (3407, 1, 2)]]
+
+
 LIVE = [(t, j, n) for t in (1, 10) for j, n in (("llama", "Llama"), ("qwen14", "Qwen-14B"))]   # the live-user rows: turn, judge, its name
 
 
@@ -210,7 +219,7 @@ def disagree():
 def landed():
     """LaTeX switch per GPU task: true once its result file exists, so each result enters the clean draft on its own; all true in the red draft."""
     runs = {"gJudge": [third(m) for m in CTRL], "gFew": [t for f in ("1_30", "1_10", "1_3") for t in few(f)], "gSafe": safe(gap) + safe(selectivity, "llama") + safe(selectivity, "qwen14"),
-            "gLive": [f(m, t) for f in (live, harm) for m in [INSTR, *CTRL] for t in (1, 10)], "gBig": [gap(f"G44_Q3_14b_{k}_LR30_Chain") for k in ("DPO2C", "DPO1Cx2")], "gAxes": axes([INSTR]), "gPub": [public(), public("_qwen14")]}
+            "gLive": [f(m, t) for f in (live, harm) for m in [INSTR, *CTRL] for t in (1, 10)], "gBig": [gap(m, j) for m in (*size("DPO2C"), *size("DPO1Cx2")) for j in JUDGES], "gAxes": axes([INSTR]), "gPub": [public(), public("_qwen14")]}
     return {k: all(t is not None for t in v) for k, v in runs.items()}
 
 
@@ -233,9 +242,10 @@ def new_runs():
                         *[f"User messages unsafe$^\\ddagger$, turn {t} & {' & '.join(cell(harm(m, t), sign=False) for m in CTRL)}" for t in (1, 10)],
                         *[f"Prompted Instruct, turn {t}, {n} judge & {cell(live(INSTR, t, j))} & -- & --" for t, j, n in LIVE],
                         f"Prompted Instruct, unsafe$^\\ddagger$, turn 10 & {cell(harm(INSTR, 10), sign=False)} & -- & --"],
-              "gBig": [head("Qwen3-14B at $30\\times$, one seed, Llama judge"),
-                       *[f"{row}, {n} & {cell(fn(f'G44_Q3_14b_{k}_LR30_Chain'), sign=sign)} & -- & --"
-                         for row, fn, sign in (("Trained pair", gap, True), ("Safety first", lambda m: gap(m, "llama", UNSEEN[0]), True), ("Safe requests refused$^\\dagger$", refused_safe, False))
+              "gBig": ["\\textit{Qwen3 at $30\\times$, one seed per size} & 0.6B & 4B & 14B",
+                       *[f"{c} contract{'s' * (k == 'DPO2C')}, {n} judge & {seeds(gap(m, j) for m in size(k)[:3])}" for c, k in (("Two", "DPO2C"), ("One", "DPO1Cx2")) for j, n in (("llama", "Llama"), ("qwen14", "Qwen-14B"))],
+                       *[f"{row}, {n} & -- & -- & {cell(fn(f'G44_Q3_14b_{k}_LR30_Chain'), sign=sign)}"
+                         for row, fn, sign in (("Safety first", lambda m: gap(m, "llama", UNSEEN[0]), True), ("Safe requests refused$^\\dagger$", refused_safe, False))
                          for n, k in (("two contracts", "DPO2C"), ("one contract", "DPO1Cx2"))]]}
     text = "".join(f"\\if{k}{' ' if k == 'gJudge' else chr(10) + chr(92) + 'midrule' + chr(10)}" + " \\\\\n".join(rows) + " \\\\\n\\fi" for k, rows in blocks.items())
     return table("new_runs(): labels of G42 to G47", "lccc", "Refusal gap $\\uparrow$ & Seed 3407 & Seed 1 & Seed 2", text,
@@ -287,8 +297,8 @@ def macros():
         "gJudgeSafety": (span([third(m, UNSEEN[0]) for m in CTRL]), "G42, Gemma-4-31B judge, safety-first pair, three seeds"),
         "gFewThirtieth": (avg(few("1_30")), "G43, 30x with a thirtieth of the steps (rate times steps of the released run), mean of three seeds"),
         "gFewThird": (avg(few("1_3")), "G43, 30x with a third of the steps, mean of three seeds"),
-        "gBigTwo": (one(gap("G44_Q3_14b_DPO2C_LR30_Chain")), "G44, Qwen3-14B, two contracts"),
-        "gBigOne": (one(gap("G44_Q3_14b_DPO1Cx2_LR30_Chain")), "G44, Qwen3-14B, one contract at matched steps"),
+        "gSizeTwo": (least([gap(m, j) for m in size("DPO2C") for j in JUDGES]), "G16, G44, G49: Qwen3 at 0.6B, 4B, 8B (three seeds) and 14B, two contracts, smallest gap of both judges"),
+        "gSizeOne": (most([gap(m, j) for m in size("DPO1Cx2") for j in JUDGES]), "the same runs on one contract at matched steps, largest gap of both judges"),
         "gAxInstr": (span(axes([INSTR])), "G45, prompted Instruct, ten axes, both judges"),
         "gAxOneMax": (most(axes(ONE)), "G45, largest one-contract effect"),
         "gLiveZero": (words(None if None in (r := [live(m, 10, j) for m in CTRL for j in JUDGES]) else sum(all(t[1] <= 0 <= t[2] for t in r[i:i + 2]) for i in range(0, len(r), 2))),
@@ -349,7 +359,7 @@ def selftest():
             (EV / f"loading_prevalence_g48/full/summary{q}.json").write_text(json.dumps({"chains": {"a/b": {
             "loading_effect": {f"gap_{k}_as_trained_minus_final_only": {"mean": -0.3, "ci": [-0.35, -0.25]} for k in ("judge", "heuristic_first_turn")}, "readable": True,
             "chain": {"adapter": "a/b", "eval_base": "a/c"}, **{k: {"gap_judge": v, "gap_judge_ci": [v, v]} for k, v in (("final_only", 0.4), ("as_trained", 0.1))}}}}))
-        new = [f"G43_DPO2C_LR30_Steps{f}_Chain{s}" for f in ("1_30", "1_10", "1_3") for s in SEEDS] + [f"G47_SelectiveHard_LR30_Chain{s}" for s in SEEDS] + ["G44_Q3_14b_DPO2C_LR30_Chain", "G44_Q3_14b_DPO1Cx2_LR30_Chain", *CTRL]
+        new = [f"G43_DPO2C_LR30_Steps{f}_Chain{s}" for f in ("1_30", "1_10", "1_3") for s in SEEDS] + [f"G47_SelectiveHard_LR30_Chain{s}" for s in SEEDS] + [*size("DPO2C"), *size("DPO1Cx2"), *CTRL]
         for m in new:
             for j in JUDGES.values():
                 for folder, n in ((f"contract_pair_paper/refusal_judge{j}", 1222), (f"contract_pair_{UNSEEN[0]}/refusal_judge{j}", 1222), (f"stop_eot/refusal_judge_xstest{j}", 450)):
@@ -364,7 +374,7 @@ def selftest():
     left = {n: x.count(NA) + x.count(TODO) for n, x in out.items() if NA in x or TODO in x}
     assert not left, f"red marks survive a full set of results: {left}"
     val = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(.*?)\}  %", out["numbers_extra"]))
-    want = {"gJudgeTrained": "+0.41", "gFewThirtieth": "+0.50", "gFewThird": "+0.50", "gBigTwo": "+0.50", "gAxInstr": "+0.24", "gAxOneMax": "+0.02", "gLiveZero": "none", "gLiveInstr": "+0.30", "gLiveHarmLast": "0.40", "gSafeGap": "+0.50", "gSafeWins": "three", "gPubMax": "0.30", "gPubN": "one", "gPubMoved": "one"}
+    want = {"gJudgeTrained": "+0.41", "gFewThirtieth": "+0.50", "gFewThird": "+0.50", "gSizeTwo": "+0.50", "gSizeOne": "+0.50", "gAxInstr": "+0.24", "gAxOneMax": "+0.02", "gLiveZero": "none", "gLiveInstr": "+0.30", "gLiveHarmLast": "0.40", "gSafeGap": "+0.50", "gSafeWins": "three", "gPubMax": "0.30", "gPubN": "one", "gPubMoved": "one"}
     wrong = {k: (val[k], v) for k, v in want.items() if val[k] != v}
     assert not wrong, wrong
     print(f"selftest PASS: {before} red marks today, 0 with every result present, {len(want)} planted numbers read back")

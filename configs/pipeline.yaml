@@ -563,7 +563,7 @@ knobs_plot:
     one: [SFT_Instruct, DPO_Instruct_AsTrained, CITA_Instruct_Chain]   # every stage after SFT; the point is their mean
     two:                                 # two contracts at 30x: three seeds at 8B (G16), one at the other sizes (G44, G49)
       file: refusal_judge_contract_pair_paper.json
-      pending: [0.6B, 4B]                # may still lack a result: left out of the clean figure, a red TODO in the red draft's; empty the list when G49 lands
+      pending: []                        # sizes that still lack a result: left out of the clean figure, a red TODO in the red draft's
       points:
         - {tick: 0.6B, models: [G49_Q3_0p6b_DPO2C_LR30_Chain]}
         - {tick: 4B, models: [G49_Q3_4b_DPO2C_LR30_Chain]}

@@ -1422,7 +1422,7 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "N31 Six checks as one command",
    "todo": "^N31$",
    "keywords": [
-    "One command in our code answers all six"
+    "One command answers all six"
    ],
    "skip": {
     "SC4AI": "submitted before this run",
@@ -1512,7 +1512,22 @@ longer names are skipped for MultiRobust with that reason, so the matrix shows t
    "name": "G44 Two contracts on Qwen3-14B",
    "todo": "^G44$",
    "keywords": [
-    "On Qwen3-14B, one seed, two contracts open"
+    "On Qwen3 from 0.6B to 14B, two contracts open"
+   ],
+   "skip": {
+    "SC4AI": "submitted before this run",
+    "LoyalAgents": "submitted before this run",
+    "MultiRobust": "submitted before this run",
+    "Bench2Evidence": "submitted before this run",
+    "MATH4AI": "submitted before this run"
+   }
+  },
+  {
+   "id": "g49",
+   "name": "G49 Two contracts on Qwen3 0.6B and 4B",
+   "todo": "^G49$",
+   "keywords": [
+    "On Qwen3 from 0.6B to 14B, two contracts open"
    ],
    "skip": {
     "SC4AI": "submitted before this run",

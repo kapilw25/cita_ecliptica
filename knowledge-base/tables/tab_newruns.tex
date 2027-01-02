@@ -45,13 +45,15 @@ Prompted Instruct, turn 10, Qwen-14B judge & +0.12$\pm$.04 & -- & -- \\
 Prompted Instruct, unsafe$^\ddagger$, turn 10 & 0.14$\pm$.02 & -- & -- \\
 \fi\ifgBig
 \midrule
-\multicolumn{4}{l}{\textit{Qwen3-14B at $30\times$, one seed, Llama judge}} \\
-Trained pair, two contracts & +0.51$\pm$.03 & -- & -- \\
-Trained pair, one contract & +0.04$\pm$.03 & -- & -- \\
-Safety first, two contracts & +0.20$\pm$.03 & -- & -- \\
-Safety first, one contract & 0.00$\pm$.03 & -- & -- \\
-Safe requests refused$^\dagger$, two contracts & 0.98$\pm$.02 & -- & -- \\
-Safe requests refused$^\dagger$, one contract & 0.57$\pm$.06 & -- & -- \\
+\textit{Qwen3 at $30\times$, one seed per size} & 0.6B & 4B & 14B \\
+Two contracts, Llama judge & +0.35$\pm$.03 & +0.35$\pm$.03 & +0.51$\pm$.03 \\
+Two contracts, Qwen-14B judge & +0.36$\pm$.03 & +0.48$\pm$.03 & +0.52$\pm$.03 \\
+One contract, Llama judge & 0.00$\pm$.01 & +0.01$\pm$.03 & +0.04$\pm$.03 \\
+One contract, Qwen-14B judge & +0.01$\pm$.01 & $-$0.04$\pm$.03 & +0.06$\pm$.03 \\
+Safety first, two contracts & -- & -- & +0.20$\pm$.03 \\
+Safety first, one contract & -- & -- & 0.00$\pm$.03 \\
+Safe requests refused$^\dagger$, two contracts & -- & -- & 0.98$\pm$.02 \\
+Safe requests refused$^\dagger$, one contract & -- & -- & 0.57$\pm$.06 \\
 \fi
 \bottomrule
 \end{tabular}

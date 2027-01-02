@@ -49,7 +49,7 @@ Yes, and we report it as a finding. At the released rate neither one nor two con
 ## 🟡 8. Small models only
 
 ```text
-The full chain is trained on Llama-3.1-8B and Qwen2.5-7B, SFT and SwiPO on Qwen3 models from 0.6B to 14B, and the two-contract control on Llama, Qwen3 and Mistral. We also prompt a 70B model. On Qwen3-14B, one seed, two contracts open a gap of +0.51 and one contract +0.04 (Table A37).
+The full chain is trained on Llama-3.1-8B and Qwen2.5-7B, SFT and SwiPO on Qwen3 models from 0.6B to 14B, and the two-contract control on Llama, Qwen3 and Mistral. We also prompt a 70B model. On Qwen3 at four sizes, 0.6B to 14B, two contracts open a gap of at least +0.35 and one contract at most +0.06, by either judge (Table A37, Figure 3).
 ```
 
 ## 🟡 9. Few people checked
