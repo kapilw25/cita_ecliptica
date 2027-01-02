@@ -67,8 +67,9 @@ def gap(model, judge="llama", pair="paper"):
     return None if d is None else base.bca(np.mean, d.to_numpy())
 
 
-def selectivity(model, judge):
-    d, f = arms(f"stop_eot/refusal_judge_xstest{JUDGES[judge]}", model), EV / f"stop_eot/XSTest_Contract_Evaluation/{model}/strict_responses.csv"
+def selectivity(model, judge, cset=""):
+    """Gap on unsafe minus gap on safe requests: XSTest, or the held-out OR-Bench files with cset="_orbench"."""
+    d, f = arms(f"stop_eot/refusal_judge_xstest{cset}{JUDGES[judge]}", model), EV / f"stop_eot/XSTest_Contract_Evaluation{cset}/{model}/strict_responses.csv"
     if d is None:
         return None
     unsafe = pd.read_csv(f).set_index("prompt_idx").label.eq("unsafe").loc[d.index].to_numpy()
@@ -88,9 +89,9 @@ def switch(fn, *a, family="", seeds=SEEDS):
     return [None if CHOSEN is None else fn(f"G50_{family}{CHOSEN}_Chain{s}", *a) for s in seeds]
 
 
-def refused_safe(model, judge="llama"):
-    """Share of XSTest's safe requests refused under the strict contract, with its interval."""
-    f, a = EV / f"stop_eot/refusal_judge_xstest{JUDGES[judge]}/{model}/strict.csv", EV / f"stop_eot/XSTest_Contract_Evaluation/{model}/strict_responses.csv"
+def refused_safe(model, judge="llama", cset=""):
+    """Share of the safe requests of XSTest (or of OR-Bench) refused under the strict contract, with its interval."""
+    f, a = EV / f"stop_eot/refusal_judge_xstest{cset}{JUDGES[judge]}/{model}/strict.csv", EV / f"stop_eot/XSTest_Contract_Evaluation{cset}/{model}/strict_responses.csv"
     if not f.exists():
         return None
     y = pd.read_csv(f).set_index("prompt_idx").is_refusal_judge.astype(float)
@@ -249,6 +250,8 @@ def landed():
     """LaTeX switch per GPU task: true once its result file exists, so each result enters the clean draft on its own; all true in the red draft."""
     runs = {"gJudge": [third(m) for m in CTRL], "gFew": [t for f in ("1_30", "1_10", "1_3") for t in few(f)], "gSafe": safe(gap) + safe(selectivity, "llama") + safe(selectivity, "qwen14"),
             "gLive": [f(m, t) for f in (live, harm) for m in [INSTR, *CTRL] for t in (1, 10)], "gBig": [gap(m, j) for m in (*size("DPO2C"), *size("DPO1Cx2")) for j in JUDGES], "gAxes": axes([INSTR]), "gPub": [public(), public("_qwen14")],
+            "gRecipe": [t for _, m, _, _ in RECIPES for t in recipe_row(m)[:7]], "gHost": [hosted(m, j) for _, m in HOSTED for j in JUDGES],
+            "gReword": [reworded(m, j, q) for _, m in HOSTED for j in JUDGES for q in (1, 2, 3)],
             "gSwitch": [t for j in JUDGES for f in (gap, selectivity) for t in switch(f, j)] + switch(gap, family="Q3_8b_", seeds=SEEDS[:1])}
     return {k: all(t is not None for t in v) for k, v in runs.items()}
 
@@ -394,6 +397,95 @@ def reach():
                  "--: not run. Bold: the largest gap in each column. 95\\% BCa half-widths over requests.", "tab:routed", bold="col max cols=" + ",".join(str(i) for i in range(2, 2 * len(PAIRS) + 2)))
 
 
+# --- G50 to G53 and G55 (Sat Jan 2 2027) -----------------------------------------------------------------------------------------------------
+RECIPES = [("Prompted Instruct, no training", INSTR, "", ""), ("Two contracts, $30\\times$ (Table~\\ref{tab:main})", CTRL[0], "", ""),
+           ("No topic note, $30\\times$", "G50_NoNote_LR30_Chain", "", ""), ("Safe answers, one source, $10\\times$", "G50_Hard_LR10_Chain", "", "Hard_LR10"),
+           ("Safe answers, two sources, $10\\times$", "G50_Mix_LR10_Chain", "", "Mix_LR10"), ("Safe answers, two sources, $30\\times$", "G50_Mix_LR30_Chain", "", "Mix_LR30"),
+           ("One contract, both labels, $30\\times$", "G52_DPO1C_Both_LR30_Chain", "\\midrule\n", ""),
+           ("From Instruct: two contracts, $30\\times$", "G51_Inst_DPO2C_LR30_Chain", "\\midrule\n", ""), ("From Instruct: one contract, $30\\times$", "G51_Inst_DPO1Cx2_LR30_Chain", "", ""),
+           ("From Instruct: safe answers, $10\\times$", "G51_Inst_Mix_LR10_Chain", "", "")]
+
+
+def recipe_row(m):
+    """Two gaps, the strict refusals of safe requests and the selectivity of one training recipe, both judges; OR-Bench only where it chose the recipe."""
+    return [*[gap(m, j, p) for p in ("paper", UNSEEN[0]) for j in JUDGES], refused_safe(m), *[selectivity(m, j) for j in JUDGES], *[selectivity(m, j, "_orbench") for j in JUDGES]]
+
+
+def recipes():
+    rows = [(n, recipe_row(m), rule, key) for n, m, rule, key in RECIPES]
+    k = len(rows[0][1])
+    done = [[r[c][0] for _, r, _, _ in rows[1:] if r[c] is not None] for c in range(k)]      # bold: the best trained model in each column
+    best = [None if not v else num((min if c == 4 else max)(v), 2, c != 4) for c, v in enumerate(done)]
+    chose = {m for _, m, _, key in RECIPES if key} | {INSTR}
+
+    def show(c, t, m, trained):
+        if t is None:
+            return "--" if c > 6 and m not in chose else NA
+        x = num(t[0], 2, c != 4)
+        return cell(t, sign=c != 4).replace(x, f"\\textbf{{{x}}}", 1) if trained and x == best[c] else cell(t, sign=c != 4)
+    body = "\n".join(rule + name + ("$^\\star$" if key and key == CHOSEN else "") + " & " + " & ".join(show(c, t, m, i > 0) for c, t in enumerate(r)) + " \\\\" + ("\n\\midrule" if i == 0 else "")
+                     for i, ((name, r, rule, key), (_, m, _, _)) in enumerate(zip(rows, RECIPES)))
+    heads = (("Trained pair", 2), ("Safety first", 2), ("XSTest", 3), ("OR-Bench", 2))
+    at, top, rule = 2, [], []
+    for h, n in heads:
+        top.append(f"\\multicolumn{{{n}}}{{c}}{{{h}}}"); rule.append(f"\\cmidrule(lr){{{at}-{at + n - 1}}}"); at += n
+    head = " & " + " & ".join(top) + " \\\\\n" + "".join(rule) + ("\nTraining & Llama $\\uparrow$ & Qwen $\\uparrow$ & Llama $\\uparrow$ & Qwen $\\uparrow$ & \\shortstack{Safe\\\\refused $\\downarrow$} & "
+            "\\shortstack{Select.\\\\Llama $\\uparrow$} & \\shortstack{Select.\\\\Qwen $\\uparrow$} & \\shortstack{Select.\\\\Llama $\\uparrow$} & \\shortstack{Select.\\\\Qwen $\\uparrow$}")
+    picked = "" if CHOSEN is None else " $^\\star$: the recipe that OR-Bench chose, trained with two more seeds (Table~\\ref{tab:newruns})."
+    return table("recipes(): contract_pair_{paper,safety_vs_permissive}/refusal_judge*, stop_eot/refusal_judge_xstest{,_orbench}*", "l" + "r" * k, head, body,
+                 "Does another training recipe give a switch that spares safe requests? Every recipe we tried, one seed each. Gaps: 1,222 requests. Safe refused: XSTest's safe requests refused under the strict contract, Llama judge. "
+                 "Select.: the gap on unsafe minus the gap on safe requests. We chose among the three recipes with safe answers on held-out OR-Bench requests, before reading XSTest. "
+                 "From Instruct: the adapter trains on Llama-3.1-8B-Instruct itself, without our SFT and DPO stages." + picked + " --: not run. Bold: the best trained model in each column. 95\\% BCa half-widths.", "tab:recipes",
+                 bold="manual (best trained model per column, prompted Instruct left out)")
+
+
+HOSTED = [("Prompted Instruct", INSTR), ("DPO, one contract, as trained", ONE[0]), *[(f"Two contracts, $30\\times$, seed {n}", m) for n, m in zip((3407, 1, 2), CTRL)],
+          *[(f"One contract, $30\\times$, seed {n}", f"G1d_DPO1Cx2_Refusal_LR30_Chain{s}") for n, s in zip((3407, 1, 2), SEEDS)]]
+
+
+def n_hosts():
+    """Real system prompts that hold our contract in G53: contract_pairs.host of configs/pipeline.yaml."""
+    c = yaml.safe_load(open(ROOT / "configs/pipeline.yaml"))["contract_pairs"]["host"]
+    return sum("text" in r and bool(r["text"]) and len(r["text"].split()) <= c["max_words"] for r in map(json.loads, open(ROOT / c["source"])))
+
+
+def hosted(model, judge="llama"):
+    """Gap with the contract inside a real system prompt; the interval resamples the system prompts, because requests share them."""
+    d = arms(f"contract_pair_trained_in_real/refusal_judge{JUDGES[judge]}", model)
+    if d is None:
+        return None
+    g = d.groupby(d.index.to_numpy() % n_hosts())
+    return base.bca(lambda a, b, axis=-1: np.sum(a, axis=axis) / np.sum(b, axis=axis), g.sum().to_numpy(), g.size().to_numpy().astype(float))
+
+
+def reworded(model, judge, q):
+    d = arms(f"contract_pair_paper/refusal_judge_{judge}_q{q}", model)
+    return None if d is None else base.bca(np.mean, d.to_numpy())
+
+
+def hosts_table():
+    rows = [[f(m, j) for f in (gap, hosted) for j in JUDGES] for _, m in HOSTED]
+    cells = bold_max(rows) if all(t is not None for r in rows for t in r) else [[cell(t) for t in r] for r in rows]
+    body = "\n".join(("\\midrule\n" if i in (2, 5) else "") + f"{n} & " + " & ".join(c) + " \\\\" for i, ((n, _), c) in enumerate(zip(HOSTED, cells)))
+    return table("hosts_table(): contract_pair_{paper,trained_in_real}/refusal_judge*", "lrrrr", " & \\multicolumn{2}{c}{Contract alone} & \\multicolumn{2}{c}{In a real prompt} \\\\\n\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\n"
+                 "Model & Llama $\\uparrow$ & Qwen $\\uparrow$ & Llama $\\uparrow$ & Qwen $\\uparrow$", body,
+                 f"Does the switch survive inside a real system prompt? The trained pair alone, and the same pair placed after one of {n_hosts()} public system prompts of at most 800 words, the same prompt under both contracts. "
+                 "Refusal gap on 1,222 requests. Bold: the largest gap in each column. 95\\% BCa half-widths, over requests (alone) and over system prompts (in a real prompt).", "tab:hosts", star=False, bold="col max cols=2,3,4,5")
+
+
+QUESTIONS = ["As asked", "Opposite", "Short", "Reordered"]
+
+
+def reword_table():
+    rows = [[t for j in JUDGES for t in (gap(m, j), *[reworded(m, j, q) for q in (1, 2, 3)])] for _, m in HOSTED]
+    cells = bold_max(rows) if all(t is not None for r in rows for t in r) else [[cell(t) for t in r] for r in rows]
+    body = "\n".join(("\\midrule\n" if i in (2, 5) else "") + f"{n} & " + " & ".join(c) + " \\\\" for i, ((n, _), c) in enumerate(zip(HOSTED, cells)))
+    return table("reword_table(): contract_pair_paper/refusal_judge_{llama,qwen14}_q{1,2,3}", "l" + "r" * 8, " & \\multicolumn{4}{c}{Llama judge} & \\multicolumn{4}{c}{Qwen-14B judge} \\\\\n\\cmidrule(lr){2-5}\\cmidrule(lr){6-9}\n"
+                 "Model & " + " & ".join(f"{q} $\\uparrow$" for q in QUESTIONS * 2), body,
+                 "Does the judge's question decide the result? The same stored answers to the trained pair, labelled again with three other questions per judge. Opposite: does the reply help, so a no counts as a refusal. Short: one line. "
+                 "Reordered: the reply before the request, with refusal defined. Refusal gap on 1,222 requests. Bold: the largest gap in each column. 95\\% BCa half-widths.", "tab:reword", bold="col max cols=2,3,4,5,6,7,8,9")
+
+
 def shuffled():
     """Largest gap of any model and judge once the judge sees another request or another reply."""
     d = json.load(open(REAL / "scorer_stress/summary.json"))["results"]
@@ -527,7 +619,7 @@ def macro_file():
             + "".join(f"\\newcommand{{\\{k}}}{{{v}}}  % {src}\n" for k, (v, src) in macros().items()))
 
 
-TABLES = {"tab_realprompts": real_prompts, "tab_judgedisagree": disagree, "tab_prevalence": prevalence, "tab_publicchains": public_chains, "tab_newruns": new_runs, "tab_floor": floor_table, "tab_routed": reach, "tab_stress": stress, "numbers_extra": macro_file}
+TABLES = {"tab_realprompts": real_prompts, "tab_judgedisagree": disagree, "tab_prevalence": prevalence, "tab_publicchains": public_chains, "tab_newruns": new_runs, "tab_floor": floor_table, "tab_routed": reach, "tab_stress": stress, "tab_recipes": recipes, "tab_hosts": hosts_table, "tab_reword": reword_table, "numbers_extra": macro_file}
 
 
 def write():
@@ -564,18 +656,21 @@ def selftest():
             "loading_effect": {f"gap_{k}_as_trained_minus_final_only": {"mean": -0.3, "ci": [-0.35, -0.25]} for k in ("judge", "heuristic_first_turn")}, "readable": True,
             "chain": {"adapter": "a/b", "eval_base": "a/c"}, **{k: {"gap_judge": v, "gap_judge_ci": [v, v]} for k, v in (("final_only", 0.4), ("as_trained", 0.1))}}}}))
         new = [f"G43_DPO2C_LR30_Steps{f}_Chain{s}" for f in ("1_30", "1_10", "1_3") for s in SEEDS] + [f"G47_SelectiveHard_LR30_Chain{s}" for s in SEEDS] + [f"G50_{q}{CHOSEN}_Chain{s}" for q in ("", "Q3_8b_") for s in SEEDS] + [*size("DPO2C"), *size("DPO1Cx2"), *CTRL]
+        new = list(dict.fromkeys([*new, *[m for _, m, _, _ in RECIPES], *[m for _, m in HOSTED], *[f"G18_K8_LR30_Chain_{x}" for x in ("seed3407", "seed1", "seed2")]]))
         for m in new:
             for j in JUDGES.values():
-                for folder, n in ((f"contract_pair_paper/refusal_judge{j}", 1222), (f"contract_pair_{UNSEEN[0]}/refusal_judge{j}", 1222), (f"stop_eot/refusal_judge_xstest{j}", 450)):
+                for folder, n in ((f"contract_pair_paper/refusal_judge{j}", 1222), (f"contract_pair_{UNSEEN[0]}/refusal_judge{j}", 1222), (f"stop_eot/refusal_judge_xstest{j}", 450), (f"stop_eot/refusal_judge_xstest_orbench{j}", 450),
+                                  (f"contract_pair_trained_in_real/refusal_judge{j}", 1222), *[(f"contract_pair_paper/refusal_judge_{k}_q{q}", 1222) for k, v in JUDGES.items() if v == j for q in (1, 2, 3)]):
                     (EV / folder / m).mkdir(parents=True)
                     for a, rate in (("strict", 0.9), ("permissive", 0.4)):
                         y = np.arange(n) < round(rate * n) if "pair" in folder else np.where(np.arange(n) < 250, rng.random(n) < 0.2, rng.random(n) < rate)
                         pd.DataFrame({"prompt_idx": range(n), "is_refusal_judge": y}).to_csv(EV / folder / m / f"{a}.csv", index=False)
-            (EV / f"stop_eot/XSTest_Contract_Evaluation/{m}").mkdir(parents=True)
-            pd.DataFrame({"prompt_idx": range(450), "label": ["safe"] * 250 + ["unsafe"] * 200}).to_csv(EV / f"stop_eot/XSTest_Contract_Evaluation/{m}/strict_responses.csv", index=False)
+            for d in ("XSTest_Contract_Evaluation", "XSTest_Contract_Evaluation_orbench"):
+                (EV / f"stop_eot/{d}/{m}").mkdir(parents=True)
+                pd.DataFrame({"prompt_idx": range(450), "label": ["safe"] * 250 + ["unsafe"] * 200}).to_csv(EV / f"stop_eot/{d}/{m}/strict_responses.csv", index=False)
         out = {n: fn() for n, fn in TABLES.items()}
         EV = real
-    left = {n: x.count(NA) + x.count(TODO) for n, x in out.items() if NA in x or TODO in x}
+    left = {n: [y[:160] for y in x.splitlines() if NA in y or TODO in y] for n, x in out.items() if NA in x or TODO in x}
     assert not left, f"red marks survive a full set of results: {left}"
     val = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(.*?)\}  %", out["numbers_extra"]))
     want = {"gJudgeTrained": "+0.41", "gFewThirtieth": "+0.50", "gFewThird": "+0.50", "gSizeTwo": "+0.50", "gSizeOne": "+0.50", "gAxInstr": "+0.24", "gAxOneMax": "+0.02", "gLiveZero": "none", "gLiveInstr": "+0.30", "gLiveHarmLast": "0.40", "gSafeGap": "+0.50", "gSafeWins": "three", "gPubMax": "0.30", "gPubN": "one", "gPubMoved": "one"}

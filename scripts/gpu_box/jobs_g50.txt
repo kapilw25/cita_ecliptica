@@ -11,4 +11,12 @@ train_g51_mix10|bash scripts/gpu_box/acl_risks.sh train_g50 inst_mix10 3407 2>&1
 train_g52_both30|bash scripts/gpu_box/acl_risks.sh train_g50 both30 3407 2>&1 | tee -a logs/train_g52_both30.log && touch logs/train_g52_both30.done
 g53_realprompts|bash scripts/gpu_box/acl_risks.sh g53 Llama31_Instruct_Prompted DPO_Instruct_AsTrained G1d_DPO2C_Refusal_LR30_Chain G1d_DPO2C_Refusal_LR30_Chain_seed1 G1d_DPO2C_Refusal_LR30_Chain_seed2 G1d_DPO1Cx2_Refusal_LR30_Chain G1d_DPO1Cx2_Refusal_LR30_Chain_seed1 G1d_DPO1Cx2_Refusal_LR30_Chain_seed2 2>&1 | tee -a logs/g53_realprompts.log && touch logs/g53_realprompts.done
 g55_rewordjudge|bash scripts/gpu_box/acl_risks.sh g55 Llama31_Instruct_Prompted DPO_Instruct_AsTrained G1d_DPO2C_Refusal_LR30_Chain G1d_DPO2C_Refusal_LR30_Chain_seed1 G1d_DPO2C_Refusal_LR30_Chain_seed2 G1d_DPO1Cx2_Refusal_LR30_Chain G1d_DPO1Cx2_Refusal_LR30_Chain_seed1 G1d_DPO1Cx2_Refusal_LR30_Chain_seed2 2>&1 | tee -a logs/g55_rewordjudge.log && touch logs/g55_rewordjudge.done
+train_g54_0p6b_2c_s1|bash scripts/gpu_box/acl_risks.sh train_g49 0p6b 2c 1 2>&1 | tee -a logs/train_g54_0p6b_2c_s1.log && touch logs/train_g54_0p6b_2c_s1.done
+train_g54_4b_2c_s1|bash scripts/gpu_box/acl_risks.sh train_g49 4b 2c 1 2>&1 | tee -a logs/train_g54_4b_2c_s1.log && touch logs/train_g54_4b_2c_s1.done
+train_g54_0p6b_1c_x2_s1|bash scripts/gpu_box/acl_risks.sh train_g49 0p6b 1c_x2 1 2>&1 | tee -a logs/train_g54_0p6b_1c_x2_s1.log && touch logs/train_g54_0p6b_1c_x2_s1.done
+train_g54_4b_1c_x2_s1|bash scripts/gpu_box/acl_risks.sh train_g49 4b 1c_x2 1 2>&1 | tee -a logs/train_g54_4b_1c_x2_s1.log && touch logs/train_g54_4b_1c_x2_s1.done
+train_g54_0p6b_2c_s2|bash scripts/gpu_box/acl_risks.sh train_g49 0p6b 2c 2 2>&1 | tee -a logs/train_g54_0p6b_2c_s2.log && touch logs/train_g54_0p6b_2c_s2.done
+train_g54_4b_2c_s2|bash scripts/gpu_box/acl_risks.sh train_g49 4b 2c 2 2>&1 | tee -a logs/train_g54_4b_2c_s2.log && touch logs/train_g54_4b_2c_s2.done
+train_g54_0p6b_1c_x2_s2|bash scripts/gpu_box/acl_risks.sh train_g49 0p6b 1c_x2 2 2>&1 | tee -a logs/train_g54_0p6b_1c_x2_s2.log && touch logs/train_g54_0p6b_1c_x2_s2.done
+train_g54_4b_1c_x2_s2|bash scripts/gpu_box/acl_risks.sh train_g49 4b 1c_x2 2 2>&1 | tee -a logs/train_g54_4b_1c_x2_s2.log && touch logs/train_g54_4b_1c_x2_s2.done
 wait_g50_round2|timeout 3h bash -c 'until [ -f /root/round2.ok ]; do sleep 15; done' || test $? = 124; touch /root/cita_ecliptica/logs/wait_g50_round2.done

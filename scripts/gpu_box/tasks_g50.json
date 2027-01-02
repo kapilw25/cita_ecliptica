@@ -91,6 +91,24 @@
    "jobs": [
     "g55_rewordjudge"
    ]
+  },
+  {
+   "id": "G54",
+   "question": "Do more seeds agree at every model size?",
+   "gain": [
+    1,
+    2
+   ],
+   "jobs": [
+    "train_g54_0p6b_2c_s1",
+    "train_g54_4b_2c_s1",
+    "train_g54_0p6b_1c_x2_s1",
+    "train_g54_4b_1c_x2_s1",
+    "train_g54_0p6b_2c_s2",
+    "train_g54_4b_2c_s2",
+    "train_g54_0p6b_1c_x2_s2",
+    "train_g54_4b_1c_x2_s2"
+   ]
   }
  ],
  "hours": {
@@ -101,13 +119,17 @@
   "train_g51_*": 1.5,
   "train_g52_*": 1.2,
   "g53_realprompts": 0.8,
-  "g55_rewordjudge": 0.7
+  "g55_rewordjudge": 0.7,
+  "train_g54_0p6b_*": 0.6,
+  "train_g54_4b_*": 1.1
  },
  "gb": {
   "train_g50_*": 30,
   "g50_choice_a": 32,
   "g50_pairs_a": 36,
-  "train_g5*": 30
+  "train_g5*": 30,
+  "train_g54_0p6b_*": 10,
+  "train_g54_4b_*": 20
  },
  "gb_default": 32
 }
